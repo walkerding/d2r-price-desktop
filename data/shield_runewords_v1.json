@@ -1,0 +1,172 @@
+{
+  "schema_version": 1,
+  "source": {
+    "provider": "D2Core",
+    "data_version": "3.4.0",
+    "checked_at": "2026-11-26"
+  },
+  "items": [
+    {
+      "key": "spirit",
+      "name": "精神",
+      "aliases": ["精神盾", "精神盾牌", "统盾精神", "圣骑士副手精神"],
+      "search_terms": ["精神", "精神盾", "统盾精神", "圣骑士副手精神"],
+      "sockets": 4,
+      "base_types": ["monarch", "paladin_elite"],
+      "fixed": [
+        "+2 所有技能",
+        "55% 快速打击恢复",
+        "+250 对远程防御",
+        "+22 体力"
+      ],
+      "variables": [
+        {
+          "key": "fcr",
+          "label": "FCR",
+          "minimum": 25,
+          "maximum": 35,
+          "aliases": ["FCR", "施法", "高施"]
+        },
+        {
+          "key": "mana",
+          "label": "法力",
+          "minimum": 89,
+          "maximum": 112,
+          "aliases": ["法力", "蓝", "MANA"]
+        },
+        {
+          "key": "magic_absorb",
+          "label": "魔法吸收",
+          "minimum": 3,
+          "maximum": 8,
+          "aliases": ["魔法吸收", "魔吸", "吸收", "MA"]
+        }
+      ]
+    },
+    {
+      "key": "exile",
+      "name": "流放",
+      "aliases": ["流放盾", "流亡盾", "流放", "流亡"],
+      "search_terms": ["流放盾", "流亡盾", "流放", "流亡"],
+      "sockets": 4,
+      "base_types": ["paladin_elite"],
+      "fixed": [
+        "15% 概率施放等级 5 偷取生命",
+        "+30% 提升格挡速度",
+        "冰冻目标",
+        "恢复耐久度"
+      ],
+      "variables": [
+        {
+          "key": "aura",
+          "label": "反抗灵气",
+          "minimum": 13,
+          "maximum": 16,
+          "aliases": ["反抗灵气", "灵气", "光环"]
+        },
+        {
+          "key": "enhanced_defense",
+          "label": "强化防御",
+          "minimum": 220,
+          "maximum": 260,
+          "aliases": ["强化防御", "增强防御", "ED"]
+        }
+      ]
+    },
+    {
+      "key": "phoenix",
+      "name": "凤凰",
+      "aliases": ["凤凰盾", "凤凰盾牌", "凤凰"],
+      "search_terms": ["凤凰", "凤凰盾", "凤凰盾牌"],
+      "sockets": 4,
+      "base_types": ["monarch", "paladin_elite"],
+      "fixed": [
+        "100% 概率升级时施放等级 40 火焰风暴",
+        "-28% 敌人火焰抗性"
+      ],
+      "variables": [
+        {
+          "key": "aura",
+          "label": "救赎灵气",
+          "minimum": 10,
+          "maximum": 15,
+          "aliases": ["救赎灵气", "灵气", "光环"]
+        },
+        {
+          "key": "enhanced_damage",
+          "label": "强化伤害",
+          "minimum": 350,
+          "maximum": 400,
+          "aliases": ["强化伤害", "增强伤害", "ED"]
+        },
+        {
+          "key": "fire_absorb",
+          "label": "火焰吸收",
+          "minimum": 15,
+          "maximum": 21,
+          "aliases": ["火焰吸收", "火吸收"]
+        }
+      ]
+    },
+    {
+      "key": "dream",
+      "name": "梦境",
+      "aliases": ["梦境盾", "梦境盾牌", "双梦"],
+      "search_terms": ["梦境", "梦境盾", "梦境盾牌", "双梦"],
+      "sockets": 3,
+      "base_types": ["general3", "paladin_elite"],
+      "fixed": [
+        "装备时获得等级 15 神圣冲击",
+        "10–15% 概率受击施放等级 15 迷乱"
+      ],
+      "variables": [
+        {
+          "key": "fhr",
+          "label": "快速打击恢复",
+          "minimum": 20,
+          "maximum": 30,
+          "aliases": ["FHR", "快速打击恢复", "打击恢复"]
+        },
+        {
+          "key": "all_resistance",
+          "label": "符文全抗",
+          "minimum": 5,
+          "maximum": 20,
+          "aliases": ["全抗", "所有抗性", "四抗"]
+        },
+        {
+          "key": "magic_find",
+          "label": "MF",
+          "minimum": 12,
+          "maximum": 25,
+          "aliases": ["MF", "魔法装备"]
+        }
+      ]
+    },
+    {
+      "key": "splendor",
+      "name": "灿烂",
+      "aliases": ["灿烂盾", "壮美盾", "灿烂", "壮美"],
+      "search_terms": ["灿烂盾", "壮美盾", "灿烂", "壮美"],
+      "sockets": 2,
+      "base_types": [
+        "general2", "paladin_elite", "necro_head", "warlock_book"
+      ],
+      "fixed": [
+        "+1 所有技能",
+        "+10% 快速施法",
+        "+20% 更佳机会取得魔法装备",
+        "+50% 额外金币"
+      ],
+      "variables": [
+        {
+          "key": "enhanced_defense",
+          "label": "强化防御",
+          "minimum": 60,
+          "maximum": 100,
+          "aliases": ["强化防御", "增强防御", "ED"]
+        }
+      ]
+    }
+  ]
+}

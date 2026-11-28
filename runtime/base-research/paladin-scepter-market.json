@@ -1,0 +1,498 @@
+{
+  "generated_at": "2026-11-26T18:21:56",
+  "realm": {
+    "season": "新赛季",
+    "mode": "普通",
+    "version": "术士君临",
+    "label": "新赛季·术士君临·普通",
+    "is_default": true
+  },
+  "cookie_loaded": true,
+  "targets": [
+    "祝福之锤",
+    "专注",
+    "天堂之拳",
+    "圣光弹",
+    "圣骑士权杖",
+    "神使之杖"
+  ],
+  "reports": [
+    {
+      "label": "关键词",
+      "page": 1,
+      "count": 15,
+      "has_more": false,
+      "warning": null,
+      "from_cache": false,
+      "url": "https://www.dd373.com/s-rj8jp0-jrvkvk-nfkh7v-0-0-0-tk989m-0-0-0-0-1-20-3-1.html?KeyWord=%E7%A5%9D%E7%A6%8F%E4%B9%8B%E9%94%A4"
+    },
+    {
+      "label": "关键词",
+      "page": 1,
+      "count": 7,
+      "has_more": false,
+      "warning": null,
+      "from_cache": false,
+      "url": "https://www.dd373.com/s-rj8jp0-jrvkvk-nfkh7v-0-0-0-tk989m-0-0-0-0-1-20-3-1.html?KeyWord=%E4%B8%93%E6%B3%A8"
+    },
+    {
+      "label": "关键词",
+      "page": 1,
+      "count": 18,
+      "has_more": false,
+      "warning": null,
+      "from_cache": false,
+      "url": "https://www.dd373.com/s-rj8jp0-jrvkvk-nfkh7v-0-0-0-tk989m-0-0-0-0-1-20-3-1.html?KeyWord=%E5%A4%A9%E5%A0%82%E4%B9%8B%E6%8B%B3"
+    },
+    {
+      "label": "关键词",
+      "page": 1,
+      "count": 0,
+      "has_more": false,
+      "warning": "really_empty",
+      "from_cache": false,
+      "url": "https://www.dd373.com/s-rj8jp0-jrvkvk-nfkh7v-0-0-0-tk989m-0-0-0-0-1-20-3-1.html?KeyWord=%E5%9C%A3%E5%85%89%E5%BC%B9"
+    },
+    {
+      "label": "关键词",
+      "page": 1,
+      "count": 0,
+      "has_more": false,
+      "warning": "really_empty",
+      "from_cache": false,
+      "url": "https://www.dd373.com/s-rj8jp0-jrvkvk-nfkh7v-0-0-0-tk989m-0-0-0-0-1-20-3-1.html?KeyWord=%E5%9C%A3%E9%AA%91%E5%A3%AB%E6%9D%83%E6%9D%96"
+    },
+    {
+      "label": "关键词",
+      "page": 1,
+      "count": 1,
+      "has_more": false,
+      "warning": null,
+      "from_cache": false,
+      "url": "https://www.dd373.com/s-rj8jp0-jrvkvk-nfkh7v-0-0-0-tk989m-0-0-0-0-1-20-3-1.html?KeyWord=%E7%A5%9E%E4%BD%BF%E4%B9%8B%E6%9D%96"
+    }
+  ],
+  "errors": [],
+  "verification": null,
+  "summary": {
+    "listings": 36,
+    "by_slot": {
+      "": 36
+    },
+    "markers": {
+      "socket": 12,
+      "ethereal": 0,
+      "enhanced": 1,
+      "defense": 0,
+      "skill": 0,
+      "runeword_intent": 19,
+      "bundle": 0,
+      "service": 7
+    },
+    "examples": {
+      "socket": [
+        "4孔，3祝福之锤，巨战权杖，刚毅",
+        "3祝福之锤 5孔 战争权杖 （cta底材）",
+        "武器 神圣权杖 3祝福之锤1庇护之光1神圣之雷50亡灵伤害4孔",
+        "4孔 战争权杖 3祝福之锤 1庇护之光",
+        "顶级底材骑士天拳CTA 3天堂之拳2神圣之雷1祝福之锤任务5孔 秒发",
+        "3天堂之拳2祝福之锤cta底材任务5孔",
+        "0孔 巨战权杖 +3专注 +1冲锋 优质底材 任务5孔",
+        "3专注，任务5孔，战争权杖，CTA底材，战争召唤"
+      ],
+      "ethereal": [],
+      "enhanced": [
+        "9ED 2冥想 1招降打击 3专注"
+      ],
+      "defense": [],
+      "skill": [],
+      "runeword_intent": [
+        "圣骑士底材+3祝福之锤+拯救+复仇",
+        "4孔，3祝福之锤，巨战权杖，刚毅",
+        "3祝福之锤 3锤权杖cta底材",
+        "3祝福之锤 5孔 战争权杖 （cta底材）",
+        "【3祝福之锤3冥思】CTA底材",
+        "赛季3祝福之锤1专注3神圣之雷战争权杖，刚毅底材",
+        "顶级底材骑士天拳CTA 3天堂之拳2神圣之雷1祝福之锤任务5孔 秒发",
+        "3天堂之拳2祝福之锤cta底材任务5孔"
+      ],
+      "bundle": [],
+      "service": [
+        "顶级底材骑士天拳CTA 3天堂之拳2神圣之雷1祝福之锤任务5孔 秒发",
+        "3天堂之拳2祝福之锤cta底材任务5孔",
+        "0孔 巨战权杖 +3专注 +1冲锋 优质底材 任务5孔",
+        "3专注，任务5孔，战争权杖，CTA底材，战争召唤",
+        "3天堂之拳 任务5孔",
+        "神使权杖+2天堂之拳+1庇护，符文底材，任务打孔",
+        "3天堂之拳，神使权杖底材，任务最大五孔，cta底材"
+      ]
+    }
+  },
+  "listings": [
+    {
+      "title": "3祝福之锤1救赎，可做力量和钢铁",
+      "price": "2.00",
+      "url": "https://www.dd373.com/detail-JS20261115005428-38205.html",
+      "shop_number": "JS20261115005428-38205",
+      "slot": "",
+      "source": [
+        "祝福之锤第1页"
+      ]
+    },
+    {
+      "title": "圣骑士底材+3祝福之锤+拯救+复仇",
+      "price": "2.00",
+      "url": "https://www.dd373.com/detail-DB20261116200353-65452.html",
+      "shop_number": "DB20261116200353-65452",
+      "slot": "",
+      "source": [
+        "祝福之锤第1页"
+      ]
+    },
+    {
+      "title": "4孔，3祝福之锤，巨战权杖，刚毅",
+      "price": "2.50",
+      "url": "https://www.dd373.com/detail-DB20261118133241-57911.html",
+      "shop_number": "DB20261118133241-57911",
+      "slot": "",
+      "source": [
+        "祝福之锤第1页"
+      ]
+    },
+    {
+      "title": "⭐术士赛季⭐3祝福之锤 3冥想 神圣权杖",
+      "price": "2.98",
+      "url": "https://www.dd373.com/detail-DB20261126122327-36890.html",
+      "shop_number": "DB20261126122327-36890",
+      "slot": "",
+      "source": [
+        "祝福之锤第1页"
+      ]
+    },
+    {
+      "title": "3祝福之锤 3锤权杖cta底材",
+      "price": "3.00",
+      "url": "https://www.dd373.com/detail-DB20261121214049-36913.html",
+      "shop_number": "DB20261121214049-36913",
+      "slot": "",
+      "source": [
+        "祝福之锤第1页"
+      ]
+    },
+    {
+      "title": "战争权杖 +1祝福瞄准 +2祝福之锤",
+      "price": "5.00",
+      "url": "https://www.dd373.com/detail-DB20261126153127-48656.html",
+      "shop_number": "DB20261126153127-48656",
+      "slot": "",
+      "source": [
+        "祝福之锤第1页"
+      ]
+    },
+    {
+      "title": "3祝福之锤 5孔 战争权杖 （cta底材）",
+      "price": "5.00",
+      "url": "https://www.dd373.com/detail-DB20261118104109-85326.html",
+      "shop_number": "DB20261118104109-85326",
+      "slot": "",
+      "source": [
+        "祝福之锤第1页"
+      ]
+    },
+    {
+      "title": "【3祝福之锤3冥思】CTA底材",
+      "price": "5.00",
+      "url": "https://www.dd373.com/detail-DB20261115152709-94620.html",
+      "shop_number": "DB20261115152709-94620",
+      "slot": "",
+      "source": [
+        "祝福之锤第1页"
+      ]
+    },
+    {
+      "title": "3神圣之雷2精力1祝福之锤",
+      "price": "8.00",
+      "url": "https://www.dd373.com/detail-DB20261122224757-36946.html",
+      "shop_number": "DB20261122224757-36946",
+      "slot": "",
+      "source": [
+        "祝福之锤第1页"
+      ]
+    },
+    {
+      "title": "武器 神圣权杖 3祝福之锤1庇护之光1神圣之雷50亡灵伤害4孔",
+      "price": "10.00",
+      "url": "https://www.dd373.com/detail-DB20261116215201-45631.html",
+      "shop_number": "DB20261116215201-45631",
+      "slot": "",
+      "source": [
+        "祝福之锤第1页"
+      ]
+    },
+    {
+      "title": "4孔 战争权杖 3祝福之锤 1庇护之光",
+      "price": "40.00",
+      "url": "https://www.dd373.com/detail-DB20261116213709-73102.html",
+      "shop_number": "DB20261116213709-73102",
+      "slot": "",
+      "source": [
+        "祝福之锤第1页"
+      ]
+    },
+    {
+      "title": "赛季3祝福之锤1专注3神圣之雷战争权杖，刚毅底材",
+      "price": "48.00",
+      "url": "https://www.dd373.com/detail-DB20261117215936-31131.html",
+      "shop_number": "DB20261117215936-31131",
+      "slot": "",
+      "source": [
+        "祝福之锤第1页",
+        "专注第1页"
+      ]
+    },
+    {
+      "title": "顶级底材骑士天拳CTA 3天堂之拳2神圣之雷1祝福之锤任务5孔 秒发",
+      "price": "48.00",
+      "url": "https://www.dd373.com/detail-DB20261116115716-52856.html",
+      "shop_number": "DB20261116115716-52856",
+      "slot": "",
+      "source": [
+        "祝福之锤第1页",
+        "天堂之拳第1页"
+      ]
+    },
+    {
+      "title": "3天堂之拳2祝福之锤cta底材任务5孔",
+      "price": "88.00",
+      "url": "https://www.dd373.com/detail-DB20261116150851-90549.html",
+      "shop_number": "DB20261116150851-90549",
+      "slot": "",
+      "source": [
+        "祝福之锤第1页",
+        "天堂之拳第1页"
+      ]
+    },
+    {
+      "title": "3天堂之拳，3祝福之锤",
+      "price": "288.00",
+      "url": "https://www.dd373.com/detail-DB20261121200438-83527.html",
+      "shop_number": "DB20261121200438-83527",
+      "slot": "",
+      "source": [
+        "祝福之锤第1页",
+        "天堂之拳第1页"
+      ]
+    },
+    {
+      "title": "+2专注刚毅底材",
+      "price": "3.00",
+      "url": "https://www.dd373.com/detail-DB20261123120722-94732.html",
+      "shop_number": "DB20261123120722-94732",
+      "slot": "",
+      "source": [
+        "专注第1页"
+      ]
+    },
+    {
+      "title": "2天堂之拳1拯救1专注",
+      "price": "3.00",
+      "url": "https://www.dd373.com/detail-DB20261122204304-13805.html",
+      "shop_number": "DB20261122204304-13805",
+      "slot": "",
+      "source": [
+        "专注第1页",
+        "天堂之拳第1页"
+      ]
+    },
+    {
+      "title": "0孔 巨战权杖 +3专注 +1冲锋 优质底材 任务5孔",
+      "price": "9.90",
+      "url": "https://www.dd373.com/detail-DB20261120114151-46741.html",
+      "shop_number": "DB20261120114151-46741",
+      "slot": "",
+      "source": [
+        "专注第1页"
+      ]
+    },
+    {
+      "title": "9ED 2冥想 1招降打击 3专注",
+      "price": "12.00",
+      "url": "https://www.dd373.com/detail-DB20261123231523-36627.html",
+      "shop_number": "DB20261123231523-36627",
+      "slot": "",
+      "source": [
+        "专注第1页"
+      ]
+    },
+    {
+      "title": "神属权杖，+3专注。",
+      "price": "13.80",
+      "url": "https://www.dd373.com/detail-DB20261118095706-43732.html",
+      "shop_number": "DB20261118095706-43732",
+      "slot": "",
+      "source": [
+        "专注第1页"
+      ]
+    },
+    {
+      "title": "3专注，任务5孔，战争权杖，CTA底材，战争召唤",
+      "price": "15.00",
+      "url": "https://www.dd373.com/detail-DB20261114203814-63731.html",
+      "shop_number": "DB20261114203814-63731",
+      "slot": "",
+      "source": [
+        "专注第1页"
+      ]
+    },
+    {
+      "title": "3天堂之拳 任务5孔",
+      "price": "4.44",
+      "url": "https://www.dd373.com/detail-DB20261126114118-92142.html",
+      "shop_number": "DB20261126114118-92142",
+      "slot": "",
+      "source": [
+        "天堂之拳第1页"
+      ]
+    },
+    {
+      "title": "+3天堂之拳 +2神圣电击 +2招降打击 巨战权杖",
+      "price": "4.50",
+      "url": "https://www.dd373.com/detail-DB20261124122017-78641.html",
+      "shop_number": "DB20261124122017-78641",
+      "slot": "",
+      "source": [
+        "天堂之拳第1页"
+      ]
+    },
+    {
+      "title": "神使权杖+2天堂之拳+1庇护，符文底材，任务打孔",
+      "price": "5.00",
+      "url": "https://www.dd373.com/detail-DB20261120181947-38605.html",
+      "shop_number": "DB20261120181947-38605",
+      "slot": "",
+      "source": [
+        "天堂之拳第1页"
+      ]
+    },
+    {
+      "title": "神使杖，精华底材，3天堂之拳，刚毅底材，正义之手底材",
+      "price": "9.00",
+      "url": "https://www.dd373.com/detail-DB20261123133159-62359.html",
+      "shop_number": "DB20261123133159-62359",
+      "slot": "",
+      "source": [
+        "天堂之拳第1页"
+      ]
+    },
+    {
+      "title": "3天堂之拳，战争底材",
+      "price": "9.90",
+      "url": "https://www.dd373.com/detail-DB20261120235914-21451.html",
+      "shop_number": "DB20261120235914-21451",
+      "slot": "",
+      "source": [
+        "天堂之拳第1页"
+      ]
+    },
+    {
+      "title": "战争权杖2天堂之拳战争召唤底材",
+      "price": "10.00",
+      "url": "https://www.dd373.com/detail-DB20261114203901-57838.html",
+      "shop_number": "DB20261114203901-57838",
+      "slot": "",
+      "source": [
+        "天堂之拳第1页"
+      ]
+    },
+    {
+      "title": "3天堂之拳，神使权杖底材，任务最大五孔，cta底材",
+      "price": "12.00",
+      "url": "https://www.dd373.com/detail-DB20261121094324-38823.html",
+      "shop_number": "DB20261121094324-38823",
+      "slot": "",
+      "source": [
+        "天堂之拳第1页"
+      ]
+    },
+    {
+      "title": "3天堂之拳2活力权杖",
+      "price": "12.00",
+      "url": "https://www.dd373.com/detail-DB20261119192609-79901.html",
+      "shop_number": "DB20261119192609-79901",
+      "slot": "",
+      "source": [
+        "天堂之拳第1页"
+      ]
+    },
+    {
+      "title": "巨战权杖，+2天堂之拳，+1神圣电击，+2净化。",
+      "price": "12.00",
+      "url": "https://www.dd373.com/detail-DB20261116113900-90773.html",
+      "shop_number": "DB20261116113900-90773",
+      "slot": "",
+      "source": [
+        "天堂之拳第1页"
+      ]
+    },
+    {
+      "title": "5S战争权杖/3天堂之拳/召唤底材",
+      "price": "18.00",
+      "url": "https://www.dd373.com/detail-DB20261120080330-91073.html",
+      "shop_number": "DB20261120080330-91073",
+      "slot": "",
+      "source": [
+        "天堂之拳第1页"
+      ]
+    },
+    {
+      "title": "3天堂之拳4孔刚毅杖底材",
+      "price": "25.00",
+      "url": "https://www.dd373.com/detail-DB20261120044444-13419.html",
+      "shop_number": "DB20261120044444-13419",
+      "slot": "",
+      "source": [
+        "天堂之拳第1页"
+      ]
+    },
+    {
+      "title": "4孔 3天堂之拳，2复仇打击，50%亡灵伤害，极品刚毅底材",
+      "price": "38.00",
+      "url": "https://www.dd373.com/detail-DB20261121195846-66630.html",
+      "shop_number": "DB20261121195846-66630",
+      "slot": "",
+      "source": [
+        "天堂之拳第1页"
+      ]
+    },
+    {
+      "title": "3天堂之拳2圣电",
+      "price": "48.00",
+      "url": "https://www.dd373.com/detail-DB20261118144629-41142.html",
+      "shop_number": "DB20261118144629-41142",
+      "slot": "",
+      "source": [
+        "天堂之拳第1页"
+      ]
+    },
+    {
+      "title": "3定罪2天堂之拳3信念2天拳3信念2天堂",
+      "price": "66.00",
+      "url": "https://www.dd373.com/detail-DB20261117102020-59944.html",
+      "shop_number": "DB20261117102020-59944",
+      "slot": "",
+      "source": [
+        "天堂之拳第1页"
+      ]
+    },
+    {
+      "title": "使者杖 3神圣电击 3神圣之雷 神使权杖 神使之杖 1拯救",
+      "price": "58.00",
+      "url": "https://www.dd373.com/detail-DB20261117214735-96699.html",
+      "shop_number": "DB20261117214735-96699",
+      "slot": "",
+      "source": [
+        "神使之杖第1页"
+      ]
+    }
+  ]
+}

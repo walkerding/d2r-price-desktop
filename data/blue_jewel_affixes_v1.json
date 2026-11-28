@@ -1,0 +1,193 @@
+{
+  "schema_version": 1,
+  "source": {
+    "provider": "D2Core",
+    "item_type": "jewl / Jewel",
+    "data_version": "3.4.0",
+    "checked_at": "2026-11-27"
+  },
+  "affixes": [
+    {
+      "key": "enhanced_damage",
+      "label": "强化伤害",
+      "minimum": 0,
+      "maximum": 40,
+      "aliases": ["强化伤害", "增强伤害", "伤害强化", "增伤", "ED"]
+    },
+    {
+      "key": "ias",
+      "label": "攻击速度",
+      "minimum": 0,
+      "maximum": 15,
+      "aliases": ["攻击速度", "攻速", "提速", "IAS"]
+    },
+    {
+      "key": "max_damage",
+      "label": "最大伤害",
+      "minimum": 0,
+      "maximum": 30,
+      "aliases": ["最大伤害", "最大伤", "最大", "MAX"]
+    },
+    {
+      "key": "attack_rating",
+      "label": "命中率",
+      "minimum": 0,
+      "maximum": 100,
+      "aliases": ["准确率", "准确", "命中", "AR"]
+    },
+    {
+      "key": "min_damage",
+      "label": "最小伤害",
+      "minimum": 0,
+      "maximum": 18,
+      "aliases": ["最小伤害", "最小伤", "最小", "MIN"]
+    },
+    {
+      "key": "life",
+      "label": "生命",
+      "minimum": 0,
+      "maximum": 20,
+      "aliases": ["生命"]
+    },
+    {
+      "key": "mana",
+      "label": "法力",
+      "minimum": 0,
+      "maximum": 20,
+      "aliases": ["法力", "蓝"]
+    },
+    {
+      "key": "energy",
+      "label": "精力",
+      "minimum": 0,
+      "maximum": 9,
+      "aliases": ["精力", "能量"]
+    },
+    {
+      "key": "strength",
+      "label": "力量",
+      "minimum": 0,
+      "maximum": 9,
+      "aliases": ["力量", "力", "STR"]
+    },
+    {
+      "key": "dexterity",
+      "label": "敏捷",
+      "minimum": 0,
+      "maximum": 9,
+      "aliases": ["敏捷", "敏", "DEX"]
+    },
+    {
+      "key": "all_resistance",
+      "label": "全抗",
+      "minimum": 0,
+      "maximum": 15,
+      "aliases": ["全抗", "所有抗性", "四抗", "抗性"]
+    },
+    {
+      "key": "lightning_resistance",
+      "label": "闪电抗性",
+      "minimum": 0,
+      "maximum": 30,
+      "aliases": ["闪电抗性", "抗闪电", "抗电", "电抗"]
+    },
+    {
+      "key": "fire_resistance",
+      "label": "火焰抗性",
+      "minimum": 0,
+      "maximum": 30,
+      "aliases": ["火焰抗性", "抗火", "火抗", "火炕"]
+    },
+    {
+      "key": "cold_resistance",
+      "label": "冰霜抗性",
+      "minimum": 0,
+      "maximum": 30,
+      "aliases": ["冰霜抗性", "冰寒抗性", "抗寒", "寒抗", "冰抗"]
+    },
+    {
+      "key": "poison_resistance",
+      "label": "毒素抗性",
+      "minimum": 0,
+      "maximum": 30,
+      "aliases": ["毒素抗性", "抗毒", "毒抗"]
+    },
+    {
+      "key": "defense",
+      "label": "防御",
+      "minimum": 0,
+      "maximum": 64,
+      "aliases": ["防御", "防"]
+    },
+    {
+      "key": "fhr",
+      "label": "打击恢复",
+      "minimum": 0,
+      "maximum": 7,
+      "aliases": ["快速打击恢复", "打击恢复", "打回", "打击", "FHR"]
+    },
+    {
+      "key": "magic_find",
+      "label": "MF",
+      "minimum": 0,
+      "maximum": 17,
+      "aliases": ["MF", "打宝", "魔法装备"]
+    },
+    {
+      "key": "gold_find",
+      "label": "额外金币",
+      "minimum": 0,
+      "maximum": 30,
+      "aliases": ["额外金币", "金币", "打钱", "EG"]
+    },
+    {
+      "key": "damage_to_mana",
+      "label": "伤害转化为法力",
+      "minimum": 0,
+      "maximum": 12,
+      "aliases": ["伤害转化为法力", "伤害转法力", "DTM"]
+    },
+    {
+      "key": "mana_after_kill",
+      "label": "击杀回蓝",
+      "minimum": 0,
+      "maximum": 3,
+      "aliases": ["击杀后回蓝", "击杀回蓝", "杀怪回蓝", "回蓝", "EK"]
+    },
+    {
+      "key": "requirements_reduction",
+      "label": "需求降低",
+      "minimum": 0,
+      "maximum": 15,
+      "aliases": ["需求降低", "降低需求", "需求"]
+    },
+    {
+      "key": "fire_damage",
+      "label": "火焰伤害",
+      "minimum": 0,
+      "maximum": 50,
+      "aliases": ["火焰伤害", "火伤"]
+    },
+    {
+      "key": "cold_damage",
+      "label": "冰冷伤害",
+      "minimum": 0,
+      "maximum": 50,
+      "aliases": ["冰冷伤害", "冰霜伤害", "冰伤"]
+    },
+    {
+      "key": "lightning_damage",
+      "label": "闪电伤害",
+      "minimum": 0,
+      "maximum": 100,
+      "aliases": ["闪电伤害", "电系伤害", "电伤"]
+    },
+    {
+      "key": "poison_damage",
+      "label": "毒素伤害",
+      "minimum": 0,
+      "maximum": 20,
+      "aliases": ["毒素伤害", "毒素", "毒伤"]
+    }
+  ]
+}

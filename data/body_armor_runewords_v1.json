@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "source": {
+    "provider": "D2Core / waypoint.page",
+    "data_version": "3.4.0",
+    "checked_at": "2026-11-26"
+  },
+  "items": [
+    {
+      "key": "enigma",
+      "name": "谜团",
+      "aliases": ["谜团", "谜团甲", "TP甲", "Enigma"],
+      "search_terms": ["谜团", "谜团甲", "TP甲"],
+      "sockets": 3,
+      "fixed": [
+        "+2 所有技能",
+        "+45% 跑步/行走速度",
+        "+1 传送",
+        "+0.75 力量/角色等级",
+        "+5% 生命上限",
+        "+14 击杀回复生命",
+        "+15% 伤害转化为法力",
+        "MF 随角色等级提高"
+      ],
+      "variables": [
+        {
+          "key": "runeword_defense",
+          "label": "符文防御",
+          "minimum": 750,
+          "maximum": 775,
+          "aliases": ["符文防御", "防御", "防"]
+        }
+      ]
+    },
+    {
+      "key": "fortitude",
+      "name": "刚毅",
+      "aliases": ["刚毅", "刚毅甲", "Fortitude", "Fort"],
+      "search_terms": ["刚毅", "刚毅甲"],
+      "sockets": 4,
+      "fixed": [
+        "20% 受击施放等级 15 冰棱甲",
+        "+25% 快速施法",
+        "+300% 强化伤害",
+        "+200% 强化防御",
+        "+15 防御",
+        "+1–1.5 生命/角色等级",
+        "+5% 闪电抗性上限",
+        "伤害降低 7",
+        "+12% 伤害转化为法力"
+      ],
+      "variables": [
+        {
+          "key": "all_resistance",
+          "label": "全抗",
+          "minimum": 25,
+          "maximum": 30,
+          "aliases": ["全抗", "所有抗性", "四抗", "抗性", "抗", "RES"]
+        }
+      ]
+    },
+    {
+      "key": "chains_of_honor",
+      "name": "荣耀之链",
+      "aliases": ["荣耀之链", "荣耀甲", "CoH", "Chains of Honor"],
+      "search_terms": ["荣耀之链", "荣耀甲"],
+      "sockets": 4,
+      "fixed": [
+        "+2 所有技能",
+        "+200% 对恶魔伤害",
+        "+100% 对亡灵伤害",
+        "8% 击中偷取生命",
+        "+70% 强化防御",
+        "+20 力量",
+        "+65 全抗",
+        "伤害降低 8%",
+        "+25% MF"
+      ],
+      "variables": []
+    },
+    {
+      "key": "dragon",
+      "name": "巨龙",
+      "aliases": ["巨龙", "飞龙", "巨龙甲", "飞龙甲", "Dragon"],
+      "search_terms": ["巨龙", "飞龙"],
+      "sockets": 3,
+      "fixed": [
+        "12% 击中施放等级 15 多头蛇",
+        "20% 受击施放等级 18 涂毒",
+        "装备时获得等级 14 神圣之火光环",
+        "+230 远程防御",
+        "+0.38 力量/角色等级",
+        "+5% 法力上限",
+        "+5% 闪电抗性上限",
+        "伤害降低 7"
+      ],
+      "variables": [
+        {
+          "key": "runeword_defense",
+          "label": "符文防御",
+          "minimum": 360,
+          "maximum": 400,
+          "aliases": ["符文防御", "防御", "防"]
+        },
+        {
+          "key": "all_attributes",
+          "label": "全属性",
+          "minimum": 3,
+          "maximum": 5,
+          "aliases": ["全属性", "所有属性", "属性"]
+        }
+      ]
+    }
+  ]
+}

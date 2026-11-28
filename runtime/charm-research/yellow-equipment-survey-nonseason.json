@@ -1,0 +1,4687 @@
+{
+  "generated_at": "2026-11-27T23:56:16",
+  "reports": [
+    {
+      "part": "武器",
+      "pages": 5,
+      "count": 100,
+      "errors": []
+    },
+    {
+      "part": "头盔",
+      "pages": 5,
+      "count": 100,
+      "errors": []
+    },
+    {
+      "part": "副手",
+      "pages": 5,
+      "count": 100,
+      "errors": []
+    },
+    {
+      "part": "衣服",
+      "pages": 1,
+      "count": 19,
+      "errors": []
+    },
+    {
+      "part": "腰带",
+      "pages": 3,
+      "count": 49,
+      "errors": []
+    },
+    {
+      "part": "手套",
+      "pages": 5,
+      "count": 100,
+      "errors": []
+    },
+    {
+      "part": "鞋子",
+      "pages": 5,
+      "count": 100,
+      "errors": []
+    },
+    {
+      "part": "戒指",
+      "pages": 5,
+      "count": 100,
+      "errors": []
+    },
+    {
+      "part": "项链",
+      "pages": 5,
+      "count": 100,
+      "errors": []
+    }
+  ],
+  "parts": {
+    "武器": [
+      {
+        "title": "272ed无形双吸九头蛇刃",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-JS20261104113315-55179.html",
+        "shop_number": "JS20261104113315-55179"
+      },
+      {
+        "title": "无形野蛮人武器2战嚎44ed对恶魔额外伤，崔凡克利器",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-JS20261102130538-31014.html",
+        "shop_number": "JS20261102130538-31014"
+      },
+      {
+        "title": "5暴风雪3附魔法杖",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-JS20261102120515-43039.html",
+        "shop_number": "JS20261102120515-43039"
+      },
+      {
+        "title": "破免 标枪 +1",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-JS20260829113451-64114.html",
+        "shop_number": "JS20260829113451-64114"
+      },
+      {
+        "title": "火焰号叫",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-JS20260822124732-74115.html",
+        "shop_number": "JS20260822124732-74115"
+      },
+      {
+        "title": "血鸟的袭击 女族长弓",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-JS20260822124614-46110.html",
+        "shop_number": "JS20260822124614-46110"
+      },
+      {
+        "title": "盗墓者 41所有抗性",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-JS20260822124428-40103.html",
+        "shop_number": "JS20260822124428-40103"
+      },
+      {
+        "title": "忏悔者",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-JS20260822124140-50095.html",
+        "shop_number": "JS20260822124140-50095"
+      },
+      {
+        "title": "法球+1法师技能 20fcr 2寒冰 3雷云 1附魔 51法力",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20261001122452-50395.html",
+        "shop_number": "DB20261001122452-50395"
+      },
+      {
+        "title": "30PK副手单手斧 +2战斗技能 47ed 1min 38LD 2力量 毒抗10",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20260828015409-87681.html",
+        "shop_number": "DB20260828015409-87681"
+      },
+      {
+        "title": "请看表格中价格5附魔5火蛇5暴风雪2r起（另有6附魔28r/各种回忆记忆9蛋杖3能量护盾）",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20260818115949-62899.html",
+        "shop_number": "DB20260818115949-62899"
+      },
+      {
+        "title": "女族长标枪238ed4吸血21电抗，无形自回，物理标马好武器- -！",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20260809210910-62873.html",
+        "shop_number": "DB20260809210910-62873"
+      },
+      {
+        "title": "高ed投掷野蛮人武器一对，速度一致，注意斧子放主手",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20260809191204-39657.html",
+        "shop_number": "DB20260809191204-39657"
+      },
+      {
+        "title": "厄运漩涡+2法师技能+10fcr+22生命 便宜甩",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20260306122218-64699.html",
+        "shop_number": "DB20260306122218-64699"
+      },
+      {
+        "title": "水魔陷阱魔鬼之叉 减速叉 KB叉",
+        "price": "1.01",
+        "url": "https://www.dd373.com/detail-DB20260602194940-17274.html",
+        "shop_number": "DB20260602194940-17274"
+      },
+      {
+        "title": "173ED水魔陷阱魔鬼之叉 减速叉 KB叉",
+        "price": "1.01",
+        "url": "https://www.dd373.com/detail-DB20260529094958-24496.html",
+        "shop_number": "DB20260529094958-24496"
+      },
+      {
+        "title": "355ed无形神秘斧",
+        "price": "2.00",
+        "url": "https://www.dd373.com/detail-JS20261103122857-33210.html",
+        "shop_number": "JS20261103122857-33210"
+      },
+      {
+        "title": "5陨石，2火焰，20施法，35生命，79法力，火棒",
+        "price": "2.00",
+        "url": "https://www.dd373.com/detail-DB20261012133140-12925.html",
+        "shop_number": "DB20261012133140-12925"
+      },
+      {
+        "title": "极品陨石火法单手杖",
+        "price": "2.00",
+        "url": "https://www.dd373.com/detail-DB20260808155722-91755.html",
+        "shop_number": "DB20260808155722-91755"
+      },
+      {
+        "title": "2火系技能 20施法 +2九头蛇",
+        "price": "2.00",
+        "url": "https://www.dd373.com/detail-DB20260612142911-44918.html",
+        "shop_number": "DB20260612142911-44918"
+      },
+      {
+        "title": "+2刺客技能单手爪",
+        "price": "2.00",
+        "url": "https://www.dd373.com/detail-DB20260224181545-22811.html",
+        "shop_number": "DB20260224181545-22811"
+      },
+      {
+        "title": "高伤害，强力无形标枪，低需9级起可用。术士君临天梯模式",
+        "price": "2.00",
+        "url": "https://www.dd373.com/detail-DB20260222163848-60794.html",
+        "shop_number": "DB20260222163848-60794"
+      },
+      {
+        "title": "5伤害加深146ED181命中可升级",
+        "price": "2.80",
+        "url": "https://www.dd373.com/detail-DB20261110153334-36502.html",
+        "shop_number": "DB20261110153334-36502"
+      },
+      {
+        "title": "2法师 3附魔 强化棒",
+        "price": "2.99",
+        "url": "https://www.dd373.com/detail-DB20260810192703-23572.html",
+        "shop_number": "DB20260810192703-23572"
+      },
+      {
+        "title": "2标枪技能40攻速326ed",
+        "price": "3.00",
+        "url": "https://www.dd373.com/detail-JS20260914091510-67014.html",
+        "shop_number": "JS20260914091510-67014"
+      },
+      {
+        "title": "1法师技能，20%fcr，+3附魔，+3冰封球，+1陨石球，25法力，等级2附魔火焰",
+        "price": "3.00",
+        "url": "https://www.dd373.com/detail-DB20261101223450-84014.html",
+        "shop_number": "DB20261101223450-84014"
+      },
+      {
+        "title": "5附魔火棒 20fcr 未打孔",
+        "price": "3.00",
+        "url": "https://www.dd373.com/detail-DB20261030192942-94190.html",
+        "shop_number": "DB20261030192942-94190"
+      },
+      {
+        "title": "法师5附魔武器，2法师3附魔，5强化，2法师3强化",
+        "price": "3.00",
+        "url": "https://www.dd373.com/detail-DB20261001100938-68798.html",
+        "shop_number": "DB20261001100938-68798"
+      },
+      {
+        "title": "法师电棒: 2sor 20fcr 3闪电 34冰抗 83法力 1孔 未镶珠",
+        "price": "3.00",
+        "url": "https://www.dd373.com/detail-DB20260718220920-70105.html",
+        "shop_number": "DB20260718220920-70105"
+      },
+      {
+        "title": "黄标枪20攻速高ed吸血吸蓝",
+        "price": "3.00",
+        "url": "https://www.dd373.com/detail-DB20260623144623-48016.html",
+        "shop_number": "DB20260623144623-48016"
+      },
+      {
+        "title": "2闪电系技能 20施法/20FCR 3闪电 1碎冰甲 31生命 冰冻时间减半",
+        "price": "3.00",
+        "url": "https://www.dd373.com/detail-DB20260417021305-59178.html",
+        "shop_number": "DB20260417021305-59178"
+      },
+      {
+        "title": "黄标枪，2标枪，2亚马逊，40攻速，440",
+        "price": "3.50",
+        "url": "https://www.dd373.com/detail-DB20261111004545-84371.html",
+        "shop_number": "DB20261111004545-84371"
+      },
+      {
+        "title": "投掷蛮好武器 无形飞斧 高ED 愚人 EK",
+        "price": "3.88",
+        "url": "https://www.dd373.com/detail-DB20260923103021-92395.html",
+        "shop_number": "DB20260923103021-92395"
+      },
+      {
+        "title": "《强化棒》2法师 20施法 3强化3附魔 2火墙 33毒抗 1孔 属性不错",
+        "price": "4.00",
+        "url": "https://www.dd373.com/detail-DB20260409154822-66278.html",
+        "shop_number": "DB20260409154822-66278"
+      },
+      {
+        "title": "2能量盾3冰尖柱 5孔有形，CTA战争召唤底材",
+        "price": "4.50",
+        "url": "https://www.dd373.com/detail-DB20261106204302-45712.html",
+        "shop_number": "DB20261106204302-45712"
+      },
+      {
+        "title": "279ED69命中6吸蓝101对恶魔可升级",
+        "price": "4.70",
+        "url": "https://www.dd373.com/detail-DB20261109192734-97567.html",
+        "shop_number": "DB20261109192734-97567"
+      },
+      {
+        "title": "翼斧 愚人 36ED 3Max 7吸蓝/7LM 自动恢复数量 无形",
+        "price": "4.80",
+        "url": "https://www.dd373.com/detail-DB20260908012455-62823.html",
+        "shop_number": "DB20260908012455-62823"
+      },
+      {
+        "title": "2法师技能 20施法/20FCR 3陨石 2连锁闪电 38法力 40火抗",
+        "price": "4.80",
+        "url": "https://www.dd373.com/detail-DB20260426164637-72340.html",
+        "shop_number": "DB20260426164637-72340"
+      },
+      {
+        "title": "2火系 20施法 1冰凌甲 3陨石 30生命 5陨石带施法棒子",
+        "price": "5.00",
+        "url": "https://www.dd373.com/detail-DB20261123011124-73375.html",
+        "shop_number": "DB20261123011124-73375"
+      },
+      {
+        "title": "4标枪技能40攻速8吸血8力量23火抗",
+        "price": "5.00",
+        "url": "https://www.dd373.com/detail-DB20261112111000-26704.html",
+        "shop_number": "DB20261112111000-26704"
+      },
+      {
+        "title": "伤害加深 210ED",
+        "price": "5.00",
+        "url": "https://www.dd373.com/detail-DB20261110095715-10514.html",
+        "shop_number": "DB20261110095715-10514"
+      },
+      {
+        "title": "2技能 伤害加深 愚人词缀 黄弓",
+        "price": "5.00",
+        "url": "https://www.dd373.com/detail-DB20261029123644-21704.html",
+        "shop_number": "DB20261029123644-21704"
+      },
+      {
+        "title": "急速298ed小剑",
+        "price": "5.00",
+        "url": "https://www.dd373.com/detail-DB20260824183742-15344.html",
+        "shop_number": "DB20260824183742-15344"
+      },
+      {
+        "title": "伤害加深.210ED16最小174AR黄弓",
+        "price": "5.00",
+        "url": "https://www.dd373.com/detail-DB20260414101339-70368.html",
+        "shop_number": "DB20260414101339-70368"
+      },
+      {
+        "title": "3标枪和长矛，20攻速，102ed，37命中，9吸蓝。亚马逊标枪",
+        "price": "5.00",
+        "url": "https://www.dd373.com/detail-DB20260410165132-62934.html",
+        "shop_number": "DB20260410165132-62934"
+      },
+      {
+        "title": "术士高伤急速匕首，+2术士技能，+17%准，+19%增强伤，+4%吸蓝，+3强化之熵",
+        "price": "5.00",
+        "url": "https://www.dd373.com/detail-DB20260311220617-61966.html",
+        "shop_number": "DB20260311220617-61966"
+      },
+      {
+        "title": "183ed 10LL 10吸血 恶魔之拱 恶魔扑击 投掷伤害174，暗金 炎魔长矛，双投 投掷 野蛮人 ~ 电矛马也能玩下。可以恢复数量的~有323火伤 333电伤 ~其他职业也拿来破物理免疫的",
+        "price": "5.00",
+        "url": "https://www.dd373.com/detail-DB20260226114328-42256.html",
+        "shop_number": "DB20260226114328-42256"
+      },
+      {
+        "title": "火棒+2法师技能+3火墙+1闪电精通17法力11能量",
+        "price": "5.00",
+        "url": "https://www.dd373.com/detail-DB20260219133606-66566.html",
+        "shop_number": "DB20260219133606-66566"
+      },
+      {
+        "title": "2法师20施法2闪电新心电棒",
+        "price": "5.00",
+        "url": "https://www.dd373.com/detail-DB20260218114911-95481.html",
+        "shop_number": "DB20260218114911-95481"
+      },
+      {
+        "title": "女族长之镖枪 2标枪和长矛技能 40%提升攻击速度 14%增强伤害 69攻击准确率 4%法力于击中时偷取 等级2专注打击",
+        "price": "5.88",
+        "url": "https://www.dd373.com/detail-DB20260327230447-97317.html",
+        "shop_number": "DB20260327230447-97317"
+      },
+      {
+        "title": "914攻击亮金无形巨长斧30攻速/376ed",
+        "price": "6.00",
+        "url": "https://www.dd373.com/detail-DB20261105220816-83035.html",
+        "shop_number": "DB20261105220816-83035"
+      },
+      {
+        "title": "九头蛇弓，最大伤成长，命中成长，297ed，20速",
+        "price": "6.00",
+        "url": "https://www.dd373.com/detail-DB20260424160209-31655.html",
+        "shop_number": "DB20260424160209-31655"
+      },
+      {
+        "title": "亚马逊亮金标枪，2标枪技能2亚马逊技能30攻速3最大9吸血",
+        "price": "6.66",
+        "url": "https://www.dd373.com/detail-DB20261030110458-71407.html",
+        "shop_number": "DB20261030110458-71407"
+      },
+      {
+        "title": "亚马逊亮金标枪，2标枪技能2亚马逊技能30攻速13命中21毒素8吸蓝1ek",
+        "price": "6.66",
+        "url": "https://www.dd373.com/detail-DB20261030110006-50005.html",
+        "shop_number": "DB20261030110006-50005"
+      },
+      {
+        "title": "2法师技能 20施法/20FCR 2陨石 2连锁闪电 3火焰强化/3附魔",
+        "price": "7.80",
+        "url": "https://www.dd373.com/detail-DB20260402151621-96304.html",
+        "shop_number": "DB20260402151621-96304"
+      },
+      {
+        "title": "极品钻石弓 10攻速，286ed，愚人属性，10最大，100毒伤，3ek",
+        "price": "8.00",
+        "url": "https://www.dd373.com/detail-DB20260918065409-46410.html",
+        "shop_number": "DB20260918065409-46410"
+      },
+      {
+        "title": "女族长矛 2标枪长矛241ED 130AR 9%S生命吸取",
+        "price": "8.00",
+        "url": "https://www.dd373.com/detail-DB20260630052344-38152.html",
+        "shop_number": "DB20260630052344-38152"
+      },
+      {
+        "title": "1法师，20施法，3连锁闪电，2暴风雪，2附魔，41法力，36电抗，三系通用法球",
+        "price": "8.00",
+        "url": "https://www.dd373.com/detail-DB20260526050851-46372.html",
+        "shop_number": "DB20260526050851-46372"
+      },
+      {
+        "title": "弓马弩",
+        "price": "8.00",
+        "url": "https://www.dd373.com/detail-DB20260410115809-83349.html",
+        "shop_number": "DB20260410115809-83349"
+      },
+      {
+        "title": "电棒 冰棒 2法师全技能 20施法 +3闪电术 +3暴风雪 +1雷暴术 30生命 36冰抗 28火抗 冰冻减半 已打孔",
+        "price": "8.00",
+        "url": "https://www.dd373.com/detail-DB20260328220232-40687.html",
+        "shop_number": "DB20260328220232-40687"
+      },
+      {
+        "title": "火棒 +2法师技能 +3陨石 +3冰凌甲 +1暴风雪 18冰抗 26火抗 +22生命",
+        "price": "8.00",
+        "url": "https://www.dd373.com/detail-DB20260219130540-39648.html",
+        "shop_number": "DB20260219130540-39648"
+      },
+      {
+        "title": "蜘蛛弓，伤害102-223，急速，20%提速，347%增伤，216准确率，50毒伤",
+        "price": "8.80",
+        "url": "https://www.dd373.com/detail-DB20260718101256-11676.html",
+        "shop_number": "DB20260718101256-11676"
+      },
+      {
+        "title": "【马赛克练级】基于角色等级+命中+最大伤害max亮金爪",
+        "price": "8.88",
+        "url": "https://www.dd373.com/detail-DB20261022185607-38096.html",
+        "shop_number": "DB20261022185607-38096"
+      },
+      {
+        "title": "【马赛克练级】2凤凰攻击5%偷取生命98%ED亮金爪",
+        "price": "8.88",
+        "url": "https://www.dd373.com/detail-DB20261009164934-62181.html",
+        "shop_number": "DB20261009164934-62181"
+      },
+      {
+        "title": "小电棒，2闪电系，20施法，2闪电术，2雷暴术，2冰尖柱，47法力，20电抗",
+        "price": "9.00",
+        "url": "https://www.dd373.com/detail-DB20261004005551-20957.html",
+        "shop_number": "DB20261004005551-20957"
+      },
+      {
+        "title": "黄标枪攻速吸蓝285ed134dtd",
+        "price": "9.00",
+        "url": "https://www.dd373.com/detail-DB20260918171754-78330.html",
+        "shop_number": "DB20260918171754-78330"
+      },
+      {
+        "title": "5加深伤害amp弓 301ed 10最大 68准确 -20需求 极品黄弓亚马逊",
+        "price": "9.00",
+        "url": "https://www.dd373.com/detail-DB20260602133124-53260.html",
+        "shop_number": "DB20260602133124-53260"
+      },
+      {
+        "title": "黄标枪",
+        "price": "9.90",
+        "url": "https://www.dd373.com/detail-DB20260828185939-52778.html",
+        "shop_number": "DB20260828185939-52778"
+      },
+      {
+        "title": "直闪小电棒 2闪电3闪电箭10fcr44法力",
+        "price": "9.90",
+        "url": "https://www.dd373.com/detail-DB20260603130313-73392.html",
+        "shop_number": "DB20260603130313-73392"
+      },
+      {
+        "title": "2火系。3附魔，已打孔镶嵌+5/-4火珠，无形5附魔棒子，强化棒子",
+        "price": "9.99",
+        "url": "https://www.dd373.com/detail-DB20261112021258-45304.html",
+        "shop_number": "DB20261112021258-45304"
+      },
+      {
+        "title": "4标枪技能40攻速89ed4最小95命中2-114闪电伤害",
+        "price": "9.99",
+        "url": "https://www.dd373.com/detail-DB20261030110608-41472.html",
+        "shop_number": "DB20261030110608-41472"
+      },
+      {
+        "title": "amp 伤害加深303ed弓",
+        "price": "9.99",
+        "url": "https://www.dd373.com/detail-DB20261025075408-33972.html",
+        "shop_number": "DB20261025075408-33972"
+      },
+      {
+        "title": "30攻速 300ED 极品幻化之刃 极品金剑",
+        "price": "9.99",
+        "url": "https://www.dd373.com/detail-DB20260824230414-57358.html",
+        "shop_number": "DB20260824230414-57358"
+      },
+      {
+        "title": "2诅咒 3衰老 5衰老杖 死灵极品",
+        "price": "9.99",
+        "url": "https://www.dd373.com/detail-DB20260824092304-77946.html",
+        "shop_number": "DB20260824092304-77946"
+      },
+      {
+        "title": "极品黄标枪 33级就能用",
+        "price": "9.99",
+        "url": "https://www.dd373.com/detail-DB20260823112516-49001.html",
+        "shop_number": "DB20260823112516-49001"
+      },
+      {
+        "title": "2法师 20施法 2暴风雪 2冰封球 冰棒",
+        "price": "9.99",
+        "url": "https://www.dd373.com/detail-DB20260809235024-32622.html",
+        "shop_number": "DB20260809235024-32622"
+      },
+      {
+        "title": "3003ED 极品黄弓",
+        "price": "9.99",
+        "url": "https://www.dd373.com/detail-DB20260707230059-83076.html",
+        "shop_number": "DB20260707230059-83076"
+      },
+      {
+        "title": "巨神弩，巨神十字弓，2亚马逊技能，10提速，291ed，等级armax，5吸法力。404最大伤害",
+        "price": "10.00",
+        "url": "https://www.dd373.com/detail-DB20261120161123-79276.html",
+        "shop_number": "DB20261120161123-79276"
+      },
+      {
+        "title": "亮金长矛，精华栅木，278ed，9吸蓝，7吸血。随时发货。",
+        "price": "10.00",
+        "url": "https://www.dd373.com/detail-DB20261104013033-41872.html",
+        "shop_number": "DB20261104013033-41872"
+      },
+      {
+        "title": "5附魔法球，2法师20施法3附魔40法力",
+        "price": "10.00",
+        "url": "https://www.dd373.com/detail-DB20261020002332-61710.html",
+        "shop_number": "DB20261020002332-61710"
+      },
+      {
+        "title": "高ed投掷406ed221准确400ed以上四百",
+        "price": "10.00",
+        "url": "https://www.dd373.com/detail-DB20260817124639-69882.html",
+        "shop_number": "DB20260817124639-69882"
+      },
+      {
+        "title": "290ED 愚人 8吸蓝 不错的黄标枪",
+        "price": "10.00",
+        "url": "https://www.dd373.com/detail-DB20260811201511-17640.html",
+        "shop_number": "DB20260811201511-17640"
+      },
+      {
+        "title": "335%伤害强化(ED) 20最大伤害(MAX) 193准确率(AR)",
+        "price": "10.00",
+        "url": "https://www.dd373.com/detail-DB20260531132831-10975.html",
+        "shop_number": "DB20260531132831-10975"
+      },
+      {
+        "title": "2法师 10快速施法(FCR) 3雷暴术 2附魔火焰 11生命 27火抗(FR) 34毒抗(PR)",
+        "price": "10.00",
+        "url": "https://www.dd373.com/detail-DB20260528210356-21699.html",
+        "shop_number": "DB20260528210356-21699"
+      },
+      {
+        "title": "pk黄剑 292ed 愚人词缀 随等级max 随等级ar 6吸血",
+        "price": "10.00",
+        "url": "https://www.dd373.com/detail-DB20260430191902-20983.html",
+        "shop_number": "DB20260430191902-20983"
+      },
+      {
+        "title": "5强化棒2法师等级3附魔38生命22电抗1EK",
+        "price": "10.00",
+        "url": "https://www.dd373.com/detail-DB20260227190219-53527.html",
+        "shop_number": "DB20260227190219-53527"
+      },
+      {
+        "title": "火棒强化棒 +2法师技能 +3附魔",
+        "price": "10.00",
+        "url": "https://www.dd373.com/detail-DB20260219133503-71395.html",
+        "shop_number": "DB20260219133503-71395"
+      },
+      {
+        "title": "火棒 +2法师技能 +3多头火蛇",
+        "price": "10.00",
+        "url": "https://www.dd373.com/detail-DB20260219124624-97499.html",
+        "shop_number": "DB20260219124624-97499"
+      },
+      {
+        "title": "伤害加深+336ED+6最小+143命中",
+        "price": "11.00",
+        "url": "https://www.dd373.com/detail-DB20260917210911-56486.html",
+        "shop_number": "DB20260917210911-56486"
+      },
+      {
+        "title": "亚马逊-镖枪【【2标枪和长矛技能，+40%速度，，8%吸蓝，不死双生物】】🤞🤞🤞🤞人在速发🤞🤞🤞🤞",
+        "price": "12.00",
+        "url": "https://www.dd373.com/detail-DB20260414225640-69144.html",
+        "shop_number": "DB20260414225640-69144"
+      },
+      {
+        "title": "2法师20施法.3附魔2陨石 16能量72法力附魔火棒",
+        "price": "12.00",
+        "url": "https://www.dd373.com/detail-DB20260414101858-76396.html",
+        "shop_number": "DB20260414101858-76396"
+      },
+      {
+        "title": "伤害加深299ED17最大伤害黄弓可升级哦",
+        "price": "15.00",
+        "url": "https://www.dd373.com/detail-DB20261110205239-96135.html",
+        "shop_number": "DB20261110205239-96135"
+      },
+      {
+        "title": "2技能20施法2闪电2新星一孔in55电基础款",
+        "price": "15.00",
+        "url": "https://www.dd373.com/detail-DB20260913213215-23570.html",
+        "shop_number": "DB20260913213215-23570"
+      },
+      {
+        "title": "不错的高ED无形黄飞镖",
+        "price": "15.00",
+        "url": "https://www.dd373.com/detail-DB20260827213003-50345.html",
+        "shop_number": "DB20260827213003-50345"
+      },
+      {
+        "title": "2火系法术 20施法 3火焰墙 19生命 74法力",
+        "price": "15.00",
+        "url": "https://www.dd373.com/detail-DB20260718181218-12666.html",
+        "shop_number": "DB20260718181218-12666"
+      },
+      {
+        "title": "2圣骑士技能 3神圣冰冻 2专注 2转化",
+        "price": "15.00",
+        "url": "https://www.dd373.com/detail-DB20260629170442-28319.html",
+        "shop_number": "DB20260629170442-28319"
+      },
+      {
+        "title": "极品5附魔火棒，2火焰技能，3附魔，20FCR，20精力，15生命，31电抗",
+        "price": "15.00",
+        "url": "https://www.dd373.com/detail-DB20260625220220-28209.html",
+        "shop_number": "DB20260625220220-28209"
+      },
+      {
+        "title": "2法师技能 20施法/20FCR 3闪电/3直闪 1九头蛇 1雷云风暴 13生命 89法力 25冰抗",
+        "price": "15.00",
+        "url": "https://www.dd373.com/detail-DB20260416200931-43207.html",
+        "shop_number": "DB20260416200931-43207"
+      },
+      {
+        "title": "火棒 +2法师技能 20施法 +2冰凌甲 +2雷暴术 +3陨石术 +81法力",
+        "price": "15.00",
+        "url": "https://www.dd373.com/detail-DB20260219130816-56911.html",
+        "shop_number": "DB20260219130816-56911"
+      },
+      {
+        "title": "【法师开荒用】2巫师20%施法1冰封球1冰棱甲24生命法杖",
+        "price": "15.88",
+        "url": "https://www.dd373.com/detail-DB20261003000928-85559.html",
+        "shop_number": "DB20261003000928-85559"
+      }
+    ],
+    "头盔": [
+      {
+        "title": "2邪术20施法5吸蓝35火抗",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-JS20261120212059-78176.html",
+        "shop_number": "JS20261120212059-78176"
+      },
+      {
+        "title": "2德鲁伊双吸13全抗",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-JS20261106104052-75314.html",
+        "shop_number": "JS20261106104052-75314"
+      },
+      {
+        "title": "2死灵30高跑8敏捷15全抗+33毒抗，死灵跑头",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-JS20261105101854-19088.html",
+        "shop_number": "JS20261105101854-19088"
+      },
+      {
+        "title": "2死灵17力15敏13全抗",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-JS20261103103228-86179.html",
+        "shop_number": "JS20261103103228-86179"
+      },
+      {
+        "title": "4波头",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-JS20260918161405-74020.html",
+        "shop_number": "JS20260918161405-74020"
+      },
+      {
+        "title": "野蛮人2战斗技能43命中8吸血45法力3魔免",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-JS20260605024650-39027.html",
+        "shop_number": "JS20260605024650-39027"
+      },
+      {
+        "title": "德鲁伊2技能20施法99ED36冰抗18MF",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-JS20260605023924-47022.html",
+        "shop_number": "JS20260605023924-47022"
+      },
+      {
+        "title": "回响术士 开荒神器 30级可用 +2邪术 20高跑 40毒抗",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-JS20260301102918-86017.html",
+        "shop_number": "JS20260301102918-86017"
+      },
+      {
+        "title": "2战嚎 3战斗命令 1提高速度 23生命 30火抗 5Bo头",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20261121235744-41219.html",
+        "shop_number": "DB20261121235744-41219"
+      },
+      {
+        "title": "2野蛮人技能30高跑7偷生命",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20261119163903-19411.html",
+        "shop_number": "DB20261119163903-19411"
+      },
+      {
+        "title": "2德鲁伊技能20施法7偷生命",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20261119163732-50241.html",
+        "shop_number": "DB20261119163732-50241"
+      },
+      {
+        "title": "+2呐喊，+3战斗命令，5波蛮子头",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20261116212908-88938.html",
+        "shop_number": "DB20261116212908-88938"
+      },
+      {
+        "title": "1 术士，20fcr，10 高跑，69 法力，32 火抗头",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20261113214158-16528.html",
+        "shop_number": "DB20261113214158-16528"
+      },
+      {
+        "title": "残骸面具刺客极品",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20261107023205-34737.html",
+        "shop_number": "DB20261107023205-34737"
+      },
+      {
+        "title": "2攻击光环 20施法 7吸蓝 4最小伤害 12闪抗 亮金头冠",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20261102135124-30936.html",
+        "shop_number": "DB20261102135124-30936"
+      },
+      {
+        "title": "恶魔术士黄色头环，2恶魔技能 30高跑跑步 14全抗所有抗性 39毒抗毒素抗性 10生命 3魔免",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20261101202002-39509.html",
+        "shop_number": "DB20261101202002-39509"
+      },
+      {
+        "title": "刺客20施法头环 2技能 20FCR 8MIN 4力量",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20261031163923-56724.html",
+        "shop_number": "DB20261031163923-56724"
+      },
+      {
+        "title": "2法师技能20施法13全抗",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20261029224234-97167.html",
+        "shop_number": "DB20261029224234-97167"
+      },
+      {
+        "title": "1标枪 10攻速 198ED 3敏 抗火18",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20261023223104-17735.html",
+        "shop_number": "DB20261023223104-17735"
+      },
+      {
+        "title": "2战斗技能 10fcr 20力量 25法力 2龙卷",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20261023222911-27433.html",
+        "shop_number": "DB20261023222911-27433"
+      },
+      {
+        "title": "2圣骑士 30跑速 80ed 28抗寒",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20261023222644-23726.html",
+        "shop_number": "DB20261023222644-23726"
+      },
+      {
+        "title": "2亚马逊 20施法 91ed 22生命 18抗寒",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20261023222442-94528.html",
+        "shop_number": "DB20261023222442-94528"
+      },
+      {
+        "title": "刺客技能双吸电抗头",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20261015180404-30703.html",
+        "shop_number": "DB20261015180404-30703"
+      },
+      {
+        "title": "术士技能 伤害 吸蓝 头",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20261015180329-63446.html",
+        "shop_number": "DB20261015180329-63446"
+      },
+      {
+        "title": "德鲁伊变形技能 高跑全抗头",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20261015180241-82269.html",
+        "shop_number": "DB20261015180241-82269"
+      },
+      {
+        "title": "亚马逊技能力量全抗头",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20261015175837-38870.html",
+        "shop_number": "DB20261015175837-38870"
+      },
+      {
+        "title": "亚马逊技能20施法火抗头",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20261015175837-31871.html",
+        "shop_number": "DB20261015175837-31871"
+      },
+      {
+        "title": "死灵技能冰抗传送头",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20261015175534-48612.html",
+        "shop_number": "DB20261015175534-48612"
+      },
+      {
+        "title": "毒骨技能吸蓝全抗头",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20261015175534-44611.html",
+        "shop_number": "DB20261015175534-44611"
+      },
+      {
+        "title": "圣骑士攻击灵气吸蓝全抗头",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20261015175325-89423.html",
+        "shop_number": "DB20261015175325-89423"
+      },
+      {
+        "title": "圣骑士技能吸血传送头",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20261015175325-33421.html",
+        "shop_number": "DB20261015175325-33421"
+      },
+      {
+        "title": "圣骑士战斗技能全抗毒缩头",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20261015175325-23422.html",
+        "shop_number": "DB20261015175325-23422"
+      },
+      {
+        "title": "法师20施法头冠 2冰系 20FCR 15生命 16全抗 3MDR",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20261014185858-18009.html",
+        "shop_number": "DB20261014185858-18009"
+      },
+      {
+        "title": "小恶魔之额头，宝冠，2德鲁伊，20施法，7LL，7吸血，19冰抗，31电抗。",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20261004142349-32337.html",
+        "shop_number": "DB20261004142349-32337"
+      },
+      {
+        "title": "刺客极品黄头，2技能15力量18生命+90🈵法力+36电抗🌹2技能高力量🈵法力爆电抗",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20261001131656-80057.html",
+        "shop_number": "DB20261001131656-80057"
+      },
+      {
+        "title": "+2亚马逊技能，30高跑，冰抗11%，15MF",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20260919204710-66087.html",
+        "shop_number": "DB20260919204710-66087"
+      },
+      {
+        "title": "+2术士技能，30高跑，4LL，28生命，26冰抗",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20260919204513-94715.html",
+        "shop_number": "DB20260919204513-94715"
+      },
+      {
+        "title": "2术士20施法28冰伤攻击者受到伤害6",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20260919193424-98905.html",
+        "shop_number": "DB20260919193424-98905"
+      },
+      {
+        "title": "2刺客20施法30高跑",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20260919103356-25263.html",
+        "shop_number": "DB20260919103356-25263"
+      },
+      {
+        "title": "2死灵法师 20施法 宝冠",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20260917120525-11517.html",
+        "shop_number": "DB20260917120525-11517"
+      },
+      {
+        "title": "2防御灵气，20施法，16力量，39生命",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20260912235718-87080.html",
+        "shop_number": "DB20260912235718-87080"
+      },
+      {
+        "title": "101防权冠，2陷阱技能，8吸蓝，29力量，13全抗，75毒缩",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20260911171703-50698.html",
+        "shop_number": "DB20260911171703-50698"
+      },
+      {
+        "title": "2亚马逊技能 20FCR 23力量 36毒抗 66ED",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20260907214456-60141.html",
+        "shop_number": "DB20260907214456-60141"
+      },
+      {
+        "title": "🔥2术士技能🔥16力24火抗角色法力🔥",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20260903105810-94364.html",
+        "shop_number": "DB20260903105810-94364"
+      },
+      {
+        "title": "🔥2技能🔥20施法🔥17敏38法力🔥",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20260903104423-29055.html",
+        "shop_number": "DB20260903104423-29055"
+      },
+      {
+        "title": "术士三重冠，+2混沌技能，20%施法，89%防御，39%冰抗，等级1骨灵22次",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20260829215602-47608.html",
+        "shop_number": "DB20260829215602-47608"
+      },
+      {
+        "title": "刺客头环 +2技能 20跑速 13力量 2减伤",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20260823120402-95331.html",
+        "shop_number": "DB20260823120402-95331"
+      },
+      {
+        "title": "宝冠 2术士技能 20Fcr 20施法速度 29生命 38抗寒 16抗闪电",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20260823012214-80147.html",
+        "shop_number": "DB20260823012214-80147"
+      },
+      {
+        "title": "2死灵法师技能，30跑速，20力量，17全抗",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20260801083707-53209.html",
+        "shop_number": "DB20260801083707-53209"
+      },
+      {
+        "title": "军帽，谐角之冠，人手一顶",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20260728223838-48792.html",
+        "shop_number": "DB20260728223838-48792"
+      },
+      {
+        "title": "2亚马逊20施法8吸蓝6火抗",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20260628114915-14877.html",
+        "shop_number": "DB20260628114915-14877"
+      },
+      {
+        "title": "20施法 20全抗 40毒抗 亮金头环 20fcr A3佣兵 电法头环",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20260627121919-21507.html",
+        "shop_number": "DB20260627121919-21507"
+      },
+      {
+        "title": "法师施法头盔，暴虐面甲：2技能，20FCR，10力量，35冰抗",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20260623184916-40667.html",
+        "shop_number": "DB20260623184916-40667"
+      },
+      {
+        "title": "死灵法师头盔，暗影面容：+2技能，30高跑，7LM，87ED，21力量，20全抗",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20260623184348-10033.html",
+        "shop_number": "DB20260623184348-10033"
+      },
+      {
+        "title": "2术士技能6吸血19能量32生命59法力",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20260606105213-73071.html",
+        "shop_number": "DB20260606105213-73071"
+      },
+      {
+        "title": "野蛮人头+2战斗技能+20高跑+15对恶魔伤害+38对恶魔命中 便宜甩",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20260531173102-10912.html",
+        "shop_number": "DB20260531173102-10912"
+      },
+      {
+        "title": "德鲁伊头盔，2技能，5LM，62ED，20力量，17敏捷",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20260531130232-85375.html",
+        "shop_number": "DB20260531130232-85375"
+      },
+      {
+        "title": "黄金-权冠 黄金-权冠-1孔",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20260517150728-10334.html",
+        "shop_number": "DB20260517150728-10334"
+      },
+      {
+        "title": "2术士，7吸蓝，26冰抗。2术士技能头环",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20260425234603-57610.html",
+        "shop_number": "DB20260425234603-57610"
+      },
+      {
+        "title": "2元素，30高跑，29电抗。2德鲁伊30高跑头环",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20260425233945-20678.html",
+        "shop_number": "DB20260425233945-20678"
+      },
+      {
+        "title": "2术士技能，5吸取生命，10力量，82法力",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20260425103904-98409.html",
+        "shop_number": "DB20260425103904-98409"
+      },
+      {
+        "title": "2死灵技能10敏35生命/11全抗1孔",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20260417171331-74845.html",
+        "shop_number": "DB20260417171331-74845"
+      },
+      {
+        "title": "野蛮人4bobo头38生命/23冰抗/30毒抗",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20260414195700-55660.html",
+        "shop_number": "DB20260414195700-55660"
+      },
+      {
+        "title": "亮金头盔 宝冠+2术士技能+5吸血+32生命+15全抗+3减伤 便宜甩",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20260401155239-75008.html",
+        "shop_number": "DB20260401155239-75008"
+      },
+      {
+        "title": "亮金头盔 宝冠+2术士技能+40ed+17力量+37生命+3恢复+26火抗 便宜甩",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20260401155108-79337.html",
+        "shop_number": "DB20260401155108-79337"
+      },
+      {
+        "title": "亮金头盔 宝冠 野蛮人+2战斗技能+30高跑+118命中+8吸蓝+50ed 便宜甩",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20260401153452-41803.html",
+        "shop_number": "DB20260401153452-41803"
+      },
+      {
+        "title": "2巫师，20施法。（可拍去赌2孔）2法师20施法技能头环，头冠",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20260326172857-26764.html",
+        "shop_number": "DB20260326172857-26764"
+      },
+      {
+        "title": "亮金头饰 术士+2邪术技能+8吸血+25生命+19全抗+39火抗 便宜甩",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20260324170802-76372.html",
+        "shop_number": "DB20260324170802-76372"
+      },
+      {
+        "title": "765地狱禁卫的意志",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20260321211936-70081.html",
+        "shop_number": "DB20260321211936-70081"
+      },
+      {
+        "title": "亮金头盔宝冠+1圣骑士技能+20fcr+6吸血+6生命+34抗电+4EK 便宜甩",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20260313104546-23800.html",
+        "shop_number": "DB20260313104546-23800"
+      },
+      {
+        "title": "野蛮人头盔+3战斗命令+抗性便宜甩",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20260310114153-61713.html",
+        "shop_number": "DB20260310114153-61713"
+      },
+      {
+        "title": "厄运战盔，+2圣骑士技能，7偷法",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20260221002223-96139.html",
+        "shop_number": "DB20260221002223-96139"
+      },
+      {
+        "title": "术士头环 +2技能 8最大伤 106命中 5吸蓝 15全抗",
+        "price": "1.28",
+        "url": "https://www.dd373.com/detail-DB20260915225915-51326.html",
+        "shop_number": "DB20260915225915-51326"
+      },
+      {
+        "title": "【非赛】死灵头环，2技能 11全抗 31火抗 29血 7敏 10回血，防御32",
+        "price": "1.40",
+        "url": "https://www.dd373.com/detail-DB20260720113742-10462.html",
+        "shop_number": "DB20260720113742-10462"
+      },
+      {
+        "title": "2野蛮人20施法30高跑19火抗",
+        "price": "1.50",
+        "url": "https://www.dd373.com/detail-JS20261105104657-35240.html",
+        "shop_number": "JS20261105104657-35240"
+      },
+      {
+        "title": "天堂骑士 锤丁 +2骑士技能 20施法 11力量 26电抗 圣骑士 亮金",
+        "price": "1.50",
+        "url": "https://www.dd373.com/detail-JS20260617085213-59038.html",
+        "shop_number": "JS20260617085213-59038"
+      },
+      {
+        "title": "军帽，136防御，132防御，高防御，谐角之冠",
+        "price": "1.50",
+        "url": "https://www.dd373.com/detail-DB20261109080326-24075.html",
+        "shop_number": "DB20261109080326-24075"
+      },
+      {
+        "title": "术士黄头，2恶魔，30高跑，8吸蓝",
+        "price": "1.50",
+        "url": "https://www.dd373.com/detail-DB20260916123041-98694.html",
+        "shop_number": "DB20260916123041-98694"
+      },
+      {
+        "title": "2混沌技能，30高跑。18全抗，7吸蓝，59生命，68ED",
+        "price": "1.50",
+        "url": "https://www.dd373.com/detail-DB20260618093140-38268.html",
+        "shop_number": "DB20260618093140-38268"
+      },
+      {
+        "title": "亮金头盔 宝冠+2术士技能+6伤害+4吸蓝+5吸血+11全抗+47毒抗 便宜甩",
+        "price": "1.50",
+        "url": "https://www.dd373.com/detail-DB20260401154851-64701.html",
+        "shop_number": "DB20260401154851-64701"
+      },
+      {
+        "title": "2术士，7吸蓝，18法力。2术士施法头环",
+        "price": "1.50",
+        "url": "https://www.dd373.com/detail-DB20260330154143-94990.html",
+        "shop_number": "DB20260330154143-94990"
+      },
+      {
+        "title": "2术士 11力量",
+        "price": "1.50",
+        "url": "https://www.dd373.com/detail-DB20260301162908-35448.html",
+        "shop_number": "DB20260301162908-35448"
+      },
+      {
+        "title": "【g4】2野蛮人 20fcr 7吸血 1-84闪电伤害",
+        "price": "1.80",
+        "url": "https://www.dd373.com/detail-DB20260830220543-55742.html",
+        "shop_number": "DB20260830220543-55742"
+      },
+      {
+        "title": "德鲁伊2召唤技能20施法头35火抗",
+        "price": "1.88",
+        "url": "https://www.dd373.com/detail-DB20261105204237-15184.html",
+        "shop_number": "DB20261105204237-15184"
+      },
+      {
+        "title": "三重冠 2刺客技能 增加2 - 7伤害 8偷取法力 所有抗性18",
+        "price": "1.88",
+        "url": "https://www.dd373.com/detail-DB20260327225736-84987.html",
+        "shop_number": "DB20260327225736-84987"
+      },
+      {
+        "title": "法师头环冰头2技能20施法48冰抗所有抗18",
+        "price": "1.90",
+        "url": "https://www.dd373.com/detail-DB20261101104727-32478.html",
+        "shop_number": "DB20261101104727-32478"
+      },
+      {
+        "title": "圣骑士头盔2技能17全抗43ED8反伤2魔免",
+        "price": "1.98",
+        "url": "https://www.dd373.com/detail-JS20260605021915-42014.html",
+        "shop_number": "JS20260605021915-42014"
+      },
+      {
+        "title": "塔格奥之容 死灵套装头 231防",
+        "price": "1.98",
+        "url": "https://www.dd373.com/detail-DB20260914025512-46919.html",
+        "shop_number": "DB20260914025512-46919"
+      },
+      {
+        "title": "【精品亚马逊FCR头环】1亚马逊技能(1ama) 20fcr 17量 38CR冰抗",
+        "price": "1.98",
+        "url": "https://www.dd373.com/detail-DB20260519165441-14579.html",
+        "shop_number": "DB20260519165441-14579"
+      },
+      {
+        "title": "5bo头",
+        "price": "1.99",
+        "url": "https://www.dd373.com/detail-DB20260709155333-85095.html",
+        "shop_number": "DB20260709155333-85095"
+      },
+      {
+        "title": "战斗技能+2",
+        "price": "2.00",
+        "url": "https://www.dd373.com/detail-JS20261031234402-90175.html",
+        "shop_number": "JS20261031234402-90175"
+      },
+      {
+        "title": "德鲁伊技能+3",
+        "price": "2.00",
+        "url": "https://www.dd373.com/detail-JS20261031233837-50154.html",
+        "shop_number": "JS20261031233837-50154"
+      },
+      {
+        "title": "+2德鲁伊 30高跑 40恶魔伤害 变狼",
+        "price": "2.00",
+        "url": "https://www.dd373.com/detail-JS20260918155844-95160.html",
+        "shop_number": "JS20260918155844-95160"
+      },
+      {
+        "title": "下单秒发 20施法 15力量 43生命百抗头 全抗抗45+47",
+        "price": "2.00",
+        "url": "https://www.dd373.com/detail-JS20260902163136-84043.html",
+        "shop_number": "JS20260902163136-84043"
+      },
+      {
+        "title": "权冠2级传送抗电40抗毒26",
+        "price": "2.00",
+        "url": "https://www.dd373.com/detail-DB20261119163329-61731.html",
+        "shop_number": "DB20261119163329-61731"
+      },
+      {
+        "title": "2武学，20施法，28力量，21毒抗。（2刺客，20施法，20fcr，20快速施法）",
+        "price": "2.00",
+        "url": "https://www.dd373.com/detail-DB20261108195858-48861.html",
+        "shop_number": "DB20261108195858-48861"
+      },
+      {
+        "title": "2术士，21ed/强化伤害，8吸血，17力量。",
+        "price": "2.00",
+        "url": "https://www.dd373.com/detail-DB20261108194727-95205.html",
+        "shop_number": "DB20261108194727-95205"
+      },
+      {
+        "title": "2召唤，8最大，4吸蓝，14敏捷，18全抗。2死灵法师头环",
+        "price": "2.00",
+        "url": "https://www.dd373.com/detail-DB20261108194630-38081.html",
+        "shop_number": "DB20261108194630-38081"
+      },
+      {
+        "title": "1恶魔，20高跑，7吸蓝，15全抗，35冰抗。（关联2恶魔，20高跑）",
+        "price": "2.00",
+        "url": "https://www.dd373.com/detail-DB20261107143842-31214.html",
+        "shop_number": "DB20261107143842-31214"
+      },
+      {
+        "title": "2德鲁伊，3力量，17全抗，冻结时间减半。",
+        "price": "2.00",
+        "url": "https://www.dd373.com/detail-DB20261107143729-31107.html",
+        "shop_number": "DB20261107143729-31107"
+      }
+    ],
+    "副手": [
+      {
+        "title": "2术士技能 15格挡速度 10格挡几率 2瘴气锁链 1邪术冲击 4全抗",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20260912182141-10913.html",
+        "shop_number": "DB20260912182141-10913"
+      },
+      {
+        "title": "书 2术士技能",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20260906131817-45261.html",
+        "shop_number": "DB20260906131817-45261"
+      },
+      {
+        "title": "书 2术士技能",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20260906131746-45148.html",
+        "shop_number": "DB20260906131746-45148"
+      },
+      {
+        "title": "暴风盾，物免盾，下单送拿各戒指",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20260728223651-33616.html",
+        "shop_number": "DB20260728223651-33616"
+      },
+      {
+        "title": "2术士技能 副手书+1强化之熵+4全抗 便宜甩",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20260603222852-58096.html",
+        "shop_number": "DB20260603222852-58096"
+      },
+      {
+        "title": "亮金术士头盔+2邪术技能+2死亡+3邪术冲击+2暴食+全抗5+29火抗 便宜甩",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20260602125955-46078.html",
+        "shop_number": "DB20260602125955-46078"
+      },
+      {
+        "title": "4剧毒偏向死人头",
+        "price": "2.00",
+        "url": "https://www.dd373.com/detail-DB20261113161416-93489.html",
+        "shop_number": "DB20261113161416-93489"
+      },
+      {
+        "title": "术士强力亮金副手，+共4技能，+6-10法伤，+17%打击恢复，+30%快速格挡，+61%增强防御，+30%电抗",
+        "price": "2.00",
+        "url": "https://www.dd373.com/detail-DB20260226183241-23110.html",
+        "shop_number": "DB20260226183241-23110"
+      },
+      {
+        "title": "高格挡，+技能，+毒抗冰抗，术士极品副手，瘟疫徽章法典",
+        "price": "2.00",
+        "url": "https://www.dd373.com/detail-DB20260222162714-75956.html",
+        "shop_number": "DB20260222162714-75956"
+      },
+      {
+        "title": "术士技能+2，+1深渊，+1召唤污染魔，抗冰26，全技能+2，开荒",
+        "price": "3.00",
+        "url": "https://www.dd373.com/detail-DB20261126003955-76516.html",
+        "shop_number": "DB20261126003955-76516"
+      },
+      {
+        "title": "2术士，2束缚恶魔，",
+        "price": "3.00",
+        "url": "https://www.dd373.com/detail-DB20260903202920-31649.html",
+        "shop_number": "DB20260903202920-31649"
+      },
+      {
+        "title": "2术士，50毒缩，25火抗，8力量，1邪术冲击",
+        "price": "3.00",
+        "url": "https://www.dd373.com/detail-DB20260430230359-34499.html",
+        "shop_number": "DB20260430230359-34499"
+      },
+      {
+        "title": "极品死灵4骨矛副手，2死灵技能15格挡2骨矛2衰老8所有抗性10生命49ed",
+        "price": "3.00",
+        "url": "https://www.dd373.com/detail-DB20260430072348-98406.html",
+        "shop_number": "DB20260430072348-98406"
+      },
+      {
+        "title": "4束缚恶魔，17快速打击恢复，15格挡23毒抗",
+        "price": "4.00",
+        "url": "https://www.dd373.com/detail-DB20260816101305-89635.html",
+        "shop_number": "DB20260816101305-89635"
+      },
+      {
+        "title": "下单秒发 1术士技能 3污染魔 4污染魔 术士副手",
+        "price": "5.00",
+        "url": "https://www.dd373.com/detail-JS20261103145328-91155.html",
+        "shop_number": "JS20261103145328-91155"
+      },
+      {
+        "title": "死灵解放技能点数副手盾，自带降低抗性，50%毒缩。",
+        "price": "5.00",
+        "url": "https://www.dd373.com/detail-DB20261114035031-18689.html",
+        "shop_number": "DB20261114035031-18689"
+      },
+      {
+        "title": "2恶魔系，30格挡，术士",
+        "price": "5.00",
+        "url": "https://www.dd373.com/detail-DB20260820040218-59024.html",
+        "shop_number": "DB20260820040218-59024"
+      },
+      {
+        "title": "30级起可用，术士极品副手，+1全技能，+2末日，+15%快速格挡，+9%毒抗，4反伤",
+        "price": "5.00",
+        "url": "https://www.dd373.com/detail-DB20260713162418-95698.html",
+        "shop_number": "DB20260713162418-95698"
+      },
+      {
+        "title": "极品恶魔术士副手 3束缚恶魔 2暴食 偏折词缀 打击恢复 20全抗",
+        "price": "5.00",
+        "url": "https://www.dd373.com/detail-DB20260628190407-49442.html",
+        "shop_number": "DB20260628190407-49442"
+      },
+      {
+        "title": "1术士技能3末日1束缚恶魔 格挡词缀 混沌术士过渡不错",
+        "price": "5.00",
+        "url": "https://www.dd373.com/detail-DB20260527185521-67062.html",
+        "shop_number": "DB20260527185521-67062"
+      },
+      {
+        "title": "暗金法典低配版，神秘法典，2混沌，3末日，2暴食",
+        "price": "5.00",
+        "url": "https://www.dd373.com/detail-DB20260408194043-84869.html",
+        "shop_number": "DB20260408194043-84869"
+      },
+      {
+        "title": "+2邪术技能，+28电抗，30级起可用，回想术士小号极品副手",
+        "price": "5.00",
+        "url": "https://www.dd373.com/detail-DB20260331231732-15768.html",
+        "shop_number": "DB20260331231732-15768"
+      },
+      {
+        "title": "死灵法师31级盾 1召唤技能 17全抗 2衰老",
+        "price": "5.00",
+        "url": "https://www.dd373.com/detail-DB20260226114000-11554.html",
+        "shop_number": "DB20260226114000-11554"
+      },
+      {
+        "title": "8技能电抗法典 14%机会施展等级5闪电新星 +2术士技能 增加5-16火焰伤害 +3至烈焰波 +2至符徽：怨恨 +1至召唤污秽者 +55%增强防御 抗闪电+14%",
+        "price": "5.88",
+        "url": "https://www.dd373.com/detail-DB20260307122018-82942.html",
+        "shop_number": "DB20260307122018-82942"
+      },
+      {
+        "title": "壮美4束缚恶魔",
+        "price": "6.80",
+        "url": "https://www.dd373.com/detail-DB20260731213800-43028.html",
+        "shop_number": "DB20260731213800-43028"
+      },
+      {
+        "title": "有度之怒 332 13体力3LK 23抗",
+        "price": "7.00",
+        "url": "https://www.dd373.com/detail-JS20260903075351-21024.html",
+        "shop_number": "JS20260903075351-21024"
+      },
+      {
+        "title": "2术士30格挡速度20格挡，偏斜书，横劈书",
+        "price": "8.00",
+        "url": "https://www.dd373.com/detail-DB20261002141626-42576.html",
+        "shop_number": "DB20261002141626-42576"
+      },
+      {
+        "title": "2术士偏斜带暴食8全抗",
+        "price": "8.00",
+        "url": "https://www.dd373.com/detail-DB20260830234802-51466.html",
+        "shop_number": "DB20260830234802-51466"
+      },
+      {
+        "title": "2恶魔2污染偏斜书",
+        "price": "8.00",
+        "url": "https://www.dd373.com/detail-DB20260824101318-18981.html",
+        "shop_number": "DB20260824101318-18981"
+      },
+      {
+        "title": "4污染魔 3死亡符徽 3暴食 省技能点 纯招灿烂材料 任务2孔",
+        "price": "8.00",
+        "url": "https://www.dd373.com/detail-DB20260622230849-26053.html",
+        "shop_number": "DB20260622230849-26053"
+      },
+      {
+        "title": "《精英高防5强化》2术士技能 6-10魔伤 3强化之熵 1暴食 160增强防御 382超高防",
+        "price": "8.00",
+        "url": "https://www.dd373.com/detail-DB20260614140431-23480.html",
+        "shop_number": "DB20260614140431-23480"
+      },
+      {
+        "title": "【深渊术士练级】2技能1瘴气锁链亮金副手",
+        "price": "8.88",
+        "url": "https://www.dd373.com/detail-DB20261117180446-46709.html",
+        "shop_number": "DB20261117180446-46709"
+      },
+      {
+        "title": "【死灵开荒神器】3复生骷髅法师22%火抗14%电抗14%毒抗亮金副手",
+        "price": "8.88",
+        "url": "https://www.dd373.com/detail-DB20260917112936-12765.html",
+        "shop_number": "DB20260917112936-12765"
+      },
+      {
+        "title": "【术士开荒】2召唤污秽者1暴食14全抗纲要",
+        "price": "8.88",
+        "url": "https://www.dd373.com/detail-DB20260816183302-78947.html",
+        "shop_number": "DB20260816183302-78947"
+      },
+      {
+        "title": "2混沌系，30格挡，1死亡，1怨恨，26生命",
+        "price": "9.00",
+        "url": "https://www.dd373.com/detail-DB20260906131243-87904.html",
+        "shop_number": "DB20260906131243-87904"
+      },
+      {
+        "title": "墨菲斯托斯之术 22FCR -17%魔抗",
+        "price": "9.00",
+        "url": "https://www.dd373.com/detail-DB20260703153646-25027.html",
+        "shop_number": "DB20260703153646-25027"
+      },
+      {
+        "title": "4束缚恶魔，2术士2束缚恶魔2邪术冲击 28电抗 术士4束缚黄金书",
+        "price": "9.00",
+        "url": "https://www.dd373.com/detail-DB20260604152612-72905.html",
+        "shop_number": "DB20260604152612-72905"
+      },
+      {
+        "title": "【术士开荒】2召唤污秽者1暴食14全抗亮金纲要",
+        "price": "9.88",
+        "url": "https://www.dd373.com/detail-DB20260901102339-86677.html",
+        "shop_number": "DB20260901102339-86677"
+      },
+      {
+        "title": "【术士开荒】2瘴气锁链15全抗冰冻减半2孔副手",
+        "price": "9.88",
+        "url": "https://www.dd373.com/detail-DB20260831094243-48861.html",
+        "shop_number": "DB20260831094243-48861"
+      },
+      {
+        "title": "亮金术士盾 1术士技能 3污秽者 纯招好用",
+        "price": "9.99",
+        "url": "https://www.dd373.com/detail-DB20260523224823-96240.html",
+        "shop_number": "DB20260523224823-96240"
+      },
+      {
+        "title": "2混沌 3污染魔",
+        "price": "10.00",
+        "url": "https://www.dd373.com/detail-DB20260824115409-78464.html",
+        "shop_number": "DB20260824115409-78464"
+      },
+      {
+        "title": "2术士3束缚恶魔5束缚恶魔书偏向15格挡3束缚恶魔1强化5全抗爆电抗需求-205束缚恶魔",
+        "price": "10.00",
+        "url": "https://www.dd373.com/detail-DB20260727120304-83214.html",
+        "shop_number": "DB20260727120304-83214"
+      },
+      {
+        "title": "2术士偏向魔典 带1死亡",
+        "price": "12.00",
+        "url": "https://www.dd373.com/detail-DB20260827203519-53881.html",
+        "shop_number": "DB20260827203519-53881"
+      },
+      {
+        "title": "2术士 格挡 9法力 17全抗 术士专用书 可升精英 可配双手武器",
+        "price": "12.00",
+        "url": "https://www.dd373.com/detail-DB20260523213552-51170.html",
+        "shop_number": "DB20260523213552-51170"
+      },
+      {
+        "title": "2术士3束缚恶魔14全抗40血，5恶魔",
+        "price": "12.80",
+        "url": "https://www.dd373.com/detail-DB20261004131335-96267.html",
+        "shop_number": "DB20261004131335-96267"
+      },
+      {
+        "title": "【术士开荒副手】2召唤污秽者30%快速格挡1全技能1符徽死亡24级用",
+        "price": "13.88",
+        "url": "https://www.dd373.com/detail-DB20260930194848-40214.html",
+        "shop_number": "DB20260930194848-40214"
+      },
+      {
+        "title": "优选炮台。15格挡+毒抗",
+        "price": "15.00",
+        "url": "https://www.dd373.com/detail-DB20261022144428-22110.html",
+        "shop_number": "DB20261022144428-22110"
+      },
+      {
+        "title": "厄运基石 +2术士技能 +2至末日-(仅限术士) +1至符徽:死亡-(仅限术士) +2至邪术冲击-(仅限术士) 8力量(STR) 抗寒(CR)+13%",
+        "price": "15.00",
+        "url": "https://www.dd373.com/detail-DB20260928224001-64483.html",
+        "shop_number": "DB20260928224001-64483"
+      },
+      {
+        "title": "5污染魔黄书 2术士技能3污染魔1血沸18全抗27生命",
+        "price": "15.88",
+        "url": "https://www.dd373.com/detail-DB20261111104431-70237.html",
+        "shop_number": "DB20261111104431-70237"
+      },
+      {
+        "title": "【术士12级开荒】2瘴气锁链3悬浮精通亮金副手",
+        "price": "15.88",
+        "url": "https://www.dd373.com/detail-DB20261024011041-40968.html",
+        "shop_number": "DB20261024011041-40968"
+      },
+      {
+        "title": "召唤死灵精品副手2死灵2傀儡精通1钢铁傀儡",
+        "price": "15.88",
+        "url": "https://www.dd373.com/detail-DB20260607224955-44341.html",
+        "shop_number": "DB20260607224955-44341"
+      },
+      {
+        "title": "《骨死灵5骸骨魂带抗神盾》2死灵法师 3骸骨之魂 14全抗 7DTM 6级恐惧",
+        "price": "18.00",
+        "url": "https://www.dd373.com/detail-DB20260527234856-86099.html",
+        "shop_number": "DB20260527234856-86099"
+      },
+      {
+        "title": "【术士开荒神器】2召唤污秽者1邪术1会心守御亮金副手",
+        "price": "18.88",
+        "url": "https://www.dd373.com/detail-DB20260917112408-60257.html",
+        "shop_number": "DB20260917112408-60257"
+      },
+      {
+        "title": "【死灵小号极品】1降低抗性1重生18全抗2孔副手",
+        "price": "18.88",
+        "url": "https://www.dd373.com/detail-DB20260816192745-56262.html",
+        "shop_number": "DB20260816192745-56262"
+      },
+      {
+        "title": "【开荒/小号】3末日2会心守御1术士魔典",
+        "price": "18.88",
+        "url": "https://www.dd373.com/detail-DB20260727232658-34549.html",
+        "shop_number": "DB20260727232658-34549"
+      },
+      {
+        "title": "5pn 带抗 毒缩 毒死灵副手",
+        "price": "20.00",
+        "url": "https://www.dd373.com/detail-DB20261117182830-23107.html",
+        "shop_number": "DB20261117182830-23107"
+      },
+      {
+        "title": "2术士技能3强化2暴食19全抗还有其他属性具体看图",
+        "price": "20.00",
+        "url": "https://www.dd373.com/detail-DB20260901011753-12623.html",
+        "shop_number": "DB20260901011753-12623"
+      },
+      {
+        "title": "术士书 恶魔书 4污染魔 2孔 13全抗",
+        "price": "22.00",
+        "url": "https://www.dd373.com/detail-DB20261024135327-95349.html",
+        "shop_number": "DB20261024135327-95349"
+      },
+      {
+        "title": "5污染魔 2术士 +1深渊 +1锁链 +3污染魔 典籍",
+        "price": "25.00",
+        "url": "https://www.dd373.com/detail-DB20261106202839-19713.html",
+        "shop_number": "DB20261106202839-19713"
+      },
+      {
+        "title": "满变200ed尿壶（魔胎）未升级！未升级！死灵毕业装备 有兴趣的老板拿走！",
+        "price": "25.00",
+        "url": "https://www.dd373.com/detail-DB20261017000103-80251.html",
+        "shop_number": "DB20261017000103-80251"
+      },
+      {
+        "title": "术士小格挡极品书：2术士，15%快速格挡，10%额外格挡，3束缚恶魔，1暴食，2污染魔，13抗火，25%毒缩",
+        "price": "25.00",
+        "url": "https://www.dd373.com/detail-DB20261011222906-91797.html",
+        "shop_number": "DB20261011222906-91797"
+      },
+      {
+        "title": "2术士 3束缚 50%毒缩 5束缚书",
+        "price": "25.00",
+        "url": "https://www.dd373.com/detail-DB20260930170827-94815.html",
+        "shop_number": "DB20260930170827-94815"
+      },
+      {
+        "title": "死灵副手盾 +2死灵技能 +2骨灵 +2火焰傀儡 +1迷乱 15全抗 29生命 4回血 15法力 13-28毒伤",
+        "price": "25.00",
+        "url": "https://www.dd373.com/detail-DB20260831202627-19605.html",
+        "shop_number": "DB20260831202627-19605"
+      },
+      {
+        "title": "⭐g4⭐2术士⭐30格挡速度⭐20格挡机率⭐22全抗⭐-30需求⭐过渡神书⭐",
+        "price": "25.00",
+        "url": "https://www.dd373.com/detail-DB20260825133513-28867.html",
+        "shop_number": "DB20260825133513-28867"
+      },
+      {
+        "title": "5束缚恶魔偏向格挡书",
+        "price": "25.00",
+        "url": "https://www.dd373.com/detail-DB20260712220131-89144.html",
+        "shop_number": "DB20260712220131-89144"
+      },
+      {
+        "title": "5束缚恶魔10全抗18电抗",
+        "price": "25.00",
+        "url": "https://www.dd373.com/detail-DB20260711223410-65736.html",
+        "shop_number": "DB20260711223410-65736"
+      },
+      {
+        "title": "2术士3瘴气锁链20全抗",
+        "price": "25.00",
+        "url": "https://www.dd373.com/detail-DB20260608215425-77509.html",
+        "shop_number": "DB20260608215425-77509"
+      },
+      {
+        "title": "⭐g2⭐2术士⭐30格挡速度⭐20格挡几率⭐2暴食⭐75毒减⭐30fbr⭐20ctb⭐75plr⭐术士偏向盾⭐",
+        "price": "25.00",
+        "url": "https://www.dd373.com/detail-DB20260313162622-20802.html",
+        "shop_number": "DB20260313162622-20802"
+      },
+      {
+        "title": "偏折2术士技能3束缚恶魔1吞噬5全抗7dr",
+        "price": "30.00",
+        "url": "https://www.dd373.com/detail-DB20261110204815-72424.html",
+        "shop_number": "DB20261110204815-72424"
+      },
+      {
+        "title": "术士法典，2混沌系，3污染魔，10全抗，30格挡偏向盾，无形带自回",
+        "price": "30.00",
+        "url": "https://www.dd373.com/detail-DB20260603113240-70898.html",
+        "shop_number": "DB20260603113240-70898"
+      },
+      {
+        "title": "2术士3末日法典 共5末日技能 偏斜词缀 20格挡 5所有抗性 20ctb 30fbr 相比艾迪亚波罗斯之术少了施法和火伤，但是多了格挡，喜欢玩block流派的可以看看。",
+        "price": "30.00",
+        "url": "https://www.dd373.com/detail-DB20260325210545-67272.html",
+        "shop_number": "DB20260325210545-67272"
+      },
+      {
+        "title": "《5深渊高抗黄盾》2术士15命中 6-10魔法伤害 3深渊 82EDF 38生命 22冰抗 22电抗 22火抗 34毒抗MDR3 《182防御 》72级可用",
+        "price": "30.00",
+        "url": "https://www.dd373.com/detail-DB20260223162406-71630.html",
+        "shop_number": "DB20260223162406-71630"
+      },
+      {
+        "title": "⭐g4⭐2术士⭐10打击⭐4max⭐3束缚恶魔⭐2dr⭐纯招毕业副手⭐",
+        "price": "35.00",
+        "url": "https://www.dd373.com/detail-DB20261015161918-82555.html",
+        "shop_number": "DB20261015161918-82555"
+      },
+      {
+        "title": "⭐g4⭐2术士⭐30格挡速度⭐20格挡机率⭐38全抗⭐超越20全抗⭐",
+        "price": "35.00",
+        "url": "https://www.dd373.com/detail-DB20260825124916-67912.html",
+        "shop_number": "DB20260825124916-67912"
+      },
+      {
+        "title": "⭐g3⭐2术士⭐15格挡⭐3污染魔⭐1吞噬⭐20全抗⭐合计5污染魔⭐差点就30格挡了⭐",
+        "price": "35.00",
+        "url": "https://www.dd373.com/detail-DB20260807111404-51018.html",
+        "shop_number": "DB20260807111404-51018"
+      },
+      {
+        "title": "⭐g2⭐2术士⭐30快速格挡⭐20格挡几率⭐2末日⭐10全抗⭐30fbr⭐20ctb⭐差点就3末日20全抗了⭐",
+        "price": "35.00",
+        "url": "https://www.dd373.com/detail-DB20260316181503-39292.html",
+        "shop_number": "DB20260316181503-39292"
+      },
+      {
+        "title": "墨菲斯托斯之术 30FCR -13魔抗",
+        "price": "36.00",
+        "url": "https://www.dd373.com/detail-DB20260703153949-90226.html",
+        "shop_number": "DB20260703153949-90226"
+      },
+      {
+        "title": "2术士技能，3束缚恶魔，毒缩50，5技能纯招术士",
+        "price": "39.00",
+        "url": "https://www.dd373.com/detail-DB20260630002954-23785.html",
+        "shop_number": "DB20260630002954-23785"
+      },
+      {
+        "title": "5PN盾2死灵3剧毒新星16全抗 50毒缩毒死灵极品已镶嵌55毒珠",
+        "price": "40.00",
+        "url": "https://www.dd373.com/detail-DB20261018213524-46810.html",
+        "shop_number": "DB20261018213524-46810"
+      },
+      {
+        "title": "2术士技能 3束缚恶魔 15%格挡10格挡几率 （5束缚恶魔）",
+        "price": "43.88",
+        "url": "https://www.dd373.com/detail-DB20260615234720-42002.html",
+        "shop_number": "DB20260615234720-42002"
+      },
+      {
+        "title": "⭐g3⭐2术士⭐3束缚恶魔⭐1吞噬⭐22全抗⭐50电抗⭐48毒抗⭐4物理减伤⭐2魔法减伤⭐",
+        "price": "45.00",
+        "url": "https://www.dd373.com/detail-DB20260624160921-10003.html",
+        "shop_number": "DB20260624160921-10003"
+      },
+      {
+        "title": "2死灵 2骨牢 2骨矛 2孔",
+        "price": "50.00",
+        "url": "https://www.dd373.com/detail-DB20261102185211-52383.html",
+        "shop_number": "DB20261102185211-52383"
+      },
+      {
+        "title": "深渊术士副手 2术士技能 3深渊 1浮灰死亡 2暴食 37生命 5深渊省技能点黄书",
+        "price": "50.00",
+        "url": "https://www.dd373.com/detail-DB20260925172435-84315.html",
+        "shop_number": "DB20260925172435-84315"
+      },
+      {
+        "title": "5深渊4怨恨偏向盾书30电抗",
+        "price": "50.00",
+        "url": "https://www.dd373.com/detail-DB20260601130718-92810.html",
+        "shop_number": "DB20260601130718-92810"
+      },
+      {
+        "title": "赛季 黄2术士副手 书 5末日 3末日 格挡 25plr 可升级",
+        "price": "50.00",
+        "url": "https://www.dd373.com/detail-DB20260316194752-34542.html",
+        "shop_number": "DB20260316194752-34542"
+      },
+      {
+        "title": "2术士3污染魔1暴食，50毒缩17电抗，已打孔镶嵌22，纯招术士",
+        "price": "55.00",
+        "url": "https://www.dd373.com/detail-DB20260603144840-94259.html",
+        "shop_number": "DB20260603144840-94259"
+      },
+      {
+        "title": "【纯招神器】3重生1铁处女27%火抗1死灵副手",
+        "price": "58.00",
+        "url": "https://www.dd373.com/detail-DB20260802185810-32928.html",
+        "shop_number": "DB20260802185810-32928"
+      },
+      {
+        "title": "2术士技能 2深渊 3束缚恶魔 1暴食 5束缚恶魔副手",
+        "price": "58.00",
+        "url": "https://www.dd373.com/detail-DB20260711195954-38721.html",
+        "shop_number": "DB20260711195954-38721"
+      },
+      {
+        "title": "2恶魔3束缚恶魔，5恶魔盾，6恶魔盾，术士盾，召唤术士副手，术士副手",
+        "price": "58.88",
+        "url": "https://www.dd373.com/detail-DB20260315110820-63167.html",
+        "shop_number": "DB20260315110820-63167"
+      },
+      {
+        "title": "5束缚恶魔高防偏向格挡19全抗毕业书",
+        "price": "68.00",
+        "url": "https://www.dd373.com/detail-DB20260711222837-31071.html",
+        "shop_number": "DB20260711222837-31071"
+      },
+      {
+        "title": "147ED差3点满防御 23433/10减 全满极品巴洛斯之术 亵渎刚要 巴尔书 这次沸血没有削 全服最好的沸血书",
+        "price": "68.00",
+        "url": "https://www.dd373.com/detail-DB20260412082638-71759.html",
+        "shop_number": "DB20260412082638-71759"
+      },
+      {
+        "title": "2术士 5吞噬 5死亡符徽 4深渊 ！灾祸术士最强副手盾，配合宋满 伤害爆炸！还带抗性，堪称完美！关联3吞噬/束缚恶魔",
+        "price": "88.00",
+        "url": "https://www.dd373.com/detail-DB20261017222629-28540.html",
+        "shop_number": "DB20261017222629-28540"
+      },
+      {
+        "title": "+2术士技能+3吞噬+2束缚恶魔+3强化之熵+6力量+5物免+12%增强防御，魔典",
+        "price": "120.00",
+        "url": "https://www.dd373.com/detail-DB20261029131728-16329.html",
+        "shop_number": "DB20261029131728-16329"
+      },
+      {
+        "title": "《死灵纯招2332高抗极品》2死灵法师 3降低抵抗 3钢铁魔像 2召唤物抗性 40全抗《放22号》可遇不可求 手慢无",
+        "price": "120.00",
+        "url": "https://www.dd373.com/detail-DB20260402164725-15082.html",
+        "shop_number": "DB20260402164725-15082"
+      },
+      {
+        "title": "《纯招死灵2332极品黄》2死灵法师 3降低抵抗 3钢铁魔像 2召唤物抗性 18全抗 技能拉满 手慢无《召唤物不死必备》",
+        "price": "120.00",
+        "url": "https://www.dd373.com/detail-DB20260329112258-22734.html",
+        "shop_number": "DB20260329112258-22734"
+      },
+      {
+        "title": "2术士3污染魔17打击恢复2孔 污染魔铁电狼BD天花板",
+        "price": "121.01",
+        "url": "https://www.dd373.com/detail-DB20260607205006-27753.html",
+        "shop_number": "DB20260607205006-27753"
+      },
+      {
+        "title": "⭐g4⭐2术士⭐10打击⭐30快速格挡⭐20格挡率⭐3污染魔⭐20全抗⭐46电抗⭐差点就17打击了⭐",
+        "price": "125.00",
+        "url": "https://www.dd373.com/detail-DB20260903155559-54874.html",
+        "shop_number": "DB20260903155559-54874"
+      },
+      {
+        "title": "2术士，30格挡，2束缚恶魔，2符徽死亡，30电抗",
+        "price": "130.00",
+        "url": "https://www.dd373.com/detail-DB20260522174346-31438.html",
+        "shop_number": "DB20260522174346-31438"
+      },
+      {
+        "title": "风暴守卫，神圣小盾，+2圣骑士技能，15%快速格挡速度，增加格挡几率10%，+44防御（以角色等级决定），35全抗，40毒抗，毒素持续效果降低75%。",
+        "price": "138.00",
+        "url": "https://www.dd373.com/detail-DB20260904202138-12236.html",
+        "shop_number": "DB20260904202138-12236"
+      },
+      {
+        "title": "硫磺护盾，魔附魔典，5束缚恶魔，4红液沸腾。+2术士技能，增加8-18火焰伤害（FD），+3至束缚恶魔，+2至红液沸腾，+56%增强防御（EDef），+36生命（Life)，回复装备耐久度1于33秒内",
+        "price": "180.00",
+        "url": "https://www.dd373.com/detail-DB20260902235102-39535.html",
+        "shop_number": "DB20260902235102-39535"
+      }
+    ],
+    "衣服": [
+      {
+        "title": "黄金恶魔皮甲，顶球法师可用，毒缩75，37生命，31法力，88ed。",
+        "price": "2.00",
+        "url": "https://www.dd373.com/detail-DB20261009232922-96438.html",
+        "shop_number": "DB20261009232922-96438"
+      },
+      {
+        "title": "高防亮金中甲，+32%增强防，+13生命，+22%冰抗，+27%火抗，-50%毒素持续时间",
+        "price": "2.00",
+        "url": "https://www.dd373.com/detail-DB20260302204048-50234.html",
+        "shop_number": "DB20260302204048-50234"
+      },
+      {
+        "title": "高防亮金轻甲，+69%增强防御，+31生命，+19%冰抗，+22%电抗，+50%毒素降低",
+        "price": "2.00",
+        "url": "https://www.dd373.com/detail-DB20260226133525-88326.html",
+        "shop_number": "DB20260226133525-88326"
+      },
+      {
+        "title": "奥斯玛的长袍 1孔已镶嵌电珠 雷电技能+20 +3连锁闪电",
+        "price": "3.00",
+        "url": "https://www.dd373.com/detail-DB20260801001509-34785.html",
+        "shop_number": "DB20260801001509-34785"
+      },
+      {
+        "title": "极品无形绵羊毛，两孔",
+        "price": "4.00",
+        "url": "https://www.dd373.com/detail-DB20260924012310-54240.html",
+        "shop_number": "DB20260924012310-54240"
+      },
+      {
+        "title": "珠宝匠血甲，4孔80血",
+        "price": "5.00",
+        "url": "https://www.dd373.com/detail-DB20260621205502-10790.html",
+        "shop_number": "DB20260621205502-10790"
+      },
+      {
+        "title": "双15ed 龙皮甲 任务4孔",
+        "price": "5.00",
+        "url": "https://www.dd373.com/detail-DB20260621070516-74058.html",
+        "shop_number": "DB20260621070516-74058"
+      },
+      {
+        "title": "2术士20施法22力量33火抗头",
+        "price": "8.00",
+        "url": "https://www.dd373.com/detail-DB20261107165824-22939.html",
+        "shop_number": "DB20261107165824-22939"
+      },
+      {
+        "title": "30级pk甲 55ed 2s",
+        "price": "8.00",
+        "url": "https://www.dd373.com/detail-DB20260504090254-77562.html",
+        "shop_number": "DB20260504090254-77562"
+      },
+      {
+        "title": "成品背信成品背叛成品 ，93力量需求，43级能穿，2刺客技能45攻速30冰抗，被打了还加全抗，15级影散加很多全抗了~366防御~佣兵带的~无形鲨齿战甲底材~",
+        "price": "12.00",
+        "url": "https://www.dd373.com/detail-DB20260226133316-24775.html",
+        "shop_number": "DB20260226133316-24775"
+      },
+      {
+        "title": "30级pk甲 61ed 21抗电 25毒缩 2s",
+        "price": "15.00",
+        "url": "https://www.dd373.com/detail-DB20260508142520-76568.html",
+        "shop_number": "DB20260508142520-76568"
+      },
+      {
+        "title": "30级PK甲 魔皮战甲 51ED 30火抗 33秒修复耐久度 2孔",
+        "price": "15.00",
+        "url": "https://www.dd373.com/detail-DB20260418003918-42718.html",
+        "shop_number": "DB20260418003918-42718"
+      },
+      {
+        "title": "赛季 黄盔甲 古代甲 pk甲 2孔 24fhr 45ed",
+        "price": "20.00",
+        "url": "https://www.dd373.com/detail-DB20260312204839-40662.html",
+        "shop_number": "DB20260312204839-40662"
+      },
+      {
+        "title": "鱼鳞甲 低需求 小号神器 2S 10打击恢复 27生命 11电抗 8反伤",
+        "price": "25.00",
+        "url": "https://www.dd373.com/detail-DB20261017234300-84569.html",
+        "shop_number": "DB20261017234300-84569"
+      },
+      {
+        "title": "35抗，蛇法妖之皮，蛇皮法师，蛇皮",
+        "price": "35.00",
+        "url": "https://www.dd373.com/detail-DB20261125000106-65077.html",
+        "shop_number": "DB20261125000106-65077"
+      },
+      {
+        "title": "圣殿骑士铠 低需求 小号神器 2S 412防御 1力量 30冰抗 25毒缩",
+        "price": "45.00",
+        "url": "https://www.dd373.com/detail-DB20261017234147-85491.html",
+        "shop_number": "DB20261017234147-85491"
+      },
+      {
+        "title": "30pk甲 59ed 39life 21抗毒 2s",
+        "price": "50.00",
+        "url": "https://www.dd373.com/detail-DB20260502181102-31338.html",
+        "shop_number": "DB20260502181102-31338"
+      },
+      {
+        "title": "术士 地狱使者 全套16件 ⭐宋满的教训 ⭐女巫团⭐权威⭐怨灵⭐ 马拉 ⭐神秘法典 ⭐技能腰带 沙暴 乔丹 矮人 法师之 拳 , 带佣兵装备（带教学）",
+        "price": "280.00",
+        "url": "https://www.dd373.com/detail-DB20260214234928-80988.html",
+        "shop_number": "DB20260214234928-80988"
+      },
+      {
+        "title": "30PK甲，无形自回两孔等级防御25冰抗毒缩",
+        "price": "500.00",
+        "url": "https://www.dd373.com/detail-DB20261106153658-39472.html",
+        "shop_number": "DB20261106153658-39472"
+      }
+    ],
+    "腰带": [
+      {
+        "title": "心结腰带，138ED，34活力，112耐力，物免13，或137ED，32活力，112耐力，物免11",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20260618095454-21236.html",
+        "shop_number": "DB20260618095454-21236"
+      },
+      {
+        "title": "亮金腰带+28生命+18火抗+11毒抗+76eg 便宜甩",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20260316144335-13904.html",
+        "shop_number": "DB20260316144335-13904"
+      },
+      {
+        "title": "亮金鞋子+20高跑+2敏捷+35抗火+17mf 便宜甩",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20260308162129-56056.html",
+        "shop_number": "DB20260308162129-56056"
+      },
+      {
+        "title": "亮金腰带+17打击+26ED+4恢复+16火抗+14毒抗+25毒缩 便宜甩",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20260308161755-81973.html",
+        "shop_number": "DB20260308161755-81973"
+      },
+      {
+        "title": "亮金腰带+40ED+20力量+55生命+10毒抗+6反伤 便宜甩",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20260306131835-90933.html",
+        "shop_number": "DB20260306131835-90933"
+      },
+      {
+        "title": "行刑者的绞首绳 39活力/15物免",
+        "price": "2.00",
+        "url": "https://www.dd373.com/detail-DB20260818003023-39553.html",
+        "shop_number": "DB20260818003023-39553"
+      },
+      {
+        "title": "打击腰带",
+        "price": "2.00",
+        "url": "https://www.dd373.com/detail-DB20260410182021-74856.html",
+        "shop_number": "DB20260410182021-74856"
+      },
+      {
+        "title": "24打击、2力量、8生命、7法力、17冰抗、30火抗",
+        "price": "3.00",
+        "url": "https://www.dd373.com/detail-DB20261113155125-73576.html",
+        "shop_number": "DB20261113155125-73576"
+      },
+      {
+        "title": "少见的四抗亮金腰带，20冰抗 16电抗 23火抗 25毒缩",
+        "price": "3.00",
+        "url": "https://www.dd373.com/detail-DB20261010155949-69032.html",
+        "shop_number": "DB20261010155949-69032"
+      },
+      {
+        "title": "17打击恢复 14力量 26电抗 19火抗 182ED 秘银腰带186防御",
+        "price": "3.00",
+        "url": "https://www.dd373.com/detail-DB20260624215740-22090.html",
+        "shop_number": "DB20260624215740-22090"
+      },
+      {
+        "title": "打击腰带，生命",
+        "price": "3.00",
+        "url": "https://www.dd373.com/detail-DB20260410182429-19919.html",
+        "shop_number": "DB20260410182429-19919"
+      },
+      {
+        "title": "24打击，32生命，26电抗",
+        "price": "3.00",
+        "url": "https://www.dd373.com/detail-DB20260222172806-88198.html",
+        "shop_number": "DB20260222172806-88198"
+      },
+      {
+        "title": "FHR24 21力量 18电抗 5毒抗 79打钱，终极打钱腰带 差一点80打钱",
+        "price": "3.68",
+        "url": "https://www.dd373.com/detail-DB20260725175149-72628.html",
+        "shop_number": "DB20260725175149-72628"
+      },
+      {
+        "title": "24打击恢复 8力量 47生命 27电抗 19火抗 8毒抗",
+        "price": "3.99",
+        "url": "https://www.dd373.com/detail-DB20260405010305-51155.html",
+        "shop_number": "DB20260405010305-51155"
+      },
+      {
+        "title": "打击腰带，火抗，毒抗，生命",
+        "price": "4.00",
+        "url": "https://www.dd373.com/detail-DB20260410182142-93017.html",
+        "shop_number": "DB20260410182142-93017"
+      },
+      {
+        "title": "高抗腰带 10打击回复 19力量 6生命 23电抗 25火抗",
+        "price": "4.99",
+        "url": "https://www.dd373.com/detail-DB20260423002716-60086.html",
+        "shop_number": "DB20260423002716-60086"
+      },
+      {
+        "title": "10打击恢复 25ED 13力量 24冰抗 28火抗 9补充生命 高抗腰带",
+        "price": "4.99",
+        "url": "https://www.dd373.com/detail-DB20260405100405-95428.html",
+        "shop_number": "DB20260405100405-95428"
+      },
+      {
+        "title": "24打击腰带，高生命",
+        "price": "5.00",
+        "url": "https://www.dd373.com/detail-DB20260702155852-37234.html",
+        "shop_number": "DB20260702155852-37234"
+      },
+      {
+        "title": "54生命抗寒24毒缩25eg71的极品打钱腰带",
+        "price": "5.00",
+        "url": "https://www.dd373.com/detail-DB20260526223528-14832.html",
+        "shop_number": "DB20260526223528-14832"
+      },
+      {
+        "title": "24打击腰带，8回血，16电抗，27火抗",
+        "price": "5.00",
+        "url": "https://www.dd373.com/detail-DB20260506135654-13448.html",
+        "shop_number": "DB20260506135654-13448"
+      },
+      {
+        "title": "打击腰带，满电抗，冰抗",
+        "price": "5.00",
+        "url": "https://www.dd373.com/detail-DB20260410182307-44437.html",
+        "shop_number": "DB20260410182307-44437"
+      },
+      {
+        "title": "17打击恢复 10ED 4生命 4补充生命 27火抗 30毒抗",
+        "price": "5.00",
+        "url": "https://www.dd373.com/detail-DB20260405010305-73154.html",
+        "shop_number": "DB20260405010305-73154"
+      },
+      {
+        "title": "24打击恢复25火抗22毒抗火毒双高抗黄腰带，24fhr25fr22pr腰带 ，13级可用！",
+        "price": "5.00",
+        "url": "https://www.dd373.com/detail-DB20260309215236-43996.html",
+        "shop_number": "DB20260309215236-43996"
+      },
+      {
+        "title": "高抗腰带 24打击回复 15力量 38ED 27电抗 29火抗",
+        "price": "6.50",
+        "url": "https://www.dd373.com/detail-DB20261002181156-73375.html",
+        "shop_number": "DB20261002181156-73375"
+      },
+      {
+        "title": "105增强防御 23力量 55生命 9火抗 79EG",
+        "price": "7.00",
+        "url": "https://www.dd373.com/detail-DB20260616210530-46383.html",
+        "shop_number": "DB20260616210530-46383"
+      },
+      {
+        "title": "30力打钱黄腰带 80EDF 30力量 25生命 20冰抗 78EG",
+        "price": "8.00",
+        "url": "https://www.dd373.com/detail-DB20260423133147-38032.html",
+        "shop_number": "DB20260423133147-38032"
+      },
+      {
+        "title": "24打回30力量39生命18法力",
+        "price": "8.80",
+        "url": "https://www.dd373.com/detail-DB20260715194823-61248.html",
+        "shop_number": "DB20260715194823-61248"
+      },
+      {
+        "title": "电火双抗轻腰带，5级可用，44ED，30力量，电抗27，火抗16，5反伤",
+        "price": "9.99",
+        "url": "https://www.dd373.com/detail-DB20261112030543-64095.html",
+        "shop_number": "DB20261112030543-64095"
+      },
+      {
+        "title": "火电抗腰带",
+        "price": "10.00",
+        "url": "https://www.dd373.com/detail-DB20260825213650-18154.html",
+        "shop_number": "DB20260825213650-18154"
+      },
+      {
+        "title": "S3 极品黄腰带 24FHR24打击恢复 17力量 8生命回复 13电抗 19火抗 等级增加防御等",
+        "price": "10.00",
+        "url": "https://www.dd373.com/detail-DB20260717011508-52312.html",
+        "shop_number": "DB20260717011508-52312"
+      },
+      {
+        "title": "碾压金色包袱的打钱腰带！19str 78eg 8lr 23pr 25plr，19力量78打钱8电抗23毒抗25毒缩，高力高eg/电毒抗加毒缩。",
+        "price": "10.00",
+        "url": "https://www.dd373.com/detail-DB20260309215125-71684.html",
+        "shop_number": "DB20260309215125-71684"
+      },
+      {
+        "title": "⭐g3⭐24打击⭐2力量⭐39生命⭐6冰抗⭐16毒抗⭐24fhr⭐差点就30力量60生命30冰抗30毒抗了⭐",
+        "price": "15.00",
+        "url": "https://www.dd373.com/detail-DB20260715180318-32243.html",
+        "shop_number": "DB20260715180318-32243"
+      },
+      {
+        "title": "⭐g2⭐24打击回复⭐3力量⭐36生命⭐25毒抗⭐24fhr⭐差点就30力量60生命30毒抗了⭐",
+        "price": "15.00",
+        "url": "https://www.dd373.com/detail-DB20260317184144-78652.html",
+        "shop_number": "DB20260317184144-78652"
+      },
+      {
+        "title": "20力量 53生命 4生命恢复 18冰抗 29电抗",
+        "price": "16.80",
+        "url": "https://www.dd373.com/detail-DB20260305014202-15625.html",
+        "shop_number": "DB20260305014202-15625"
+      },
+      {
+        "title": "120 ED满属性技能腰带",
+        "price": "20.00",
+        "url": "https://www.dd373.com/detail-DB20261111194127-88993.html",
+        "shop_number": "DB20261111194127-88993"
+      },
+      {
+        "title": "17打击恢复 21力量 19法力 30电抗",
+        "price": "20.00",
+        "url": "https://www.dd373.com/detail-DB20260304040621-82034.html",
+        "shop_number": "DB20260304040621-82034"
+      },
+      {
+        "title": "打击抗毒腰带",
+        "price": "23.00",
+        "url": "https://www.dd373.com/detail-DB20260909140057-50066.html",
+        "shop_number": "DB20260909140057-50066"
+      },
+      {
+        "title": "下单秒发 黄金腰带 24打击回复FHR 14寒抗 20电抗 23毒抗 总全抗57",
+        "price": "23.90",
+        "url": "https://www.dd373.com/detail-JS20260922180716-32016.html",
+        "shop_number": "JS20260922180716-32016"
+      },
+      {
+        "title": "⭐g2⭐24打击恢复⭐3力量⭐36生命⭐25毒抗⭐24fhr⭐差点就30力量60生命30毒抗了⭐",
+        "price": "25.00",
+        "url": "https://www.dd373.com/detail-DB20260312214348-86864.html",
+        "shop_number": "DB20260312214348-86864"
+      },
+      {
+        "title": "术士君临赛季 高血量腰带，24打击恢复 23力量 51生命 17法力 9火抗 39防御ED",
+        "price": "38.88",
+        "url": "https://www.dd373.com/detail-DB20260530231030-48780.html",
+        "shop_number": "DB20260530231030-48780"
+      },
+      {
+        "title": "极品腰带+24％打击回复+24力量+18生命17电抗20毒抗",
+        "price": "39.00",
+        "url": "https://www.dd373.com/detail-DB20260904113856-71089.html",
+        "shop_number": "DB20260904113856-71089"
+      },
+      {
+        "title": "⭐g3⭐24打击恢复⭐28力量⭐53生命⭐18冰抗⭐28毒抗⭐24fhr⭐差点就30力量60生命30冰抗30毒抗了⭐",
+        "price": "45.00",
+        "url": "https://www.dd373.com/detail-DB20260530101306-59631.html",
+        "shop_number": "DB20260530101306-59631"
+      },
+      {
+        "title": "极品腰带 17打击恢复 192防御强化 22力量 14生命 23电抗 12火抗",
+        "price": "50.00",
+        "url": "https://www.dd373.com/detail-DB20260418034742-41562.html",
+        "shop_number": "DB20260418034742-41562"
+      },
+      {
+        "title": "打钱腰带 24打击恢复 7补充生命 28火抗 9毒抗 73打钱",
+        "price": "65.00",
+        "url": "https://www.dd373.com/detail-DB20261010164616-31287.html",
+        "shop_number": "DB20261010164616-31287"
+      },
+      {
+        "title": "精品黄金腰带，17力量，36生命，电火毒3抗15,26,28，腰带，抗性腰带，6缀腰带，毒缩时间25%",
+        "price": "68.00",
+        "url": "https://www.dd373.com/detail-DB20260324205604-68574.html",
+        "shop_number": "DB20260324205604-68574"
+      },
+      {
+        "title": "一直在线 极品打钱腰带 黄金腰带 60生命 29冰抗 14火抗 64打钱",
+        "price": "85.00",
+        "url": "https://www.dd373.com/detail-DB20261010002310-56023.html",
+        "shop_number": "DB20261010002310-56023"
+      },
+      {
+        "title": "绝世好腰！顶级PK PVP腰带。24fhr 29str 46life 6mana 30cr 20lr，24快速打击恢复29力量46生命30冰抗20电抗。样样有用样样饱满。懂者自懂 绝世好妖！",
+        "price": "88.00",
+        "url": "https://www.dd373.com/detail-DB20260220221706-44269.html",
+        "shop_number": "DB20260220221706-44269"
+      },
+      {
+        "title": "双满低需，24快打恢复30力量，18电24冰腰带",
+        "price": "99.00",
+        "url": "https://www.dd373.com/detail-DB20260902175801-31859.html",
+        "shop_number": "DB20260902175801-31859"
+      },
+      {
+        "title": "无形自回 290防御 60生命 20火抗 亮金腰带",
+        "price": "800.00",
+        "url": "https://www.dd373.com/detail-DB20260914162806-12638.html",
+        "shop_number": "DB20260914162806-12638"
+      }
+    ],
+    "手套": [
+      {
+        "title": "双吸5力量26电抗9火抗，回响术士极品",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-JS20261120210613-95053.html",
+        "shop_number": "JS20261120210613-95053"
+      },
+      {
+        "title": "+2武学技艺 +10攻速 +9%毒抗",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-JS20261107150921-62024.html",
+        "shop_number": "JS20261107150921-62024"
+      },
+      {
+        "title": "下单秒发 弓马极品手套 2弓和十字弓技能 30寒抗 19毒抗 12MF打宝",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-JS20261105174142-39218.html",
+        "shop_number": "JS20261105174142-39218"
+      },
+      {
+        "title": "下单秒发 弓马手套，2弓技能 +30寒炕 19毒抗 12MF打宝",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-JS20261105170403-15021.html",
+        "shop_number": "JS20261105170403-15021"
+      },
+      {
+        "title": "3吸蓝冰电毒合计66抗24mf，回响术士吸蓝手",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-JS20261104124208-97172.html",
+        "shop_number": "JS20261104124208-97172"
+      },
+      {
+        "title": "3吸蓝火冰毒三抗，回响术士用手套",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-JS20261103232837-90152.html",
+        "shop_number": "JS20261103232837-90152"
+      },
+      {
+        "title": "2被动20攻速3吸蓝25毒缩",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-JS20261103194626-64376.html",
+        "shop_number": "JS20261103194626-64376"
+      },
+      {
+        "title": "20攻速19法力19电抗25毒抗25毒缩，电法手套",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-JS20261102141939-49081.html",
+        "shop_number": "JS20261102141939-49081"
+      },
+      {
+        "title": "3吸蓝3ek21电抗27火抗极品回响术士手套",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-JS20261102124500-96301.html",
+        "shop_number": "JS20261102124500-96301"
+      },
+      {
+        "title": "2弓箭20攻速79打钱",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-JS20261102122200-14155.html",
+        "shop_number": "JS20261102122200-14155"
+      },
+      {
+        "title": "下单秒发 弓马手套 2技能 3吸血 28毒抗 11MF",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-JS20261014194935-64174.html",
+        "shop_number": "JS20261014194935-64174"
+      },
+      {
+        "title": "下单秒发 +2武学技能 20攻速 +13法力 过渡用 开荒",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-JS20261009170754-16021.html",
+        "shop_number": "JS20261009170754-16021"
+      },
+      {
+        "title": "下单秒发 +2被动和魔法技能 20攻速 3吸血冻结时间减半",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-JS20260916142836-20034.html",
+        "shop_number": "JS20260916142836-20034"
+      },
+      {
+        "title": "下单秒发 2被动 20提速 1敏捷 7毒抗 12MF",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-JS20260909181948-59028.html",
+        "shop_number": "JS20260909181948-59028"
+      },
+      {
+        "title": "下单秒发 3吸血 抗闪电27 抗火17 4力量",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-JS20260908183629-95058.html",
+        "shop_number": "JS20260908183629-95058"
+      },
+      {
+        "title": "2武学20攻速5粉碎打击30冰抗合成手套",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20261125234147-80506.html",
+        "shop_number": "DB20261125234147-80506"
+      },
+      {
+        "title": "2被动魔法手套20攻速3吸血等级2聚气",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20261120093714-46777.html",
+        "shop_number": "DB20261120093714-46777"
+      },
+      {
+        "title": "亚马逊手套2标枪长矛，20攻速，冻结减半",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20261119225201-82464.html",
+        "shop_number": "DB20261119225201-82464"
+      },
+      {
+        "title": "长老法杖 +2碎冰甲+2能量护盾 任务4孔",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20261117023518-16906.html",
+        "shop_number": "DB20261117023518-16906"
+      },
+      {
+        "title": "非赛，标枪手套，2技能3吸蓝，冰冻减半，毒缩25%",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20261116225757-88544.html",
+        "shop_number": "DB20261116225757-88544"
+      },
+      {
+        "title": "20攻速成长防御1敏捷26电抗冰冻减半",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20261114124746-66876.html",
+        "shop_number": "DB20261114124746-66876"
+      },
+      {
+        "title": "2雷系，10施法，19法力，毒抗32，2闪电系",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20261113121955-88477.html",
+        "shop_number": "DB20261113121955-88477"
+      },
+      {
+        "title": "+2武学艺术 20%攻速 12%mf",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20261112154334-41132.html",
+        "shop_number": "DB20261112154334-41132"
+      },
+      {
+        "title": "亚马逊手套2标枪，20攻速，12力，2敏",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20261112110226-63559.html",
+        "shop_number": "DB20261112110226-63559"
+      },
+      {
+        "title": "攻速手套，10攻速27电抗，火抗16，8力量",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20261109230236-47296.html",
+        "shop_number": "DB20261109230236-47296"
+      },
+      {
+        "title": "3抗手套寒6电24火25",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20261108072505-35354.html",
+        "shop_number": "DB20261108072505-35354"
+      },
+      {
+        "title": "2标枪 20速 9敏 16毒",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20261106201837-98045.html",
+        "shop_number": "DB20261106201837-98045"
+      },
+      {
+        "title": "2武学 20速 17冰 冰减半",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20261106200755-88291.html",
+        "shop_number": "DB20261106200755-88291"
+      },
+      {
+        "title": "2武学 20速度 5敏 25火",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20261106200610-46018.html",
+        "shop_number": "DB20261106200610-46018"
+      },
+      {
+        "title": "弓马手套2弓20攻速",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20261031150509-75989.html",
+        "shop_number": "DB20261031150509-75989"
+      },
+      {
+        "title": "20提速/2被动/3ll/6敏捷/19抗毒",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20261025183054-45012.html",
+        "shop_number": "DB20261025183054-45012"
+      },
+      {
+        "title": "2武学 35法力",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20261025174801-35338.html",
+        "shop_number": "DB20261025174801-35338"
+      },
+      {
+        "title": "亮金手套+10攻速+28ED+20电抗+21火抗 便宜甩",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20261017231020-98053.html",
+        "shop_number": "DB20261017231020-98053"
+      },
+      {
+        "title": "+2武学，20攻速，13命中，11敏捷，13mf",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20261011213635-52341.html",
+        "shop_number": "DB20261011213635-52341"
+      },
+      {
+        "title": "2标枪/20提速/8敏捷/2标枪/20提速/9力量/",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20260928231652-27058.html",
+        "shop_number": "DB20260928231652-27058"
+      },
+      {
+        "title": "厄运拳，重手套，1标枪和长矛技能，10攻速，3吸蓝，3LM，54ED，8电抗。",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20260926121311-43602.html",
+        "shop_number": "DB20260926121311-43602"
+      },
+      {
+        "title": "2武学20攻速 5力量 8电抗",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20260923211129-65221.html",
+        "shop_number": "DB20260923211129-65221"
+      },
+      {
+        "title": "链甲手套，2被动，20攻速，32ed，毒抗5。",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20260921124642-76114.html",
+        "shop_number": "DB20260921124642-76114"
+      },
+      {
+        "title": "+2标枪和长矛技能 10%攻速 6%抗寒 5%抗火 61%打钱",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20260907092704-43450.html",
+        "shop_number": "DB20260907092704-43450"
+      },
+      {
+        "title": "12力量，13敏捷，28电抗，15毒抗。亮金手套",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20260830232726-62768.html",
+        "shop_number": "DB20260830232726-62768"
+      },
+      {
+        "title": "攻速技能手套，+2武学，20IAS，5电抗，15MF",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20260828082658-67981.html",
+        "shop_number": "DB20260828082658-67981"
+      },
+      {
+        "title": "攻速抗性MF手套，+20IAS，11电抗，20火抗，15MF",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20260827074731-86901.html",
+        "shop_number": "DB20260827074731-86901"
+      },
+      {
+        "title": "刺棘指节，钢铁手套，+1标枪和长矛技能（限亚马逊使用），+20%提升攻击速度（IAS），+45%增强防御(EDef)，抗火（FR）+30%，冰冻时间减半（HFD）。。",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20260827014728-38438.html",
+        "shop_number": "DB20260827014728-38438"
+      },
+      {
+        "title": "标马技能手套，2技能，5力量，5电抗，10MF",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20260823090058-22159.html",
+        "shop_number": "DB20260823090058-22159"
+      },
+      {
+        "title": "2标枪20攻速16命中88ed",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20260821233501-16118.html",
+        "shop_number": "DB20260821233501-16118"
+      },
+      {
+        "title": "8敏捷，13冰抗，13电抗，冻结时间减半。亮金手套",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20260801210845-73665.html",
+        "shop_number": "DB20260801210845-73665"
+      },
+      {
+        "title": "2标枪技能3吸血6粉碎打击14敏捷12生命9电抗",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20260717191211-54074.html",
+        "shop_number": "DB20260717191211-54074"
+      },
+      {
+        "title": "2标枪20攻速56ed1敏捷",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20260717190816-14730.html",
+        "shop_number": "DB20260717190816-14730"
+      },
+      {
+        "title": "11敏捷，27冰抗，10电抗，5MF。亮金手套",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20260707203229-87877.html",
+        "shop_number": "DB20260707203229-87877"
+      },
+      {
+        "title": "冰抗27，电抗29，冰冻减半，24mf",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20260628143301-23962.html",
+        "shop_number": "DB20260628143301-23962"
+      },
+      {
+        "title": "20攻速 3吸蓝 24电抗 标马手套 亚马逊手套",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20260625205929-20334.html",
+        "shop_number": "DB20260625205929-20334"
+      },
+      {
+        "title": "亮金手套+20攻速+75ED+16电抗+23毒抗+9mf 便宜甩",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20260620152515-65565.html",
+        "shop_number": "DB20260620152515-65565"
+      },
+      {
+        "title": "亮金手套+3双吸血吸蓝+35强化+3敏捷+33法力+11火抗 便宜甩",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20260606130459-87535.html",
+        "shop_number": "DB20260606130459-87535"
+      },
+      {
+        "title": "亮金手套+3吸血+幻影防御+10火抗+30毒抗+末日聚气",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20260316143637-27570.html",
+        "shop_number": "DB20260316143637-27570"
+      },
+      {
+        "title": "亮金手套+3火焰伤害+50ED+11敏捷+11电抗+21毒抗+25毒缩 便宜甩",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20260312124306-48503.html",
+        "shop_number": "DB20260312124306-48503"
+      },
+      {
+        "title": "弓马亚马逊亮金手套+2弓技能+3生命偷取+15ed增强+4力量 便宜甩",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20260312124047-21084.html",
+        "shop_number": "DB20260312124047-21084"
+      },
+      {
+        "title": "亮金手套+18命中+20ED+4力量+7敏捷+29电抗+25毒缩 便宜甩",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20260306131442-34839.html",
+        "shop_number": "DB20260306131442-34839"
+      },
+      {
+        "title": "2武学，6力量，11敏，电抗20，火抗25，毒缩25，过渡用用很好，晚8点后交易",
+        "price": "1.01",
+        "url": "https://www.dd373.com/detail-DB20261016223409-73833.html",
+        "shop_number": "DB20261016223409-73833"
+      },
+      {
+        "title": "+1武学，20%攻速，3%吸蓝，23mf。性价比超高刺客手套。",
+        "price": "1.20",
+        "url": "https://www.dd373.com/detail-DB20260901194024-50248.html",
+        "shop_number": "DB20260901194024-50248"
+      },
+      {
+        "title": "2武学 20攻速 16命中 13敏捷 10mf",
+        "price": "1.50",
+        "url": "https://www.dd373.com/detail-DB20261108230631-80957.html",
+        "shop_number": "DB20261108230631-80957"
+      },
+      {
+        "title": "🔥力敏双加25火毒双抗48🔥",
+        "price": "1.50",
+        "url": "https://www.dd373.com/detail-DB20261028140910-73661.html",
+        "shop_number": "DB20261028140910-73661"
+      },
+      {
+        "title": "2标枪20攻速16命中88ed",
+        "price": "1.50",
+        "url": "https://www.dd373.com/detail-DB20260717191237-23107.html",
+        "shop_number": "DB20260717191237-23107"
+      },
+      {
+        "title": "2标枪技能20提速20ias,10力量，冰冻减半，9毒抗",
+        "price": "1.66",
+        "url": "https://www.dd373.com/detail-DB20261007133545-75664.html",
+        "shop_number": "DB20261007133545-75664"
+      },
+      {
+        "title": "2技能20IAS攻速弓马手套",
+        "price": "1.80",
+        "url": "https://www.dd373.com/detail-DB20261119173141-19939.html",
+        "shop_number": "DB20261119173141-19939"
+      },
+      {
+        "title": "2标枪与长矛技能，20攻速，20命中，39ED",
+        "price": "1.80",
+        "url": "https://www.dd373.com/detail-DB20260904112332-39424.html",
+        "shop_number": "DB20260904112332-39424"
+      },
+      {
+        "title": "2武学20攻速11命中111ed25毒缩",
+        "price": "1.80",
+        "url": "https://www.dd373.com/detail-DB20260821233913-40681.html",
+        "shop_number": "DB20260821233913-40681"
+      },
+      {
+        "title": "2武学20攻速15法力/2武学20攻速16法力",
+        "price": "1.80",
+        "url": "https://www.dd373.com/detail-DB20260711121910-87362.html",
+        "shop_number": "DB20260711121910-87362"
+      },
+      {
+        "title": "2武学 20攻速 25毒缩手套，马赛克攻速必备，客服代发非常有保障",
+        "price": "1.88",
+        "url": "https://www.dd373.com/detail-JS20260820012505-69067.html",
+        "shop_number": "JS20260820012505-69067"
+      },
+      {
+        "title": "2标枪20攻速90ed4力量10火抗",
+        "price": "1.88",
+        "url": "https://www.dd373.com/detail-DB20260821233644-28337.html",
+        "shop_number": "DB20260821233644-28337"
+      },
+      {
+        "title": "2武学 20攻速 16MF",
+        "price": "2.00",
+        "url": "https://www.dd373.com/detail-DB20261127190703-49922.html",
+        "shop_number": "DB20261127190703-49922"
+      },
+      {
+        "title": "+2武学艺术 20%攻速 12力量 7%抗火 7%抗毒",
+        "price": "2.00",
+        "url": "https://www.dd373.com/detail-DB20261126203102-95272.html",
+        "shop_number": "DB20261126203102-95272"
+      },
+      {
+        "title": "2武学20提速10冰抗22火炕",
+        "price": "2.00",
+        "url": "https://www.dd373.com/detail-DB20261122105413-97535.html",
+        "shop_number": "DB20261122105413-97535"
+      },
+      {
+        "title": "2弓和十字弓 20攻速 11力 17冰抗",
+        "price": "2.00",
+        "url": "https://www.dd373.com/detail-DB20261117005808-42517.html",
+        "shop_number": "DB20261117005808-42517"
+      },
+      {
+        "title": "弓马220手套，2被动，20提速IAS，99ed，9力量，19毒抗，晚8点后交易",
+        "price": "2.00",
+        "url": "https://www.dd373.com/detail-DB20261115035130-96148.html",
+        "shop_number": "DB20261115035130-96148"
+      },
+      {
+        "title": "2武学技能 双吸手套 冻结时间减半",
+        "price": "2.00",
+        "url": "https://www.dd373.com/detail-DB20261112141330-59172.html",
+        "shop_number": "DB20261112141330-59172"
+      },
+      {
+        "title": "20攻速，1力量，15冰抗，28毒抗，14MF。亮金手套",
+        "price": "2.00",
+        "url": "https://www.dd373.com/detail-DB20261112132430-89150.html",
+        "shop_number": "DB20261112132430-89150"
+      },
+      {
+        "title": "2武学，20提速，163ed超高防御，2力量，5抗电",
+        "price": "2.00",
+        "url": "https://www.dd373.com/detail-DB20261109102903-56563.html",
+        "shop_number": "DB20261109102903-56563"
+      },
+      {
+        "title": "2被动，20攻速，17命中，冻结时间减半，3级多重箭。亚马逊攻速手套",
+        "price": "2.00",
+        "url": "https://www.dd373.com/detail-DB20261108200010-98019.html",
+        "shop_number": "DB20261108200010-98019"
+      },
+      {
+        "title": "2标枪20提速3偷生",
+        "price": "2.00",
+        "url": "https://www.dd373.com/detail-DB20261103231907-87970.html",
+        "shop_number": "DB20261103231907-87970"
+      },
+      {
+        "title": "2被动，3吸蓝，33ed，10电抗，9MF。亚马逊吸蓝手套",
+        "price": "2.00",
+        "url": "https://www.dd373.com/detail-DB20261103182318-21165.html",
+        "shop_number": "DB20261103182318-21165"
+      },
+      {
+        "title": "2标枪20攻速13命中15MF 手套",
+        "price": "2.00",
+        "url": "https://www.dd373.com/detail-DB20261029234417-33844.html",
+        "shop_number": "DB20261029234417-33844"
+      },
+      {
+        "title": "2标枪10攻速2力量25电抗标马手套",
+        "price": "2.00",
+        "url": "https://www.dd373.com/detail-DB20261016225728-54913.html",
+        "shop_number": "DB20261016225728-54913"
+      },
+      {
+        "title": "2武学，11敏捷，59打钱",
+        "price": "2.00",
+        "url": "https://www.dd373.com/detail-DB20261013173647-14951.html",
+        "shop_number": "DB20261013173647-14951"
+      },
+      {
+        "title": "岩石触碰，钢铁手套，+2被动和魔法技能，10攻速，3LM，29ED，30冰抗。。",
+        "price": "2.00",
+        "url": "https://www.dd373.com/detail-DB20261010170724-27549.html",
+        "shop_number": "DB20261010170724-27549"
+      },
+      {
+        "title": "2武学 10火抗 8敏捷 22MF",
+        "price": "2.00",
+        "url": "https://www.dd373.com/detail-DB20261008122338-49977.html",
+        "shop_number": "DB20261008122338-49977"
+      },
+      {
+        "title": "链甲手套，冰抗16，电抗28，火抗10，58金币。13级可用。随时发货。",
+        "price": "2.00",
+        "url": "https://www.dd373.com/detail-DB20260921133512-78853.html",
+        "shop_number": "DB20260921133512-78853"
+      },
+      {
+        "title": "惊悚手指，重型护腕，2标枪和长矛技能，3吸蓝，3LM，90ED，10力量，5火抗。。",
+        "price": "2.00",
+        "url": "https://www.dd373.com/detail-DB20260915200607-78609.html",
+        "shop_number": "DB20260915200607-78609"
+      },
+      {
+        "title": "30冰抗，14电抗，19火抗，1级剧毒新星。法师手套，冰系法师手套，亮金手套",
+        "price": "2.00",
+        "url": "https://www.dd373.com/detail-DB20260830141649-73159.html",
+        "shop_number": "DB20260830141649-73159"
+      },
+      {
+        "title": "野蛮人刷3C的手套 20攻速6敏捷 25冰抗25电抗性价比最高",
+        "price": "2.00",
+        "url": "https://www.dd373.com/detail-DB20260829155015-30630.html",
+        "shop_number": "DB20260829155015-30630"
+      },
+      {
+        "title": "20攻速，3吸血，24MF，差1满打宝手套",
+        "price": "2.00",
+        "url": "https://www.dd373.com/detail-DB20260808201954-10810.html",
+        "shop_number": "DB20260808201954-10810"
+      },
+      {
+        "title": "3吸蓝，13敏捷，12电抗，13毒抗。亮金手套",
+        "price": "2.00",
+        "url": "https://www.dd373.com/detail-DB20260805233554-83850.html",
+        "shop_number": "DB20260805233554-83850"
+      },
+      {
+        "title": "20ed，3敏捷，16冰抗，29电抗，13MF。亮金手套",
+        "price": "2.00",
+        "url": "https://www.dd373.com/detail-DB20260805011034-84303.html",
+        "shop_number": "DB20260805011034-84303"
+      },
+      {
+        "title": "18ed，5力量，29冰抗，30毒抗。亮金手套",
+        "price": "2.00",
+        "url": "https://www.dd373.com/detail-DB20260727204909-63900.html",
+        "shop_number": "DB20260727204909-63900"
+      },
+      {
+        "title": "2被动，27冰抗，26火抗，9MF。2亚马逊技能手套",
+        "price": "2.00",
+        "url": "https://www.dd373.com/detail-DB20260726162836-62466.html",
+        "shop_number": "DB20260726162836-62466"
+      },
+      {
+        "title": "20攻速，3吸血，25火抗，79ed，7敏捷。亮金手套",
+        "price": "2.00",
+        "url": "https://www.dd373.com/detail-DB20260706155305-83173.html",
+        "shop_number": "DB20260706155305-83173"
+      },
+      {
+        "title": "✅【双吸手套】恐怖拳 亚马逊 +2弓 3LM 3LL 7力量 9抗毒",
+        "price": "2.00",
+        "url": "https://www.dd373.com/detail-DB20260622220508-46528.html",
+        "shop_number": "DB20260622220508-46528"
+      },
+      {
+        "title": "2武学19法力11电抗3ek，35ed，8法力恢复9mf",
+        "price": "2.00",
+        "url": "https://www.dd373.com/detail-DB20260606140002-20004.html",
+        "shop_number": "DB20260606140002-20004"
+      },
+      {
+        "title": "2被动，3吸蓝，6敏捷，18电抗，23火抗。手套",
+        "price": "2.00",
+        "url": "https://www.dd373.com/detail-DB20260513231023-63337.html",
+        "shop_number": "DB20260513231023-63337"
+      },
+      {
+        "title": "20攻速，21ed，30火抗，12毒抗。手套",
+        "price": "2.00",
+        "url": "https://www.dd373.com/detail-DB20260502010418-98476.html",
+        "shop_number": "DB20260502010418-98476"
+      },
+      {
+        "title": "10攻速，33ed，13力量，7电抗，8毒抗。亮金手套",
+        "price": "2.00",
+        "url": "https://www.dd373.com/detail-DB20260429183626-83447.html",
+        "shop_number": "DB20260429183626-83447"
+      }
+    ],
+    "鞋子": [
+      {
+        "title": "30高跑32冰抗19电抗43打钱19mf",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-JS20261106103647-74269.html",
+        "shop_number": "JS20261106103647-74269"
+      },
+      {
+        "title": "30高跑37火抗33毒抗70打钱 崔凡克打钱鞋子",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-JS20261105102001-35094.html",
+        "shop_number": "JS20261105102001-35094"
+      },
+      {
+        "title": "20高跑10打击恢复23电抗24毒抗17mf",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-JS20261104191526-78145.html",
+        "shop_number": "JS20261104191526-78145"
+      },
+      {
+        "title": "30高跑35冰抗80打钱满",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-JS20261104110101-72007.html",
+        "shop_number": "JS20261104110101-72007"
+      },
+      {
+        "title": "20高跑30冰抗27毒抗75打钱9打宝",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-JS20261103165137-70219.html",
+        "shop_number": "JS20261103165137-70219"
+      },
+      {
+        "title": "92抗性自回鞋",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-JS20261103165036-28214.html",
+        "shop_number": "JS20261103165036-28214"
+      },
+      {
+        "title": "30高跑32火抗12毒抗68打钱鞋子",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-JS20261103164941-21210.html",
+        "shop_number": "JS20261103164941-21210"
+      },
+      {
+        "title": "10打击恢复36电抗34毒抗，73打钱，打钱电法鞋子",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-JS20261103155227-91072.html",
+        "shop_number": "JS20261103155227-91072"
+      },
+      {
+        "title": "电法好鞋，10打击恢复20电抗32毒抗25毒缩",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-JS20261103155112-63070.html",
+        "shop_number": "JS20261103155112-63070"
+      },
+      {
+        "title": "电火毒鞋子20高跑21mf",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-JS20261103135033-95269.html",
+        "shop_number": "JS20261103135033-95269"
+      },
+      {
+        "title": "20高跑15法力3法力上限35毒抗",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-JS20261103100943-14052.html",
+        "shop_number": "JS20261103100943-14052"
+      },
+      {
+        "title": "电法鞋子，20高跑4敏捷10法力5法力上限15mf",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-JS20261102142058-17090.html",
+        "shop_number": "JS20261102142058-17090"
+      },
+      {
+        "title": "30高跑24电抗21毒抗14mf",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-JS20261102140135-25006.html",
+        "shop_number": "JS20261102140135-25006"
+      },
+      {
+        "title": "20高跑18火抗68打钱25mf，打宝跑鞋",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-JS20261102131003-51026.html",
+        "shop_number": "JS20261102131003-51026"
+      },
+      {
+        "title": "电法鞋子20高跑5法力上限18法力15mf",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-JS20261102125120-65340.html",
+        "shop_number": "JS20261102125120-65340"
+      },
+      {
+        "title": "电毒双抗+敏捷 打钱EG鞋 +30跑 + +80EG 打钱 3C 蛮子 瘸子 拍1发1 库存2",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-JS20260930213547-87095.html",
+        "shop_number": "JS20260930213547-87095"
+      },
+      {
+        "title": "30高跑，10打击恢复，31冰抗，33毒抗，性价比双抗鞋",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20261124230350-23426.html",
+        "shop_number": "DB20261124230350-23426"
+      },
+      {
+        "title": "20高跑，+7敏，38火抗，38毒抗，17mf，性价比双抗鞋",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20261124225420-85889.html",
+        "shop_number": "DB20261124225420-85889"
+      },
+      {
+        "title": "儿子版抗性鞋20跑26冰10电28火",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20261121142626-91758.html",
+        "shop_number": "DB20261121142626-91758"
+      },
+      {
+        "title": "20高跑38冰抗33火抗18mf恢复耐久",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20261114141345-15193.html",
+        "shop_number": "DB20261114141345-15193"
+      },
+      {
+        "title": "20高跑成长防御35冰抗34火抗17mf",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20261114141306-86117.html",
+        "shop_number": "DB20261114141306-86117"
+      },
+      {
+        "title": "20高跑123ed34冰抗25电抗6火抗物理降低1魔法降低2",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20261114141216-18047.html",
+        "shop_number": "DB20261114141216-18047"
+      },
+      {
+        "title": "✅三抗鞋 冰抗27 电抗15 火抗33【小百抗鞋】",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20261112121518-53204.html",
+        "shop_number": "DB20261112121518-53204"
+      },
+      {
+        "title": "三抗鞋子，10高跑，爆电抗39，火抗15，毒抗21，25级可用，关联小百抗鞋",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20261112001712-22053.html",
+        "shop_number": "DB20261112001712-22053"
+      },
+      {
+        "title": "冰抗18，电抗14，毒抗38，毒缩25，关联小百抗鞋",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20261112001233-93781.html",
+        "shop_number": "DB20261112001233-93781"
+      },
+      {
+        "title": "✅ 双抗鞋 电抗32 火抗40 毒缩25% 【满火抗】",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20261111235549-58351.html",
+        "shop_number": "DB20261111235549-58351"
+      },
+      {
+        "title": "30高跑 抗寒32 抗毒24 5敏 冰冻减半",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20261108204205-13140.html",
+        "shop_number": "DB20261108204205-13140"
+      },
+      {
+        "title": "20高跑，16法力，30电抗，38火抗，冰冻减半",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20261031225143-94457.html",
+        "shop_number": "DB20261031225143-94457"
+      },
+      {
+        "title": "🔥30高跑🔥寒毒51抗冰冻减半毒缩25🔥",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20261027184735-49880.html",
+        "shop_number": "DB20261027184735-49880"
+      },
+      {
+        "title": "极品电法鞋，+30高跑+8敏捷+16法力+21电抗+53EG，🈵高跑敏捷法力电抗，电法定制鞋🌹",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20261017234914-94377.html",
+        "shop_number": "DB20261017234914-94377"
+      },
+      {
+        "title": "🔥20高跑10打击🔥68电火毒抗🔥",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20261016132920-79771.html",
+        "shop_number": "DB20261016132920-79771"
+      },
+      {
+        "title": "🔥电火总抗75+敏+生命恢复🔥无形耐久🔥",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20261007172241-35744.html",
+        "shop_number": "DB20261007172241-35744"
+      },
+      {
+        "title": "20高跑，+7敏，38火抗，38毒抗，双抗鞋",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20260924184548-75120.html",
+        "shop_number": "DB20260924184548-75120"
+      },
+      {
+        "title": "30高跑 32电抗 132ed 15耐力",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20260923133736-66611.html",
+        "shop_number": "DB20260923133736-66611"
+      },
+      {
+        "title": "亮金鞋子 护胫+30高跑+5恢复+7抗电+25抗毒 便宜甩",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20260912163042-49502.html",
+        "shop_number": "DB20260912163042-49502"
+      },
+      {
+        "title": "🔥20高跑🔥火毒59🔥",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20260903131821-81955.html",
+        "shop_number": "DB20260903131821-81955"
+      },
+      {
+        "title": "🔥雷火双抗58🔥20高跑🔥75金币🔥",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20260903131714-90837.html",
+        "shop_number": "DB20260903131714-90837"
+      },
+      {
+        "title": "🔥小三抗🔥总抗69🔥",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20260903131511-52659.html",
+        "shop_number": "DB20260903131511-52659"
+      },
+      {
+        "title": "打钱鞋，30高跑，30ED，22抗寒，38毒抗，73EG",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20260829091150-20615.html",
+        "shop_number": "DB20260829091150-20615"
+      },
+      {
+        "title": "30FRW30高跑 毒抗满40 毒缩25PLR 冰抗21 电抗12 电法性价比百抗鞋 毒缩效果优于沙暴 43防5新星",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20260826004416-19708.html",
+        "shop_number": "DB20260826004416-19708"
+      },
+      {
+        "title": "38冰抗32毒抗",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20260824123133-87296.html",
+        "shop_number": "DB20260824123133-87296"
+      },
+      {
+        "title": "地狱阔步 68EG",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20260819233244-74252.html",
+        "shop_number": "DB20260819233244-74252"
+      },
+      {
+        "title": "30高跑10打回37法力14电抗，高法力鞋子",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20260813111458-50888.html",
+        "shop_number": "DB20260813111458-50888"
+      },
+      {
+        "title": "✅三抗鞋 20高跑+3敏捷 32抗寒 18抗电 9抗毒 冰冻减半",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20260725175357-56807.html",
+        "shop_number": "DB20260725175357-56807"
+      },
+      {
+        "title": "30高跑，29抗寒，15火抗，10毒抗，冰冻减半",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20260707112840-97468.html",
+        "shop_number": "DB20260707112840-97468"
+      },
+      {
+        "title": "38火抗，40毒抗，冰冻减半，16MF",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20260707112603-33191.html",
+        "shop_number": "DB20260707112603-33191"
+      },
+      {
+        "title": "血骑士/食肉骑士/随机发货",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20260621093314-44388.html",
+        "shop_number": "DB20260621093314-44388"
+      },
+      {
+        "title": "无形百抗鞋，30高跑，电抗33，毒抗31，冰抗23，过渡用",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20260619184857-40224.html",
+        "shop_number": "DB20260619184857-40224"
+      },
+      {
+        "title": "双抗鞋，火抗34，毒抗39，关联百抗鞋，电火双抗",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20260607074943-51804.html",
+        "shop_number": "DB20260607074943-51804"
+      },
+      {
+        "title": "双抗鞋，20高跑，冰抗35电抗20，72EG，关联百抗鞋，冰电双抗",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20260607074825-19775.html",
+        "shop_number": "DB20260607074825-19775"
+      },
+      {
+        "title": "双抗鞋，10高跑，冰抗38，火抗29，关联百抗鞋，冰火双抗",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20260607073834-64546.html",
+        "shop_number": "DB20260607073834-64546"
+      },
+      {
+        "title": "20高跑，13ed，4敏捷，33毒抗，24MF，15最大耐力。亮金鞋子",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20260605190111-94137.html",
+        "shop_number": "DB20260605190111-94137"
+      },
+      {
+        "title": "30高跑36火抗36毒抗耐久回复",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20260531211242-30280.html",
+        "shop_number": "DB20260531211242-30280"
+      },
+      {
+        "title": "12法力5法力上限5法回35火抗28毒抗冰冻减半",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20260530111405-48828.html",
+        "shop_number": "DB20260530111405-48828"
+      },
+      {
+        "title": "30高跑10打击恢复24冰抗19毒抗",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20260525140118-11411.html",
+        "shop_number": "DB20260525140118-11411"
+      },
+      {
+        "title": "20高跑25冰抗23火抗20魔法",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20260525134630-77329.html",
+        "shop_number": "DB20260525134630-77329"
+      },
+      {
+        "title": "30跑速61抗鞋",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20260524235455-46537.html",
+        "shop_number": "DB20260524235455-46537"
+      },
+      {
+        "title": "10高跑，12冰抗，6电抗，34火抗，冻结时间减半。战争靴，鞋子",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20260515204223-64640.html",
+        "shop_number": "DB20260515204223-64640"
+      },
+      {
+        "title": "30%高跑 25%抗火 37%抗毒 74%金币",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20260430225921-70486.html",
+        "shop_number": "DB20260430225921-70486"
+      },
+      {
+        "title": "30高跑，51ed，40毒抗。亮金鞋子，护胫靴",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20260426001027-18104.html",
+        "shop_number": "DB20260426001027-18104"
+      },
+      {
+        "title": "30高跑/186ED/35冰抗/29毒抗 /冰法凑抗性鞋",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20260415043101-33055.html",
+        "shop_number": "DB20260415043101-33055"
+      },
+      {
+        "title": "亮金鞋子护胫+30高跑+72ed增强+29火抗+18毒抗+46打钱 便宜甩",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20260405191929-78218.html",
+        "shop_number": "DB20260405191929-78218"
+      },
+      {
+        "title": "亮金鞋子飞龙皮靴+10高跑+18抗寒+39抗毒 71打钱 便宜甩",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20260324171554-57998.html",
+        "shop_number": "DB20260324171554-57998"
+      },
+      {
+        "title": "高跑亮金鞋重靴+30高跑+44ed增强+17法力+40冰抗+25毒缩 便宜甩",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20260319101541-29779.html",
+        "shop_number": "DB20260319101541-29779"
+      },
+      {
+        "title": "高跑亮金鞋重靴+20高跑+29ed增强+28电抗+8毒抗 便宜甩",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20260319101153-41972.html",
+        "shop_number": "DB20260319101153-41972"
+      },
+      {
+        "title": "高跑亮金鞋重靴+20高跑+55ed增强+31毒抗+74eg便宜甩",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20260316143147-16554.html",
+        "shop_number": "DB20260316143147-16554"
+      },
+      {
+        "title": "亮金鞋子鲨皮靴+100ed增强+2敏捷+4生命恢复+36抗火+30抗毒 便宜甩",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20260311150409-51336.html",
+        "shop_number": "DB20260311150409-51336"
+      },
+      {
+        "title": "高跑亮金鞋子骸骨靴+30高跑+188ed增强+5敏捷+21抗火+23抗毒 便宜甩",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20260310114000-97775.html",
+        "shop_number": "DB20260310114000-97775"
+      },
+      {
+        "title": "亮金鞋子+30高跑+64ED+26耐力+30抗火+25毒缩 便宜甩",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20260306131643-17618.html",
+        "shop_number": "DB20260306131643-17618"
+      },
+      {
+        "title": "10高跑 35电抗 冰缩 80金币80打钱80EG 极品蛮子打钱高跑鞋",
+        "price": "1.01",
+        "url": "https://www.dd373.com/detail-DB20260228223823-58421.html",
+        "shop_number": "DB20260228223823-58421"
+      },
+      {
+        "title": "电火双抗鞋。10高跑，10打回，81ED，电抗37，火抗35，毒缩25，关联小百抗鞋",
+        "price": "1.50",
+        "url": "https://www.dd373.com/detail-DB20261112001455-55926.html",
+        "shop_number": "DB20261112001455-55926"
+      },
+      {
+        "title": "✅ 三抗鞋 冰抗30 电抗12 火抗29 毒缩25%【小百抗鞋】",
+        "price": "1.50",
+        "url": "https://www.dd373.com/detail-DB20261112000829-35515.html",
+        "shop_number": "DB20261112000829-35515"
+      },
+      {
+        "title": "✅ 三抗鞋 10打回 冰抗7 火抗30 毒抗36 5MF 【全能百抗鞋】",
+        "price": "1.50",
+        "url": "https://www.dd373.com/detail-DB20261111235550-21356.html",
+        "shop_number": "DB20261111235550-21356"
+      },
+      {
+        "title": "✅ 双抗鞋 30高跑 火抗37 毒抗40 19MF 【实用饱满型】",
+        "price": "1.50",
+        "url": "https://www.dd373.com/detail-DB20261111235549-95347.html",
+        "shop_number": "DB20261111235549-95347"
+      },
+      {
+        "title": "✅ 三抗鞋 冰抗23 电抗28 毒抗21 5LR 3敏捷 10打回【小百抗鞋】",
+        "price": "1.50",
+        "url": "https://www.dd373.com/detail-DB20261111235549-49349.html",
+        "shop_number": "DB20261111235549-49349"
+      },
+      {
+        "title": "✅ 三抗鞋 冰抗30 电抗30 毒抗27 71EG【小百抗鞋】",
+        "price": "1.50",
+        "url": "https://www.dd373.com/detail-DB20261111235549-39346.html",
+        "shop_number": "DB20261111235549-39346"
+      },
+      {
+        "title": "✅ 三抗鞋 高跑30 冰抗38 火抗38 毒抗9 【小百抗鞋冰火饱满】",
+        "price": "1.50",
+        "url": "https://www.dd373.com/detail-DB20261111235549-31352.html",
+        "shop_number": "DB20261111235549-31352"
+      },
+      {
+        "title": "【火毒双抗】20高跑 4敏捷 27火抗 35毒抗 19MF",
+        "price": "1.50",
+        "url": "https://www.dd373.com/detail-DB20261101233951-39155.html",
+        "shop_number": "DB20261101233951-39155"
+      },
+      {
+        "title": "亮金鞋子 护胫+20高跑+48ed+3恢复+39抗寒+37抗毒 便宜甩",
+        "price": "1.50",
+        "url": "https://www.dd373.com/detail-DB20261017230803-36823.html",
+        "shop_number": "DB20261017230803-36823"
+      },
+      {
+        "title": "🔥30高跑🔥火毒46冷冻减半毒降25🔥",
+        "price": "1.50",
+        "url": "https://www.dd373.com/detail-DB20261016133940-49406.html",
+        "shop_number": "DB20261016133940-49406"
+      },
+      {
+        "title": "20跑速34冰抗36火抗62ed",
+        "price": "1.50",
+        "url": "https://www.dd373.com/detail-DB20260902231153-34211.html",
+        "shop_number": "DB20260902231153-34211"
+      },
+      {
+        "title": "20跑速，32电抗18冰抗19mf电抗69ed",
+        "price": "1.50",
+        "url": "https://www.dd373.com/detail-DB20260821235240-19822.html",
+        "shop_number": "DB20260821235240-19822"
+      },
+      {
+        "title": "小百抗鞋，10高跑，36电抗，31火抗，8MF，电火双抗，关联百抗鞋",
+        "price": "1.60",
+        "url": "https://www.dd373.com/detail-DB20261023134643-64388.html",
+        "shop_number": "DB20261023134643-64388"
+      },
+      {
+        "title": "【g3】39电抗 36毒抗 25毒缩短 16mf 4生命补满",
+        "price": "1.80",
+        "url": "https://www.dd373.com/detail-DB20261031230117-74172.html",
+        "shop_number": "DB20261031230117-74172"
+      },
+      {
+        "title": "小小蓝头和大红头婚戒 锁链婚戒 3LL 任选",
+        "price": "1.80",
+        "url": "https://www.dd373.com/detail-DB20260702232648-26314.html",
+        "shop_number": "DB20260702232648-26314"
+      },
+      {
+        "title": "小百抗鞋 挺好的 自用款 带高跑",
+        "price": "1.88",
+        "url": "https://www.dd373.com/detail-JS20260823174236-78149.html",
+        "shop_number": "JS20260823174236-78149"
+      },
+      {
+        "title": "20高跑/39抗寒/37抗毒",
+        "price": "1.99",
+        "url": "https://www.dd373.com/detail-DB20261109153202-64931.html",
+        "shop_number": "DB20261109153202-64931"
+      },
+      {
+        "title": "30高跑/4敏捷/31抗火/39毒抗",
+        "price": "1.99",
+        "url": "https://www.dd373.com/detail-DB20261025180352-89882.html",
+        "shop_number": "DB20261025180352-89882"
+      },
+      {
+        "title": "10跑速10打回，4敏捷40冰抗37火抗",
+        "price": "1.99",
+        "url": "https://www.dd373.com/detail-DB20260821235023-19674.html",
+        "shop_number": "DB20260821235023-19674"
+      },
+      {
+        "title": "20跑速10打回，42ed40冰抗20毒抗25毒缩",
+        "price": "1.99",
+        "url": "https://www.dd373.com/detail-DB20260821234932-69608.html",
+        "shop_number": "DB20260821234932-69608"
+      },
+      {
+        "title": "198极品CB鞋 蚀肉骑士 K6 暗金",
+        "price": "2.00",
+        "url": "https://www.dd373.com/detail-JS20260707185908-27056.html",
+        "shop_number": "JS20260707185908-27056"
+      },
+      {
+        "title": "小百抗鞋 39冰抗 10火抗，33毒抗 7mf",
+        "price": "2.00",
+        "url": "https://www.dd373.com/detail-DB20261123223423-32739.html",
+        "shop_number": "DB20261123223423-32739"
+      },
+      {
+        "title": "99抗鞋子",
+        "price": "2.00",
+        "url": "https://www.dd373.com/detail-DB20261120094406-30256.html",
+        "shop_number": "DB20261120094406-30256"
+      },
+      {
+        "title": "✅ 无形三抗鞋 冰抗16 电抗30 火抗23 20MF 耐久恢复不会烂【小百抗鞋】",
+        "price": "2.00",
+        "url": "https://www.dd373.com/detail-DB20261111235751-25485.html",
+        "shop_number": "DB20261111235751-25485"
+      },
+      {
+        "title": "✅ 三抗鞋 电抗27 火抗40 毒抗6 47EG 8MF 【小百抗鞋满火抗】",
+        "price": "2.00",
+        "url": "https://www.dd373.com/detail-DB20261111235549-80348.html",
+        "shop_number": "DB20261111235549-80348"
+      },
+      {
+        "title": "30%高跑 19%抗寒 15%抗电 27%抗火 25%毒缩",
+        "price": "2.00",
+        "url": "https://www.dd373.com/detail-DB20261109090747-19464.html",
+        "shop_number": "DB20261109090747-19464"
+      },
+      {
+        "title": "20高跑 抗寒31 抗毒35 18MF",
+        "price": "2.00",
+        "url": "https://www.dd373.com/detail-DB20261108204608-36722.html",
+        "shop_number": "DB20261108204608-36722"
+      },
+      {
+        "title": "20高跑 抗火35 抗毒37 4敏",
+        "price": "2.00",
+        "url": "https://www.dd373.com/detail-DB20261108204408-94428.html",
+        "shop_number": "DB20261108204408-94428"
+      },
+      {
+        "title": "20高跑 抗闪电39 抗毒34 7MF",
+        "price": "2.00",
+        "url": "https://www.dd373.com/detail-DB20261108110243-65212.html",
+        "shop_number": "DB20261108110243-65212"
+      },
+      {
+        "title": "20高跑 抗寒40 抗闪电10 抗毒23 冰冻减半",
+        "price": "2.00",
+        "url": "https://www.dd373.com/detail-DB20261108110058-89076.html",
+        "shop_number": "DB20261108110058-89076"
+      }
+    ],
+    "戒指": [
+      {
+        "title": "2召唤 3吸血 30生命 3物减",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-JS20261120215643-68381.html",
+        "shop_number": "JS20261120215643-68381"
+      },
+      {
+        "title": "10施法6最小115准确10敏捷1ek",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-JS20261106105311-61452.html",
+        "shop_number": "JS20261106105311-61452"
+      },
+      {
+        "title": "10施法71准确40生命10全抗+7火抗",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-JS20261105100318-45014.html",
+        "shop_number": "JS20261105100318-45014"
+      },
+      {
+        "title": "未鉴定黄色稀有戒指，拍一发25",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-JS20261104191202-65112.html",
+        "shop_number": "JS20261104191202-65112"
+      },
+      {
+        "title": "10施法4最小伤42法力24毒抗1ek",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-JS20261104175739-91173.html",
+        "shop_number": "JS20261104175739-91173"
+      },
+      {
+        "title": "3最大113准确11全抗+25冰抗",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-JS20261104173806-92066.html",
+        "shop_number": "JS20261104173806-92066"
+      },
+      {
+        "title": "双吸66法力1ek",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-JS20261104130259-98008.html",
+        "shop_number": "JS20261104130259-98008"
+      },
+      {
+        "title": "10施法118准确5最小伤25毒缩",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-JS20261104095610-32296.html",
+        "shop_number": "JS20261104095610-32296"
+      },
+      {
+        "title": "10施法120满准确9冰抗23电抗",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-JS20261103235131-27304.html",
+        "shop_number": "JS20261103235131-27304"
+      },
+      {
+        "title": "10施法80法力5全抗",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-JS20261103171517-76071.html",
+        "shop_number": "JS20261103171517-76071"
+      },
+      {
+        "title": "10施法5最小119准确16法力7mf",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-JS20261102195326-40272.html",
+        "shop_number": "JS20261102195326-40272"
+      },
+      {
+        "title": "10施法2吸蓝21火抗14毒抗",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-JS20261102191545-94099.html",
+        "shop_number": "JS20261102191545-94099"
+      },
+      {
+        "title": "10施法7最小17力量38法力",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-JS20261102190907-79058.html",
+        "shop_number": "JS20261102190907-79058"
+      },
+      {
+        "title": "10施法7最小45准确8敏捷31法力",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-JS20261102185511-59419.html",
+        "shop_number": "JS20261102185511-59419"
+      },
+      {
+        "title": "10施法29火抗23火抗5mf",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-JS20261102185151-46399.html",
+        "shop_number": "JS20261102185151-46399"
+      },
+      {
+        "title": "10施法12生命14电抗28毒抗",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-JS20261102120036-71002.html",
+        "shop_number": "JS20261102120036-71002"
+      },
+      {
+        "title": "下单秒发 戒指 5最小伤害值 3吸法 8生命回复 11火杭 16毒抗 蛮子3C 瘸子 标马 物理系通用",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-JS20261023135545-98473.html",
+        "shop_number": "JS20261023135545-98473"
+      },
+      {
+        "title": "下单秒发 心灵传动戒指 8吸血 24寒抗 9电抗 19毒抗 蛮子3C 瘸子 标马 物理系通用",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-JS20261023135344-17454.html",
+        "shop_number": "JS20261023135344-17454"
+      },
+      {
+        "title": "下单秒发 亮金戒指 10施法 4最小伤害值 29准确率命中29火抗 26毒抗 物理系通用 3C蛮子 术士超市 标马刷牛",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-JS20261021105257-32071.html",
+        "shop_number": "JS20261021105257-32071"
+      },
+      {
+        "title": "下单秒发 亮金戒指 2吸法 65法力 11寒抗 27火抗 海量法力 顶球法师 物理系通用 3C蛮子 术士超市 标马刷牛",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-JS20261021104910-27061.html",
+        "shop_number": "JS20261021104910-27061"
+      },
+      {
+        "title": "下单秒发 亮金戒指 41准确率命中 83法力 13MF打宝 海量法力 顶球法师 物理系通用 3C蛮子 术士超市 标马刷牛",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-JS20261021104735-32057.html",
+        "shop_number": "JS20261021104735-32057"
+      },
+      {
+        "title": "下单秒发 亮金戒指 8最小伤害 120准确率命中 6生命恢复 14寒抗 15电抗 3C蛮子 术士超市 标马刷牛 物理系通用",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-JS20261021104529-73053.html",
+        "shop_number": "JS20261021104529-73053"
+      },
+      {
+        "title": "下单秒发 心灵传动戒指 4最小 45准确率 2吸血 2力量 11生命 8全抗 3C蛮子 术士超市 标马刷牛 物理系通用 法系通用",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-JS20261021103013-85036.html",
+        "shop_number": "JS20261021103013-85036"
+      },
+      {
+        "title": "下单秒发 亮金戒指 64准确率命中 5吸法 20力量 26法力 3C蛮子 术士超市 标马刷牛 物理系通用 法系通用",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-JS20261021102635-67035.html",
+        "shop_number": "JS20261021102635-67035"
+      },
+      {
+        "title": "下单秒发 心灵传动戒指 70准确率命中 12法力 8MF， MFMFMFMFMF 3C蛮子 术士超市 标马刷牛 物理系通用 法系通用",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-JS20261021102434-61031.html",
+        "shop_number": "JS20261021102434-61031"
+      },
+      {
+        "title": "下单秒发 亮金戒指 +5准确率加成 71准确率命中 84法力 5MF打宝 海量法力 缺命中首选 3C蛮子 术士超市 标马刷牛 物理系通用",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-JS20261021102214-35027.html",
+        "shop_number": "JS20261021102214-35027"
+      },
+      {
+        "title": "下单秒发 亮金戒指 101准确率 5吸法 24法力 打钱27EG 打宝12MF 物理系通用 法系通用",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-JS20261021101346-22019.html",
+        "shop_number": "JS20261021101346-22019"
+      },
+      {
+        "title": "下单秒发 亮金戒指 8吸血 10生命 27寒抗 9火抗 30毒抗 7MF 高抗 物理系通用 法系通用",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-JS20261021101109-61018.html",
+        "shop_number": "JS20261021101109-61018"
+      },
+      {
+        "title": "下单秒发 亮金戒指 8最小伤害 90法力 11电抗 8火抗 海量法力 顶球法师 物理系通用 3C蛮子 术士超市 标马刷牛",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-JS20261021100043-98002.html",
+        "shop_number": "JS20261021100043-98002"
+      },
+      {
+        "title": "下单秒发 亮金戒指 4吸法 6最小伤害 97准确率命中 15力量 物理系通用 3C蛮子 术士超市 标马刷牛",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-JS20261021095631-52143.html",
+        "shop_number": "JS20261021095631-52143"
+      },
+      {
+        "title": "5吸法 27EG 打钱 12MF 24法力 101准确率 蛮子必备 刷3C",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-JS20261020154307-72078.html",
+        "shop_number": "JS20261020154307-72078"
+      },
+      {
+        "title": "下单秒发 亮金戒指 3最小伤害值 69准确率 12敏捷 83法力 16寒抗 物理系 标马必备 顶球法师用 海量法力",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-JS20261014201626-74076.html",
+        "shop_number": "JS20261014201626-74076"
+      },
+      {
+        "title": "+85法力 +9敏捷 顶球法师用 海量法力",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-JS20261010160726-69023.html",
+        "shop_number": "JS20261010160726-69023"
+      },
+      {
+        "title": "下单秒发 10施法 8最小伤害值 110准确率110命中 18寒抗 +1EK 缺命中必备 开荒必备 牛场必备 超市必备 标马",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-JS20261010105609-51095.html",
+        "shop_number": "JS20261010105609-51095"
+      },
+      {
+        "title": "下单秒发 心灵传动戒指 24法力 6毒抗 17准确率 命中 3C蛮子 术士超市 点小站",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-JS20260925204216-46118.html",
+        "shop_number": "JS20260925204216-46118"
+      },
+      {
+        "title": "下单秒发 亮金戒指心灵传动 6吸血 9敏捷 19法力 抗寒18 命中 73准确率 3C蛮子 术士超市 点小站",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-JS20260925204102-34114.html",
+        "shop_number": "JS20260925204102-34114"
+      },
+      {
+        "title": "下单秒发 双吸戒指 +5吸蓝 +5吸血 +1敏捷 46级可用",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-JS20260922210510-25031.html",
+        "shop_number": "JS20260922210510-25031"
+      },
+      {
+        "title": "下单秒发 心灵传动戒指 10施法FCR +8MF 全抗 总抗29， MFMFMFMFMF 3C蛮子 术士超市 标马刷牛 物理系通用 法系通用",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-JS20260918205449-66072.html",
+        "shop_number": "JS20260918205449-66072"
+      },
+      {
+        "title": "10施法102准确8力量61法力",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-JS20260914091925-81022.html",
+        "shop_number": "JS20260914091925-81022"
+      },
+      {
+        "title": "5吸血 22电抗 13毒抗 亮金",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-JS20260908075834-64037.html",
+        "shop_number": "JS20260908075834-64037"
+      },
+      {
+        "title": "施法职业 18力量 1EK 亮金",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-JS20260726133509-68035.html",
+        "shop_number": "JS20260726133509-68035"
+      },
+      {
+        "title": "一些不错的戒子，看图里红色数字拍多少数量，可以先问我卖了没",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20261118202618-58921.html",
+        "shop_number": "DB20261118202618-58921"
+      },
+      {
+        "title": "纳格尔&拿各",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20261114141045-91911.html",
+        "shop_number": "DB20261114141045-91911"
+      },
+      {
+        "title": "1-3火伤8吸血23法力11全抗22毒抗",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20261114130215-97212.html",
+        "shop_number": "DB20261114130215-97212"
+      },
+      {
+        "title": "5吸血6生命72法力22电抗10火抗",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20261114130139-64143.html",
+        "shop_number": "DB20261114130139-64143"
+      },
+      {
+        "title": "6吸血38生命生命恢复7 5法力9全抗",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20261114130059-81104.html",
+        "shop_number": "DB20261114130059-81104"
+      },
+      {
+        "title": "10施法36命中7吸血10法力19电抗25毒抗",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20261114130011-82009.html",
+        "shop_number": "DB20261114130011-82009"
+      },
+      {
+        "title": "10施法1最大87命中23火抗40eg打钱戒指",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20261114125922-30951.html",
+        "shop_number": "DB20261114125922-30951"
+      },
+      {
+        "title": "10施法45法力7全抗13MF56准确",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20261112000049-96059.html",
+        "shop_number": "DB20261112000049-96059"
+      },
+      {
+        "title": "61命中，4吸血，37法力，11全抗",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20261111215732-95501.html",
+        "shop_number": "DB20261111215732-95501"
+      },
+      {
+        "title": "抗性戒指，112命中，12力量，冰抗26，火抗28，5生命",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20261107232244-59223.html",
+        "shop_number": "DB20261107232244-59223"
+      },
+      {
+        "title": "全抗8，冰抗14，38生命，10命中",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20261107231944-52909.html",
+        "shop_number": "DB20261107231944-52909"
+      },
+      {
+        "title": "5吸蓝，冰抗12，电抗30",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20261107230346-68400.html",
+        "shop_number": "DB20261107230346-68400"
+      },
+      {
+        "title": "1元极品🔥3最大116准+力敏电火抗",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20261107205248-80038.html",
+        "shop_number": "DB20261107205248-80038"
+      },
+      {
+        "title": "1元极品🔥双吸+生命寒毒抗",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20261107205248-17037.html",
+        "shop_number": "DB20261107205248-17037"
+      },
+      {
+        "title": "1元极品🔥10施法6吸血+力量法力10MF",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20261107180612-78671.html",
+        "shop_number": "DB20261107180612-78671"
+      },
+      {
+        "title": "1元极品🔥双吸+100准确+精力",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20261107180612-60670.html",
+        "shop_number": "DB20261107180612-60670"
+      },
+      {
+        "title": "1元极品🔥双吸+抗火",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20261107180440-19527.html",
+        "shop_number": "DB20261107180440-19527"
+      },
+      {
+        "title": "1元极品🔥4吸蓝+3最大82准确+力量全抗32",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20261107180439-94519.html",
+        "shop_number": "DB20261107180439-94519"
+      },
+      {
+        "title": "1元极品🔥双吸+精力抗电",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20261107180439-88525.html",
+        "shop_number": "DB20261107180439-88525"
+      },
+      {
+        "title": "1元极品🔥5吸蓝+生命全抗33物减",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20261107180439-87521.html",
+        "shop_number": "DB20261107180439-87521"
+      },
+      {
+        "title": "1元极品🔥7吸血+5最大100准确+法力火抗物减",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20261107180439-72522.html",
+        "shop_number": "DB20261107180439-72522"
+      },
+      {
+        "title": "1元极品🔥6吸蓝+生命法力全抗65冰冻减半",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20261107180439-59520.html",
+        "shop_number": "DB20261107180439-59520"
+      },
+      {
+        "title": "1元极品🔥双吸+抗寒",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20261107180439-48526.html",
+        "shop_number": "DB20261107180439-48526"
+      },
+      {
+        "title": "1元极品🔥4吸蓝+18力量+法力抗寒37金币",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20261107180439-47524.html",
+        "shop_number": "DB20261107180439-47524"
+      },
+      {
+        "title": "1元极品🔥5吸蓝+5最小+准确敏捷",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20261107180439-29523.html",
+        "shop_number": "DB20261107180439-29523"
+      },
+      {
+        "title": "1元极品🔥10施法+15力量+精力抗寒",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20261107180438-88518.html",
+        "shop_number": "DB20261107180438-88518"
+      },
+      {
+        "title": "1元极品🔥吸血+生命+83法+火抗22MF",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20261107175707-76792.html",
+        "shop_number": "DB20261107175707-76792"
+      },
+      {
+        "title": "1元极品🔥6吸血94准确全抗50法减",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20261107175707-71797.html",
+        "shop_number": "DB20261107175707-71797"
+      },
+      {
+        "title": "1元极品🔥10施法+最小生命恢复全抗41",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20261107175707-71795.html",
+        "shop_number": "DB20261107175707-71795"
+      },
+      {
+        "title": "1元极品🔥4吸蓝+精力法力抗毒法减",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20261107175707-57800.html",
+        "shop_number": "DB20261107175707-57800"
+      },
+      {
+        "title": "1元极品🔥5吸蓝+生命法力抗寒物减",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20261107175707-37796.html",
+        "shop_number": "DB20261107175707-37796"
+      },
+      {
+        "title": "1元极品🔥6吸血110准确电火抗法减13MF",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20261107175707-31798.html",
+        "shop_number": "DB20261107175707-31798"
+      },
+      {
+        "title": "1元极品🔥双吸+5最小87准确+法力",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20261107175707-24793.html",
+        "shop_number": "DB20261107175707-24793"
+      },
+      {
+        "title": "1元极品🔥7吸血+生命法力电火抗",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20261107175706-67789.html",
+        "shop_number": "DB20261107175706-67789"
+      },
+      {
+        "title": "1元极品🔥双吸72准确+精力抗寒",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20261107175706-46791.html",
+        "shop_number": "DB20261107175706-46791"
+      },
+      {
+        "title": "4吸血，87命中，19力量，20生命，1EK",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20261107171437-37781.html",
+        "shop_number": "DB20261107171437-37781"
+      },
+      {
+        "title": "10施法，1最大，毒15抗，冰抗12，火抗14，施法戒指抗性戒指",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20261106203851-46101.html",
+        "shop_number": "DB20261106203851-46101"
+      },
+      {
+        "title": "10施法，104命中，74法力，火抗12，施法戒指抗性戒指",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20261106203750-42973.html",
+        "shop_number": "DB20261106203750-42973"
+      },
+      {
+        "title": "10施法，7力量，26生命，冰抗22，火抗12，12法力，施法戒指抗性戒指",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20261106203554-74721.html",
+        "shop_number": "DB20261106203554-74721"
+      },
+      {
+        "title": "10施法，1最大，17法力，冰抗19，火抗24，施法戒指抗性戒指",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20261106203412-38502.html",
+        "shop_number": "DB20261106203412-38502"
+      },
+      {
+        "title": "10施法，75命中，电抗18，毒抗25，13能量，施法戒指抗性戒指",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20261106203313-61377.html",
+        "shop_number": "DB20261106203313-61377"
+      },
+      {
+        "title": "1最大，5加成命中，30冰抗，7电抗，14火抗。亮金戒指",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20261103182626-14441.html",
+        "shop_number": "DB20261103182626-14441"
+      },
+      {
+        "title": "1元极品🔥67准确4吸蓝+17力量法力25毒缩MF",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20261028181348-78069.html",
+        "shop_number": "DB20261028181348-78069"
+      },
+      {
+        "title": "1元极品🔥5最小67准确6吸蓝+法力全抗24",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20261028181348-75072.html",
+        "shop_number": "DB20261028181348-75072"
+      },
+      {
+        "title": "1元极品🔥6最小6吸血+力量法力全抗42",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20261028181348-31070.html",
+        "shop_number": "DB20261028181348-31070"
+      },
+      {
+        "title": "1元极品🔥6最小5%准加成7吸血+法力",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20261028181347-89063.html",
+        "shop_number": "DB20261028181347-89063"
+      },
+      {
+        "title": "1元极品🔥10施法+力量生命火抗MF",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20261028181347-23060.html",
+        "shop_number": "DB20261028181347-23060"
+      },
+      {
+        "title": "1元极品🔥5最小59准确6吸蓝+寒火抗25毒缩",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20261028181347-12065.html",
+        "shop_number": "DB20261028181347-12065"
+      },
+      {
+        "title": "1元极品🔥5吸血+生命46全抗9生命恢复",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20261028175535-90103.html",
+        "shop_number": "DB20261028175535-90103"
+      },
+      {
+        "title": "1元极品🔥80准确30火抗冷冻减半25毒缩",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20261028175535-85105.html",
+        "shop_number": "DB20261028175535-85105"
+      },
+      {
+        "title": "1元极品🔥108准确8吸血+敏捷火抗法力获得",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20261028175535-79107.html",
+        "shop_number": "DB20261028175535-79107"
+      },
+      {
+        "title": "1元极品🔥5吸蓝+力量生命6全抗",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20261028175535-46111.html",
+        "shop_number": "DB20261028175535-46111"
+      },
+      {
+        "title": "1元极品🔥74准确5吸蓝+生命法力9全抗",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20261028175535-31100.html",
+        "shop_number": "DB20261028175535-31100"
+      },
+      {
+        "title": "1元极品🔥5%准加成8吸血65准确+法力抗毒",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20261028175535-30106.html",
+        "shop_number": "DB20261028175535-30106"
+      },
+      {
+        "title": "1元极品🔥65准确6吸血+敏捷火毒抗",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20261028175535-20101.html",
+        "shop_number": "DB20261028175535-20101"
+      },
+      {
+        "title": "1元极品🔥7最小6吸蓝+精力法力",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20261028175534-56099.html",
+        "shop_number": "DB20261028175534-56099"
+      },
+      {
+        "title": "1元极品🔥3最大5吸血+精力点火抗",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20261028171939-46442.html",
+        "shop_number": "DB20261028171939-46442"
+      },
+      {
+        "title": "1元极品🔥4最小6吸蓝+生命电抗",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20261028171938-91437.html",
+        "shop_number": "DB20261028171938-91437"
+      },
+      {
+        "title": "1元极品🔥6吸血+精力法力毒抗",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20261028171938-90440.html",
+        "shop_number": "DB20261028171938-90440"
+      }
+    ],
+    "项链": [
+      {
+        "title": "下单秒发 +1死灵技能 10施法 6吸血 19全抗 7MF 过渡用",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-JS20260923203757-85157.html",
+        "shop_number": "JS20260923203757-85157"
+      },
+      {
+        "title": "陷阱刺客 首选 +2陷阱 11全抗 23生命",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-JS20260906193825-35085.html",
+        "shop_number": "JS20260906193825-35085"
+      },
+      {
+        "title": "下单秒发 百抗项链 抗110 抗雷51 抗毒37",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-JS20260901144422-78097.html",
+        "shop_number": "JS20260901144422-78097"
+      },
+      {
+        "title": "跑路项链 10施法 40抗冰 31抗电 亮金",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-JS20260831095244-29110.html",
+        "shop_number": "JS20260831095244-29110"
+      },
+      {
+        "title": "陷阱2 27力量 4防",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-JS20260829113313-93110.html",
+        "shop_number": "JS20260829113313-93110"
+      },
+      {
+        "title": "2邪术，3LL，28生命 22法力 5电抗",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-JS20260825003910-19159.html",
+        "shop_number": "JS20260825003910-19159"
+      },
+      {
+        "title": "+6施法 10敏捷 10精力 26生命 20法力 所有抗性+17 新手必备项链",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-JS20260327165835-64039.html",
+        "shop_number": "JS20260327165835-64039"
+      },
+      {
+        "title": "+1邪术技能 6施法24生命12法力抗寒35 抗火15 小号必备",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-JS20260325102539-14058.html",
+        "shop_number": "JS20260325102539-14058"
+      },
+      {
+        "title": "+2混沌技能",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-JS20260325100819-29010.html",
+        "shop_number": "JS20260325100819-29010"
+      },
+      {
+        "title": "普通4抗项链 毒抗高 +7施法 +32法力 4抗 看看吧 老板们 抗寒13 抗闪电13 抗火13 抗毒44",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-JS20260323232845-10046.html",
+        "shop_number": "JS20260323232845-10046"
+      },
+      {
+        "title": "+1恶魔技能 10施法 20法力 4抗 挺好的",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-JS20260323232708-26042.html",
+        "shop_number": "JS20260323232708-26042"
+      },
+      {
+        "title": "+2混沌技能8施法",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-JS20260323231152-50020.html",
+        "shop_number": "JS20260323231152-50020"
+      },
+      {
+        "title": "2巫师技能，10施法，20法力毒缩25",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20261113125532-45549.html",
+        "shop_number": "DB20261113125532-45549"
+      },
+      {
+        "title": "1亚马逊🔥10施法+闪电伤害敏捷法力全抗24",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20261107181605-63908.html",
+        "shop_number": "DB20261107181605-63908"
+      },
+      {
+        "title": "2战壕🔥8吸蓝+力量精力抗寒",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20261107181507-51824.html",
+        "shop_number": "DB20261107181507-51824"
+      },
+      {
+        "title": "1术士🔥10施法+双吸全抗36",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20261107181418-32744.html",
+        "shop_number": "DB20261107181418-32744"
+      },
+      {
+        "title": "2攻击性灵气🔥10施法+最小精力40火抗14寒抗",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20261107181305-52640.html",
+        "shop_number": "DB20261107181305-52640"
+      },
+      {
+        "title": "2法师技能，10施法，16法力，法力回复6，5全抗，2冰寒，2巫师",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20261107140447-68439.html",
+        "shop_number": "DB20261107140447-68439"
+      },
+      {
+        "title": "2邪异技能，10施法，冰抗18，2邪术技能",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20261107132424-62135.html",
+        "shop_number": "DB20261107132424-62135"
+      },
+      {
+        "title": "2法师技能，10施法，16法力，法力回复6，5全抗，",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20261107132102-98837.html",
+        "shop_number": "DB20261107132102-98837"
+      },
+      {
+        "title": "+2混沌技能，33生命，16全抗，27毒抗，75%毒缩",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20260917182622-86780.html",
+        "shop_number": "DB20260917182622-86780"
+      },
+      {
+        "title": "+2冰冷系技能 10%快速施法 23法力 9%法力恢复 13%全抗 3法伤减少",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20260912084357-36421.html",
+        "shop_number": "DB20260912084357-36421"
+      },
+      {
+        "title": "+2火焰系技能，10FCR，2LL，17精力，36冰抗，39火抗",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20260910214829-81258.html",
+        "shop_number": "DB20260910214829-81258"
+      },
+      {
+        "title": "🔥1法师技能🔥10施法🔥10力51生59电火抗🔥",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20260910141059-73189.html",
+        "shop_number": "DB20260910141059-73189"
+      },
+      {
+        "title": "2邪术技能 6力量 19抗火",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20260903122035-49156.html",
+        "shop_number": "DB20260903122035-49156"
+      },
+      {
+        "title": "3雷系法术3闪电",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20260827162802-97277.html",
+        "shop_number": "DB20260827162802-97277"
+      },
+      {
+        "title": "2火系10施法4敏捷8法力12全抗",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20260827104057-88139.html",
+        "shop_number": "DB20260827104057-88139"
+      },
+      {
+        "title": "1亚马逊技能12全抗25毒抗",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20260825114419-62148.html",
+        "shop_number": "DB20260825114419-62148"
+      },
+      {
+        "title": "2攻击光环10施法",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20260825100408-86246.html",
+        "shop_number": "DB20260825100408-86246"
+      },
+      {
+        "title": "炸牛死灵项链 55生命 13全抗",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20260824173447-95085.html",
+        "shop_number": "DB20260824173447-95085"
+      },
+      {
+        "title": "2死灵法师技能 10FCR施法速度 5LL生命偷取 8最小伤害抗火12",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20260823012821-11476.html",
+        "shop_number": "DB20260823012821-11476"
+      },
+      {
+        "title": "大君之怒",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20260819233214-26085.html",
+        "shop_number": "DB20260819233214-26085"
+      },
+      {
+        "title": "1标枪和长矛 2最大",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20260730132458-56273.html",
+        "shop_number": "DB20260730132458-56273"
+      },
+      {
+        "title": "高力量项链，2技能，18力量，5敏捷，3LM，19冰抗，27火抗",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20260619164009-23563.html",
+        "shop_number": "DB20260619164009-23563"
+      },
+      {
+        "title": "术士项链 8吸蓝 43生命 3全抗 19火抗 10fcr",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20260605191720-52337.html",
+        "shop_number": "DB20260605191720-52337"
+      },
+      {
+        "title": "10施法，3吸蓝，全抗18，项链护身符",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20260604103047-12816.html",
+        "shop_number": "DB20260604103047-12816"
+      },
+      {
+        "title": "10施法 27生命 16全抗 圣骑士技能+1",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20260602203548-73679.html",
+        "shop_number": "DB20260602203548-73679"
+      },
+      {
+        "title": "+2邪术，7吸蓝，冰抗11，44EG，+2邪异技能，术士项链",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20260601132627-23180.html",
+        "shop_number": "DB20260601132627-23180"
+      },
+      {
+        "title": "10施法，24力量，冰抗15，毒抗10，火抗7，",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20260601131943-26335.html",
+        "shop_number": "DB20260601131943-26335"
+      },
+      {
+        "title": "亚马逊，+2技能，施法fcr10%，双抗",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20260601111634-55939.html",
+        "shop_number": "DB20260601111634-55939"
+      },
+      {
+        "title": "死灵+2，施法fcr7%，9%法回复，15%MF",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20260530121354-94437.html",
+        "shop_number": "DB20260530121354-94437"
+      },
+      {
+        "title": "亚马逊项链，+2技能，15敏捷，4能量，20冰抗，12电抗",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20260525222828-30298.html",
+        "shop_number": "DB20260525222828-30298"
+      },
+      {
+        "title": "2被动技能/50命中/17%抗毒/冰减 30级小号项链",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20260425232036-57574.html",
+        "shop_number": "DB20260425232036-57574"
+      },
+      {
+        "title": "1被动/4敏9%火抗2DR 77%金币 项链15级小号升级用",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20260425015753-45590.html",
+        "shop_number": "DB20260425015753-45590"
+      },
+      {
+        "title": "2恶魔技能/11敏58法力项链 小号练级过度",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20260425014423-67110.html",
+        "shop_number": "DB20260425014423-67110"
+      },
+      {
+        "title": "2诅咒法术/5最小3敏40%电抗22%毒抗/75%毒缩",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20260425012741-87373.html",
+        "shop_number": "DB20260425012741-87373"
+      },
+      {
+        "title": "2亚马逊技能/1敏28法力/20全抗",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20260425012035-75020.html",
+        "shop_number": "DB20260425012035-75020"
+      },
+      {
+        "title": "+2变形系技能 10%快速施法 14%全抗 19%抗寒 +8生命恢复速度",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20260320085330-62950.html",
+        "shop_number": "DB20260320085330-62950"
+      },
+      {
+        "title": "亮金项链+2刺客 17敏捷 4生命 40法力 11全抗 便宜甩",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20260316103354-43139.html",
+        "shop_number": "DB20260316103354-43139"
+      },
+      {
+        "title": "JP亮金项链+16准确+20力量+10敏捷+19全抗+53毒抗 便宜甩",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20260313094855-25868.html",
+        "shop_number": "DB20260313094855-25868"
+      },
+      {
+        "title": "1最大伤害，17电抗，护符项链",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20260308003146-66523.html",
+        "shop_number": "DB20260308003146-66523"
+      },
+      {
+        "title": "野蛮人+1呐喊技能项链+5吸蓝+8全抗+25电抗 便宜甩",
+        "price": "1.00",
+        "url": "https://www.dd373.com/detail-DB20260306100304-55440.html",
+        "shop_number": "DB20260306100304-55440"
+      },
+      {
+        "title": "2邪异技能，10施法，毒抗24，11法力，7MF",
+        "price": "1.20",
+        "url": "https://www.dd373.com/detail-DB20261107120059-34087.html",
+        "shop_number": "DB20261107120059-34087"
+      },
+      {
+        "title": "简单粗暴 百抗链 25级就能带的百抗链 抗寒15 抗电15 抗毒15 抗火54",
+        "price": "1.23",
+        "url": "https://www.dd373.com/detail-JS20260323233035-30048.html",
+        "shop_number": "JS20260323233035-30048"
+      },
+      {
+        "title": "2邪异技能，10施法，20法力，冰抗17，66EG，2邪术技能",
+        "price": "1.50",
+        "url": "https://www.dd373.com/detail-DB20261107132251-60999.html",
+        "shop_number": "DB20261107132251-60999"
+      },
+      {
+        "title": "23马拉，马拉的万花筒",
+        "price": "1.50",
+        "url": "https://www.dd373.com/detail-DB20261006174601-35092.html",
+        "shop_number": "DB20261006174601-35092"
+      },
+      {
+        "title": "2邪术 14法力 17全抗",
+        "price": "1.50",
+        "url": "https://www.dd373.com/detail-DB20260921151842-12019.html",
+        "shop_number": "DB20260921151842-12019"
+      },
+      {
+        "title": "2野蛮人10施法3吸蓝7电抗36打钱",
+        "price": "1.50",
+        "url": "https://www.dd373.com/detail-DB20260717210235-32273.html",
+        "shop_number": "DB20260717210235-32273"
+      },
+      {
+        "title": "亚马逊项链 2被动和魔法 10施法 11力量 15闪电",
+        "price": "1.80",
+        "url": "https://www.dd373.com/detail-DB20261016214746-24088.html",
+        "shop_number": "DB20261016214746-24088"
+      },
+      {
+        "title": "24马拉，马拉的万花筒",
+        "price": "1.80",
+        "url": "https://www.dd373.com/detail-DB20261006174548-94077.html",
+        "shop_number": "DB20261006174548-94077"
+      },
+      {
+        "title": "亮金项链 刺客技能+1 +2力 +13敏 +10精力 35级可用开荒小极品",
+        "price": "1.80",
+        "url": "https://www.dd373.com/detail-DB20260913164309-12987.html",
+        "shop_number": "DB20260913164309-12987"
+      },
+      {
+        "title": "+2混沌技能 83法力 性价比之王",
+        "price": "1.88",
+        "url": "https://www.dd373.com/detail-JS20260323232451-85038.html",
+        "shop_number": "JS20260323232451-85038"
+      },
+      {
+        "title": "2亚马逊技能，10施法，电抗38，20法力，法力回复4，冻结减半",
+        "price": "1.88",
+        "url": "https://www.dd373.com/detail-DB20261107140205-73180.html",
+        "shop_number": "DB20261107140205-73180"
+      },
+      {
+        "title": "2术士10施法44法力6火抗",
+        "price": "1.88",
+        "url": "https://www.dd373.com/detail-DB20260430071704-35456.html",
+        "shop_number": "DB20260430071704-35456"
+      },
+      {
+        "title": "项链 +1冰冷系技能 +2最小伤害 +30力量 +7敏捷 +10耐力 所有抗性+10",
+        "price": "1.88",
+        "url": "https://www.dd373.com/detail-DB20260421223043-36422.html",
+        "shop_number": "DB20260421223043-36422"
+      },
+      {
+        "title": "项链 1邪术技能 39生命 所有抗性+6 物理伤害减少1 等级1龙卷风",
+        "price": "1.88",
+        "url": "https://www.dd373.com/detail-DB20260324235351-41981.html",
+        "shop_number": "DB20260324235351-41981"
+      },
+      {
+        "title": "极品亮金戒指 百抗戒指 抗寒29 抗电21 抗火19 敏捷2 MF8 前期开荒极品属性",
+        "price": "1.90",
+        "url": "https://www.dd373.com/detail-DB20260823033520-54624.html",
+        "shop_number": "DB20260823033520-54624"
+      },
+      {
+        "title": "30级德鲁伊项链 +1召唤 1敏捷 42法力 50毒缩",
+        "price": "1.98",
+        "url": "https://www.dd373.com/detail-DB20260221235816-72133.html",
+        "shop_number": "DB20260221235816-72133"
+      },
+      {
+        "title": "+2邪术 +8施法 双抗",
+        "price": "1.99",
+        "url": "https://www.dd373.com/detail-JS20260323225419-52050.html",
+        "shop_number": "JS20260323225419-52050"
+      },
+      {
+        "title": "2亚马逊17施法37生命11法力8法力恢复6毒抗",
+        "price": "1.99",
+        "url": "https://www.dd373.com/detail-DB20260717210358-77398.html",
+        "shop_number": "DB20260717210358-77398"
+      },
+      {
+        "title": "2德鲁伊技能 19施法 50毒缩",
+        "price": "2.00",
+        "url": "https://www.dd373.com/detail-DB20261116162934-80886.html",
+        "shop_number": "DB20261116162934-80886"
+      },
+      {
+        "title": "2邪术10施法72法力6全抗50毒缩",
+        "price": "2.00",
+        "url": "https://www.dd373.com/detail-DB20261109185700-97228.html",
+        "shop_number": "DB20261109185700-97228"
+      },
+      {
+        "title": "+1呐喊系技能 10全抗 39电抗 80eg 打钱专用项链",
+        "price": "2.00",
+        "url": "https://www.dd373.com/detail-DB20261028233207-84900.html",
+        "shop_number": "DB20261028233207-84900"
+      },
+      {
+        "title": "2召唤2最小55生命15全抗23电抗",
+        "price": "2.00",
+        "url": "https://www.dd373.com/detail-DB20260909155909-29918.html",
+        "shop_number": "DB20260909155909-29918"
+      },
+      {
+        "title": "2混沌+10施法+47法力+4全抗",
+        "price": "2.00",
+        "url": "https://www.dd373.com/detail-DB20260906112149-27502.html",
+        "shop_number": "DB20260906112149-27502"
+      },
+      {
+        "title": "2雷系技能9生命10全抗19毒抗",
+        "price": "2.00",
+        "url": "https://www.dd373.com/detail-DB20260905091610-35742.html",
+        "shop_number": "DB20260905091610-35742"
+      },
+      {
+        "title": "2陷阱，17全抗51电抗，33EG，陷阱刺客必备",
+        "price": "2.00",
+        "url": "https://www.dd373.com/detail-DB20260903092434-67944.html",
+        "shop_number": "DB20260903092434-67944"
+      },
+      {
+        "title": "加2战斗技能，加8施法速度。所有抗性加17,法力恢复提高10%",
+        "price": "2.00",
+        "url": "https://www.dd373.com/detail-DB20260831221141-38585.html",
+        "shop_number": "DB20260831221141-38585"
+      },
+      {
+        "title": "1术士技能 10fcr 17全抗",
+        "price": "2.00",
+        "url": "https://www.dd373.com/detail-DB20260831202827-64077.html",
+        "shop_number": "DB20260831202827-64077"
+      },
+      {
+        "title": "2死灵技能 10施法 40生命 抗寒19 抗火26",
+        "price": "2.00",
+        "url": "https://www.dd373.com/detail-DB20260826062254-71189.html",
+        "shop_number": "DB20260826062254-71189"
+      },
+      {
+        "title": "2呐喊项链，6全抗，关联2野蛮人技能",
+        "price": "2.00",
+        "url": "https://www.dd373.com/detail-DB20260824152352-32219.html",
+        "shop_number": "DB20260824152352-32219"
+      },
+      {
+        "title": "2术士技能 30力 16敏",
+        "price": "2.00",
+        "url": "https://www.dd373.com/detail-DB20260818092654-62741.html",
+        "shop_number": "DB20260818092654-62741"
+      },
+      {
+        "title": "+1武学艺术，+20力量，+5%冰火毒抗，+44%电抗，极品项链",
+        "price": "2.00",
+        "url": "https://www.dd373.com/detail-DB20260723190739-90710.html",
+        "shop_number": "DB20260723190739-90710"
+      },
+      {
+        "title": "+2战斗技能，+7%快速施法，+11法力，+6%法力恢复，+25%毒素降低极品项链",
+        "price": "2.00",
+        "url": "https://www.dd373.com/detail-DB20260723190619-87601.html",
+        "shop_number": "DB20260723190619-87601"
+      },
+      {
+        "title": "+2亚马逊技能 10%快速施法 20法力 10%法力恢复速度 27%抗电",
+        "price": "2.00",
+        "url": "https://www.dd373.com/detail-DB20260720092718-69226.html",
+        "shop_number": "DB20260720092718-69226"
+      },
+      {
+        "title": "2邪术，7力量，36生命，10全抗。2术士10全抗项链",
+        "price": "2.00",
+        "url": "https://www.dd373.com/detail-DB20260705155546-55716.html",
+        "shop_number": "DB20260705155546-55716"
+      },
+      {
+        "title": "2攻击，10施法，65吸蓝，14命中，1力量。2圣骑士，10施法，10fcr，10快速施法",
+        "price": "2.00",
+        "url": "https://www.dd373.com/detail-DB20260629212430-41589.html",
+        "shop_number": "DB20260629212430-41589"
+      },
+      {
+        "title": "S3 极品法师手工项链 +2法师技能等级 7FCR 12法力 33冰抗 8毒抗 40EG 5法力恢复等 便宜出",
+        "price": "2.00",
+        "url": "https://www.dd373.com/detail-DB20260615150909-15030.html",
+        "shop_number": "DB20260615150909-15030"
+      },
+      {
+        "title": "S3 极品法师手工项链 +2法师技能等级 6FCR 17法力 31火抗 40EG 7法力恢复等 便宜出",
+        "price": "2.00",
+        "url": "https://www.dd373.com/detail-DB20260615150828-30994.html",
+        "shop_number": "DB20260615150828-30994"
+      },
+      {
+        "title": "S3 极品法师手工项链 +2法师技能等级 6FCR 16法力 33火抗 5MF 10法力恢复等 便宜出",
+        "price": "2.00",
+        "url": "https://www.dd373.com/detail-DB20260615150745-89895.html",
+        "shop_number": "DB20260615150745-89895"
+      },
+      {
+        "title": "S3 极品法师手工项链 +2法师技能等级 6FCR 18法力 24毒抗 70EG 5法力恢复等 便宜出",
+        "price": "2.00",
+        "url": "https://www.dd373.com/detail-DB20260615150658-17788.html",
+        "shop_number": "DB20260615150658-17788"
+      },
+      {
+        "title": "S3 极品野蛮人手工项链 +2野蛮人技能等级 10FCR 12法力 16敏捷 15火抗 7法力恢复等 便宜出",
+        "price": "2.00",
+        "url": "https://www.dd373.com/detail-DB20260615150113-25177.html",
+        "shop_number": "DB20260615150113-25177"
+      },
+      {
+        "title": "S3 极品野蛮人手工项链 +2野蛮人技能等级 6FCR 21法力 10敏捷 3DR 9法力恢复等 便宜出",
+        "price": "2.00",
+        "url": "https://www.dd373.com/detail-DB20260615145958-65781.html",
+        "shop_number": "DB20260615145958-65781"
+      },
+      {
+        "title": "S3 极品野蛮人手工项链 +2野蛮人技能等级 7FCR 13法力 12力量 8火抗 9法力恢复等 便宜出",
+        "price": "2.00",
+        "url": "https://www.dd373.com/detail-DB20260615145912-40715.html",
+        "shop_number": "DB20260615145912-40715"
+      },
+      {
+        "title": "S3 极品术士手工项链 +2术士技能等级 10FCR 18法力 2DR 6法力恢复等 便宜出",
+        "price": "2.00",
+        "url": "https://www.dd373.com/detail-DB20260615145721-81492.html",
+        "shop_number": "DB20260615145721-81492"
+      },
+      {
+        "title": "S3 极品2圣骑士手工项链 +2圣骑士技能等级 2LL吸血 8全抗 43毒抗 44生命等 便宜出",
+        "price": "2.00",
+        "url": "https://www.dd373.com/detail-DB20260615145510-16218.html",
+        "shop_number": "DB20260615145510-16218"
+      },
+      {
+        "title": "S3 极品2圣骑士手工项链 +2圣骑士技能等级 16FCR 14法力 14毒抗 5法力恢复等 便宜出",
+        "price": "2.00",
+        "url": "https://www.dd373.com/detail-DB20260615145355-81067.html",
+        "shop_number": "DB20260615145355-81067"
+      },
+      {
+        "title": "S3 极品2圣骑士手工项链 +2圣骑士技能等级 10FCR 20法力 19冰抗 3MDR 6法力恢复等 便宜出",
+        "price": "2.00",
+        "url": "https://www.dd373.com/detail-DB20260615145317-59029.html",
+        "shop_number": "DB20260615145317-59029"
+      },
+      {
+        "title": "S3 极品2圣骑士手工项链 +2圣骑士技能等级 9FCR 14法力 4全抗 7法力恢复等 便宜出",
+        "price": "2.00",
+        "url": "https://www.dd373.com/detail-DB20260615145225-18935.html",
+        "shop_number": "DB20260615145225-18935"
+      },
+      {
+        "title": "S3 极品2圣骑士手工项链 +2圣骑士技能等级 9FCR 20法力 33电抗 27毒抗 5法力恢复等 便宜出",
+        "price": "2.00",
+        "url": "https://www.dd373.com/detail-DB20260615145140-95831.html",
+        "shop_number": "DB20260615145140-95831"
+      }
+    ]
+  }
+}

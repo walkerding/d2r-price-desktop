@@ -1,0 +1,52 @@
+{
+  "generated_at": "2026-11-25T22:33:16",
+  "pool_size": 346,
+  "categories": {
+    "candidate": 139,
+    "not_ethereal": 203,
+    "bundle": 4
+  },
+  "candidate_socket_states": {
+    "natural4": 37,
+    "natural3": 10,
+    "implicit_empty": 56,
+    "task4": 34,
+    "invalid": 1,
+    "empty": 1
+  },
+  "candidate_defense_sources": {
+    "contextual": 23,
+    "explicit": 79,
+    "missing": 15,
+    "derived": 18,
+    "suspected_ed_typo": 3,
+    "ambiguous": 1
+  },
+  "candidate_bases": {
+    "漆甲": 25,
+    "炎魔皮": 17,
+    "暗影板甲": 17,
+    "神圣铠甲": 16,
+    "圣甲虫壳": 10,
+    "大半身甲": 10,
+    "地狱铸甲": 8,
+    "灰幕寿衣": 8,
+    "深海巨妖之壳": 6,
+    "龙皮甲": 6,
+    "羊绒皮甲": 4,
+    "钻石甲": 4,
+    "骨织甲": 4,
+    "统治者板甲": 3,
+    "覆铁甲": 1
+  },
+  "candidate_strength_over_200": 33,
+  "default_query": {
+    "matched": 85,
+    "outside": 245,
+    "unknown": 12,
+    "unrecognised": 0,
+    "blind": 0,
+    "bundle": 4,
+    "over": 0
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "status": "provisional",
+  "complete": false,
+  "family": "死灵首级",
+  "note": "核心技能来自当前DD373市场观察和已确认玩法方向；不是完整staffmod概率表，后续再补充。",
+  "items": [
+    {
+      "name": "剧毒新星",
+      "aliases": [
+        "剧毒新星",
+        "毒环"
+      ],
+      "status": "provisional"
+    },
+    {
+      "name": "降低抗性",
+      "aliases": [
+        "降低抗性",
+        "降抗"
+      ],
+      "status": "provisional"
+    },
+    {
+      "name": "衰老",
+      "aliases": [
+        "衰老"
+      ],
+      "status": "provisional"
+    },
+    {
+      "name": "骨矛",
+      "aliases": [
+        "骨矛"
+      ],
+      "status": "provisional"
+    },
+    {
+      "name": "骨魂",
+      "aliases": [
+        "骨魂"
+      ],
+      "status": "provisional"
+    },
+    {
+      "name": "尸体爆炸",
+      "aliases": [
+        "尸体爆炸",
+        "尸爆"
+      ],
+      "status": "provisional"
+    },
+    {
+      "name": "复生骷髅法师",
+      "aliases": [
+        "复生骷髅法师",
+        "骷髅法师"
+      ],
+      "status": "provisional"
+    },
+    {
+      "name": "黑暗傀儡",
+      "aliases": [
+        "黑暗傀儡",
+        "傀儡"
+      ],
+      "status": "provisional"
+    },
+    {
+      "name": "召唤物抗性",
+      "aliases": [
+        "召唤物抗性"
+      ],
+      "status": "provisional"
+    },
+    {
+      "name": "重生",
+      "aliases": [
+        "重生"
+      ],
+      "status": "provisional"
+    },
+    {
+      "name": "毒爆",
+      "aliases": [
+        "毒爆"
+      ],
+      "status": "provisional"
+    },
+    {
+      "name": "致命吸引",
+      "aliases": [
+        "致命吸引"
+      ],
+      "status": "provisional"
+    }
+  ]
+}

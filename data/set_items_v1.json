@@ -1,0 +1,932 @@
+{
+  "schema_version": 1,
+  "source": {
+    "provider": "D2R.org / d2db game-table extract",
+    "data_version": "3.4.95032",
+    "checked_at": "2026-11-28",
+    "reference": "https://d2r.org/data/sets/"
+  },
+  "sets": [
+    {
+      "key": "tal_rasha",
+      "name": "塔拉夏的外袍",
+      "family_aliases": [
+        "塔拉夏",
+        "塔·拉夏",
+        "塔套",
+        "TLX"
+      ],
+      "items": [
+        {
+          "key": "tal_rasha_full",
+          "name": "塔拉夏五件套",
+          "kind": "full_set",
+          "slot": "整套",
+          "set_size": 5,
+          "aliases": [
+            "塔拉夏全套",
+            "塔拉夏一套",
+            "塔拉夏五件套",
+            "塔拉夏5件套",
+            "塔拉夏五件",
+            "塔拉夏5件",
+            "全套塔拉夏",
+            "塔拉夏套装"
+          ],
+          "search_terms": [
+            "塔拉夏",
+            "塔套",
+            "塔拉夏全套",
+            "塔拉夏五件套"
+          ],
+          "fixed": [
+            "+3 法师全职业技能",
+            "+25% 快速施法",
+            "+65% 全抗",
+            "+150 生命",
+            "+65% 更佳机会取得魔法装备"
+          ],
+          "variables": []
+        },
+        {
+          "key": "tal_rasha_helm",
+          "name": "塔拉夏头盔",
+          "canonical_name": "塔·拉夏的赫拉迪姆之冠",
+          "kind": "item",
+          "slot": "头盔",
+          "base": "死者面甲",
+          "aliases": [
+            "塔拉夏头",
+            "塔头",
+            "塔拉夏头盔",
+            "塔拉夏面具",
+            "赫拉迪姆之冠",
+            "赫拉迪克纹章",
+            "死亡面具",
+            "TLX头"
+          ],
+          "search_terms": [
+            "塔头",
+            "塔拉夏头盔",
+            "赫拉迪姆之冠",
+            "赫拉迪克纹章",
+            "死亡面具"
+          ],
+          "max_sockets": 1,
+          "fixed": [
+            "10% 生命偷取",
+            "10% 法力偷取",
+            "+15 全抗",
+            "+45 防御",
+            "+30 法力",
+            "+60 生命"
+          ],
+          "variables": [
+            {
+              "key": "defense",
+              "label": "防御",
+              "minimum": 99,
+              "maximum": 131,
+              "aliases": ["防御", "防", "DEF"]
+            }
+          ]
+        },
+        {
+          "key": "tal_rasha_armor",
+          "name": "塔拉夏衣服（漆甲）",
+          "canonical_name": "塔·拉夏的守护",
+          "kind": "item",
+          "slot": "衣服",
+          "base": "漆甲",
+          "aliases": [
+            "塔拉夏衣服",
+            "塔拉夏的守护",
+            "塔拉夏漆甲",
+            "漆甲",
+            "塔拉夏外袍",
+            "塔拉夏绿衣服",
+            "7+"
+          ],
+          "search_terms": [
+            "塔拉夏衣服",
+            "塔拉夏的守护",
+            "漆甲",
+            "7+"
+          ],
+          "max_sockets": 1,
+          "fixed": [
+            "+400 防御",
+            "88% 更佳机会取得魔法装备",
+            "冰/火/电抗 +40%",
+            "法术伤害降低 15",
+            "需求 -60%"
+          ],
+          "set_bonuses": [
+            {"pieces": 2, "text": "+10% 快速施法"}
+          ],
+          "variables": [
+            {
+              "key": "defense",
+              "label": "防御",
+              "minimum": 833,
+              "maximum": 941,
+              "aliases": ["防御", "防", "DEF"]
+            }
+          ]
+        },
+        {
+          "key": "tal_rasha_belt",
+          "name": "塔拉夏腰带",
+          "canonical_name": "塔·拉夏的精织带",
+          "kind": "item",
+          "slot": "腰带",
+          "base": "网纹腰带",
+          "aliases": [
+            "塔拉夏腰带",
+            "塔拉夏的腰带",
+            "塔腰",
+            "塔拉夏精织带",
+            "塔拉夏精织腰布",
+            "精织带",
+            "精织腰布",
+            "塔拉夏纤细衣服",
+            "塔·拉夏的纤细衣服",
+            "纤细衣服",
+            "织网腰带",
+            "TLX腰带"
+          ],
+          "search_terms": [
+            "塔拉夏腰带",
+            "塔腰",
+            "精织带",
+            "纤细衣服",
+            "织网腰带"
+          ],
+          "fixed": [
+            "+30 法力",
+            "+20 敏捷",
+            "37% 伤害转移至法力",
+            "需求 -20%"
+          ],
+          "set_bonuses": [
+            {"pieces": 2, "text": "+60 防御"},
+            {"pieces": 3, "text": "+10% 快速施法"}
+          ],
+          "variables": [
+            {
+              "key": "defense",
+              "label": "防御",
+              "minimum": 35,
+              "maximum": 40,
+              "aliases": ["防御", "防", "DEF"]
+            },
+            {
+              "key": "magic_find",
+              "label": "MF",
+              "minimum": 10,
+              "maximum": 15,
+              "aliases": ["MF", "魔法装备"]
+            }
+          ]
+        },
+        {
+          "key": "tal_rasha_amulet",
+          "name": "塔拉夏项链",
+          "canonical_name": "塔·拉夏的裁决",
+          "kind": "item",
+          "slot": "项链",
+          "base": "护身符",
+          "aliases": [
+            "塔拉夏项链",
+            "塔链",
+            "塔拉夏判决",
+            "塔拉夏的判决",
+            "塔拉夏裁决",
+            "塔拉夏的裁决",
+            "塔拉夏护身符",
+            "TLXXL"
+          ],
+          "search_terms": [
+            "塔拉夏项链",
+            "塔链",
+            "塔拉夏判决",
+            "塔拉夏裁决"
+          ],
+          "fixed": [
+            "+2 法师技能",
+            "闪电抗性 +33%",
+            "闪电伤害 3–32",
+            "+50 生命",
+            "+42 法力"
+          ],
+          "set_bonuses": [
+            {"pieces": 4, "text": "+10% 快速施法"}
+          ],
+          "variables": []
+        },
+        {
+          "key": "tal_rasha_orb",
+          "name": "塔拉夏武器",
+          "canonical_name": "塔·拉夏的无睑之眼",
+          "kind": "item",
+          "slot": "武器",
+          "base": "漩涡水晶",
+          "aliases": [
+            "塔拉夏武器",
+            "塔拉夏法杖",
+            "塔拉夏警戒之眼",
+            "塔拉夏警惕之眼",
+            "塔拉夏无睑之眼",
+            "塔拉夏无睑之脸",
+            "塔拉夏无脸之眼",
+            "警戒之眼",
+            "警惕之眼",
+            "无睑之眼",
+            "无睑之脸",
+            "无脸之眼",
+            "涡流水晶",
+            "漩涡水晶",
+            "塔拉夏眼球",
+            "塔拉夏绿眼球",
+            "绿眼球",
+            "绿杖",
+            "棒子"
+          ],
+          "search_terms": [
+            "塔拉夏武器",
+            "警戒之眼",
+            "警惕之眼",
+            "无睑之眼",
+            "涡流水晶",
+            "漩涡水晶"
+          ],
+          "max_sockets": 1,
+          "fixed": [
+            "+20% 快速施法",
+            "+10 能量",
+            "+57 生命",
+            "+77 法力"
+          ],
+          "set_bonuses": [
+            {"pieces": 2, "text": "+1 法师全职业技能"},
+            {"pieces": 3, "text": "-15% 敌人的火焰抗性"},
+            {"pieces": 4, "text": "-15% 敌人的闪电抗性"},
+            {"pieces": 5, "text": "+15% 冰冷技能伤害"}
+          ],
+          "variables": [
+            {
+              "key": "cold_mastery",
+              "label": "冰系精通",
+              "minimum": 1,
+              "maximum": 2,
+              "aliases": ["冰系精通", "冰精通", "冰"]
+            },
+            {
+              "key": "lightning_mastery",
+              "label": "雷系精通",
+              "minimum": 1,
+              "maximum": 2,
+              "aliases": ["雷系精通", "电系精通", "雷精通", "电精通", "雷", "电"]
+            },
+            {
+              "key": "fire_mastery",
+              "label": "火系精通",
+              "minimum": 1,
+              "maximum": 2,
+              "aliases": ["火系精通", "火精通", "火"]
+            }
+          ],
+          "compact_order": [
+            "cold_mastery",
+            "lightning_mastery",
+            "fire_mastery"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "horazons_splendor",
+      "name": "霍拉松的辉煌",
+      "family_aliases": [
+        "霍拉松",
+        "赫拉森",
+        "霍拉森的辉煌"
+      ],
+      "items": [
+        {
+          "key": "horazon_full",
+          "name": "霍拉松五件套",
+          "kind": "full_set",
+          "slot": "整套",
+          "set_size": 5,
+          "aliases": [
+            "霍拉松全套",
+            "霍拉松一套",
+            "霍拉松五件套",
+            "霍拉松5件套",
+            "霍拉松五件",
+            "霍拉松5件",
+            "霍拉松套装",
+            "赫拉森全套",
+            "赫拉森一套",
+            "赫拉森五件套",
+            "赫拉森5件套",
+            "赫拉森套装",
+            "术士五件套"
+          ],
+          "search_terms": [
+            "霍拉松全套",
+            "赫拉森全套",
+            "霍拉松五件套",
+            "霍拉松"
+          ],
+          "fixed": [
+            "+3 术士全职业技能",
+            "+350% 强化伤害",
+            "+30 附魔",
+            "+50% 全抗",
+            "100% 更佳机会取得魔法装备"
+          ],
+          "variables": []
+        },
+        {
+          "key": "horazon_helm",
+          "name": "霍拉松面容",
+          "canonical_name": "霍拉松的面容",
+          "kind": "item",
+          "slot": "头盔",
+          "base": "恶魔面甲",
+          "aliases": [
+            "霍拉松面容",
+            "霍拉松的面容",
+            "赫拉森面容",
+            "赫拉森的面容",
+            "霍拉松头",
+            "霍拉松头盔",
+            "赫拉森头",
+            "霍头",
+            "术士套装头",
+            "术士头"
+          ],
+          "search_terms": [
+            "霍拉松的面容",
+            "赫拉森的面容",
+            "霍拉松头",
+            "术士套装头"
+          ],
+          "max_sockets": 1,
+          "fixed": [
+            "+1 术士技能",
+            "每级 +1% 准确率（最高 99%）"
+          ],
+          "set_bonuses": [
+            {"pieces": 2, "text": "+5% 生命上限"},
+            {"pieces": 4, "text": "+15 力量"}
+          ],
+          "variables": [
+            {
+              "key": "defense",
+              "label": "防御",
+              "minimum": 101,
+              "maximum": 154,
+              "aliases": ["防御", "防", "DEF"]
+            },
+            {
+              "key": "strength",
+              "label": "力量",
+              "minimum": 10,
+              "maximum": 20,
+              "aliases": ["力量", "力"]
+            },
+            {
+              "key": "magic_damage_reduction",
+              "label": "魔法伤害降低",
+              "minimum": 7,
+              "maximum": 10,
+              "aliases": ["魔法伤害降低", "减伤", "MDR"]
+            }
+          ]
+        },
+        {
+          "key": "horazon_armor",
+          "name": "霍拉松衣服",
+          "canonical_name": "霍拉松的统治",
+          "kind": "item",
+          "slot": "衣服",
+          "base": "褐锈甲",
+          "aliases": [
+            "霍拉松统治",
+            "霍拉松的统治",
+            "赫拉森统治",
+            "赫拉森的统治",
+            "霍拉松衣服",
+            "赫拉森衣服",
+            "术士套装衣服",
+            "术士衣服",
+            "褐锈甲"
+          ],
+          "search_terms": [
+            "霍拉松的统治",
+            "赫拉森的统治",
+            "霍拉松衣服",
+            "褐锈甲"
+          ],
+          "max_sockets": 1,
+          "fixed": [
+            "+2 恶魔技能（仅限术士）"
+          ],
+          "set_bonuses": [
+            {"pieces": 2, "text": "毒素抗性 +25%"},
+            {"pieces": 4, "text": "+15 活力"}
+          ],
+          "variables": [
+            {
+              "key": "defense",
+              "label": "防御",
+              "minimum": 393,
+              "maximum": 486,
+              "aliases": ["防御", "防", "DEF"]
+            },
+            {
+              "key": "enhanced_defense",
+              "label": "强化防御",
+              "minimum": 75,
+              "maximum": 100,
+              "aliases": ["强化防御", "增强防御", "ED"]
+            },
+            {
+              "key": "mana",
+              "label": "法力",
+              "minimum": 75,
+              "maximum": 100,
+              "aliases": ["法力", "蓝"]
+            },
+            {
+              "key": "cold_resist",
+              "label": "冰抗",
+              "minimum": 15,
+              "maximum": 25,
+              "aliases": ["冰抗"]
+            },
+            {
+              "key": "lightning_resist",
+              "label": "电抗",
+              "minimum": 15,
+              "maximum": 25,
+              "aliases": ["电抗", "雷抗"]
+            },
+            {
+              "key": "fire_resist",
+              "label": "火抗",
+              "minimum": 15,
+              "maximum": 25,
+              "aliases": ["火抗"]
+            }
+          ],
+          "compact_resist_order": [
+            "cold_resist",
+            "lightning_resist",
+            "fire_resist"
+          ]
+        },
+        {
+          "key": "horazon_gloves",
+          "name": "霍拉松手套",
+          "canonical_name": "霍拉松的握持",
+          "kind": "item",
+          "slot": "手套",
+          "base": "恶魔皮手套",
+          "aliases": [
+            "霍拉松握持",
+            "霍拉松的握持",
+            "霍拉松要塞",
+            "霍拉松的要塞",
+            "赫拉森掌控",
+            "赫拉森的掌控",
+            "霍拉松掌控",
+            "霍拉松的掌控",
+            "霍拉松手套",
+            "霍拉松手",
+            "赫拉森手套",
+            "霍手",
+            "术士套装手套",
+            "术士手套"
+          ],
+          "search_terms": [
+            "霍拉松的握持",
+            "霍拉松的要塞",
+            "赫拉森的掌控",
+            "霍拉松手套",
+            "术士套装手套"
+          ],
+          "fixed": [
+            "+140–270 火焰伤害"
+          ],
+          "set_bonuses": [
+            {"pieces": 2, "text": "+30% 提升攻击速度"},
+            {"pieces": 3, "text": "7% 法力偷取"},
+            {"pieces": 4, "text": "7% 生命偷取"}
+          ],
+          "variables": [
+            {
+              "key": "defense",
+              "label": "防御",
+              "minimum": 28,
+              "maximum": 35,
+              "aliases": ["防御", "防", "DEF"]
+            },
+            {
+              "key": "attack_rating",
+              "label": "准确",
+              "minimum": 95,
+              "maximum": 150,
+              "aliases": ["准确", "命中", "AR"]
+            },
+            {
+              "key": "dexterity",
+              "label": "敏捷",
+              "minimum": 10,
+              "maximum": 15,
+              "aliases": ["敏捷", "敏", "DEX"]
+            },
+            {
+              "key": "life",
+              "label": "生命",
+              "minimum": 30,
+              "maximum": 40,
+              "aliases": ["生命", "血"]
+            }
+          ]
+        },
+        {
+          "key": "horazon_boots",
+          "name": "霍拉松鞋子",
+          "canonical_name": "霍拉松的传承",
+          "kind": "item",
+          "slot": "鞋子",
+          "base": "镜化靴",
+          "aliases": [
+            "霍拉松传承",
+            "霍拉松的传承",
+            "赫拉森传承",
+            "赫拉森的传承",
+            "霍拉松鞋",
+            "赫拉森鞋",
+            "霍拉松鞋子",
+            "霍鞋",
+            "术士套装鞋",
+            "术士套装鞋子",
+            "镜化鞋",
+            "镜化靴",
+            "幻境战靴"
+          ],
+          "search_terms": [
+            "霍拉松的传承",
+            "赫拉森的传承",
+            "霍拉松鞋",
+            "术士套装鞋",
+            "镜化靴"
+          ],
+          "fixed": [
+            "30% 更快速跑步/步行",
+            "需求 -30%",
+            "无法被冻结"
+          ],
+          "set_bonuses": [
+            {"pieces": 2, "text": "+10% 更快速跑步/步行"}
+          ],
+          "variables": [
+            {
+              "key": "defense",
+              "label": "防御",
+              "minimum": 59,
+              "maximum": 68,
+              "aliases": ["防御", "防", "DEF"]
+            },
+            {
+              "key": "strength",
+              "label": "力量",
+              "minimum": 10,
+              "maximum": 15,
+              "aliases": ["力量", "力", "STR"]
+            },
+            {
+              "key": "dexterity",
+              "label": "敏捷",
+              "minimum": 10,
+              "maximum": 15,
+              "aliases": ["敏捷", "敏", "DEX"]
+            },
+            {
+              "key": "magic_resist",
+              "label": "魔法抗性",
+              "minimum": 20,
+              "maximum": 30,
+              "aliases": ["魔法抗性", "魔抗", "MR"]
+            }
+          ]
+        },
+        {
+          "key": "horazon_book",
+          "name": "霍拉松副手书",
+          "canonical_name": "霍拉松的秘密",
+          "kind": "item",
+          "slot": "副手",
+          "base": "神秘法典",
+          "aliases": [
+            "霍拉松秘密",
+            "霍拉松的秘密",
+            "赫拉森秘密",
+            "赫拉森的秘密",
+            "霍拉松书",
+            "霍拉松副手书",
+            "霍拉松法典",
+            "霍拉松秘典",
+            "霍书",
+            "术士套装书",
+            "术士套装副手",
+            "术士副手",
+            "神秘法典",
+            "宝典"
+          ],
+          "search_terms": [
+            "霍拉松的秘密",
+            "赫拉森的秘密",
+            "霍拉松书",
+            "术士套装副手",
+            "神秘法典"
+          ],
+          "max_sockets": 1,
+          "fixed": [
+            "+2 邪术技能（仅限术士）",
+            "30% 更快速打击回复",
+            "20% 提高格挡几率"
+          ],
+          "set_bonuses": [
+            {"pieces": 2, "text": "中毒时间缩短 75%"},
+            {"pieces": 3, "text": "-25% 敌人的火焰抗性"},
+            {"pieces": 4, "text": "+15 能量"}
+          ],
+          "variables": [
+            {
+              "key": "defense",
+              "label": "防御",
+              "minimum": 98,
+              "maximum": 142,
+              "aliases": ["防御", "防", "DEF"]
+            },
+            {
+              "key": "vitality",
+              "label": "活力",
+              "minimum": 20,
+              "maximum": 30,
+              "aliases": ["活力", "体力", "体能", "VIT"]
+            },
+            {
+              "key": "life",
+              "label": "生命",
+              "minimum": 30,
+              "maximum": 50,
+              "aliases": ["生命", "血"]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "standalone": [
+    {
+      "key": "trang_gloves",
+      "name": "塔格奥手套",
+      "canonical_name": "塔格奥的利爪",
+      "set_name": "塔格奥的化身",
+      "kind": "item",
+      "slot": "手套",
+      "base": "铁皮手套",
+      "aliases": [
+        "塔格奥手套",
+        "塔格奥之手",
+        "塔格奥的利爪",
+        "塔格奥之爪",
+        "塔手",
+        "塔爪",
+        "死灵套装手套",
+        "死灵绿手"
+      ],
+      "search_terms": [
+        "塔格奥手套",
+        "塔格奥之手",
+        "塔格奥之爪",
+        "塔手"
+      ],
+      "fixed": [
+        "+2 诅咒技能（仅限死灵法师）",
+        "20% 快速施法",
+        "+25% 毒素技能伤害",
+        "+30 防御",
+        "冰抗 +30%"
+      ],
+      "variables": [
+        {
+          "key": "defense",
+          "label": "防御",
+          "minimum": 67,
+          "maximum": 74,
+          "aliases": ["防御", "防", "DEF"]
+        }
+      ]
+    },
+    {
+      "key": "trang_belt",
+      "name": "塔格奥腰带",
+      "canonical_name": "塔格奥的肚带",
+      "set_name": "塔格奥的化身",
+      "kind": "item",
+      "slot": "腰带",
+      "base": "巨魔腰带",
+      "aliases": [
+        "塔格奥腰带",
+        "塔格奥的腰带",
+        "塔格奥肚带",
+        "塔格奥的肚带",
+        "塔格奥之腹",
+        "塔格奥腹",
+        "塔格奥束带",
+        "塔格奥之束带",
+        "防冻腰带",
+        "巨魔腰带",
+        "洞穴巨魔腰带"
+      ],
+      "search_terms": [
+        "塔格奥腰带",
+        "塔格奥的肚带",
+        "塔格奥之腹",
+        "塔格奥束带"
+      ],
+      "fixed": [
+        "无法冰冻",
+        "需求 -40%",
+        "生命 +66",
+        "+30 最大耐力",
+        "回复生命 +5"
+      ],
+      "variables": [
+        {
+          "key": "defense",
+          "label": "防御",
+          "minimum": 134,
+          "maximum": 166,
+          "aliases": ["防御", "防", "DEF"]
+        },
+        {
+          "key": "mana",
+          "label": "法力",
+          "minimum": 25,
+          "maximum": 50,
+          "aliases": ["法力", "法"]
+        },
+        {
+          "key": "bonus_defense",
+          "label": "防御加成",
+          "minimum": 75,
+          "maximum": 100,
+          "aliases": ["防御加成", "基础防御"]
+        }
+      ],
+      "set_bonuses": [
+        {"pieces": 3, "text": "冰霜抗性 +40%"}
+      ]
+    },
+    {
+      "key": "disciple_gloves",
+      "name": "手掌的安置",
+      "canonical_name": "手掌的安置",
+      "set_name": "门徒",
+      "kind": "item",
+      "slot": "手套",
+      "base": "防刺手套",
+      "aliases": [
+        "手掌的安置",
+        "安置手",
+        "安置手套",
+        "安手",
+        "安手礼",
+        "按手礼",
+        "按手礼套",
+        "3C手"
+      ],
+      "search_terms": [
+        "手掌的安置",
+        "安置手",
+        "按手礼",
+        "安手"
+      ],
+      "fixed": [
+        "10% 概率施展 3 级圣光弹",
+        "20% 提升攻击速度",
+        "+350% 对恶魔伤害",
+        "+25 防御",
+        "火抗 +50%"
+      ],
+      "variables": [
+        {
+          "key": "defense",
+          "label": "防御",
+          "minimum": 79,
+          "maximum": 87,
+          "aliases": ["防御", "防", "DEF"]
+        }
+      ]
+    },
+    {
+      "key": "orphan_helm",
+      "name": "吉永之脸",
+      "canonical_name": "吉永之脸",
+      "set_name": "孤儿的号令",
+      "kind": "item",
+      "slot": "头盔",
+      "base": "翼盔",
+      "aliases": [
+        "吉永之脸",
+        "吉永",
+        "吉永头",
+        "威廉的威容",
+        "威廉的威荣",
+        "威廉的面容",
+        "CB头",
+        "翼盔"
+      ],
+      "search_terms": [
+        "吉永之脸",
+        "吉永",
+        "威廉的威容",
+        "CB头"
+      ],
+      "max_sockets": 1,
+      "fixed": [
+        "30% 快速打击恢复",
+        "15% 概率双倍打击",
+        "35% 压碎性打击",
+        "+120% 强化防御",
+        "+15 力量",
+        "自带 1 孔"
+      ],
+      "variables": [
+        {
+          "key": "defense",
+          "label": "防御",
+          "minimum": 187,
+          "maximum": 215,
+          "aliases": ["防御", "防", "DEF"]
+        }
+      ],
+      "set_bonuses": []
+    }
+  ],
+  "whole_set_only": [
+    {
+      "key": "sigon_full",
+      "name": "西刚的全身甲胄",
+      "canonical_name": "西刚的全身甲胄",
+      "set_name": "西刚的全身甲胄",
+      "kind": "full_set",
+      "slot": "整套",
+      "set_size": 6,
+      "aliases": [
+        "西刚的全身甲胄",
+        "西刚全身甲胄",
+        "西刚全身甲胃",
+        "西刚全套",
+        "西刚一套",
+        "西刚整套",
+        "西刚六件套",
+        "西刚6件套",
+        "西岗全套",
+        "西岗一套",
+        "西岗整套",
+        "西岗六件套",
+        "西岗6件套",
+        "西钢全套",
+        "西钢一套",
+        "西钢整套",
+        "西钢六件套",
+        "西钢6件套"
+      ],
+      "search_terms": [
+        "西刚全套",
+        "西刚一套",
+        "西岗全套",
+        "西岗一套",
+        "西钢一套",
+        "西刚的全身甲胄"
+      ],
+      "fixed": [
+        "12% 生命偷取",
+        "+100 防御",
+        "+20 法力",
+        "+20 力量"
+      ],
+      "variables": []
+    }
+  ]
+}

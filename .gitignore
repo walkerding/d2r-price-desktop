@@ -1,0 +1,49 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# IDE and operating-system files
+.vscode/
+.idea/
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# DD373 verification data and credentials
+**/dd373-cookies*.txt
+**/dd373-session*.json
+runtime/dd373-session/
+runtime/playwright-test-profile/
+**/playwright-test-profile/
+
+# Runtime cache and generated diagnostics
+runtime/cache/
+runtime/**/cache/
+runtime/*.log
+runtime/*.png
+runtime/*.csv
+runtime/**/*.log
+runtime/**/*.png
+runtime/live-coverage.json
+runtime/live-coverage-details.json
+
+# Temporary files
+*.tmp
+*.bak
+*~
+
+# .NET launcher build artifacts
+launcher/bin/
+launcher/obj/
+/*.deps.json
+/*.dll
+/*.exe
+/*.lnk
+/*.pdb
+/*.runtimeconfig.json

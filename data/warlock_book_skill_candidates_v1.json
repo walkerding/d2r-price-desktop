@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "status": "provisional",
+  "complete": false,
+  "family": "术士书",
+  "note": "核心技能来自当前DD373市场观察和已确认玩法方向；不是完整staffmod概率表，后续再补充。",
+  "items": [
+    {
+      "name": "深渊",
+      "aliases": [
+        "深渊"
+      ],
+      "status": "provisional"
+    },
+    {
+      "name": "束缚恶魔",
+      "aliases": [
+        "束缚恶魔",
+        "束缚"
+      ],
+      "status": "provisional"
+    },
+    {
+      "name": "召唤污染魔",
+      "aliases": [
+        "召唤污染魔",
+        "污染魔"
+      ],
+      "status": "provisional"
+    },
+    {
+      "name": "召唤污秽者",
+      "aliases": [
+        "召唤污秽者",
+        "污秽者",
+        "污绥者"
+      ],
+      "status": "provisional"
+    },
+    {
+      "name": "瘴气锁链",
+      "aliases": [
+        "瘴气锁链",
+        "瘴气链",
+        "锁链"
+      ],
+      "status": "provisional"
+    },
+    {
+      "name": "邪术冲击",
+      "aliases": [
+        "邪术冲击",
+        "邪术"
+      ],
+      "status": "provisional"
+    },
+    {
+      "name": "烈焰波",
+      "aliases": [
+        "烈焰波",
+        "烈焰"
+      ],
+      "status": "provisional"
+    },
+    {
+      "name": "强化之熵",
+      "aliases": [
+        "强化之熵",
+        "强化之殇",
+        "强化之嫡"
+      ],
+      "status": "provisional"
+    },
+    {
+      "name": "末日",
+      "aliases": [
+        "末日"
+      ],
+      "status": "provisional"
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "status": "provisional",
+  "complete": false,
+  "note": "候选主技能来自当前DD373挂单中的+3技能，不代表德鲁伊头盔staffmod完整表。",
+  "source_sample": {
+    "generated_at": "2026-11-25T22:12:14",
+    "pool_size": 440,
+    "druid_candidates": 36
+  },
+  "items": [
+    {
+      "name": "狼怒",
+      "observed_listings": 12,
+      "status": "provisional"
+    },
+    {
+      "name": "龙卷风",
+      "observed_listings": 6,
+      "status": "provisional"
+    },
+    {
+      "name": "毁天灭地",
+      "observed_listings": 6,
+      "status": "provisional"
+    },
+    {
+      "name": "狼獾之心",
+      "observed_listings": 6,
+      "status": "provisional"
+    },
+    {
+      "name": "飓风",
+      "observed_listings": 2,
+      "status": "provisional"
+    },
+    {
+      "name": "震波",
+      "observed_listings": 2,
+      "status": "provisional"
+    },
+    {
+      "name": "火山爆",
+      "observed_listings": 2,
+      "status": "provisional"
+    },
+    {
+      "name": "饥饿",
+      "observed_listings": 1,
+      "status": "provisional"
+    },
+    {
+      "name": "焰爪",
+      "observed_listings": 1,
+      "status": "provisional"
+    },
+    {
+      "name": "猛槌",
+      "observed_listings": 1,
+      "status": "provisional"
+    },
+    {
+      "name": "召唤灰熊",
+      "observed_listings": 1,
+      "status": "provisional"
+    }
+  ]
+}

@@ -1,0 +1,280 @@
+{
+  "schema_version": 1,
+  "source": {
+    "provider": "D2Core",
+    "item_type": "lcha / Grand Charm",
+    "data_version": "3.4.0",
+    "checked_at": "2026-11-27"
+  },
+  "skill_tabs": [
+    {
+      "key": "amazon_bow",
+      "label": "弓和十字弓技能（亚马逊）",
+      "aliases": ["弓和弩", "弓与弩", "弓技能", "弓箭技能", "弓箭", "弓板"]
+    },
+    {
+      "key": "amazon_passive",
+      "label": "被动和魔法技能（亚马逊）",
+      "aliases": ["被动和魔法", "被动技能", "被动板", "被动"]
+    },
+    {
+      "key": "amazon_javelin",
+      "label": "标枪和长矛技能（亚马逊）",
+      "aliases": ["标枪和长矛", "标枪技能", "标枪板", "标枪"]
+    },
+    {
+      "key": "sorceress_fire",
+      "label": "火焰系技能（法师）",
+      "aliases": ["火焰系技能", "火焰技能", "火系技能", "火板", "火系", "火焰"]
+    },
+    {
+      "key": "sorceress_lightning",
+      "label": "闪电系技能（法师）",
+      "aliases": ["闪电系技能", "闪电技能", "电系技能", "雷系", "电板", "电系", "闪电"]
+    },
+    {
+      "key": "sorceress_cold",
+      "label": "冰冷系技能（法师）",
+      "aliases": ["冰冷系技能", "冰系技能", "冰寒技能", "冰技能", "冰板", "冰系", "冰冷"]
+    },
+    {
+      "key": "necrocurse",
+      "label": "诅咒系技能（死灵法师）",
+      "aliases": ["诅咒系技能", "诅咒法术", "诅咒板", "诅咒"]
+    },
+    {
+      "key": "necropoison_bone",
+      "label": "毒素与白骨技能（死灵法师）",
+      "aliases": ["毒素与白骨", "毒素与骸骨", "毒素白骨", "毒素技能", "毒技能", "毒骨", "骨毒", "毒骨板", "毒素"]
+    },
+    {
+      "key": "necro_summon",
+      "label": "召唤系技能（死灵法师）",
+      "aliases": ["死灵召唤", "死灵法师召唤", "召唤系技能", "召唤板", "召唤"]
+    },
+    {
+      "key": "paladin_combat",
+      "label": "战斗技能（圣骑士）",
+      "aliases": ["骑士战斗技能", "圣骑士战斗技能", "圣骑战斗技能"]
+    },
+    {
+      "key": "paladin_offensive",
+      "label": "攻击性灵气（圣骑士）",
+      "aliases": ["攻击性灵气", "攻击灵气", "攻击光环", "进攻灵气", "进攻光环", "攻击板"]
+    },
+    {
+      "key": "paladin_defensive",
+      "label": "防御性灵气（圣骑士）",
+      "aliases": ["防御性灵气", "防御光环", "防御灵气", "防御板"]
+    },
+    {
+      "key": "barbarian_combat",
+      "label": "战斗技能（野蛮人）",
+      "aliases": ["野蛮人战斗技能", "野蛮人战斗", "野人战斗技能", "战斗技能", "战斗板", "战斗"]
+    },
+    {
+      "key": "barbarian_masteries",
+      "label": "支配技能（野蛮人）",
+      "aliases": ["支配性技能", "支配技能", "支配板", "支配"]
+    },
+    {
+      "key": "barbarian_warcries",
+      "label": "战吼技能（野蛮人）",
+      "aliases": ["战吼系技能", "战吼技能", "呐喊技能", "战壕", "战嚎", "呐喊", "战吼"]
+    },
+    {
+      "key": "druid_summon",
+      "label": "召唤系技能（德鲁伊）",
+      "aliases": ["德鲁伊召唤", "德鲁伊召唤技能", "德鲁伊召唤系"]
+    },
+    {
+      "key": "druid_shape",
+      "label": "变形系技能（德鲁伊）",
+      "aliases": ["变形系技能", "变形技能", "变形板", "变形"]
+    },
+    {
+      "key": "druid_elemental",
+      "label": "元素系技能（德鲁伊）",
+      "aliases": ["元素系技能", "元素技能", "元素板", "元素"]
+    },
+    {
+      "key": "assassin_traps",
+      "label": "陷阱系技能（刺客）",
+      "aliases": ["陷阱系技能", "陷阱技能", "陷阱板", "陷阱"]
+    },
+    {
+      "key": "assassin_shadow",
+      "label": "影子训练技能（刺客）",
+      "aliases": ["影子训练", "影子技能", "影子板", "影子"]
+    },
+    {
+      "key": "assassin_martial",
+      "label": "武学技艺（刺客）",
+      "aliases": ["武学技艺", "武学技能", "武学板", "武艺", "武学"]
+    },
+    {
+      "key": "warlock_demon",
+      "label": "恶魔系技能（术士）",
+      "aliases": ["恶魔系技能", "恶魔技能", "恶魔板", "恶魔"]
+    },
+    {
+      "key": "warlock_occult",
+      "label": "邪术系技能（术士）",
+      "aliases": ["邪术系技能", "邪术技能", "邪术板", "邪术"]
+    },
+    {
+      "key": "warlock_chaos",
+      "label": "混沌系技能（术士）",
+      "aliases": ["混沌系技能", "混沌技能", "混沌板", "混沌"]
+    }
+  ],
+  "suffixes": [
+    {
+      "key": "life",
+      "label": "生命",
+      "minimum": 0,
+      "maximum": 45,
+      "aliases": ["生命"]
+    },
+    {
+      "key": "fhr",
+      "label": "打击恢复",
+      "minimum": 0,
+      "maximum": 12,
+      "aliases": ["打击恢复", "打击", "FHR"]
+    },
+    {
+      "key": "frw",
+      "label": "高跑",
+      "minimum": 0,
+      "maximum": 7,
+      "aliases": ["高跑", "跑步", "FRW"]
+    },
+    {
+      "key": "gold_find",
+      "label": "额外金币",
+      "minimum": 0,
+      "maximum": 40,
+      "aliases": ["金币", "打钱", "EG"]
+    },
+    {
+      "key": "magic_find",
+      "label": "MF",
+      "minimum": 0,
+      "maximum": 12,
+      "aliases": ["MF", "打宝", "魔法装备"]
+    },
+    {
+      "key": "attack_rating",
+      "label": "命中率",
+      "minimum": 0,
+      "maximum": 132,
+      "aliases": ["命中率", "命中", "准确率", "准确", "AR", "钢肉"]
+    },
+    {
+      "key": "max_damage",
+      "label": "最大伤害",
+      "minimum": 0,
+      "maximum": 14,
+      "aliases": ["最大伤害", "最大伤", "最大", "MAX"]
+    },
+    {
+      "key": "min_damage",
+      "label": "最小伤害",
+      "minimum": 0,
+      "maximum": 3,
+      "aliases": ["最小伤害", "最小伤", "最小", "MIN"]
+    },
+    {
+      "key": "strength",
+      "label": "力量",
+      "minimum": 0,
+      "maximum": 6,
+      "aliases": ["力量", "STR"]
+    },
+    {
+      "key": "dexterity",
+      "label": "敏捷",
+      "minimum": 0,
+      "maximum": 6,
+      "aliases": ["敏捷", "DEX"]
+    },
+    {
+      "key": "all_resistance",
+      "label": "全抗",
+      "minimum": 0,
+      "maximum": 15,
+      "aliases": ["全抗", "所有抗性", "四抗"]
+    },
+    {
+      "key": "lightning_resistance",
+      "label": "闪电抗性",
+      "minimum": 0,
+      "maximum": 30,
+      "aliases": ["闪电抗性", "抗电", "电抗"]
+    },
+    {
+      "key": "fire_resistance",
+      "label": "火焰抗性",
+      "minimum": 0,
+      "maximum": 30,
+      "aliases": ["火抗", "火焰抗性"]
+    },
+    {
+      "key": "cold_resistance",
+      "label": "冰霜抗性",
+      "minimum": 0,
+      "maximum": 30,
+      "aliases": ["冰抗", "冰霜抗性"]
+    },
+    {
+      "key": "poison_resistance",
+      "label": "毒素抗性",
+      "minimum": 0,
+      "maximum": 30,
+      "aliases": ["毒抗", "毒素抗性"]
+    },
+    {
+      "key": "mana",
+      "label": "法力",
+      "minimum": 0,
+      "maximum": 59,
+      "aliases": ["法力", "蓝"]
+    },
+    {
+      "key": "defense",
+      "label": "防御",
+      "minimum": 0,
+      "maximum": 100,
+      "aliases": ["防御", "防"]
+    },
+    {
+      "key": "fire_damage",
+      "label": "火焰伤害",
+      "minimum": 0,
+      "maximum": 100,
+      "aliases": ["火焰伤害", "火伤"]
+    },
+    {
+      "key": "cold_damage",
+      "label": "冰冷伤害",
+      "minimum": 0,
+      "maximum": 100,
+      "aliases": ["冰冷伤害", "冰霜伤害", "冰伤"]
+    },
+    {
+      "key": "lightning_damage",
+      "label": "闪电伤害",
+      "minimum": 0,
+      "maximum": 100,
+      "aliases": ["闪电伤害", "电系伤害", "电伤"]
+    },
+    {
+      "key": "poison_damage",
+      "label": "毒素伤害",
+      "minimum": 0,
+      "maximum": 500,
+      "aliases": ["毒素伤害", "毒伤"]
+    }
+  ]
+}

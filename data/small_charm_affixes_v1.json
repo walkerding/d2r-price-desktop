@@ -1,0 +1,158 @@
+{
+  "schema_version": 1,
+  "source": {
+    "provider": "D2Core",
+    "item_type": "scha / Small Charm",
+    "data_version": "3.4.0",
+    "checked_at": "2026-11-27"
+  },
+  "suffixes": [
+    {
+      "key": "life",
+      "label": "生命",
+      "minimum": 0,
+      "maximum": 20,
+      "aliases": ["生命"]
+    },
+    {
+      "key": "mana",
+      "label": "法力",
+      "minimum": 0,
+      "maximum": 17,
+      "aliases": ["法力", "蓝"]
+    },
+    {
+      "key": "strength",
+      "label": "力量",
+      "minimum": 0,
+      "maximum": 2,
+      "aliases": ["力量", "STR"]
+    },
+    {
+      "key": "dexterity",
+      "label": "敏捷",
+      "minimum": 0,
+      "maximum": 2,
+      "aliases": ["敏捷", "DEX"]
+    },
+    {
+      "key": "fhr",
+      "label": "打击恢复",
+      "minimum": 0,
+      "maximum": 5,
+      "aliases": ["快速打击恢复", "快读打击", "打击恢复", "打击", "FHR"]
+    },
+    {
+      "key": "frw",
+      "label": "高跑",
+      "minimum": 0,
+      "maximum": 3,
+      "aliases": ["高跑", "跑步", "快跑", "FRW"]
+    },
+    {
+      "key": "gold_find",
+      "label": "额外金币",
+      "minimum": 0,
+      "maximum": 10,
+      "aliases": ["额外金币", "金币", "打钱", "EG"]
+    },
+    {
+      "key": "magic_find",
+      "label": "MF",
+      "minimum": 0,
+      "maximum": 7,
+      "aliases": ["MF", "打宝", "魔法装备"]
+    },
+    {
+      "key": "all_resistance",
+      "label": "全抗",
+      "minimum": 0,
+      "maximum": 5,
+      "aliases": ["全抗", "所有抗性", "四抗"]
+    },
+    {
+      "key": "lightning_resistance",
+      "label": "闪电抗性",
+      "minimum": 0,
+      "maximum": 11,
+      "aliases": ["闪电抗性", "抗闪电", "抗电", "电抗"]
+    },
+    {
+      "key": "fire_resistance",
+      "label": "火焰抗性",
+      "minimum": 0,
+      "maximum": 11,
+      "aliases": ["火焰抗性", "抗火", "火抗", "火炕"]
+    },
+    {
+      "key": "cold_resistance",
+      "label": "冰霜抗性",
+      "minimum": 0,
+      "maximum": 11,
+      "aliases": ["冰霜抗性", "冰寒抗性", "抗寒", "抗冰", "冰抗", "寒抗"]
+    },
+    {
+      "key": "poison_resistance",
+      "label": "毒素抗性",
+      "minimum": 0,
+      "maximum": 11,
+      "aliases": ["毒素抗性", "抗毒", "毒抗"]
+    },
+    {
+      "key": "defense",
+      "label": "防御",
+      "minimum": 0,
+      "maximum": 30,
+      "aliases": ["防御", "防"]
+    },
+    {
+      "key": "max_damage",
+      "label": "最大伤害",
+      "minimum": 0,
+      "maximum": 3,
+      "aliases": ["最大伤害", "最大伤", "最大", "MAX"]
+    },
+    {
+      "key": "min_damage",
+      "label": "最小伤害",
+      "minimum": 0,
+      "maximum": 1,
+      "aliases": ["最小伤害", "最小伤", "最小", "MIN"]
+    },
+    {
+      "key": "attack_rating",
+      "label": "准确率",
+      "minimum": 0,
+      "maximum": 36,
+      "aliases": ["准确率", "准确", "命中", "AR"]
+    },
+    {
+      "key": "fire_damage",
+      "label": "火焰伤害",
+      "minimum": 0,
+      "maximum": 100,
+      "aliases": ["火焰伤害", "火伤"]
+    },
+    {
+      "key": "cold_damage",
+      "label": "冰冷伤害",
+      "minimum": 0,
+      "maximum": 100,
+      "aliases": ["冰冷伤害", "冰霜伤害", "冰伤"]
+    },
+    {
+      "key": "lightning_damage",
+      "label": "闪电伤害",
+      "minimum": 0,
+      "maximum": 100,
+      "aliases": ["闪电伤害", "电系伤害", "电伤"]
+    },
+    {
+      "key": "poison_damage",
+      "label": "毒素伤害",
+      "minimum": 0,
+      "maximum": 500,
+      "aliases": ["毒素伤害", "毒素", "毒伤"]
+    }
+  ]
+}

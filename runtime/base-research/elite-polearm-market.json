@@ -1,0 +1,2371 @@
+{
+  "generated_at": "2026-11-26T01:47:55",
+  "realm": {
+    "season": "新赛季",
+    "mode": "普通",
+    "version": "术士君临",
+    "label": "新赛季·术士君临·普通",
+    "is_default": true
+  },
+  "cookie_loaded": true,
+  "targets": [
+    "镰刀",
+    "巨神戟",
+    "巨型砍斧",
+    "砍斧",
+    "秘文斧",
+    "食肉魔斧",
+    "重长柄斧",
+    "鲛尾巨斧",
+    "锐利之斧",
+    "神秘之斧",
+    "巨长斧"
+  ],
+  "reports": [
+    {
+      "label": "关键词",
+      "page": 1,
+      "count": 20,
+      "has_more": true,
+      "warning": null,
+      "from_cache": false,
+      "url": "https://www.dd373.com/s-rj8jp0-jrvkvk-nfkh7v-0-0-0-tk989m-0-0-0-0-1-20-3-1.html?KeyWord=%E9%95%B0%E5%88%80"
+    },
+    {
+      "label": "关键词",
+      "page": 2,
+      "count": 20,
+      "has_more": true,
+      "warning": null,
+      "from_cache": false,
+      "url": "https://www.dd373.com/s-rj8jp0-jrvkvk-nfkh7v-0-0-0-tk989m-0-0-0-0-2-20-3-1.html?KeyWord=%E9%95%B0%E5%88%80"
+    },
+    {
+      "label": "关键词",
+      "page": 3,
+      "count": 16,
+      "has_more": false,
+      "warning": null,
+      "from_cache": false,
+      "url": "https://www.dd373.com/s-rj8jp0-jrvkvk-nfkh7v-0-0-0-tk989m-0-0-0-0-3-20-3-1.html?KeyWord=%E9%95%B0%E5%88%80"
+    },
+    {
+      "label": "关键词",
+      "page": 1,
+      "count": 9,
+      "has_more": false,
+      "warning": null,
+      "from_cache": false,
+      "url": "https://www.dd373.com/s-rj8jp0-jrvkvk-nfkh7v-0-0-0-tk989m-0-0-0-0-1-20-3-1.html?KeyWord=%E5%B7%A8%E7%A5%9E%E6%88%9F"
+    },
+    {
+      "label": "关键词",
+      "page": 1,
+      "count": 8,
+      "has_more": false,
+      "warning": null,
+      "from_cache": false,
+      "url": "https://www.dd373.com/s-rj8jp0-jrvkvk-nfkh7v-0-0-0-tk989m-0-0-0-0-1-20-3-1.html?KeyWord=%E5%B7%A8%E5%9E%8B%E7%A0%8D%E6%96%A7"
+    },
+    {
+      "label": "关键词",
+      "page": 1,
+      "count": 20,
+      "has_more": true,
+      "warning": null,
+      "from_cache": false,
+      "url": "https://www.dd373.com/s-rj8jp0-jrvkvk-nfkh7v-0-0-0-tk989m-0-0-0-0-1-20-3-1.html?KeyWord=%E7%A0%8D%E6%96%A7"
+    },
+    {
+      "label": "关键词",
+      "page": 2,
+      "count": 7,
+      "has_more": false,
+      "warning": null,
+      "from_cache": false,
+      "url": "https://www.dd373.com/s-rj8jp0-jrvkvk-nfkh7v-0-0-0-tk989m-0-0-0-0-2-20-3-1.html?KeyWord=%E7%A0%8D%E6%96%A7"
+    },
+    {
+      "label": "关键词",
+      "page": 1,
+      "count": 16,
+      "has_more": false,
+      "warning": null,
+      "from_cache": false,
+      "url": "https://www.dd373.com/s-rj8jp0-jrvkvk-nfkh7v-0-0-0-tk989m-0-0-0-0-1-20-3-1.html?KeyWord=%E7%A7%98%E6%96%87%E6%96%A7"
+    },
+    {
+      "label": "关键词",
+      "page": 1,
+      "count": 0,
+      "has_more": false,
+      "warning": "really_empty",
+      "from_cache": false,
+      "url": "https://www.dd373.com/s-rj8jp0-jrvkvk-nfkh7v-0-0-0-tk989m-0-0-0-0-1-20-3-1.html?KeyWord=%E9%A3%9F%E8%82%89%E9%AD%94%E6%96%A7"
+    },
+    {
+      "label": "关键词",
+      "page": 1,
+      "count": 15,
+      "has_more": false,
+      "warning": null,
+      "from_cache": false,
+      "url": "https://www.dd373.com/s-rj8jp0-jrvkvk-nfkh7v-0-0-0-tk989m-0-0-0-0-1-20-3-1.html?KeyWord=%E9%87%8D%E9%95%BF%E6%9F%84%E6%96%A7"
+    },
+    {
+      "label": "关键词",
+      "page": 1,
+      "count": 20,
+      "has_more": true,
+      "warning": null,
+      "from_cache": false,
+      "url": "https://www.dd373.com/s-rj8jp0-jrvkvk-nfkh7v-0-0-0-tk989m-0-0-0-0-1-20-3-1.html?KeyWord=%E9%B2%9B%E5%B0%BE%E5%B7%A8%E6%96%A7"
+    },
+    {
+      "label": "关键词",
+      "page": 2,
+      "count": 0,
+      "has_more": false,
+      "warning": "really_empty",
+      "from_cache": false,
+      "url": "https://www.dd373.com/s-rj8jp0-jrvkvk-nfkh7v-0-0-0-tk989m-0-0-0-0-2-20-3-1.html?KeyWord=%E9%B2%9B%E5%B0%BE%E5%B7%A8%E6%96%A7"
+    },
+    {
+      "label": "关键词",
+      "page": 1,
+      "count": 20,
+      "has_more": true,
+      "warning": null,
+      "from_cache": false,
+      "url": "https://www.dd373.com/s-rj8jp0-jrvkvk-nfkh7v-0-0-0-tk989m-0-0-0-0-1-20-3-1.html?KeyWord=%E9%94%90%E5%88%A9%E4%B9%8B%E6%96%A7"
+    },
+    {
+      "label": "关键词",
+      "page": 2,
+      "count": 20,
+      "has_more": true,
+      "warning": null,
+      "from_cache": false,
+      "url": "https://www.dd373.com/s-rj8jp0-jrvkvk-nfkh7v-0-0-0-tk989m-0-0-0-0-2-20-3-1.html?KeyWord=%E9%94%90%E5%88%A9%E4%B9%8B%E6%96%A7"
+    },
+    {
+      "label": "关键词",
+      "page": 3,
+      "count": 2,
+      "has_more": false,
+      "warning": null,
+      "from_cache": false,
+      "url": "https://www.dd373.com/s-rj8jp0-jrvkvk-nfkh7v-0-0-0-tk989m-0-0-0-0-3-20-3-1.html?KeyWord=%E9%94%90%E5%88%A9%E4%B9%8B%E6%96%A7"
+    },
+    {
+      "label": "关键词",
+      "page": 1,
+      "count": 20,
+      "has_more": true,
+      "warning": null,
+      "from_cache": false,
+      "url": "https://www.dd373.com/s-rj8jp0-jrvkvk-nfkh7v-0-0-0-tk989m-0-0-0-0-1-20-3-1.html?KeyWord=%E7%A5%9E%E7%A7%98%E4%B9%8B%E6%96%A7"
+    },
+    {
+      "label": "关键词",
+      "page": 2,
+      "count": 6,
+      "has_more": false,
+      "warning": null,
+      "from_cache": false,
+      "url": "https://www.dd373.com/s-rj8jp0-jrvkvk-nfkh7v-0-0-0-tk989m-0-0-0-0-2-20-3-1.html?KeyWord=%E7%A5%9E%E7%A7%98%E4%B9%8B%E6%96%A7"
+    },
+    {
+      "label": "关键词",
+      "page": 1,
+      "count": 20,
+      "has_more": true,
+      "warning": null,
+      "from_cache": false,
+      "url": "https://www.dd373.com/s-rj8jp0-jrvkvk-nfkh7v-0-0-0-tk989m-0-0-0-0-1-20-3-1.html?KeyWord=%E5%B7%A8%E9%95%BF%E6%96%A7"
+    },
+    {
+      "label": "关键词",
+      "page": 2,
+      "count": 10,
+      "has_more": false,
+      "warning": null,
+      "from_cache": false,
+      "url": "https://www.dd373.com/s-rj8jp0-jrvkvk-nfkh7v-0-0-0-tk989m-0-0-0-0-2-20-3-1.html?KeyWord=%E5%B7%A8%E9%95%BF%E6%96%A7"
+    }
+  ],
+  "errors": [],
+  "verification": null,
+  "summary": {
+    "listings": 205,
+    "by_slot": {
+      "": 205
+    },
+    "markers": {
+      "socket": 159,
+      "ethereal": 119,
+      "enhanced": 55,
+      "defense": 0,
+      "skill": 0,
+      "runeword_intent": 114,
+      "bundle": 4,
+      "service": 8
+    },
+    "examples": {
+      "socket": [
+        "4孔 镰刀 巨镰 眼光底材 无限底材 手持无限",
+        "4孔征战镰刀 眼光底材",
+        "4孔精良砍斧，无限底材，镰刀妹武器，米山佣兵也可以做眼光",
+        "残酷镰刀，4孔，符文底材",
+        "4孔镰刀 ✰混混出品✰",
+        "4孔镰刀 ✰混混出品✰",
+        "4孔 镰刀 眼光底材 无限底材 手持无限底材",
+        "4孔 战斗镰刀 眼光底材"
+      ],
+      "ethereal": [
+        "4孔 无形 镰刀 巨镰 镰刀妹 无限底材",
+        "无形4孔镰刀",
+        "无形4孔镰刀镰刀妹无限手抓无限底材",
+        "无形镰刀 任务4孔 无限底材",
+        "镰刀无形4孔 无限底材 镰刀妹底材",
+        "4孔无形镰刀 9ED 1AR 无限底材",
+        "电法手持镰刀妹的最爱 无形无毛",
+        "无形4孔镰刀底材"
+      ],
+      "enhanced": [
+        "镰刀 4孔 8ED 无限底材",
+        "12ed有型 4孔 镰刀 无限底材",
+        "巨镰 镰刀 8ed 1ar 4孔 老板做55无限底材必须发",
+        "5ed 有形4s镰刀 眼光底材 无限底材",
+        "8ED 1AR WX 镰刀 👤4S 还有个光板的",
+        "镰刀+13%增强伤害(ED)凹槽(4) 手持无限镰刀美极品",
+        "4孔无形镰刀 9ED 1AR 无限底材",
+        "4孔15ED 2AR 巨战镰刀 眼光底材"
+      ],
+      "defense": [],
+      "skill": [],
+      "runeword_intent": [
+        "4孔 镰刀 巨镰 眼光底材 无限底材 手持无限",
+        "4孔征战镰刀 眼光底材",
+        "4孔精良砍斧，无限底材，镰刀妹武器，米山佣兵也可以做眼光",
+        "残酷镰刀，4孔，符文底材",
+        "4孔 镰刀 眼光底材 无限底材 手持无限底材",
+        "4孔 战斗镰刀 眼光底材",
+        "手持无限材料，手抓材料，4S镰刀",
+        "4孔无毛 镰刀，镰刀妹手持无限底材"
+      ],
+      "bundle": [
+        "5孔无形锐利之斧 砍斧 买一送一 ✰混混出品✰",
+        "5孔无形锐利之斧 砍斧 买一送一",
+        "4孔无形秘文斧无形神秘之斧无形眼光成品送15号",
+        "无形神秘之斧底材，便宜出了，送一块符文，祝老板开除想要的孔数(˚ ˃̣̣̥⌓˂̣̣̥ )"
+      ],
+      "service": [
+        "无形镰刀 任务4孔 无限底材",
+        "【无形】5ED 13NJ 神秘之斧 绝秘斧 秘文斧 回响永恒术士最佳底材 遵从 任务5孔",
+        "11ED无形秘文斧，永恒底材，任务5孔",
+        "11ED 无形锐利之斧 遵从底材 任务5孔",
+        "无形 5ED 锐利之斧 任务5孔 永恒底材",
+        "神秘之斧 15ED 15耐久 任务五孔 永恒底材",
+        "无形神秘之斧 双13ED 永恒底材任务5孔",
+        "5ed神秘之斧永恒材料任务5孔"
+      ]
+    }
+  },
+  "listings": [
+    {
+      "title": "4孔 镰刀 巨镰 眼光底材 无限底材 手持无限",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-JS20261123163038-85117.html",
+      "shop_number": "JS20261123163038-85117",
+      "slot": "",
+      "source": [
+        "镰刀第1页"
+      ]
+    },
+    {
+      "title": "4孔征战镰刀 眼光底材",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-DB20261125104243-84238.html",
+      "shop_number": "DB20261125104243-84238",
+      "slot": "",
+      "source": [
+        "镰刀第1页"
+      ]
+    },
+    {
+      "title": "4孔精良砍斧，无限底材，镰刀妹武器，米山佣兵也可以做眼光",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-DB20261123215357-16347.html",
+      "shop_number": "DB20261123215357-16347",
+      "slot": "",
+      "source": [
+        "镰刀第1页",
+        "砍斧第1页"
+      ]
+    },
+    {
+      "title": "残酷镰刀，4孔，符文底材",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-DB20261123102204-83017.html",
+      "shop_number": "DB20261123102204-83017",
+      "slot": "",
+      "source": [
+        "镰刀第1页"
+      ]
+    },
+    {
+      "title": "4孔镰刀 ✰混混出品✰",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-DB20261122042322-69309.html",
+      "shop_number": "DB20261122042322-69309",
+      "slot": "",
+      "source": [
+        "镰刀第1页"
+      ]
+    },
+    {
+      "title": "4孔镰刀 ✰混混出品✰",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-DB20261122042240-90299.html",
+      "shop_number": "DB20261122042240-90299",
+      "slot": "",
+      "source": [
+        "镰刀第1页"
+      ]
+    },
+    {
+      "title": "4孔 镰刀 眼光底材 无限底材 手持无限底材",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-DB20261121215225-61184.html",
+      "shop_number": "DB20261121215225-61184",
+      "slot": "",
+      "source": [
+        "镰刀第1页"
+      ]
+    },
+    {
+      "title": "4孔 战斗镰刀 眼光底材",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-DB20261121214652-62583.html",
+      "shop_number": "DB20261121214652-62583",
+      "slot": "",
+      "source": [
+        "镰刀第1页"
+      ]
+    },
+    {
+      "title": "手持无限材料，手抓材料，4S镰刀",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-DB20261121174259-82969.html",
+      "shop_number": "DB20261121174259-82969",
+      "slot": "",
+      "source": [
+        "镰刀第1页"
+      ]
+    },
+    {
+      "title": "4孔无毛 镰刀，镰刀妹手持无限底材",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-DB20261121160810-41977.html",
+      "shop_number": "DB20261121160810-41977",
+      "slot": "",
+      "source": [
+        "镰刀第1页"
+      ]
+    },
+    {
+      "title": "4孔镰刀",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-DB20261120135623-37812.html",
+      "shop_number": "DB20261120135623-37812",
+      "slot": "",
+      "source": [
+        "镰刀第1页"
+      ]
+    },
+    {
+      "title": "4孔战斗镰刀",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-DB20261119130052-36069.html",
+      "shop_number": "DB20261119130052-36069",
+      "slot": "",
+      "source": [
+        "镰刀第1页"
+      ]
+    },
+    {
+      "title": "无限底材四孔镰刀，镰刀妹专属",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-DB20261118230835-33096.html",
+      "shop_number": "DB20261118230835-33096",
+      "slot": "",
+      "source": [
+        "镰刀第1页"
+      ]
+    },
+    {
+      "title": "4孔镰刀3命中10耐久，眼光底材",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-DB20261118093626-49610.html",
+      "shop_number": "DB20261118093626-49610",
+      "slot": "",
+      "source": [
+        "镰刀第1页"
+      ]
+    },
+    {
+      "title": "4孔镰刀 ✰混混出品✰",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-DB20261117164358-19977.html",
+      "shop_number": "DB20261117164358-19977",
+      "slot": "",
+      "source": [
+        "镰刀第1页"
+      ]
+    },
+    {
+      "title": "镰刀 4孔 8ED 无限底材",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-DB20261117120217-19632.html",
+      "shop_number": "DB20261117120217-19632",
+      "slot": "",
+      "source": [
+        "镰刀第1页"
+      ]
+    },
+    {
+      "title": "4孔镰刀可以做无限 干净无毛 在线秒发⭐",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-DB20261116194503-69417.html",
+      "shop_number": "DB20261116194503-69417",
+      "slot": "",
+      "source": [
+        "镰刀第1页"
+      ]
+    },
+    {
+      "title": "4孔镰刀可以做无限",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-DB20261116165031-13524.html",
+      "shop_number": "DB20261116165031-13524",
+      "slot": "",
+      "source": [
+        "镰刀第1页"
+      ]
+    },
+    {
+      "title": "12ed有型 4孔 镰刀 无限底材",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-DB20261116004916-57543.html",
+      "shop_number": "DB20261116004916-57543",
+      "slot": "",
+      "source": [
+        "镰刀第1页"
+      ]
+    },
+    {
+      "title": "4孔 巨战镰刀 眼光底材 在线秒发⭐",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-DB20261116003013-62225.html",
+      "shop_number": "DB20261116003013-62225",
+      "slot": "",
+      "source": [
+        "镰刀第1页"
+      ]
+    },
+    {
+      "title": "战斗镰刀",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-DB20261115211653-59207.html",
+      "shop_number": "DB20261115211653-59207",
+      "slot": "",
+      "source": [
+        "镰刀第2页"
+      ]
+    },
+    {
+      "title": "4孔镰刀手持无限材料",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-DB20261115080552-38171.html",
+      "shop_number": "DB20261115080552-38171",
+      "slot": "",
+      "source": [
+        "镰刀第2页"
+      ]
+    },
+    {
+      "title": "4孔 镰刀 优质底材",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-DB20261115001010-80806.html",
+      "shop_number": "DB20261115001010-80806",
+      "slot": "",
+      "source": [
+        "镰刀第2页"
+      ]
+    },
+    {
+      "title": "4孔无限底材 ，手持无限底材，镰刀 巨镰",
+      "price": "1.49",
+      "url": "https://www.dd373.com/detail-DB20261115093700-21021.html",
+      "shop_number": "DB20261115093700-21021",
+      "slot": "",
+      "source": [
+        "镰刀第2页"
+      ]
+    },
+    {
+      "title": "巨镰 镰刀 8ed 1ar 4孔 老板做55无限底材必须发",
+      "price": "1.80",
+      "url": "https://www.dd373.com/detail-DB20261125171851-45504.html",
+      "shop_number": "DB20261125171851-45504",
+      "slot": "",
+      "source": [
+        "镰刀第2页"
+      ]
+    },
+    {
+      "title": "4孔 无形 镰刀 巨镰 镰刀妹 无限底材",
+      "price": "2.00",
+      "url": "https://www.dd373.com/detail-DB20261126000703-80356.html",
+      "shop_number": "DB20261126000703-80356",
+      "slot": "",
+      "source": [
+        "镰刀第2页"
+      ]
+    },
+    {
+      "title": "4孔镰刀无限镰刀妹底材",
+      "price": "2.00",
+      "url": "https://www.dd373.com/detail-DB20261124204551-57527.html",
+      "shop_number": "DB20261124204551-57527",
+      "slot": "",
+      "source": [
+        "镰刀第2页"
+      ]
+    },
+    {
+      "title": "无形4孔镰刀",
+      "price": "2.00",
+      "url": "https://www.dd373.com/detail-DB20261123123934-57012.html",
+      "shop_number": "DB20261123123934-57012",
+      "slot": "",
+      "source": [
+        "镰刀第2页"
+      ]
+    },
+    {
+      "title": "无形4孔镰刀镰刀妹无限手抓无限底材",
+      "price": "2.00",
+      "url": "https://www.dd373.com/detail-DB20261122230613-33652.html",
+      "shop_number": "DB20261122230613-33652",
+      "slot": "",
+      "source": [
+        "镰刀第2页"
+      ]
+    },
+    {
+      "title": "4孔镰刀🧡🧡🧡🧡手持无限底材/小号眼光底材",
+      "price": "2.00",
+      "url": "https://www.dd373.com/detail-DB20261120101113-20972.html",
+      "shop_number": "DB20261120101113-20972",
+      "slot": "",
+      "source": [
+        "镰刀第2页"
+      ]
+    },
+    {
+      "title": "无形镰刀 任务4孔 无限底材",
+      "price": "2.00",
+      "url": "https://www.dd373.com/detail-DB20261115182045-64112.html",
+      "shop_number": "DB20261115182045-64112",
+      "slot": "",
+      "source": [
+        "镰刀第2页"
+      ]
+    },
+    {
+      "title": "5ed 有形4s镰刀 眼光底材 无限底材",
+      "price": "2.00",
+      "url": "https://www.dd373.com/detail-DB20261115173422-18172.html",
+      "shop_number": "DB20261115173422-18172",
+      "slot": "",
+      "source": [
+        "镰刀第2页"
+      ]
+    },
+    {
+      "title": "4s镰刀 无限底材",
+      "price": "2.00",
+      "url": "https://www.dd373.com/detail-DB20261115070552-15119.html",
+      "shop_number": "DB20261115070552-15119",
+      "slot": "",
+      "source": [
+        "镰刀第2页"
+      ]
+    },
+    {
+      "title": "镰刀无形4孔 无限底材 镰刀妹底材",
+      "price": "2.50",
+      "url": "https://www.dd373.com/detail-DB20261121005538-11297.html",
+      "shop_number": "DB20261121005538-11297",
+      "slot": "",
+      "source": [
+        "镰刀第2页"
+      ]
+    },
+    {
+      "title": "4孔镰刀眼光无限",
+      "price": "2.80",
+      "url": "https://www.dd373.com/detail-DB20261114182410-88494.html",
+      "shop_number": "DB20261114182410-88494",
+      "slot": "",
+      "source": [
+        "镰刀第2页"
+      ]
+    },
+    {
+      "title": "8ED 1AR WX 镰刀 👤4S 还有个光板的",
+      "price": "3.00",
+      "url": "https://www.dd373.com/detail-DB20261116161744-61666.html",
+      "shop_number": "DB20261116161744-61666",
+      "slot": "",
+      "source": [
+        "镰刀第2页"
+      ]
+    },
+    {
+      "title": "天然4孔镰刀，眼光和无限必备材料",
+      "price": "3.00",
+      "url": "https://www.dd373.com/detail-DB20261114164100-55010.html",
+      "shop_number": "DB20261114164100-55010",
+      "slot": "",
+      "source": [
+        "镰刀第2页"
+      ]
+    },
+    {
+      "title": "镰刀+13%增强伤害(ED)凹槽(4) 手持无限镰刀美极品",
+      "price": "4.80",
+      "url": "https://www.dd373.com/detail-DB20261118203039-17534.html",
+      "shop_number": "DB20261118203039-17534",
+      "slot": "",
+      "source": [
+        "镰刀第2页"
+      ]
+    },
+    {
+      "title": "4孔无形镰刀 9ED 1AR 无限底材",
+      "price": "5.00",
+      "url": "https://www.dd373.com/detail-DB20261123181152-33897.html",
+      "shop_number": "DB20261123181152-33897",
+      "slot": "",
+      "source": [
+        "镰刀第2页"
+      ]
+    },
+    {
+      "title": "电法手持镰刀妹的最爱 无形无毛",
+      "price": "5.00",
+      "url": "https://www.dd373.com/detail-DB20261122231704-84822.html",
+      "shop_number": "DB20261122231704-84822",
+      "slot": "",
+      "source": [
+        "镰刀第2页"
+      ]
+    },
+    {
+      "title": "无形4孔镰刀底材",
+      "price": "5.00",
+      "url": "https://www.dd373.com/detail-DB20261115183954-18849.html",
+      "shop_number": "DB20261115183954-18849",
+      "slot": "",
+      "source": [
+        "镰刀第3页"
+      ]
+    },
+    {
+      "title": "4孔15ED 2AR 巨战镰刀 眼光底材",
+      "price": "5.00",
+      "url": "https://www.dd373.com/detail-DB20261114200128-49208.html",
+      "shop_number": "DB20261114200128-49208",
+      "slot": "",
+      "source": [
+        "镰刀第3页"
+      ]
+    },
+    {
+      "title": "镰刀，无限极品底材+14%增强伤害(ED)耐久上限提高11%凹槽(4)",
+      "price": "5.80",
+      "url": "https://www.dd373.com/detail-JS20261121230005-72002.html",
+      "shop_number": "JS20261121230005-72002",
+      "slot": "",
+      "source": [
+        "镰刀第3页"
+      ]
+    },
+    {
+      "title": "无形4孔 残酷镰刀 恐怖镰刀 无限底材",
+      "price": "5.88",
+      "url": "https://www.dd373.com/detail-DB20261119211558-76866.html",
+      "shop_number": "DB20261119211558-76866",
+      "slot": "",
+      "source": [
+        "镰刀第3页"
+      ]
+    },
+    {
+      "title": "15ED 干净 镰刀 4S",
+      "price": "6.00",
+      "url": "https://www.dd373.com/detail-DB20261115220448-35732.html",
+      "shop_number": "DB20261115220448-35732",
+      "slot": "",
+      "source": [
+        "镰刀第3页"
+      ]
+    },
+    {
+      "title": "7ED 2命中 4孔镰刀 手持无限",
+      "price": "6.00",
+      "url": "https://www.dd373.com/detail-DB20261115115934-97433.html",
+      "shop_number": "DB20261115115934-97433",
+      "slot": "",
+      "source": [
+        "镰刀第3页"
+      ]
+    },
+    {
+      "title": "无形的6ED 镰刀新星镰刀妹",
+      "price": "8.00",
+      "url": "https://www.dd373.com/detail-DB20261125213239-49731.html",
+      "shop_number": "DB20261125213239-49731",
+      "slot": "",
+      "source": [
+        "镰刀第3页"
+      ]
+    },
+    {
+      "title": "手持无限13ED材料镰刀妹",
+      "price": "8.00",
+      "url": "https://www.dd373.com/detail-DB20261124174354-71580.html",
+      "shop_number": "DB20261124174354-71580",
+      "slot": "",
+      "source": [
+        "镰刀第3页"
+      ]
+    },
+    {
+      "title": "无形4孔镰刀底材",
+      "price": "8.00",
+      "url": "https://www.dd373.com/detail-DB20261114150615-62594.html",
+      "shop_number": "DB20261114150615-62594",
+      "slot": "",
+      "source": [
+        "镰刀第3页"
+      ]
+    },
+    {
+      "title": "4孔15ED镰刀，手抓好材料",
+      "price": "10.00",
+      "url": "https://www.dd373.com/detail-DB20261118210651-62081.html",
+      "shop_number": "DB20261118210651-62081",
+      "slot": "",
+      "source": [
+        "镰刀第3页"
+      ]
+    },
+    {
+      "title": "15ed11耐久4孔镰刀无限底材",
+      "price": "10.00",
+      "url": "https://www.dd373.com/detail-DB20261115205302-78593.html",
+      "shop_number": "DB20261115205302-78593",
+      "slot": "",
+      "source": [
+        "镰刀第3页"
+      ]
+    },
+    {
+      "title": "15ED 4孔镰刀 手持无限底材",
+      "price": "10.00",
+      "url": "https://www.dd373.com/detail-DB20261115101240-17046.html",
+      "shop_number": "DB20261115101240-17046",
+      "slot": "",
+      "source": [
+        "镰刀第3页"
+      ]
+    },
+    {
+      "title": "无形4孔镰刀 镰刀妹 无限底材",
+      "price": "10.00",
+      "url": "https://www.dd373.com/detail-DB20261114212120-35774.html",
+      "shop_number": "DB20261114212120-35774",
+      "slot": "",
+      "source": [
+        "镰刀第3页"
+      ]
+    },
+    {
+      "title": "镰刀 15ed 3准 4孔 无限底材",
+      "price": "15.00",
+      "url": "https://www.dd373.com/detail-JS20261123193858-64404.html",
+      "shop_number": "JS20261123193858-64404",
+      "slot": "",
+      "source": [
+        "镰刀第3页"
+      ]
+    },
+    {
+      "title": "手抓无限 镰刀妹15ED",
+      "price": "15.00",
+      "url": "https://www.dd373.com/detail-DB20261122021156-91337.html",
+      "shop_number": "DB20261122021156-91337",
+      "slot": "",
+      "source": [
+        "镰刀第3页"
+      ]
+    },
+    {
+      "title": "新星电法手持镰刀极品15ED2 AR",
+      "price": "30.00",
+      "url": "https://www.dd373.com/detail-DB20261116110931-32552.html",
+      "shop_number": "DB20261116110931-32552",
+      "slot": "",
+      "source": [
+        "镰刀第3页"
+      ]
+    },
+    {
+      "title": "+8ED+10耐久四孔巨神戟",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-DB20261124142333-71482.html",
+      "shop_number": "DB20261124142333-71482",
+      "slot": "",
+      "source": [
+        "巨神戟第1页"
+      ]
+    },
+    {
+      "title": "巨神戟4孔",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-DB20261123000826-98519.html",
+      "shop_number": "DB20261123000826-98519",
+      "slot": "",
+      "source": [
+        "巨神戟第1页"
+      ]
+    },
+    {
+      "title": "无形巨神戟",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-DB20261122224130-11116.html",
+      "shop_number": "DB20261122224130-11116",
+      "slot": "",
+      "source": [
+        "巨神戟第1页"
+      ]
+    },
+    {
+      "title": "4孔 巨神戟",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-DB20261118105839-63644.html",
+      "shop_number": "DB20261118105839-63644",
+      "slot": "",
+      "source": [
+        "巨神戟第1页"
+      ]
+    },
+    {
+      "title": "无形巨神戟",
+      "price": "1.50",
+      "url": "https://www.dd373.com/detail-DB20261122090621-57477.html",
+      "shop_number": "DB20261122090621-57477",
+      "slot": "",
+      "source": [
+        "巨神戟第1页"
+      ]
+    },
+    {
+      "title": "无形4孔巨神斧，巨神戟，眼光底材，可换25号或者随意野蛮人火炬",
+      "price": "2.00",
+      "url": "https://www.dd373.com/detail-DB20261119164812-65554.html",
+      "shop_number": "DB20261119164812-65554",
+      "slot": "",
+      "source": [
+        "巨神戟第1页"
+      ]
+    },
+    {
+      "title": "无形 巨神戟",
+      "price": "2.00",
+      "url": "https://www.dd373.com/detail-DB20261117103233-83216.html",
+      "shop_number": "DB20261117103233-83216",
+      "slot": "",
+      "source": [
+        "巨神戟第1页"
+      ]
+    },
+    {
+      "title": "无形 4孔 巨神斧 巨神戟 眼光",
+      "price": "3.00",
+      "url": "https://www.dd373.com/detail-DB20261115155803-63000.html",
+      "shop_number": "DB20261115155803-63000",
+      "slot": "",
+      "source": [
+        "巨神戟第1页"
+      ]
+    },
+    {
+      "title": "巨神之斧 巨神戟 无形4孔 12ED",
+      "price": "19.90",
+      "url": "https://www.dd373.com/detail-DB20261125222400-74650.html",
+      "shop_number": "DB20261125222400-74650",
+      "slot": "",
+      "source": [
+        "巨神戟第1页"
+      ]
+    },
+    {
+      "title": "4孔 巨型砍斧 鲛尾巨斧 眼光底材",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-DB20261120142859-58172.html",
+      "shop_number": "DB20261120142859-58172",
+      "slot": "",
+      "source": [
+        "巨型砍斧第1页",
+        "砍斧第1页",
+        "鲛尾巨斧第1页"
+      ]
+    },
+    {
+      "title": "巨型砍斧 鲛尾巨斧 6孔 无形 死亡呼吸底材",
+      "price": "1.80",
+      "url": "https://www.dd373.com/detail-DB20261117221301-27194.html",
+      "shop_number": "DB20261117221301-27194",
+      "slot": "",
+      "source": [
+        "巨型砍斧第1页",
+        "砍斧第1页",
+        "鲛尾巨斧第1页"
+      ]
+    },
+    {
+      "title": "无形鲛尾巨斧 巨型砍斧 3孔",
+      "price": "2.00",
+      "url": "https://www.dd373.com/detail-DB20261121204322-44765.html",
+      "shop_number": "DB20261121204322-44765",
+      "slot": "",
+      "source": [
+        "巨型砍斧第1页",
+        "砍斧第1页",
+        "鲛尾巨斧第1页"
+      ]
+    },
+    {
+      "title": "无形五孔鲛尾，巨型砍斧",
+      "price": "8.88",
+      "url": "https://www.dd373.com/detail-DB20261121094200-19726.html",
+      "shop_number": "DB20261121094200-19726",
+      "slot": "",
+      "source": [
+        "巨型砍斧第1页",
+        "砍斧第1页"
+      ]
+    },
+    {
+      "title": "无形4孔鲛尾蛟尾巨型砍斧",
+      "price": "18.00",
+      "url": "https://www.dd373.com/detail-DB20261125094220-39646.html",
+      "shop_number": "DB20261125094220-39646",
+      "slot": "",
+      "source": [
+        "巨型砍斧第1页",
+        "砍斧第2页"
+      ]
+    },
+    {
+      "title": "无形鲛尾，巨型砍斧 4孔 无限 眼光 骄傲 底材",
+      "price": "19.80",
+      "url": "https://www.dd373.com/detail-DB20261123160656-24716.html",
+      "shop_number": "DB20261123160656-24716",
+      "slot": "",
+      "source": [
+        "巨型砍斧第1页",
+        "砍斧第2页"
+      ]
+    },
+    {
+      "title": "精华级 巨型砍斧 无形4孔 已做眼光 卖个底材",
+      "price": "49.00",
+      "url": "https://www.dd373.com/detail-DB20261115004513-73442.html",
+      "shop_number": "DB20261115004513-73442",
+      "slot": "",
+      "source": [
+        "巨型砍斧第1页",
+        "砍斧第2页"
+      ]
+    },
+    {
+      "title": "10ED无毛 【无形4孔鲛尾巨斧 巨型砍斧 巨型斩镰-都一个东西翻译问题】 骄傲 无限底材(鲛尾掉率极其稀有 更不用说天然4孔带ED)",
+      "price": "151.00",
+      "url": "https://www.dd373.com/detail-DB20261121230121-98126.html",
+      "shop_number": "DB20261121230121-98126",
+      "slot": "",
+      "source": [
+        "巨型砍斧第1页",
+        "砍斧第2页",
+        "鲛尾巨斧第1页"
+      ]
+    },
+    {
+      "title": "⭐天生5孔⭐无形锐利之斧 ⭐无形斩镰 ⭐无形砍斧⭐遵从底材⭐顺从底材 ⭐ 拍一发一",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-JS20261121230311-80025.html",
+      "shop_number": "JS20261121230311-80025",
+      "slot": "",
+      "source": [
+        "砍斧第1页",
+        "锐利之斧第1页"
+      ]
+    },
+    {
+      "title": "⭐天生3孔⭐无形锐利之斧 ⭐无形斩镰 ⭐无形砍斧⭐极品催促狂热光环底材 ⭐ 拍一发一",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-JS20261121100402-27028.html",
+      "shop_number": "JS20261121100402-27028",
+      "slot": "",
+      "source": [
+        "砍斧第1页",
+        "锐利之斧第1页"
+      ]
+    },
+    {
+      "title": "【5孔】【砍斧|精】",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-JS20261116102939-60065.html",
+      "shop_number": "JS20261116102939-60065",
+      "slot": "",
+      "source": [
+        "砍斧第1页"
+      ]
+    },
+    {
+      "title": "无形五孔砍斧",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-DB20261121191729-25159.html",
+      "shop_number": "DB20261121191729-25159",
+      "slot": "",
+      "source": [
+        "砍斧第1页"
+      ]
+    },
+    {
+      "title": "5孔无形锐利之斧 砍斧 买一送一 ✰混混出品✰",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-DB20261121163937-41559.html",
+      "shop_number": "DB20261121163937-41559",
+      "slot": "",
+      "source": [
+        "砍斧第1页",
+        "锐利之斧第1页"
+      ]
+    },
+    {
+      "title": "5孔，无形，砍斧，锐利之斧",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-DB20261120182257-45195.html",
+      "shop_number": "DB20261120182257-45195",
+      "slot": "",
+      "source": [
+        "砍斧第1页",
+        "锐利之斧第1页"
+      ]
+    },
+    {
+      "title": "5孔无形锐利之斧 砍斧 买一送一",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-DB20261119154003-24912.html",
+      "shop_number": "DB20261119154003-24912",
+      "slot": "",
+      "source": [
+        "砍斧第1页",
+        "锐利之斧第1页"
+      ]
+    },
+    {
+      "title": "锐利之斧 4孔眼光底材 砍斧",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-DB20261118225401-20620.html",
+      "shop_number": "DB20261118225401-20620",
+      "slot": "",
+      "source": [
+        "砍斧第1页",
+        "锐利之斧第1页"
+      ]
+    },
+    {
+      "title": "无形5孔无毛 锐利之斧 砍斧 遵从 永恒材料",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-DB20261118143041-69528.html",
+      "shop_number": "DB20261118143041-69528",
+      "slot": "",
+      "source": [
+        "砍斧第1页",
+        "锐利之斧第1页"
+      ]
+    },
+    {
+      "title": "无形砍斧 3孔",
+      "price": "2.80",
+      "url": "https://www.dd373.com/detail-DB20261115232142-75510.html",
+      "shop_number": "DB20261115232142-75510",
+      "slot": "",
+      "source": [
+        "砍斧第1页"
+      ]
+    },
+    {
+      "title": "砍斧/斩镰/锐利之斧 有形 4孔 眼光底材",
+      "price": "2.99",
+      "url": "https://www.dd373.com/detail-DB20261116224017-10621.html",
+      "shop_number": "DB20261116224017-10621",
+      "slot": "",
+      "source": [
+        "砍斧第1页",
+        "锐利之斧第1页"
+      ]
+    },
+    {
+      "title": "5S无形锐利之斧，砍斧！",
+      "price": "3.00",
+      "url": "https://www.dd373.com/detail-DB20261114222529-61112.html",
+      "shop_number": "DB20261114222529-61112",
+      "slot": "",
+      "source": [
+        "砍斧第1页",
+        "锐利之斧第1页"
+      ]
+    },
+    {
+      "title": "无形 ETH 4S 4孔 斩镰 砍斧 锐利之斧 佣兵眼光 无限底材",
+      "price": "3.80",
+      "url": "https://www.dd373.com/detail-JS20261125200016-10002.html",
+      "shop_number": "JS20261125200016-10002",
+      "slot": "",
+      "source": [
+        "砍斧第1页",
+        "锐利之斧第2页"
+      ]
+    },
+    {
+      "title": "无形砍斧5孔",
+      "price": "4.00",
+      "url": "https://www.dd373.com/detail-DB20261115163646-55206.html",
+      "shop_number": "DB20261115163646-55206",
+      "slot": "",
+      "source": [
+        "砍斧第1页"
+      ]
+    },
+    {
+      "title": "无形 4孔 砍斧（斩镰）",
+      "price": "9.99",
+      "url": "https://www.dd373.com/detail-DB20261118174736-86961.html",
+      "shop_number": "DB20261118174736-86961",
+      "slot": "",
+      "source": [
+        "砍斧第1页"
+      ]
+    },
+    {
+      "title": "满变无形眼光 6致命 677伤害 16级冥思 221ED 砍斧底材快速攻击 无限回蓝术士佣兵毕业 新赛季术士君临",
+      "price": "15.00",
+      "url": "https://www.dd373.com/detail-DB20261116114738-19734.html",
+      "shop_number": "DB20261116114738-19734",
+      "slot": "",
+      "source": [
+        "砍斧第2页"
+      ]
+    },
+    {
+      "title": "15ed3命中 全满变无形5孔（锐利之斧 砍斧 斩镰-都一个东西各版本翻译名字不同） 永恒底材",
+      "price": "54.00",
+      "url": "https://www.dd373.com/detail-DB20261119223729-47554.html",
+      "shop_number": "DB20261119223729-47554",
+      "slot": "",
+      "source": [
+        "砍斧第2页",
+        "锐利之斧第2页"
+      ]
+    },
+    {
+      "title": "14ed无形4孔（锐利之斧-砍斧-斩镰--都是一个东西，各版本翻译名） 骄傲 无限 眼光 灵光底材",
+      "price": "87.00",
+      "url": "https://www.dd373.com/detail-DB20261118220801-28988.html",
+      "shop_number": "DB20261118220801-28988",
+      "slot": "",
+      "source": [
+        "砍斧第2页",
+        "锐利之斧第3页"
+      ]
+    },
+    {
+      "title": "3孔无形 秘文斧/绝秘斧/神秘之斧 催促",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-JS20261121225920-72400.html",
+      "shop_number": "JS20261121225920-72400",
+      "slot": "",
+      "source": [
+        "秘文斧第1页",
+        "神秘之斧第1页"
+      ]
+    },
+    {
+      "title": "秘文斧 无形 5孔 神秘之斧 绝密斧 拍一发一 巨神绝秘",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-JS20261121095956-45253.html",
+      "shop_number": "JS20261121095956-45253",
+      "slot": "",
+      "source": [
+        "秘文斧第1页",
+        "神秘之斧第1页"
+      ]
+    },
+    {
+      "title": "【无形】5ED 13NJ 神秘之斧 绝秘斧 秘文斧 回响永恒术士最佳底材 遵从 任务5孔",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-DB20261123211253-42587.html",
+      "shop_number": "DB20261123211253-42587",
+      "slot": "",
+      "source": [
+        "秘文斧第1页",
+        "神秘之斧第1页"
+      ]
+    },
+    {
+      "title": "5孔无形秘文斧 神秘之斧 绝秘斧 ✰混混出品✰",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-DB20261122113746-60488.html",
+      "shop_number": "DB20261122113746-60488",
+      "slot": "",
+      "source": [
+        "秘文斧第1页",
+        "神秘之斧第1页"
+      ]
+    },
+    {
+      "title": "【无形5孔】神秘之斧 绝秘斧 秘文斧 回响永恒术士最佳底材 遵从",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-DB20261121095846-82938.html",
+      "shop_number": "DB20261121095846-82938",
+      "slot": "",
+      "source": [
+        "秘文斧第1页",
+        "神秘之斧第1页"
+      ]
+    },
+    {
+      "title": "11ED无形秘文斧，永恒底材，任务5孔",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-DB20261117133234-18879.html",
+      "shop_number": "DB20261117133234-18879",
+      "slot": "",
+      "source": [
+        "秘文斧第1页"
+      ]
+    },
+    {
+      "title": "4孔 秘文斧 眼光底材",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-DB20261116080639-44354.html",
+      "shop_number": "DB20261116080639-44354",
+      "slot": "",
+      "source": [
+        "秘文斧第1页"
+      ]
+    },
+    {
+      "title": "无形 3孔 3s 长柄秒伤最高 神秘之斧/绝秘斧/秘文斧",
+      "price": "1.99",
+      "url": "https://www.dd373.com/detail-DB20261121224609-74668.html",
+      "shop_number": "DB20261121224609-74668",
+      "slot": "",
+      "source": [
+        "秘文斧第1页",
+        "神秘之斧第1页"
+      ]
+    },
+    {
+      "title": "无形 3孔 绝密斧 秘文斧 神秘之斧 催促底材",
+      "price": "2.00",
+      "url": "https://www.dd373.com/detail-DB20261121171759-49019.html",
+      "shop_number": "DB20261121171759-49019",
+      "slot": "",
+      "source": [
+        "秘文斧第1页",
+        "神秘之斧第1页"
+      ]
+    },
+    {
+      "title": "4孔秘文斧，绝密斧 眼光材料",
+      "price": "2.00",
+      "url": "https://www.dd373.com/detail-DB20261116180130-38238.html",
+      "shop_number": "DB20261116180130-38238",
+      "slot": "",
+      "source": [
+        "秘文斧第1页"
+      ]
+    },
+    {
+      "title": "5孔无形秘文斧 神秘之斧 绝秘斧 9ED ✰混混出品✰",
+      "price": "2.50",
+      "url": "https://www.dd373.com/detail-DB20261124133551-66069.html",
+      "shop_number": "DB20261124133551-66069",
+      "slot": "",
+      "source": [
+        "秘文斧第1页",
+        "神秘之斧第1页"
+      ]
+    },
+    {
+      "title": "4孔无形秘文斧 神秘之斧",
+      "price": "4.00",
+      "url": "https://www.dd373.com/detail-DB20261121140901-70976.html",
+      "shop_number": "DB20261121140901-70976",
+      "slot": "",
+      "source": [
+        "秘文斧第1页",
+        "神秘之斧第1页"
+      ]
+    },
+    {
+      "title": "无形 4孔 秘文斧 绝密斧 眼光",
+      "price": "5.00",
+      "url": "https://www.dd373.com/detail-DB20261118180622-66789.html",
+      "shop_number": "DB20261118180622-66789",
+      "slot": "",
+      "source": [
+        "秘文斧第1页"
+      ]
+    },
+    {
+      "title": "4孔无形秘文斧无形神秘之斧无形眼光成品送15号",
+      "price": "10.00",
+      "url": "https://www.dd373.com/detail-DB20261118010741-25392.html",
+      "shop_number": "DB20261118010741-25392",
+      "slot": "",
+      "source": [
+        "秘文斧第1页",
+        "神秘之斧第2页"
+      ]
+    },
+    {
+      "title": "无形 4孔秘文斧 精英底材 神秘之斧",
+      "price": "10.00",
+      "url": "https://www.dd373.com/detail-DB20261117233041-40063.html",
+      "shop_number": "DB20261117233041-40063",
+      "slot": "",
+      "source": [
+        "秘文斧第1页",
+        "神秘之斧第2页"
+      ]
+    },
+    {
+      "title": "永恒极品底材， 无形五孔 15ed 2ar 秘文斧 神秘之斧。 看伤害上限。",
+      "price": "133.00",
+      "url": "https://www.dd373.com/detail-DB20261119184724-29982.html",
+      "shop_number": "DB20261119184724-29982",
+      "slot": "",
+      "source": [
+        "秘文斧第1页",
+        "神秘之斧第2页"
+      ]
+    },
+    {
+      "title": "无形巨长斧 5孔无形重长柄斧",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-DB20261120204238-31205.html",
+      "shop_number": "DB20261120204238-31205",
+      "slot": "",
+      "source": [
+        "重长柄斧第1页",
+        "巨长斧第1页"
+      ]
+    },
+    {
+      "title": "5孔无形巨长斧 无形重长柄斧",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-DB20261119154003-14913.html",
+      "shop_number": "DB20261119154003-14913",
+      "slot": "",
+      "source": [
+        "重长柄斧第1页",
+        "巨长斧第1页"
+      ]
+    },
+    {
+      "title": "4孔 重长柄斧 眼光底材",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-DB20261116130940-27335.html",
+      "shop_number": "DB20261116130940-27335",
+      "slot": "",
+      "source": [
+        "重长柄斧第1页"
+      ]
+    },
+    {
+      "title": "4孔巨长斧 重长柄斧",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-DB20261116012438-58676.html",
+      "shop_number": "DB20261116012438-58676",
+      "slot": "",
+      "source": [
+        "重长柄斧第1页",
+        "巨长斧第1页"
+      ]
+    },
+    {
+      "title": "5孔 无形 重长柄斧",
+      "price": "2.00",
+      "url": "https://www.dd373.com/detail-DB20261119002434-62935.html",
+      "shop_number": "DB20261119002434-62935",
+      "slot": "",
+      "source": [
+        "重长柄斧第1页"
+      ]
+    },
+    {
+      "title": "无形重长柄斧，6孔",
+      "price": "5.00",
+      "url": "https://www.dd373.com/detail-DB20261119230850-24006.html",
+      "shop_number": "DB20261119230850-24006",
+      "slot": "",
+      "source": [
+        "重长柄斧第1页"
+      ]
+    },
+    {
+      "title": "重长柄斧",
+      "price": "5.00",
+      "url": "https://www.dd373.com/detail-DB20261119081117-98282.html",
+      "shop_number": "DB20261119081117-98282",
+      "slot": "",
+      "source": [
+        "重长柄斧第1页"
+      ]
+    },
+    {
+      "title": "无形巨长斧，无形重长柄斧，9ED，人物6孔，死亡呼吸底材",
+      "price": "5.00",
+      "url": "https://www.dd373.com/detail-DB20261117232335-74248.html",
+      "shop_number": "DB20261117232335-74248",
+      "slot": "",
+      "source": [
+        "重长柄斧第1页",
+        "巨长斧第1页"
+      ]
+    },
+    {
+      "title": "重长柄斧，无形五孔",
+      "price": "6.66",
+      "url": "https://www.dd373.com/detail-DB20261121160809-47966.html",
+      "shop_number": "DB20261121160809-47966",
+      "slot": "",
+      "source": [
+        "重长柄斧第1页"
+      ]
+    },
+    {
+      "title": "天然四孔无形重长柄斧 无需赌孔",
+      "price": "15.00",
+      "url": "https://www.dd373.com/detail-DB20261118013830-86832.html",
+      "shop_number": "DB20261118013830-86832",
+      "slot": "",
+      "source": [
+        "重长柄斧第1页"
+      ]
+    },
+    {
+      "title": "无形重长柄斧，无形巨长 6孔",
+      "price": "15.00",
+      "url": "https://www.dd373.com/detail-DB20261117024535-59148.html",
+      "shop_number": "DB20261117024535-59148",
+      "slot": "",
+      "source": [
+        "重长柄斧第1页"
+      ]
+    },
+    {
+      "title": "5孔 7ED 无形 巨长斧 重长柄斧 永恒极品材料",
+      "price": "18.88",
+      "url": "https://www.dd373.com/detail-DB20261124220418-82502.html",
+      "shop_number": "DB20261124220418-82502",
+      "slot": "",
+      "source": [
+        "重长柄斧第1页",
+        "巨长斧第2页"
+      ]
+    },
+    {
+      "title": "无形4孔7ED/13NJ巨型长柄斧，巨长 ，重长柄斧",
+      "price": "40.00",
+      "url": "https://www.dd373.com/detail-DB20261125205308-50675.html",
+      "shop_number": "DB20261125205308-50675",
+      "slot": "",
+      "source": [
+        "重长柄斧第1页"
+      ]
+    },
+    {
+      "title": "4孔 无形 重长柄斧 （巨型长柄斧、巨长斧）",
+      "price": "58.00",
+      "url": "https://www.dd373.com/detail-DB20261115113053-46813.html",
+      "shop_number": "DB20261115113053-46813",
+      "slot": "",
+      "source": [
+        "重长柄斧第1页",
+        "巨长斧第2页"
+      ]
+    },
+    {
+      "title": "无形4孔巨长斧，10ed重长柄斧，无形巨长斧",
+      "price": "95.00",
+      "url": "https://www.dd373.com/detail-DB20261117235045-11981.html",
+      "shop_number": "DB20261117235045-11981",
+      "slot": "",
+      "source": [
+        "重长柄斧第1页",
+        "巨长斧第2页"
+      ]
+    },
+    {
+      "title": "⭐术士赛季⭐6孔 无形鲛尾巨斧",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-DB20261123140011-10019.html",
+      "shop_number": "DB20261123140011-10019",
+      "slot": "",
+      "source": [
+        "鲛尾巨斧第1页"
+      ]
+    },
+    {
+      "title": "精英级遵从底材，5孔鲛尾巨斧",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-DB20261116115936-87213.html",
+      "shop_number": "DB20261116115936-87213",
+      "slot": "",
+      "source": [
+        "鲛尾巨斧第1页"
+      ]
+    },
+    {
+      "title": "4孔鲛尾巨斧",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-DB20261115204120-37835.html",
+      "shop_number": "DB20261115204120-37835",
+      "slot": "",
+      "source": [
+        "鲛尾巨斧第1页"
+      ]
+    },
+    {
+      "title": "无形 鲛尾巨斧 6孔",
+      "price": "2.00",
+      "url": "https://www.dd373.com/detail-DB20261122163352-93236.html",
+      "shop_number": "DB20261122163352-93236",
+      "slot": "",
+      "source": [
+        "鲛尾巨斧第1页"
+      ]
+    },
+    {
+      "title": "无形 6孔 鲛尾巨斧",
+      "price": "4.00",
+      "url": "https://www.dd373.com/detail-DB20261115214522-80673.html",
+      "shop_number": "DB20261115214522-80673",
+      "slot": "",
+      "source": [
+        "鲛尾巨斧第1页"
+      ]
+    },
+    {
+      "title": "无形 5孔 遵从 鲛尾 巨斧",
+      "price": "5.00",
+      "url": "https://www.dd373.com/detail-DB20261122163230-40047.html",
+      "shop_number": "DB20261122163230-40047",
+      "slot": "",
+      "source": [
+        "鲛尾巨斧第1页"
+      ]
+    },
+    {
+      "title": "鲛尾巨斧，无形，最好的佣兵武器",
+      "price": "5.49",
+      "url": "https://www.dd373.com/detail-DB20261120194815-51147.html",
+      "shop_number": "DB20261120194815-51147",
+      "slot": "",
+      "source": [
+        "鲛尾巨斧第1页"
+      ]
+    },
+    {
+      "title": "鲛尾巨斧 无形",
+      "price": "6.00",
+      "url": "https://www.dd373.com/detail-JS20261119102906-51149.html",
+      "shop_number": "JS20261119102906-51149",
+      "slot": "",
+      "source": [
+        "鲛尾巨斧第1页"
+      ]
+    },
+    {
+      "title": "鲛尾巨斧",
+      "price": "6.00",
+      "url": "https://www.dd373.com/detail-DB20261116045247-79649.html",
+      "shop_number": "DB20261116045247-79649",
+      "slot": "",
+      "source": [
+        "鲛尾巨斧第1页"
+      ]
+    },
+    {
+      "title": "4孔鲛尾巨斧",
+      "price": "7.70",
+      "url": "https://www.dd373.com/detail-DB20261115131351-36702.html",
+      "shop_number": "DB20261115131351-36702",
+      "slot": "",
+      "source": [
+        "鲛尾巨斧第1页"
+      ]
+    },
+    {
+      "title": "4孔 无形 鲛尾巨斧",
+      "price": "18.00",
+      "url": "https://www.dd373.com/detail-DB20261125112844-86510.html",
+      "shop_number": "DB20261125112844-86510",
+      "slot": "",
+      "source": [
+        "鲛尾巨斧第1页"
+      ]
+    },
+    {
+      "title": "6孔无形鲛尾巨斧头，死亡呼吸首选底材，",
+      "price": "18.00",
+      "url": "https://www.dd373.com/detail-DB20261115171321-28852.html",
+      "shop_number": "DB20261115171321-28852",
+      "slot": "",
+      "source": [
+        "鲛尾巨斧第1页"
+      ]
+    },
+    {
+      "title": "5S无形鲛尾巨斧遵从和永恒极品底材",
+      "price": "18.00",
+      "url": "https://www.dd373.com/detail-DB20261115091031-38125.html",
+      "shop_number": "DB20261115091031-38125",
+      "slot": "",
+      "source": [
+        "鲛尾巨斧第1页"
+      ]
+    },
+    {
+      "title": "6孔无形鲛尾巨斧，死亡呼吸底材",
+      "price": "18.00",
+      "url": "https://www.dd373.com/detail-DB20261115000024-75036.html",
+      "shop_number": "DB20261115000024-75036",
+      "slot": "",
+      "source": [
+        "鲛尾巨斧第1页"
+      ]
+    },
+    {
+      "title": "佣兵无限最好武器，无形四孔鲛尾巨斧。人在秒发",
+      "price": "19.00",
+      "url": "https://www.dd373.com/detail-DB20261124192756-22080.html",
+      "shop_number": "DB20261124192756-22080",
+      "slot": "",
+      "source": [
+        "鲛尾巨斧第1页"
+      ]
+    },
+    {
+      "title": "无形 鲛尾巨斧 4S 极品眼光 无限底材 4孔",
+      "price": "48.00",
+      "url": "https://www.dd373.com/detail-DB20261115080441-21147.html",
+      "shop_number": "DB20261115080441-21147",
+      "slot": "",
+      "source": [
+        "鲛尾巨斧第1页"
+      ]
+    },
+    {
+      "title": "5孔干净无形 锐利之斧，遵从顺从高伤底材",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-DB20261123220512-93503.html",
+      "shop_number": "DB20261123220512-93503",
+      "slot": "",
+      "source": [
+        "锐利之斧第1页"
+      ]
+    },
+    {
+      "title": "无形5孔锐利之斧遵从 永恒材料",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-DB20261121014625-90575.html",
+      "shop_number": "DB20261121014625-90575",
+      "slot": "",
+      "source": [
+        "锐利之斧第1页"
+      ]
+    },
+    {
+      "title": "锐利之斧 4孔 眼光 材料",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-DB20261119105325-49087.html",
+      "shop_number": "DB20261119105325-49087",
+      "slot": "",
+      "source": [
+        "锐利之斧第1页"
+      ]
+    },
+    {
+      "title": "锐利之斧 精华眼光底材",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-DB20261118234225-37366.html",
+      "shop_number": "DB20261118234225-37366",
+      "slot": "",
+      "source": [
+        "锐利之斧第1页"
+      ]
+    },
+    {
+      "title": "锐利之斧，眼光底材，有6",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-DB20261117103950-35919.html",
+      "shop_number": "DB20261117103950-35919",
+      "slot": "",
+      "source": [
+        "锐利之斧第1页"
+      ]
+    },
+    {
+      "title": "5孔 无形 锐利之斧 斩镰 永恒 遵从材料",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-DB20261115143106-36891.html",
+      "shop_number": "DB20261115143106-36891",
+      "slot": "",
+      "source": [
+        "锐利之斧第1页"
+      ]
+    },
+    {
+      "title": "4孔锐利之斧",
+      "price": "1.60",
+      "url": "https://www.dd373.com/detail-DB20261117184253-90168.html",
+      "shop_number": "DB20261117184253-90168",
+      "slot": "",
+      "source": [
+        "锐利之斧第1页"
+      ]
+    },
+    {
+      "title": "11ED 无形锐利之斧 遵从底材 任务5孔",
+      "price": "2.00",
+      "url": "https://www.dd373.com/detail-DB20261121232104-38180.html",
+      "shop_number": "DB20261121232104-38180",
+      "slot": "",
+      "source": [
+        "锐利之斧第1页"
+      ]
+    },
+    {
+      "title": "5孔 无形 锐利之斧 斩镰 永恒 遵从材料",
+      "price": "2.00",
+      "url": "https://www.dd373.com/detail-DB20261117142200-38690.html",
+      "shop_number": "DB20261117142200-38690",
+      "slot": "",
+      "source": [
+        "锐利之斧第1页"
+      ]
+    },
+    {
+      "title": "锐利之斧 眼光精华底材",
+      "price": "2.00",
+      "url": "https://www.dd373.com/detail-DB20261116211032-59464.html",
+      "shop_number": "DB20261116211032-59464",
+      "slot": "",
+      "source": [
+        "锐利之斧第1页"
+      ]
+    },
+    {
+      "title": "无形锐利之斧 无形斩镰 5孔",
+      "price": "2.00",
+      "url": "https://www.dd373.com/detail-DB20261115115201-79380.html",
+      "shop_number": "DB20261115115201-79380",
+      "slot": "",
+      "source": [
+        "锐利之斧第1页"
+      ]
+    },
+    {
+      "title": "锐利之斧",
+      "price": "3.00",
+      "url": "https://www.dd373.com/detail-DB20261114191951-97532.html",
+      "shop_number": "DB20261114191951-97532",
+      "slot": "",
+      "source": [
+        "锐利之斧第2页"
+      ]
+    },
+    {
+      "title": "精英锐利之斧成品眼光16-5",
+      "price": "4.00",
+      "url": "https://www.dd373.com/detail-DB20261115151919-40525.html",
+      "shop_number": "DB20261115151919-40525",
+      "slot": "",
+      "source": [
+        "锐利之斧第2页"
+      ]
+    },
+    {
+      "title": "锐利之斧 无形4孔.",
+      "price": "4.50",
+      "url": "https://www.dd373.com/detail-DB20261125013907-75055.html",
+      "shop_number": "DB20261125013907-75055",
+      "slot": "",
+      "source": [
+        "锐利之斧第2页"
+      ]
+    },
+    {
+      "title": "5孔无形锐利之斧，13ED",
+      "price": "5.00",
+      "url": "https://www.dd373.com/detail-DB20261123223953-72345.html",
+      "shop_number": "DB20261123223953-72345",
+      "slot": "",
+      "source": [
+        "锐利之斧第2页"
+      ]
+    },
+    {
+      "title": "9ed锐利之斧遵从底材",
+      "price": "5.00",
+      "url": "https://www.dd373.com/detail-DB20261122163330-95188.html",
+      "shop_number": "DB20261122163330-95188",
+      "slot": "",
+      "source": [
+        "锐利之斧第2页"
+      ]
+    },
+    {
+      "title": "无形 5ED 锐利之斧 任务5孔 永恒底材",
+      "price": "5.00",
+      "url": "https://www.dd373.com/detail-DB20261117213449-77679.html",
+      "shop_number": "DB20261117213449-77679",
+      "slot": "",
+      "source": [
+        "锐利之斧第2页"
+      ]
+    },
+    {
+      "title": "4孔5ed锐利之斧眼光底材",
+      "price": "5.00",
+      "url": "https://www.dd373.com/detail-DB20261115195813-25511.html",
+      "shop_number": "DB20261115195813-25511",
+      "slot": "",
+      "source": [
+        "锐利之斧第2页"
+      ]
+    },
+    {
+      "title": "14ED 1AR锐利之斧",
+      "price": "8.00",
+      "url": "https://www.dd373.com/detail-DB20261123204605-29960.html",
+      "shop_number": "DB20261123204605-29960",
+      "slot": "",
+      "source": [
+        "锐利之斧第2页"
+      ]
+    },
+    {
+      "title": "无形四孔锐利之斧，精英底材 毕业佣兵底材",
+      "price": "10.00",
+      "url": "https://www.dd373.com/detail-DB20261115001148-22899.html",
+      "shop_number": "DB20261115001148-22899",
+      "slot": "",
+      "source": [
+        "锐利之斧第2页"
+      ]
+    },
+    {
+      "title": "锐利之斧，15ED，攻击准确1",
+      "price": "11.11",
+      "url": "https://www.dd373.com/detail-DB20261119075832-47974.html",
+      "shop_number": "DB20261119075832-47974",
+      "slot": "",
+      "source": [
+        "锐利之斧第2页"
+      ]
+    },
+    {
+      "title": "手持闪电新星电法法师+佣兵毕业武器+ 4孔无形锐利之斧+7ED无毛+在卖最好最实惠随时发货",
+      "price": "11.80",
+      "url": "https://www.dd373.com/detail-DB20261119021900-86589.html",
+      "shop_number": "DB20261119021900-86589",
+      "slot": "",
+      "source": [
+        "锐利之斧第2页"
+      ]
+    },
+    {
+      "title": "4孔无形锐利之斧，毕业武器，佣兵毕业",
+      "price": "15.00",
+      "url": "https://www.dd373.com/detail-DB20261115013642-45544.html",
+      "shop_number": "DB20261115013642-45544",
+      "slot": "",
+      "source": [
+        "锐利之斧第2页"
+      ]
+    },
+    {
+      "title": "锐利之斧，15ED，耐13，5孔，遵从极品底材",
+      "price": "28.88",
+      "url": "https://www.dd373.com/detail-DB20261119151328-69564.html",
+      "shop_number": "DB20261119151328-69564",
+      "slot": "",
+      "source": [
+        "锐利之斧第2页"
+      ]
+    },
+    {
+      "title": "锐利之斧15ed",
+      "price": "30.00",
+      "url": "https://www.dd373.com/detail-DB20261124202824-15930.html",
+      "shop_number": "DB20261124202824-15930",
+      "slot": "",
+      "source": [
+        "锐利之斧第2页"
+      ]
+    },
+    {
+      "title": "锐利之斧 15%ED 12%耐力",
+      "price": "30.00",
+      "url": "https://www.dd373.com/detail-DB20261115234305-91736.html",
+      "shop_number": "DB20261115234305-91736",
+      "slot": "",
+      "source": [
+        "锐利之斧第2页"
+      ]
+    },
+    {
+      "title": "特等 5孔 无形斩镰 锐利之斧 14ED 1AR 极品遵从 永恒底材 人在秒发",
+      "price": "36.80",
+      "url": "https://www.dd373.com/detail-DB20261116232802-65125.html",
+      "shop_number": "DB20261116232802-65125",
+      "slot": "",
+      "source": [
+        "锐利之斧第2页"
+      ]
+    },
+    {
+      "title": "15ed10耐久 5孔无形锐利之斧 永恒底材",
+      "price": "45.00",
+      "url": "https://www.dd373.com/detail-DB20261125221918-27112.html",
+      "shop_number": "DB20261125221918-27112",
+      "slot": "",
+      "source": [
+        "锐利之斧第2页"
+      ]
+    },
+    {
+      "title": "永恒底材，无形锐利之斧，14ed3ar",
+      "price": "58.00",
+      "url": "https://www.dd373.com/detail-DB20261118163400-12625.html",
+      "shop_number": "DB20261118163400-12625",
+      "slot": "",
+      "source": [
+        "锐利之斧第2页"
+      ]
+    },
+    {
+      "title": "锐利之斧",
+      "price": "100.00",
+      "url": "https://www.dd373.com/detail-DB20261121195614-37277.html",
+      "shop_number": "DB20261121195614-37277",
+      "slot": "",
+      "source": [
+        "锐利之斧第3页"
+      ]
+    },
+    {
+      "title": "神秘之斧，无形。",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-DB20261125181357-48633.html",
+      "shop_number": "DB20261125181357-48633",
+      "slot": "",
+      "source": [
+        "神秘之斧第1页"
+      ]
+    },
+    {
+      "title": "4孔神秘之斧，眼光底材，有4",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-DB20261117103750-76712.html",
+      "shop_number": "DB20261117103750-76712",
+      "slot": "",
+      "source": [
+        "神秘之斧第1页"
+      ]
+    },
+    {
+      "title": "有形神秘之斧，4孔，眼光底材",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-DB20261116225201-17896.html",
+      "shop_number": "DB20261116225201-17896",
+      "slot": "",
+      "source": [
+        "神秘之斧第1页"
+      ]
+    },
+    {
+      "title": "无形神秘之斧底材，便宜出了，送一块符文，祝老板开除想要的孔数(˚ ˃̣̣̥⌓˂̣̣̥ )",
+      "price": "1.58",
+      "url": "https://www.dd373.com/detail-DB20261124191349-85915.html",
+      "shop_number": "DB20261124191349-85915",
+      "slot": "",
+      "source": [
+        "神秘之斧第1页"
+      ]
+    },
+    {
+      "title": "暗黑2重制版国服 S16 白色神秘之斧 4孔 精英长柄 眼光底材 佣兵材料 现货秒发",
+      "price": "2.00",
+      "url": "https://www.dd373.com/detail-DB20261123230539-45619.html",
+      "shop_number": "DB20261123230539-45619",
+      "slot": "",
+      "source": [
+        "神秘之斧第1页"
+      ]
+    },
+    {
+      "title": "神秘之斧 4孔 无形",
+      "price": "3.50",
+      "url": "https://www.dd373.com/detail-JS20261123193621-21378.html",
+      "shop_number": "JS20261123193621-21378",
+      "slot": "",
+      "source": [
+        "神秘之斧第1页"
+      ]
+    },
+    {
+      "title": "4孔神秘之斧，眼光底材",
+      "price": "4.00",
+      "url": "https://www.dd373.com/detail-DB20261115101245-73057.html",
+      "shop_number": "DB20261115101245-73057",
+      "slot": "",
+      "source": [
+        "神秘之斧第1页"
+      ]
+    },
+    {
+      "title": "神秘之斧 绝密斧 无形4孔.",
+      "price": "4.50",
+      "url": "https://www.dd373.com/detail-DB20261125014122-66108.html",
+      "shop_number": "DB20261125014122-66108",
+      "slot": "",
+      "source": [
+        "神秘之斧第1页"
+      ]
+    },
+    {
+      "title": "神秘之斧 15ED 15耐久 任务五孔 永恒底材",
+      "price": "5.00",
+      "url": "https://www.dd373.com/detail-DB20261125155820-93157.html",
+      "shop_number": "DB20261125155820-93157",
+      "slot": "",
+      "source": [
+        "神秘之斧第1页"
+      ]
+    },
+    {
+      "title": "神秘之斧，眼光底材，高攻",
+      "price": "5.00",
+      "url": "https://www.dd373.com/detail-DB20261115175254-60553.html",
+      "shop_number": "DB20261115175254-60553",
+      "slot": "",
+      "source": [
+        "神秘之斧第1页"
+      ]
+    },
+    {
+      "title": "神秘之斧，无形",
+      "price": "5.55",
+      "url": "https://www.dd373.com/detail-DB20261122233729-87521.html",
+      "shop_number": "DB20261122233729-87521",
+      "slot": "",
+      "source": [
+        "神秘之斧第1页"
+      ]
+    },
+    {
+      "title": "无形神秘之斧 双13ED 永恒底材任务5孔",
+      "price": "7.00",
+      "url": "https://www.dd373.com/detail-DB20261121131352-66411.html",
+      "shop_number": "DB20261121131352-66411",
+      "slot": "",
+      "source": [
+        "神秘之斧第2页"
+      ]
+    },
+    {
+      "title": "5ed神秘之斧永恒材料任务5孔",
+      "price": "8.00",
+      "url": "https://www.dd373.com/detail-DB20261116184138-26356.html",
+      "shop_number": "DB20261116184138-26356",
+      "slot": "",
+      "source": [
+        "神秘之斧第2页"
+      ]
+    },
+    {
+      "title": "无形11ED神秘之斧",
+      "price": "15.00",
+      "url": "https://www.dd373.com/detail-DB20261123125808-42321.html",
+      "shop_number": "DB20261123125808-42321",
+      "slot": "",
+      "source": [
+        "神秘之斧第2页"
+      ]
+    },
+    {
+      "title": "无形5孔巨长斧，巨型长柄斧，永恒底材",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-DB20261123180202-16273.html",
+      "shop_number": "DB20261123180202-16273",
+      "slot": "",
+      "source": [
+        "巨长斧第1页"
+      ]
+    },
+    {
+      "title": "4孔巨长斧，眼光底材",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-DB20261117111413-16634.html",
+      "shop_number": "DB20261117111413-16634",
+      "slot": "",
+      "source": [
+        "巨长斧第1页"
+      ]
+    },
+    {
+      "title": "巨长斧，5孔，符文底材",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-DB20261116174004-29150.html",
+      "shop_number": "DB20261116174004-29150",
+      "slot": "",
+      "source": [
+        "巨长斧第1页"
+      ]
+    },
+    {
+      "title": "五孔无形巨长斧",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-DB20261115191306-67482.html",
+      "shop_number": "DB20261115191306-67482",
+      "slot": "",
+      "source": [
+        "巨长斧第1页"
+      ]
+    },
+    {
+      "title": "【无形】12ED 13NJ冥河之枪 冥河战矛 地狱长枪 与巨长斧一样的攻速 无限底材",
+      "price": "1.50",
+      "url": "https://www.dd373.com/detail-DB20261115084402-60133.html",
+      "shop_number": "DB20261115084402-60133",
+      "slot": "",
+      "source": [
+        "巨长斧第1页"
+      ]
+    },
+    {
+      "title": "【无形】12 ED 1命中 冥河之枪 冥河战矛 地狱长枪 与巨长斧一样的攻速 无限底材",
+      "price": "1.80",
+      "url": "https://www.dd373.com/detail-DB20261115084440-70206.html",
+      "shop_number": "DB20261115084440-70206",
+      "slot": "",
+      "source": [
+        "巨长斧第1页"
+      ]
+    },
+    {
+      "title": "无形巨长斧 5孔 巨型长柄斧",
+      "price": "2.00",
+      "url": "https://www.dd373.com/detail-DB20261121033617-29575.html",
+      "shop_number": "DB20261121033617-29575",
+      "slot": "",
+      "source": [
+        "巨长斧第1页"
+      ]
+    },
+    {
+      "title": "无形6孔巨长斧死呼底材",
+      "price": "2.00",
+      "url": "https://www.dd373.com/detail-DB20261118233605-97809.html",
+      "shop_number": "DB20261118233605-97809",
+      "slot": "",
+      "source": [
+        "巨长斧第1页"
+      ]
+    },
+    {
+      "title": "巨长斧 6孔 无形 死亡呼吸底材",
+      "price": "2.00",
+      "url": "https://www.dd373.com/detail-DB20261117221331-50258.html",
+      "shop_number": "DB20261117221331-50258",
+      "slot": "",
+      "source": [
+        "巨长斧第1页"
+      ]
+    },
+    {
+      "title": "巨长斧13ed",
+      "price": "3.50",
+      "url": "https://www.dd373.com/detail-DB20261117190659-59095.html",
+      "shop_number": "DB20261117190659-59095",
+      "slot": "",
+      "source": [
+        "巨长斧第1页"
+      ]
+    },
+    {
+      "title": "无形巨长斧 3孔 催促底材 随时发货",
+      "price": "3.50",
+      "url": "https://www.dd373.com/detail-DB20261117005542-98358.html",
+      "shop_number": "DB20261117005542-98358",
+      "slot": "",
+      "source": [
+        "巨长斧第1页"
+      ]
+    },
+    {
+      "title": "无形巨长斧 3孔",
+      "price": "3.50",
+      "url": "https://www.dd373.com/detail-DB20261115202104-76910.html",
+      "shop_number": "DB20261115202104-76910",
+      "slot": "",
+      "source": [
+        "巨长斧第1页"
+      ]
+    },
+    {
+      "title": "无形巨长斧，死亡呼吸底材",
+      "price": "5.00",
+      "url": "https://www.dd373.com/detail-DB20261118201821-34759.html",
+      "shop_number": "DB20261118201821-34759",
+      "slot": "",
+      "source": [
+        "巨长斧第1页"
+      ]
+    },
+    {
+      "title": "底材， 12ED，1 命中， 4 孔，巨长斧。",
+      "price": "5.00",
+      "url": "https://www.dd373.com/detail-DB20261117114524-48115.html",
+      "shop_number": "DB20261117114524-48115",
+      "slot": "",
+      "source": [
+        "巨长斧第1页"
+      ]
+    },
+    {
+      "title": "无形巨长斧",
+      "price": "8.00",
+      "url": "https://www.dd373.com/detail-DB20261117015843-64230.html",
+      "shop_number": "DB20261117015843-64230",
+      "slot": "",
+      "source": [
+        "巨长斧第1页"
+      ]
+    },
+    {
+      "title": "4孔无形巨型长柄斧，巨长斧",
+      "price": "9.88",
+      "url": "https://www.dd373.com/detail-DB20261125224037-48376.html",
+      "shop_number": "DB20261125224037-48376",
+      "slot": "",
+      "source": [
+        "巨长斧第1页"
+      ]
+    },
+    {
+      "title": "⭐天生4孔⭐无形巨长斧 ⭐无形巨型长柄斧 ⭐无限底材⭐人在秒发⭐",
+      "price": "9.98",
+      "url": "https://www.dd373.com/detail-DB20261124190739-48025.html",
+      "shop_number": "DB20261124190739-48025",
+      "slot": "",
+      "source": [
+        "巨长斧第2页"
+      ]
+    },
+    {
+      "title": "无形 4孔巨长斧",
+      "price": "10.00",
+      "url": "https://www.dd373.com/detail-DB20261125103518-41664.html",
+      "shop_number": "DB20261125103518-41664",
+      "slot": "",
+      "source": [
+        "巨长斧第2页"
+      ]
+    },
+    {
+      "title": "巨长斧 无形 自己赌",
+      "price": "10.00",
+      "url": "https://www.dd373.com/detail-DB20261117151558-48914.html",
+      "shop_number": "DB20261117151558-48914",
+      "slot": "",
+      "source": [
+        "巨长斧第2页"
+      ]
+    },
+    {
+      "title": "无形巨长斧五孔，极品永恒，遵从底材",
+      "price": "10.00",
+      "url": "https://www.dd373.com/detail-DB20261114220148-13211.html",
+      "shop_number": "DB20261114220148-13211",
+      "slot": "",
+      "source": [
+        "巨长斧第2页"
+      ]
+    },
+    {
+      "title": "无形 4孔 巨长斧 无限 骄傲底材",
+      "price": "11.00",
+      "url": "https://www.dd373.com/detail-DB20261126003011-35220.html",
+      "shop_number": "DB20261126003011-35220",
+      "slot": "",
+      "source": [
+        "巨长斧第2页"
+      ]
+    },
+    {
+      "title": "S16赛季普通：无形4孔巨长斧，眼光、无限底材",
+      "price": "16.00",
+      "url": "https://www.dd373.com/detail-DB20261117224535-15464.html",
+      "shop_number": "DB20261117224535-15464",
+      "slot": "",
+      "source": [
+        "巨长斧第2页"
+      ]
+    },
+    {
+      "title": "4孔无形巨长斧",
+      "price": "30.00",
+      "url": "https://www.dd373.com/detail-DB20261116105130-76673.html",
+      "shop_number": "DB20261116105130-76673",
+      "slot": "",
+      "source": [
+        "巨长斧第2页"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "source": {
+    "provider": "D2Core + DD373 non-season market",
+    "item_type": "blue magic body armor / shield",
+    "data_version": "3.4.0",
+    "checked_at": "2026-11-27"
+  },
+  "affixes": [
+    {
+      "key": "sockets",
+      "label": "孔数",
+      "ranges": {"body": [0, 4], "shield": [0, 4]},
+      "aliases": ["镶孔", "打孔", "孔", "S"]
+    },
+    {
+      "key": "life",
+      "label": "生命",
+      "ranges": {"body": [0, 100], "shield": [0, 60]},
+      "aliases": ["生命", "血"]
+    },
+    {
+      "key": "fhr",
+      "label": "打击恢复",
+      "ranges": {"body": [0, 24]},
+      "aliases": ["快速打击恢复", "打击恢复", "打击回复", "打回", "FHR"]
+    },
+    {
+      "key": "defense",
+      "label": "防御",
+      "ranges": {"body": [0, 600], "shield": [0, 350]},
+      "aliases": ["防御", "防"]
+    },
+    {
+      "key": "block_chance",
+      "label": "格挡几率",
+      "ranges": {"shield": [0, 30]},
+      "aliases": ["增加格挡几率", "格挡几率", "格挡几率提高", "格挡"]
+    },
+    {
+      "key": "faster_block",
+      "label": "快速格挡",
+      "ranges": {"shield": [0, 30]},
+      "aliases": ["快速格挡", "更快格挡", "格挡速度", "快格"]
+    },
+    {
+      "key": "all_resistance",
+      "label": "全抗",
+      "ranges": {"shield": [0, 45]},
+      "aliases": ["所有抗性", "所以抗性", "全抗", "四抗"]
+    },
+    {
+      "key": "poison_resistance",
+      "label": "毒素抗性",
+      "ranges": {"body": [0, 30]},
+      "aliases": ["毒素抗性", "毒抗", "抗毒"]
+    },
+    {
+      "key": "damage_reduction",
+      "label": "物理伤害降低",
+      "ranges": {"body": [0, 15], "shield": [0, 15]},
+      "aliases": ["物理伤害降低", "伤害降低", "物免", "DR"]
+    },
+    {
+      "key": "magic_damage_reduction",
+      "label": "魔法伤害降低",
+      "ranges": {"body": [0, 6], "shield": [0, 6]},
+      "aliases": ["魔法伤害降低", "法术伤害降低", "魔伤降低", "MDR"]
+    },
+    {
+      "key": "poison_length_reduction",
+      "label": "毒素时间降低",
+      "ranges": {"body": [0, 75], "shield": [0, 75]},
+      "aliases": ["中毒时间缩短", "毒素时间降低", "毒缩", "PLR"]
+    },
+    {
+      "key": "requirements_reduction",
+      "label": "需求降低",
+      "ranges": {"body": [0, 30], "shield": [0, 30]},
+      "aliases": ["降低需求", "需求降低", "减需", "需求"]
+    },
+    {
+      "key": "mana",
+      "label": "法力",
+      "ranges": {"body": [0, 40], "shield": [0, 20]},
+      "aliases": ["法力", "Mana"]
+    },
+    {
+      "key": "strength",
+      "label": "力量",
+      "ranges": {"body": [0, 15], "shield": [0, 15]},
+      "aliases": ["力量", "STR"]
+    },
+    {
+      "key": "dexterity",
+      "label": "敏捷",
+      "ranges": {"body": [0, 15]},
+      "aliases": ["敏捷", "DEX"]
+    }
+  ]
+}

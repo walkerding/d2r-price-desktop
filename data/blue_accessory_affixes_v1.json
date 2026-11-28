@@ -1,0 +1,197 @@
+{
+  "schema_version": 1,
+  "source": {
+    "provider": "D2Core + DD373 non-season market",
+    "item_type": "blue magic ring / amulet",
+    "data_version": "3.4.0",
+    "checked_at": "2026-11-27"
+  },
+  "affixes": [
+    {
+      "key": "fcr",
+      "label": "施法速度",
+      "ranges": {"ring": [0, 10], "amulet": [0, 10]},
+      "aliases": ["快速施法速度", "施法速度", "快速施法", "FCR", "FRC", "施法"]
+    },
+    {
+      "key": "ias",
+      "label": "攻击速度",
+      "ranges": {"gloves": [0, 20]},
+      "aliases": ["攻击速度", "攻速", "提速", "IAS"]
+    },
+    {
+      "key": "attack_rating",
+      "label": "命中率",
+      "ranges": {"ring": [0, 150], "amulet": [0, 20], "gloves": [0, 20]},
+      "aliases": ["攻击准确率", "准确率", "准确", "命中率", "命中", "AR"]
+    },
+    {
+      "key": "mana",
+      "label": "法力",
+      "ranges": {"ring": [0, 120], "amulet": [0, 120], "gloves": [0, 40]},
+      "aliases": ["法力", "Mana"]
+    },
+    {
+      "key": "life",
+      "label": "生命",
+      "ranges": {"ring": [0, 40], "amulet": [0, 100], "gloves": [0, 40]},
+      "aliases": ["生命", "Life"]
+    },
+    {
+      "key": "energy",
+      "label": "精力",
+      "ranges": {"ring": [0, 20], "amulet": [0, 30]},
+      "aliases": ["精力", "能量", "ENR", "ENG", "Eng"]
+    },
+    {
+      "key": "strength",
+      "label": "力量",
+      "ranges": {"ring": [0, 20], "amulet": [0, 30], "gloves": [0, 15]},
+      "aliases": ["力量", "STR", "Str"]
+    },
+    {
+      "key": "dexterity",
+      "label": "敏捷",
+      "ranges": {"ring": [0, 20], "amulet": [0, 30], "gloves": [0, 20]},
+      "aliases": ["敏捷", "DEX", "Dex"]
+    },
+    {
+      "key": "all_resistance",
+      "label": "全抗",
+      "ranges": {"ring": [0, 15], "amulet": [0, 30]},
+      "aliases": ["所有抗性", "所以抗性", "全抗", "四抗", "RES"]
+    },
+    {
+      "key": "fire_resistance",
+      "label": "火焰抗性",
+      "ranges": {"ring": [0, 30], "amulet": [0, 40], "gloves": [0, 30]},
+      "aliases": ["火焰抗性", "火抗", "火炕", "抗火", "FR"]
+    },
+    {
+      "key": "cold_resistance",
+      "label": "冰霜抗性",
+      "ranges": {"ring": [0, 30], "amulet": [0, 40], "gloves": [0, 30]},
+      "aliases": ["冰霜抗性", "冰寒抗性", "冰抗", "抗寒", "寒抗", "CR"]
+    },
+    {
+      "key": "lightning_resistance",
+      "label": "闪电抗性",
+      "ranges": {"ring": [0, 30], "amulet": [0, 40], "gloves": [0, 30]},
+      "aliases": ["闪电抗性", "电抗", "抗电", "电脑", "LR"]
+    },
+    {
+      "key": "poison_resistance",
+      "label": "毒素抗性",
+      "ranges": {"ring": [0, 30], "amulet": [0, 40], "gloves": [0, 30]},
+      "aliases": ["毒素抗性", "毒抗", "抗毒", "PR"]
+    },
+    {
+      "key": "magic_find",
+      "label": "MF",
+      "ranges": {"ring": [0, 40], "amulet": [0, 50], "gloves": [0, 35]},
+      "aliases": ["魔法装备", "打宝", "寻魔", "寻宝", "MF"]
+    },
+    {
+      "key": "gold_find",
+      "label": "额外金币",
+      "ranges": {"ring": [0, 40], "amulet": [0, 80], "gloves": [0, 120]},
+      "aliases": ["额外金币", "金币提高", "金币", "打钱", "EG"]
+    },
+    {
+      "key": "life_steal",
+      "label": "生命偷取",
+      "ranges": {"ring": [0, 8], "amulet": [0, 6], "gloves": [0, 3]},
+      "aliases": ["生命偷取", "吸血", "LL"]
+    },
+    {
+      "key": "mana_steal",
+      "label": "法力偷取",
+      "ranges": {"ring": [0, 6], "amulet": [0, 8], "gloves": [0, 3]},
+      "aliases": ["法力偷取", "吸蓝", "LM"]
+    },
+    {
+      "key": "damage_to_mana",
+      "label": "伤害转化为法力",
+      "ranges": {"amulet": [0, 12]},
+      "aliases": ["受损生命转法力", "伤害转法力", "受伤回蓝", "DTM"]
+    },
+    {
+      "key": "mana_after_kill",
+      "label": "击杀回蓝",
+      "ranges": {"ring": [0, 1]},
+      "aliases": ["击杀回蓝", "击杀后回蓝", "击杀", "EK"]
+    },
+    {
+      "key": "replenish_life",
+      "label": "生命恢复",
+      "ranges": {"ring": [0, 9], "amulet": [0, 15], "gloves": [0, 5]},
+      "aliases": ["补充生命", "生命恢复", "回血", "Rep"]
+    },
+    {
+      "key": "min_damage",
+      "label": "最小伤害",
+      "ranges": {"ring": [0, 13], "amulet": [0, 13]},
+      "aliases": ["最小伤害值", "最小伤害", "最小伤", "最小", "MIN"]
+    },
+    {
+      "key": "max_damage",
+      "label": "最大伤害",
+      "ranges": {"ring": [0, 4], "amulet": [0, 4]},
+      "aliases": ["最大伤害值", "最大伤害", "最大伤", "最大", "MAX"]
+    },
+    {
+      "key": "fire_damage",
+      "label": "火焰伤害",
+      "ranges": {"ring": [0, 6], "amulet": [0, 6], "gloves": [0, 6]},
+      "aliases": ["火焰伤害", "火伤"]
+    },
+    {
+      "key": "cold_damage",
+      "label": "冰冷伤害",
+      "ranges": {"ring": [0, 6], "amulet": [0, 6]},
+      "aliases": ["冰冷伤害", "冰霜伤害", "冰伤", "CD"]
+    },
+    {
+      "key": "lightning_damage",
+      "label": "闪电伤害",
+      "ranges": {"ring": [0, 23], "amulet": [0, 23]},
+      "aliases": ["闪电伤害", "电系伤害", "电伤", "LD"]
+    },
+    {
+      "key": "poison_damage",
+      "label": "毒素伤害",
+      "ranges": {"ring": [0, 50], "amulet": [0, 50]},
+      "aliases": ["毒素伤害", "毒伤", "PD"]
+    },
+    {
+      "key": "damage_reduction",
+      "label": "伤害降低",
+      "ranges": {"amulet": [0, 25]},
+      "aliases": ["伤害降低", "物理伤害降低", "减伤", "DR"]
+    },
+    {
+      "key": "magic_damage_reduction",
+      "label": "魔法伤害降低",
+      "ranges": {"ring": [0, 2], "amulet": [0, 6]},
+      "aliases": ["魔法伤害降低", "法术伤害降低", "魔伤降低", "MDR"]
+    },
+    {
+      "key": "poison_length_reduction",
+      "label": "毒素时间降低",
+      "ranges": {"ring": [0, 25], "amulet": [0, 75]},
+      "aliases": ["毒素时间降低", "中毒时间降低", "毒缩"]
+    },
+    {
+      "key": "stamina",
+      "label": "耐力",
+      "ranges": {"ring": [0, 20], "amulet": [0, 20], "gloves": [0, 10]},
+      "aliases": ["最大耐力", "耐力"]
+    },
+    {
+      "key": "teleport_charges",
+      "label": "传送聚气",
+      "ranges": {"amulet": [0, 3]},
+      "aliases": ["传送聚气", "传送术", "传送", "TP"]
+    }
+  ]
+}

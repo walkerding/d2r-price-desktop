@@ -1,0 +1,159 @@
+{
+  "generated_at": "2026-11-26T18:07:29",
+  "realm": {
+    "season": "新赛季",
+    "mode": "普通",
+    "version": "术士君临",
+    "label": "新赛季·术士君临·普通",
+    "is_default": true
+  },
+  "cookie_loaded": true,
+  "targets": [
+    "剧毒新星",
+    "骨矛",
+    "骨魂",
+    "毒杖",
+    "骨杖"
+  ],
+  "reports": [
+    {
+      "label": "关键词",
+      "page": 1,
+      "count": 1,
+      "has_more": false,
+      "warning": null,
+      "from_cache": false,
+      "url": "https://www.dd373.com/s-rj8jp0-jrvkvk-nfkh7v-0-0-0-tk989m-0-0-0-0-1-20-3-1.html?KeyWord=%E5%89%A7%E6%AF%92%E6%96%B0%E6%98%9F"
+    },
+    {
+      "label": "关键词",
+      "page": 1,
+      "count": 3,
+      "has_more": false,
+      "warning": null,
+      "from_cache": false,
+      "url": "https://www.dd373.com/s-rj8jp0-jrvkvk-nfkh7v-0-0-0-tk989m-0-0-0-0-1-20-3-1.html?KeyWord=%E9%AA%A8%E7%9F%9B"
+    },
+    {
+      "label": "关键词",
+      "page": 1,
+      "count": 0,
+      "has_more": false,
+      "warning": "really_empty",
+      "from_cache": false,
+      "url": "https://www.dd373.com/s-rj8jp0-jrvkvk-nfkh7v-0-0-0-tk989m-0-0-0-0-1-20-3-1.html?KeyWord=%E9%AA%A8%E9%AD%82"
+    },
+    {
+      "label": "关键词",
+      "page": 1,
+      "count": 0,
+      "has_more": false,
+      "warning": "really_empty",
+      "from_cache": false,
+      "url": "https://www.dd373.com/s-rj8jp0-jrvkvk-nfkh7v-0-0-0-tk989m-0-0-0-0-1-20-3-1.html?KeyWord=%E6%AF%92%E6%9D%96"
+    },
+    {
+      "label": "关键词",
+      "page": 1,
+      "count": 1,
+      "has_more": false,
+      "warning": null,
+      "from_cache": false,
+      "url": "https://www.dd373.com/s-rj8jp0-jrvkvk-nfkh7v-0-0-0-tk989m-0-0-0-0-1-20-3-1.html?KeyWord=%E9%AA%A8%E6%9D%96"
+    }
+  ],
+  "errors": [],
+  "verification": null,
+  "summary": {
+    "listings": 5,
+    "by_slot": {
+      "": 5
+    },
+    "markers": {
+      "socket": 3,
+      "ethereal": 1,
+      "enhanced": 0,
+      "defense": 0,
+      "skill": 0,
+      "runeword_intent": 3,
+      "bundle": 1,
+      "service": 1
+    },
+    "examples": {
+      "socket": [
+        "死灵法师 副手 盾牌 2衰老 3骨矛 2尖刺 28毒伤 2孔",
+        "揭露者之首13～28毒伤2钢铁魔像3骨矛耐久11/2孔",
+        "无形接骨杖，长者之杖，任务必四孔，眼光材料。"
+      ],
+      "ethereal": [
+        "无形接骨杖，长者之杖，任务必四孔，眼光材料。"
+      ],
+      "enhanced": [],
+      "defense": [],
+      "skill": [],
+      "runeword_intent": [
+        "白色底材 +3剧毒新星 +1重生",
+        "死灵法师顶级苍白底材🧡🧡🧡🧡①2衰老 +2骨矛 ②+3降低抗性 +3衰老 +1致命吸引 ③+2召唤物抗性 ＋3黑暗傀儡 +3复生骷髅法师 每单任选一个",
+        "无形接骨杖，长者之杖，任务必四孔，眼光材料。"
+      ],
+      "bundle": [
+        "死灵法师顶级苍白底材🧡🧡🧡🧡①2衰老 +2骨矛 ②+3降低抗性 +3衰老 +1致命吸引 ③+2召唤物抗性 ＋3黑暗傀儡 +3复生骷髅法师 每单任选一个"
+      ],
+      "service": [
+        "无形接骨杖，长者之杖，任务必四孔，眼光材料。"
+      ]
+    }
+  },
+  "listings": [
+    {
+      "title": "白色底材 +3剧毒新星 +1重生",
+      "price": "45.00",
+      "url": "https://www.dd373.com/detail-DB20261114150702-59702.html",
+      "shop_number": "DB20261114150702-59702",
+      "slot": "",
+      "source": [
+        "剧毒新星第1页"
+      ]
+    },
+    {
+      "title": "死灵法师顶级苍白底材🧡🧡🧡🧡①2衰老 +2骨矛 ②+3降低抗性 +3衰老 +1致命吸引 ③+2召唤物抗性 ＋3黑暗傀儡 +3复生骷髅法师 每单任选一个",
+      "price": "7.00",
+      "url": "https://www.dd373.com/detail-DB20261121202100-32928.html",
+      "shop_number": "DB20261121202100-32928",
+      "slot": "",
+      "source": [
+        "骨矛第1页"
+      ]
+    },
+    {
+      "title": "死灵法师 副手 盾牌 2衰老 3骨矛 2尖刺 28毒伤 2孔",
+      "price": "19.99",
+      "url": "https://www.dd373.com/detail-DB20261115164304-42945.html",
+      "shop_number": "DB20261115164304-42945",
+      "slot": "",
+      "source": [
+        "骨矛第1页"
+      ]
+    },
+    {
+      "title": "揭露者之首13～28毒伤2钢铁魔像3骨矛耐久11/2孔",
+      "price": "20.00",
+      "url": "https://www.dd373.com/detail-DB20261118195236-57418.html",
+      "shop_number": "DB20261118195236-57418",
+      "slot": "",
+      "source": [
+        "骨矛第1页"
+      ]
+    },
+    {
+      "title": "无形接骨杖，长者之杖，任务必四孔，眼光材料。",
+      "price": "1.88",
+      "url": "https://www.dd373.com/detail-DB20261123222520-39754.html",
+      "shop_number": "DB20261123222520-39754",
+      "slot": "",
+      "source": [
+        "骨杖第1页"
+      ]
+    }
+  ]
+}

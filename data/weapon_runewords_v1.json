@@ -1,0 +1,591 @@
+{
+  "schema_version": 1,
+  "source": {
+    "provider": "D2Core / D2Runewizard / WayPoint",
+    "data_version": "3.4.0",
+    "checked_at": "2026-11-27"
+  },
+  "items": [
+    {
+      "key": "grief",
+      "name": "悔恨",
+      "aliases": ["悔恨", "Grief"],
+      "search_terms": ["悔恨"],
+      "sockets": 5,
+      "base_codes": ["7cr", "7wa", "72a", "7ba", "7mp"],
+      "fixed": [
+        "35% 击中施放等级 15 涂毒",
+        "忽略目标防御",
+        "-25% 目标防御",
+        "+20% 致死打击",
+        "防止怪物自愈",
+        "+2 击杀获得法力"
+      ],
+      "variables": [
+        {
+          "key": "ias",
+          "label": "攻击速度",
+          "minimum": 30,
+          "maximum": 40,
+          "aliases": ["攻击速度", "攻速", "IAS"]
+        },
+        {
+          "key": "damage",
+          "label": "附加伤害",
+          "minimum": 340,
+          "maximum": 400,
+          "aliases": ["附加伤害", "伤害", "伤"]
+        },
+        {
+          "key": "life_after_kill",
+          "label": "击杀回血",
+          "minimum": 10,
+          "maximum": 15,
+          "aliases": ["击杀回血", "杀死恢复生命", "击杀恢复生命", "LM", "LL"]
+        }
+      ]
+    },
+    {
+      "key": "last_wish",
+      "name": "最后希望",
+      "aliases": [
+        "最后希望", "临终之愿", "最后遗愿", "临终遗愿",
+        "Last Wish"
+      ],
+      "search_terms": ["最后希望", "临终之愿", "最后遗愿"],
+      "sockets": 6,
+      "base_codes": ["7cr", "7wa", "72a", "7mp", "7gm", "7ws"],
+      "fixed": [
+        "20% 攻击施放等级 20 电荷弹",
+        "10% 击中施放等级 18 生命吸取",
+        "6% 受击施放等级 11 消隐",
+        "装备时获得等级 17 力量光环",
+        "忽略目标防御",
+        "防止怪物自愈"
+      ],
+      "variables": [
+        {
+          "key": "enhanced_damage",
+          "label": "强化伤害",
+          "minimum": 330,
+          "maximum": 375,
+          "aliases": ["强化伤害", "增强伤害", "增伤", "ED"]
+        },
+        {
+          "key": "crushing_blow",
+          "label": "压碎性打击",
+          "minimum": 60,
+          "maximum": 70,
+          "aliases": ["压碎性打击", "粉碎打击", "CB"]
+        }
+      ]
+    },
+    {
+      "key": "botd",
+      "name": "死亡呼吸",
+      "aliases": ["死亡呼吸", "濒死之息", "死呼", "BotD"],
+      "search_terms": ["死亡呼吸", "濒死之息", "死呼"],
+      "sockets": 6,
+      "base_codes": [
+        "7wa", "72a", "7gd", "7fb", "7wc", "7st", "7p7", "7gm"
+      ],
+      "fixed": [
+        "50% 击杀施放等级 20 剧毒新星",
+        "+60% 攻击速度",
+        "防止怪物自愈",
+        "+30 全属性",
+        "装备需求 -20%",
+        "不可摧毁"
+      ],
+      "variables": [
+        {
+          "key": "enhanced_damage",
+          "label": "强化伤害",
+          "minimum": 350,
+          "maximum": 400,
+          "aliases": ["强化伤害", "增强伤害", "增伤", "ED"]
+        },
+        {
+          "key": "life_leech",
+          "label": "击中偷取生命",
+          "minimum": 12,
+          "maximum": 15,
+          "aliases": ["偷取生命", "吸血", "LL"]
+        }
+      ]
+    },
+    {
+      "key": "infinity",
+      "name": "无限",
+      "aliases": ["无限", "Infinity"],
+      "search_terms": ["无限"],
+      "sockets": 4,
+      "base_codes": [
+        "7wc", "7s8", "7pa", "7h7", "7br", "7st", "7p7",
+        "ame", "amd"
+      ],
+      "fixed": [
+        "50% 击杀施放等级 20 连锁闪电",
+        "装备时获得等级 12 信念光环",
+        "+35% 跑步/行走速度",
+        "40% 压碎性打击",
+        "防止怪物自愈",
+        "+30% MF"
+      ],
+      "variables": [
+        {
+          "key": "enhanced_damage",
+          "label": "强化伤害",
+          "minimum": 255,
+          "maximum": 325,
+          "aliases": ["强化伤害", "增强伤害", "增伤", "ED"]
+        },
+        {
+          "key": "enemy_light_res",
+          "label": "降低敌人电抗",
+          "minimum": 45,
+          "maximum": 55,
+          "aliases": ["降低敌人电抗", "减电抗", "电抗"]
+        }
+      ]
+    },
+    {
+      "key": "cta",
+      "name": "战争召唤",
+      "aliases": ["战争召唤", "战召", "CTA", "Call to Arms"],
+      "search_terms": ["战争召唤", "战召", "CTA"],
+      "sockets": 5,
+      "base_codes": ["crs", "fla", "7cr", "7wa"],
+      "fixed": [
+        "+1 所有技能",
+        "+40% 攻击速度",
+        "7% 击中偷取生命",
+        "防止怪物自愈",
+        "+12 生命恢复",
+        "+30% MF"
+      ],
+      "variables": [
+        {
+          "key": "battle_command",
+          "label": "战斗指挥",
+          "minimum": 2,
+          "maximum": 6,
+          "aliases": ["战斗指挥", "BC"]
+        },
+        {
+          "key": "battle_orders",
+          "label": "战斗号令",
+          "minimum": 1,
+          "maximum": 6,
+          "aliases": ["战斗号令", "BO", "波"]
+        },
+        {
+          "key": "battle_cry",
+          "label": "战嗥",
+          "minimum": 1,
+          "maximum": 4,
+          "aliases": ["战嗥", "Battle Cry"]
+        }
+      ]
+    },
+    {
+      "key": "hoto",
+      "name": "橡树之心",
+      "aliases": ["橡树之心", "橡树心", "OAK", "HOTO"],
+      "search_terms": ["橡树之心", "橡树心", "OAK"],
+      "sockets": 4,
+      "base_codes": ["fla", "7fl", "7wh"],
+      "fixed": [
+        "+3 所有技能",
+        "+40% 快速施法",
+        "+75% 对恶魔伤害",
+        "+10 敏捷",
+        "+20 生命恢复",
+        "+15% 法力上限",
+        "等级 4 橡木智者充能"
+      ],
+      "variables": [
+        {
+          "key": "all_resistance",
+          "label": "全抗",
+          "minimum": 30,
+          "maximum": 40,
+          "aliases": ["全抗", "所有抗性", "四抗", "抗性", "抗"]
+        }
+      ]
+    },
+    {
+      "key": "faith",
+      "name": "信心",
+      "aliases": ["信心", "信念", "Faith"],
+      "search_terms": ["信心", "信念"],
+      "sockets": 4,
+      "base_codes": ["amc", "amb"],
+      "base_skill": "amazon_bow",
+      "fixed": [
+        "+330% 强化伤害",
+        "忽略目标防御",
+        "300% 命中加成",
+        "+15 全抗",
+        "10% 复活",
+        "+75% 额外金币"
+      ],
+      "variables": [
+        {
+          "key": "fanaticism",
+          "label": "狂热光环",
+          "minimum": 12,
+          "maximum": 15,
+          "aliases": ["狂热光环", "狂热", "Fana"]
+        },
+        {
+          "key": "all_skills",
+          "label": "所有技能",
+          "minimum": 1,
+          "maximum": 2,
+          "aliases": ["所有技能", "全技能", "技能等级"]
+        }
+      ]
+    },
+    {
+      "key": "pride",
+      "name": "骄傲",
+      "aliases": ["骄傲", "Pride"],
+      "search_terms": ["骄傲"],
+      "sockets": 4,
+      "base_codes": [
+        "7wc", "7s8", "7pa", "7h7", "7br", "7st", "7p7",
+        "ame", "amd"
+      ],
+      "fixed": [
+        "25% 受击施放等级 17 火墙",
+        "260–300% 命中加成",
+        "20% 致死打击",
+        "+10 体力",
+        "生命恢复 +8"
+      ],
+      "variables": [
+        {
+          "key": "concentration",
+          "label": "专注光环",
+          "minimum": 16,
+          "maximum": 20,
+          "aliases": ["专注光环", "专注", "灵气", "光环"]
+        }
+      ]
+    },
+    {
+      "key": "beast",
+      "name": "野兽",
+      "aliases": ["野兽", "Beast"],
+      "search_terms": ["野兽"],
+      "sockets": 5,
+      "base_codes": ["7wa", "72a", "7mp", "7ws", "7sc", "7fl"],
+      "fixed": [
+        "装备时获得等级 9 狂热光环",
+        "+40% 攻击速度",
+        "+20% 压碎性打击",
+        "+25% 造成伤口",
+        "+3 熊人变化",
+        "+3 变形术"
+      ],
+      "variables": [
+        {
+          "key": "enhanced_damage",
+          "label": "强化伤害",
+          "minimum": 240,
+          "maximum": 270,
+          "aliases": ["强化伤害", "增强伤害", "增伤", "ED"]
+        },
+        {
+          "key": "strength",
+          "label": "力量",
+          "minimum": 25,
+          "maximum": 40,
+          "aliases": ["力量", "STR"]
+        }
+      ]
+    },
+    {
+      "key": "death",
+      "name": "死神",
+      "aliases": ["死神", "殒灭", "Death"],
+      "search_terms": ["死神", "殒灭"],
+      "sockets": 5,
+      "base_codes": ["7cr", "7wa", "72a", "7mp"],
+      "fixed": [
+        "25% 攻击施放等级 18 冰尖柱",
+        "7% 击中偷取法力",
+        "50% 压碎性打击",
+        "等级 22 血魔充能",
+        "不可摧毁",
+        "装备需求 -20%"
+      ],
+      "variables": [
+        {
+          "key": "enhanced_damage",
+          "label": "强化伤害",
+          "minimum": 300,
+          "maximum": 385,
+          "aliases": ["强化伤害", "增强伤害", "增伤", "ED"]
+        }
+      ]
+    },
+    {
+      "key": "doom",
+      "name": "末日",
+      "aliases": ["末日", "厄运", "Doom"],
+      "search_terms": ["末日", "厄运"],
+      "sockets": 5,
+      "base_codes": [
+        "7wa", "72a", "7mp", "7wc", "7s8", "7pa", "7h7", "7m7"
+      ],
+      "fixed": [
+        "5% 击中施放等级 18 火山",
+        "装备时获得等级 12 神圣冰冻光环",
+        "+2 所有技能",
+        "+45% 攻击速度",
+        "20% 致死打击",
+        "冻结目标"
+      ],
+      "variables": [
+        {
+          "key": "enhanced_damage",
+          "label": "强化伤害",
+          "minimum": 330,
+          "maximum": 370,
+          "aliases": ["强化伤害", "增强伤害", "增伤", "ED"]
+        },
+        {
+          "key": "enemy_cold_res",
+          "label": "降低敌人冰抗",
+          "minimum": 40,
+          "maximum": 60,
+          "aliases": ["降低敌人冰抗", "减冰抗", "冰抗"]
+        }
+      ]
+    },
+    {
+      "key": "ice",
+      "name": "寒冰",
+      "aliases": ["寒冰", "Ice"],
+      "search_terms": ["寒冰"],
+      "sockets": 4,
+      "base_codes": ["amc", "amb", "6lw"],
+      "base_skill": "amazon_bow",
+      "fixed": [
+        "25% 击中施放等级 22 冰霜新星",
+        "100% 升级施放等级 40 暴风雪",
+        "装备时获得等级 18 神圣冰冻光环",
+        "+20% 攻击速度",
+        "忽略目标防御",
+        "7% 击中偷取生命"
+      ],
+      "variables": [
+        {
+          "key": "enhanced_damage",
+          "label": "强化伤害",
+          "minimum": 140,
+          "maximum": 210,
+          "aliases": ["强化伤害", "增强伤害", "增伤", "ED"]
+        },
+        {
+          "key": "cold_skill_damage",
+          "label": "冰系技能伤害",
+          "minimum": 25,
+          "maximum": 30,
+          "aliases": ["冰系技能伤害", "冰伤", "冰技能"]
+        }
+      ]
+    },
+    {
+      "key": "plague",
+      "name": "瘟疫",
+      "aliases": ["瘟疫", "Plague"],
+      "search_terms": ["瘟疫"],
+      "sockets": 3,
+      "base_codes": ["7cr", "crs", "7tw", "7lw", "7qr", "7ar"],
+      "fixed": [
+        "20% 受击施放等级 12 降低抗性",
+        "25% 击中施放等级 15 剧毒新星",
+        "+20% 攻击速度",
+        "-23% 敌人毒素抗性",
+        "+25% 造成伤口",
+        "冻结目标"
+      ],
+      "variables": [
+        {
+          "key": "aura",
+          "label": "净化光环",
+          "minimum": 13,
+          "maximum": 17,
+          "aliases": ["净化光环", "灵气", "光环"]
+        },
+        {
+          "key": "all_skills",
+          "label": "所有技能",
+          "minimum": 1,
+          "maximum": 2,
+          "aliases": ["所有技能", "全技能", "技能等级"]
+        },
+        {
+          "key": "enhanced_damage",
+          "label": "强化伤害",
+          "minimum": 220,
+          "maximum": 320,
+          "aliases": ["强化伤害", "增强伤害", "增伤", "ED"]
+        }
+      ]
+    },
+    {
+      "key": "hand_of_justice",
+      "name": "正义之手",
+      "aliases": ["正义之手", "Hand of Justice"],
+      "search_terms": ["正义之手"],
+      "sockets": 4,
+      "base_codes": ["7cr", "7wa", "7ws", "7sc", "amc", "amb"],
+      "base_skill": "amazon_bow",
+      "fixed": [
+        "100% 升级施放等级 36 烈焰",
+        "100% 死亡施放等级 48 陨石",
+        "装备时获得等级 16 神圣火光环",
+        "+33% 攻击速度",
+        "忽略目标防御",
+        "冰冻目标"
+      ],
+      "variables": [
+        {
+          "key": "enhanced_damage",
+          "label": "强化伤害",
+          "minimum": 280,
+          "maximum": 330,
+          "aliases": ["强化伤害", "增强伤害", "增伤", "ED"]
+        }
+      ]
+    },
+    {
+      "key": "phoenix",
+      "name": "凤凰",
+      "aliases": ["凤凰", "Phoenix"],
+      "search_terms": ["凤凰"],
+      "sockets": 4,
+      "base_codes": ["7cr", "7wa", "7ws", "7sc", "amc", "amb"],
+      "base_skill": "amazon_bow",
+      "fixed": [
+        "40% 击中施放等级 22 火风暴",
+        "100% 升级施放等级 40 烈焰",
+        "忽略目标防御",
+        "14% 击中偷取法力",
+        "-28% 敌人火焰抗性",
+        "+20% 致死打击"
+      ],
+      "variables": [
+        {
+          "key": "aura",
+          "label": "救赎光环",
+          "minimum": 10,
+          "maximum": 15,
+          "aliases": ["救赎光环", "灵气", "光环"]
+        },
+        {
+          "key": "enhanced_damage",
+          "label": "强化伤害",
+          "minimum": 350,
+          "maximum": 400,
+          "aliases": ["强化伤害", "增强伤害", "增伤", "ED"]
+        },
+        {
+          "key": "fire_absorb",
+          "label": "火焰吸收",
+          "minimum": 15,
+          "maximum": 21,
+          "aliases": ["火焰吸收", "火吸收"]
+        }
+      ]
+    },
+    {
+      "key": "mist",
+      "name": "迷雾",
+      "aliases": ["迷雾", "Mist"],
+      "search_terms": ["迷雾"],
+      "sockets": 5,
+      "base_codes": ["amc", "amb", "6lw"],
+      "base_skill": "amazon_bow",
+      "fixed": [
+        "+3 所有技能",
+        "+20% 攻击速度",
+        "+100% 穿透攻击",
+        "+24 体力",
+        "+40 全抗",
+        "+9 最大伤害"
+      ],
+      "variables": [
+        {
+          "key": "concentration",
+          "label": "专注光环",
+          "minimum": 8,
+          "maximum": 12,
+          "aliases": ["专注光环", "专注", "灵气", "光环"]
+        },
+        {
+          "key": "enhanced_damage",
+          "label": "强化伤害",
+          "minimum": 325,
+          "maximum": 375,
+          "aliases": ["强化伤害", "增强伤害", "增伤", "ED"]
+        }
+      ]
+    },
+    {
+      "key": "mosaic",
+      "name": "马赛克",
+      "aliases": ["马赛克", "模糊", "嵌饰", "Mosaic"],
+      "search_terms": ["马赛克", "模糊"],
+      "sockets": 3,
+      "base_codes": [
+        "btl", "skr", "clw", "9qr", "9tw", "9lw", "9ar",
+        "7qr", "7ar", "7lw", "7tw", "7wb"
+      ],
+      "base_skill": "claw",
+      "availability": "non_season",
+      "fixed": [
+        "+50% 终结技不消耗充能层数",
+        "+2 武学技艺",
+        "+20% 攻击速度",
+        "20% 命中加成",
+        "7% 击中偷取生命",
+        "防止怪物自愈"
+      ],
+      "variables": [
+        {
+          "key": "enhanced_damage",
+          "label": "强化伤害",
+          "minimum": 200,
+          "maximum": 250,
+          "aliases": ["强化伤害", "增强伤害", "增伤", "ED"]
+        },
+        {
+          "key": "fire_skill_damage",
+          "label": "火焰技能伤害",
+          "minimum": 8,
+          "maximum": 15,
+          "aliases": ["火焰技能伤害", "火伤", "火技能", "火"]
+        },
+        {
+          "key": "lightning_skill_damage",
+          "label": "闪电技能伤害",
+          "minimum": 8,
+          "maximum": 15,
+          "aliases": ["闪电技能伤害", "电伤", "电技能", "电"]
+        },
+        {
+          "key": "cold_skill_damage",
+          "label": "冰霜技能伤害",
+          "minimum": 8,
+          "maximum": 15,
+          "aliases": ["冰霜技能伤害", "冰伤", "冰技能", "冰"]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,479 @@
+{
+  "generated_at": "2026-11-27T21:24:29",
+  "realm": {
+    "season": "非赛季",
+    "mode": "普通",
+    "version": "术士君临",
+    "label": "非赛季·术士君临·普通",
+    "is_default": false
+  },
+  "type_id": "w7rwe3",
+  "sub_type_id": "bs355v",
+  "reports": [
+    {
+      "page": 1,
+      "count": 20,
+      "has_more": true,
+      "warning": null,
+      "url": "https://www.dd373.com/s-rj8jp0-hbq9n0-f3cjxb-0-0-0-w7rwe3-bs355v-0-0-0-1-20-3-1.html"
+    },
+    {
+      "page": 2,
+      "count": 20,
+      "has_more": true,
+      "warning": null,
+      "url": "https://www.dd373.com/s-rj8jp0-hbq9n0-f3cjxb-0-0-0-w7rwe3-bs355v-0-0-0-2-20-3-1.html"
+    },
+    {
+      "page": 3,
+      "count": 15,
+      "has_more": false,
+      "warning": null,
+      "url": "https://www.dd373.com/s-rj8jp0-hbq9n0-f3cjxb-0-0-0-w7rwe3-bs355v-0-0-0-3-20-3-1.html"
+    }
+  ],
+  "errors": [],
+  "verification": null,
+  "listings": [
+    {
+      "title": "塔格奥之手",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-JS20261118152308-18080.html",
+      "shop_number": "JS20261118152308-18080",
+      "variant": "手套",
+      "realm": "非赛季 / 非赛季(术士君临)"
+    },
+    {
+      "title": "手掌的安置",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-JS20261118152242-24079.html",
+      "shop_number": "JS20261118152242-24079",
+      "variant": "手套",
+      "realm": "非赛季 / 非赛季(术士君临)"
+    },
+    {
+      "title": "塔格奥之爪 施法手套 塔格奥手套",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-JS20260908100855-36020.html",
+      "shop_number": "JS20260908100855-36020",
+      "variant": "手套",
+      "realm": "非赛季 / 非赛季(术士君临)"
+    },
+    {
+      "title": "手掌的安置/安置手/变量随机发",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-JS20260802201622-79022.html",
+      "shop_number": "JS20260802201622-79022",
+      "variant": "手套",
+      "realm": "非赛季 / 非赛季(术士君临)"
+    },
+    {
+      "title": "西刚手套 西刚的挑战",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-JS20260401233937-44046.html",
+      "shop_number": "JS20260401233937-44046",
+      "variant": "手套",
+      "realm": "非赛季 / 非赛季(术士君临)"
+    },
+    {
+      "title": "塔格奥之手，重型护腕，20施法，抗寒30。",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-DB20261001232548-57525.html",
+      "shop_number": "DB20261001232548-57525",
+      "variant": "手套",
+      "realm": "非赛季 / 非赛季(术士君临)"
+    },
+    {
+      "title": "手掌的安置，安手，按手，物理职业通用。",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-DB20260910180717-10485.html",
+      "shop_number": "DB20260910180717-10485",
+      "variant": "手套",
+      "realm": "非赛季 / 非赛季(术士君临)"
+    },
+    {
+      "title": "3标枪 8敏捷 精确之长枪手 亚马逊蓝手套",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-DB20260531155845-37082.html",
+      "shop_number": "DB20260531155845-37082",
+      "variant": "手套",
+      "realm": "非赛季 / 非赛季(术士君临)"
+    },
+    {
+      "title": "3武学技艺 10力量 巨人之剑士的护手 刺客蓝手套",
+      "price": "1.60",
+      "url": "https://www.dd373.com/detail-DB20260915001846-93129.html",
+      "shop_number": "DB20260915001846-93129",
+      "variant": "手套",
+      "realm": "非赛季 / 非赛季(术士君临)"
+    },
+    {
+      "title": "手掌的安置，安手，按手，防御87满变，物理职业通用。",
+      "price": "2.00",
+      "url": "https://www.dd373.com/detail-DB20260902185620-60314.html",
+      "shop_number": "DB20260902185620-60314",
+      "variant": "手套",
+      "realm": "非赛季 / 非赛季(术士君临)"
+    },
+    {
+      "title": "山德的禁忌手套，+20%攻速+9-11毒伤+23防御+40生命",
+      "price": "2.00",
+      "url": "https://www.dd373.com/detail-DB20260713162139-73493.html",
+      "shop_number": "DB20260713162139-73493",
+      "variant": "手套",
+      "realm": "非赛季 / 非赛季(术士君临)"
+    },
+    {
+      "title": "3武学 8力量 刺客手套",
+      "price": "2.22",
+      "url": "https://www.dd373.com/detail-DB20261121155806-25894.html",
+      "shop_number": "DB20261121155806-25894",
+      "variant": "手套",
+      "realm": "非赛季 / 非赛季(术士君临)"
+    },
+    {
+      "title": "3被动魔法技能20攻速",
+      "price": "2.50",
+      "url": "https://www.dd373.com/detail-DB20261110205559-41690.html",
+      "shop_number": "DB20261110205559-41690",
+      "variant": "手套",
+      "realm": "非赛季 / 非赛季(术士君临)"
+    },
+    {
+      "title": "霍拉松的要塞 术士手套 属性随机发 先来先得",
+      "price": "2.88",
+      "url": "https://www.dd373.com/detail-JS20260822125834-66160.html",
+      "shop_number": "JS20260822125834-66160",
+      "variant": "手套",
+      "realm": "非赛季 / 非赛季(术士君临)"
+    },
+    {
+      "title": "塔格奥手套 塔格奥之手",
+      "price": "2.88",
+      "url": "https://www.dd373.com/detail-JS20260601162637-81033.html",
+      "shop_number": "JS20260601162637-81033",
+      "variant": "手套",
+      "realm": "非赛季 / 非赛季(术士君临)"
+    },
+    {
+      "title": "3弓20攻速 10防御 20IAS",
+      "price": "3.00",
+      "url": "https://www.dd373.com/detail-JS20261101212816-66223.html",
+      "shop_number": "JS20261101212816-66223",
+      "variant": "手套",
+      "realm": "非赛季 / 非赛季(术士君临)"
+    },
+    {
+      "title": "3被动，20攻速。弓马手套。",
+      "price": "3.00",
+      "url": "https://www.dd373.com/detail-DB20261110124204-79625.html",
+      "shop_number": "DB20261110124204-79625",
+      "variant": "手套",
+      "realm": "非赛季 / 非赛季(术士君临)"
+    },
+    {
+      "title": "3被动 20攻速 迅速之矫健 亚马逊蓝手套 11防",
+      "price": "3.80",
+      "url": "https://www.dd373.com/detail-DB20261121074906-37803.html",
+      "shop_number": "DB20261121074906-37803",
+      "variant": "手套",
+      "realm": "非赛季 / 非赛季(术士君临)"
+    },
+    {
+      "title": "3被动 20攻速 迅速之矫健 亚马逊蓝手套 28防",
+      "price": "3.80",
+      "url": "https://www.dd373.com/detail-DB20261107160817-13929.html",
+      "shop_number": "DB20261107160817-13929",
+      "variant": "手套",
+      "realm": "非赛季 / 非赛季(术士君临)"
+    },
+    {
+      "title": "3弓和弩技能 20攻速 迅速之弓手 亚马逊蓝手套 30防",
+      "price": "4.50",
+      "url": "https://www.dd373.com/detail-DB20261026150619-56430.html",
+      "shop_number": "DB20261026150619-56430",
+      "variant": "手套",
+      "realm": "非赛季 / 非赛季(术士君临)"
+    },
+    {
+      "title": "+3标枪手套 25MF",
+      "price": "4.98",
+      "url": "https://www.dd373.com/detail-DB20260915205712-18016.html",
+      "shop_number": "DB20260915205712-18016",
+      "variant": "手套",
+      "realm": "非赛季 / 非赛季(术士君临)"
+    },
+    {
+      "title": "40mf运气守护",
+      "price": "5.00",
+      "url": "https://www.dd373.com/detail-DB20261117152850-61454.html",
+      "shop_number": "DB20261117152850-61454",
+      "variant": "手套",
+      "realm": "非赛季 / 非赛季(术士君临)"
+    },
+    {
+      "title": "2攻与弩技能20攻速2敏捷29毒抗冻结减半",
+      "price": "5.00",
+      "url": "https://www.dd373.com/detail-DB20260928165319-43103.html",
+      "shop_number": "DB20260928165319-43103",
+      "variant": "手套",
+      "realm": "非赛季 / 非赛季(术士君临)"
+    },
+    {
+      "title": "全满手掌的安置/安手 ❤️❤️❤️❤️87防御🈵",
+      "price": "5.00",
+      "url": "https://www.dd373.com/detail-DB20260223160105-66258.html",
+      "shop_number": "DB20260223160105-66258",
+      "variant": "手套",
+      "realm": "非赛季 / 非赛季(术士君临)"
+    },
+    {
+      "title": "3标枪 20敏捷 完美之长枪手 亚马逊蓝手套 28防",
+      "price": "6.80",
+      "url": "https://www.dd373.com/detail-DB20261108183902-86427.html",
+      "shop_number": "DB20261108183902-86427",
+      "variant": "手套",
+      "realm": "非赛季 / 非赛季(术士君临)"
+    },
+    {
+      "title": "3标枪，20攻速。",
+      "price": "8.00",
+      "url": "https://www.dd373.com/detail-DB20261110124052-60515.html",
+      "shop_number": "DB20261110124052-60515",
+      "variant": "手套",
+      "realm": "非赛季 / 非赛季(术士君临)"
+    },
+    {
+      "title": "3武学 20攻速 手套",
+      "price": "9.00",
+      "url": "https://www.dd373.com/detail-DB20261008184325-45541.html",
+      "shop_number": "DB20261008184325-45541",
+      "variant": "手套",
+      "realm": "非赛季 / 非赛季(术士君临)"
+    },
+    {
+      "title": "非赛亚马逊3标枪20攻速手",
+      "price": "10.00",
+      "url": "https://www.dd373.com/detail-DB20261110190832-41225.html",
+      "shop_number": "DB20261110190832-41225",
+      "variant": "手套",
+      "realm": "非赛季 / 非赛季(术士君临)"
+    },
+    {
+      "title": "3标枪 20攻速 轻快之长枪手",
+      "price": "10.00",
+      "url": "https://www.dd373.com/detail-DB20261109102435-29179.html",
+      "shop_number": "DB20261109102435-29179",
+      "variant": "手套",
+      "realm": "非赛季 / 非赛季(术士君临)"
+    },
+    {
+      "title": "⭐g3⭐3弓与弩⭐20攻速⭐20ias⭐轻型护手底材⭐",
+      "price": "10.00",
+      "url": "https://www.dd373.com/detail-DB20261030215503-32576.html",
+      "shop_number": "DB20261030215503-32576",
+      "variant": "手套",
+      "realm": "非赛季 / 非赛季(术士君临)"
+    },
+    {
+      "title": "3标枪20攻速",
+      "price": "10.00",
+      "url": "https://www.dd373.com/detail-DB20261030211838-87725.html",
+      "shop_number": "DB20261030211838-87725",
+      "variant": "手套",
+      "realm": "非赛季 / 非赛季(术士君临)"
+    },
+    {
+      "title": "3武学 20攻速 轻快只剑士的重手套",
+      "price": "10.91",
+      "url": "https://www.dd373.com/detail-DB20260801163750-15901.html",
+      "shop_number": "DB20260801163750-15901",
+      "variant": "手套",
+      "realm": "非赛季 / 非赛季(术士君临)"
+    },
+    {
+      "title": "3标枪20攻速",
+      "price": "12.00",
+      "url": "https://www.dd373.com/detail-DB20261112221336-90210.html",
+      "shop_number": "DB20261112221336-90210",
+      "variant": "手套",
+      "realm": "非赛季 / 非赛季(术士君临)"
+    },
+    {
+      "title": "3标枪20攻速",
+      "price": "12.00",
+      "url": "https://www.dd373.com/detail-DB20261112221224-14087.html",
+      "shop_number": "DB20261112221224-14087",
+      "variant": "手套",
+      "realm": "非赛季 / 非赛季(术士君临)"
+    },
+    {
+      "title": "3标枪 20攻速 轻快之长枪手",
+      "price": "12.80",
+      "url": "https://www.dd373.com/detail-DB20261013155953-43021.html",
+      "shop_number": "DB20261013155953-43021",
+      "variant": "手套",
+      "realm": "非赛季 / 非赛季(术士君临)"
+    },
+    {
+      "title": "3武学技艺 20攻速 迅速之剑士的恶魔皮手套 33防",
+      "price": "12.80",
+      "url": "https://www.dd373.com/detail-DB20260702155946-28311.html",
+      "shop_number": "DB20260702155946-28311",
+      "variant": "手套",
+      "realm": "非赛季 / 非赛季(术士君临)"
+    },
+    {
+      "title": "3标枪 20攻速 迅速之长枪手的皮手套 亚马逊蓝手套",
+      "price": "13.80",
+      "url": "https://www.dd373.com/detail-DB20261026150933-96700.html",
+      "shop_number": "DB20261026150933-96700",
+      "variant": "手套",
+      "realm": "非赛季 / 非赛季(术士君临)"
+    },
+    {
+      "title": "3标枪20攻速手套",
+      "price": "14.66",
+      "url": "https://www.dd373.com/detail-DB20260912222436-53451.html",
+      "shop_number": "DB20260912222436-53451",
+      "variant": "手套",
+      "realm": "非赛季 / 非赛季(术士君临)"
+    },
+    {
+      "title": "⭐3弓系技能⭐20攻速⭐20IAS⭐3弓和十字弓技能⭐20攻速⭐3弓与弩技能⭐20攻速⭐3弓箭技能⭐20攻速⭐3弓箭⭐20攻速⭐3弓⭐20攻速⭐元素弓马手套⭐亚马逊手套⭐",
+      "price": "14.90",
+      "url": "https://www.dd373.com/detail-DB20261019181208-25125.html",
+      "shop_number": "DB20261019181208-25125",
+      "variant": "手套",
+      "realm": "非赛季 / 非赛季(术士君临)"
+    },
+    {
+      "title": "18法21电22火3EK法师手套",
+      "price": "15.00",
+      "url": "https://www.dd373.com/detail-DB20261105124346-69932.html",
+      "shop_number": "DB20261105124346-69932",
+      "variant": "手套",
+      "realm": "非赛季 / 非赛季(术士君临)"
+    },
+    {
+      "title": "3弓技能20攻速轻护手 轻快之弓手-1bc",
+      "price": "15.00",
+      "url": "https://www.dd373.com/detail-DB20261008170259-46256.html",
+      "shop_number": "DB20261008170259-46256",
+      "variant": "手套",
+      "realm": "非赛季 / 非赛季(术士君临)"
+    },
+    {
+      "title": "3标枪技能20施法链甲手套 轻快之长枪手-2bl",
+      "price": "15.00",
+      "url": "https://www.dd373.com/detail-DB20260908092520-10122.html",
+      "shop_number": "DB20260908092520-10122",
+      "variant": "手套",
+      "realm": "非赛季 / 非赛季(术士君临)"
+    },
+    {
+      "title": "⭐g4⭐3弓技能⭐20攻速⭐20ias⭐",
+      "price": "15.00",
+      "url": "https://www.dd373.com/detail-DB20260825194007-64755.html",
+      "shop_number": "DB20260825194007-64755",
+      "variant": "手套",
+      "realm": "非赛季 / 非赛季(术士君临)"
+    },
+    {
+      "title": "3标枪20攻速，亚马逊手套",
+      "price": "19.00",
+      "url": "https://www.dd373.com/detail-DB20260902232520-18493.html",
+      "shop_number": "DB20260902232520-18493",
+      "variant": "手套",
+      "realm": "非赛季 / 非赛季(术士君临)"
+    },
+    {
+      "title": "3标枪20攻速，标马手套，3标枪和长矛技能",
+      "price": "19.00",
+      "url": "https://www.dd373.com/detail-DB20260730175119-75083.html",
+      "shop_number": "DB20260730175119-75083",
+      "variant": "手套",
+      "realm": "非赛季 / 非赛季(术士君临)"
+    },
+    {
+      "title": "3标枪20攻速",
+      "price": "20.00",
+      "url": "https://www.dd373.com/detail-DB20261030194608-25538.html",
+      "shop_number": "DB20261030194608-25538",
+      "variant": "手套",
+      "realm": "非赛季 / 非赛季(术士君临)"
+    },
+    {
+      "title": "3武学技能20攻速鲨鱼皮套 轻快之剑士-2be",
+      "price": "20.00",
+      "url": "https://www.dd373.com/detail-DB20260924110707-61502.html",
+      "shop_number": "DB20260924110707-61502",
+      "variant": "手套",
+      "realm": "非赛季 / 非赛季(术士君临)"
+    },
+    {
+      "title": "标马手套 3标枪技能20攻击速度 | 亚马逊手套 矛马手套 CX45",
+      "price": "28.00",
+      "url": "https://www.dd373.com/detail-DB20261015005041-72320.html",
+      "shop_number": "DB20261015005041-72320",
+      "variant": "手套",
+      "realm": "非赛季 / 非赛季(术士君临)"
+    },
+    {
+      "title": "⭐g3⭐3弓与弩⭐20攻速⭐20ias⭐轻型护手底材⭐",
+      "price": "35.00",
+      "url": "https://www.dd373.com/detail-DB20260524223017-44497.html",
+      "shop_number": "DB20260524223017-44497",
+      "variant": "手套",
+      "realm": "非赛季 / 非赛季(术士君临)"
+    },
+    {
+      "title": "标马手套 3标枪20攻速 | 亚马逊手套 矛马手套 BF67",
+      "price": "38.00",
+      "url": "https://www.dd373.com/detail-DB20260711112004-48696.html",
+      "shop_number": "DB20260711112004-48696",
+      "variant": "手套",
+      "realm": "非赛季 / 非赛季(术士君临)"
+    },
+    {
+      "title": "3武学技能，25mf的蓝手套",
+      "price": "66.00",
+      "url": "https://www.dd373.com/detail-DB20261110174525-80228.html",
+      "shop_number": "DB20261110174525-80228",
+      "variant": "手套",
+      "realm": "非赛季 / 非赛季(术士君临)"
+    },
+    {
+      "title": "极品武学手套。3武学+20提速。刺客不缺抗性吸蓝，多技能是最好的选择",
+      "price": "98.00",
+      "url": "https://www.dd373.com/detail-DB20261029224253-67194.html",
+      "shop_number": "DB20261029224253-67194",
+      "variant": "手套",
+      "realm": "非赛季 / 非赛季(术士君临)"
+    },
+    {
+      "title": "攻速双吸手套 20攻速19命中3吸蓝3吸血25冰抗28电抗 S13（20IAS 19准确率 3偷取法力 3偷取生命 冰电双抗总53抗）BA13",
+      "price": "188.00",
+      "url": "https://www.dd373.com/detail-DB20260403064159-49514.html",
+      "shop_number": "DB20260403064159-49514",
+      "variant": "手套",
+      "realm": "非赛季 / 非赛季(术士君临)"
+    },
+    {
+      "title": "攻速三抗手套 20攻速3吸血11力量16冰抗24电抗24火抗 S13（20IAS 3偷取生命 高力量 冰电火三抗总64抗）BA14",
+      "price": "188.00",
+      "url": "https://www.dd373.com/detail-DB20260403064159-37513.html",
+      "shop_number": "DB20260403064159-37513",
+      "variant": "手套",
+      "realm": "非赛季 / 非赛季(术士君临)"
+    },
+    {
+      "title": "非赛(术士君临) 刺客 手套 —— +3武学 20%攻速",
+      "price": "199.00",
+      "url": "https://www.dd373.com/detail-DB20260213164202-47466.html",
+      "shop_number": "DB20260213164202-47466",
+      "variant": "手套",
+      "realm": "非赛季 / 非赛季(术士君临)"
+    }
+  ]
+}

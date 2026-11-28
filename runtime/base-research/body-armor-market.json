@@ -1,0 +1,3803 @@
+{
+  "generated_at": "2026-11-25T22:33:16",
+  "realm": {
+    "season": "新赛季",
+    "mode": "普通",
+    "version": "术士君临",
+    "label": "新赛季·术士君临·普通",
+    "is_default": true
+  },
+  "cookie_loaded": true,
+  "targets": [
+    "圣甲虫壳",
+    "地狱铸甲",
+    "大半身甲",
+    "深海巨妖之壳",
+    "灰幕寿衣",
+    "炎魔皮",
+    "统治者板甲",
+    "羊绒皮甲",
+    "覆铁甲",
+    "钻石甲",
+    "骨织甲",
+    "龙皮甲",
+    "暗影板甲",
+    "漆甲",
+    "神圣铠甲"
+  ],
+  "reports": [
+    {
+      "label": "关键词",
+      "page": 1,
+      "count": 20,
+      "has_more": true,
+      "warning": null,
+      "from_cache": false,
+      "url": "https://www.dd373.com/s-rj8jp0-jrvkvk-nfkh7v-0-0-0-tk989m-0-0-0-0-1-20-3-1.html?KeyWord=%E5%9C%A3%E7%94%B2%E8%99%AB%E5%A3%B3"
+    },
+    {
+      "label": "关键词",
+      "page": 2,
+      "count": 4,
+      "has_more": false,
+      "warning": null,
+      "from_cache": false,
+      "url": "https://www.dd373.com/s-rj8jp0-jrvkvk-nfkh7v-0-0-0-tk989m-0-0-0-0-2-20-3-1.html?KeyWord=%E5%9C%A3%E7%94%B2%E8%99%AB%E5%A3%B3"
+    },
+    {
+      "label": "关键词",
+      "page": 1,
+      "count": 12,
+      "has_more": false,
+      "warning": null,
+      "from_cache": false,
+      "url": "https://www.dd373.com/s-rj8jp0-jrvkvk-nfkh7v-0-0-0-tk989m-0-0-0-0-1-20-3-1.html?KeyWord=%E5%9C%B0%E7%8B%B1%E9%93%B8%E7%94%B2"
+    },
+    {
+      "label": "关键词",
+      "page": 1,
+      "count": 20,
+      "has_more": true,
+      "warning": null,
+      "from_cache": false,
+      "url": "https://www.dd373.com/s-rj8jp0-jrvkvk-nfkh7v-0-0-0-tk989m-0-0-0-0-1-20-3-1.html?KeyWord=%E5%A4%A7%E5%8D%8A%E8%BA%AB%E7%94%B2"
+    },
+    {
+      "label": "关键词",
+      "page": 2,
+      "count": 19,
+      "has_more": false,
+      "warning": null,
+      "from_cache": false,
+      "url": "https://www.dd373.com/s-rj8jp0-jrvkvk-nfkh7v-0-0-0-tk989m-0-0-0-0-2-20-3-1.html?KeyWord=%E5%A4%A7%E5%8D%8A%E8%BA%AB%E7%94%B2"
+    },
+    {
+      "label": "关键词",
+      "page": 1,
+      "count": 10,
+      "has_more": false,
+      "warning": null,
+      "from_cache": false,
+      "url": "https://www.dd373.com/s-rj8jp0-jrvkvk-nfkh7v-0-0-0-tk989m-0-0-0-0-1-20-3-1.html?KeyWord=%E6%B7%B1%E6%B5%B7%E5%B7%A8%E5%A6%96%E4%B9%8B%E5%A3%B3"
+    },
+    {
+      "label": "关键词",
+      "page": 1,
+      "count": 20,
+      "has_more": true,
+      "warning": null,
+      "from_cache": false,
+      "url": "https://www.dd373.com/s-rj8jp0-jrvkvk-nfkh7v-0-0-0-tk989m-0-0-0-0-1-20-3-1.html?KeyWord=%E7%81%B0%E5%B9%95%E5%AF%BF%E8%A1%A3"
+    },
+    {
+      "label": "关键词",
+      "page": 2,
+      "count": 20,
+      "has_more": true,
+      "warning": null,
+      "from_cache": false,
+      "url": "https://www.dd373.com/s-rj8jp0-jrvkvk-nfkh7v-0-0-0-tk989m-0-0-0-0-2-20-3-1.html?KeyWord=%E7%81%B0%E5%B9%95%E5%AF%BF%E8%A1%A3"
+    },
+    {
+      "label": "关键词",
+      "page": 1,
+      "count": 20,
+      "has_more": true,
+      "warning": null,
+      "from_cache": false,
+      "url": "https://www.dd373.com/s-rj8jp0-jrvkvk-nfkh7v-0-0-0-tk989m-0-0-0-0-1-20-3-1.html?KeyWord=%E7%82%8E%E9%AD%94%E7%9A%AE"
+    },
+    {
+      "label": "关键词",
+      "page": 2,
+      "count": 20,
+      "has_more": true,
+      "warning": null,
+      "from_cache": false,
+      "url": "https://www.dd373.com/s-rj8jp0-jrvkvk-nfkh7v-0-0-0-tk989m-0-0-0-0-2-20-3-1.html?KeyWord=%E7%82%8E%E9%AD%94%E7%9A%AE"
+    },
+    {
+      "label": "关键词",
+      "page": 1,
+      "count": 20,
+      "has_more": true,
+      "warning": null,
+      "from_cache": false,
+      "url": "https://www.dd373.com/s-rj8jp0-jrvkvk-nfkh7v-0-0-0-tk989m-0-0-0-0-1-20-3-1.html?KeyWord=%E7%BB%9F%E6%B2%BB%E8%80%85%E6%9D%BF%E7%94%B2"
+    },
+    {
+      "label": "关键词",
+      "page": 2,
+      "count": 20,
+      "has_more": true,
+      "warning": null,
+      "from_cache": false,
+      "url": "https://www.dd373.com/s-rj8jp0-jrvkvk-nfkh7v-0-0-0-tk989m-0-0-0-0-2-20-3-1.html?KeyWord=%E7%BB%9F%E6%B2%BB%E8%80%85%E6%9D%BF%E7%94%B2"
+    },
+    {
+      "label": "关键词",
+      "page": 1,
+      "count": 13,
+      "has_more": false,
+      "warning": null,
+      "from_cache": false,
+      "url": "https://www.dd373.com/s-rj8jp0-jrvkvk-nfkh7v-0-0-0-tk989m-0-0-0-0-1-20-3-1.html?KeyWord=%E7%BE%8A%E7%BB%92%E7%9A%AE%E7%94%B2"
+    },
+    {
+      "label": "关键词",
+      "page": 1,
+      "count": 5,
+      "has_more": false,
+      "warning": null,
+      "from_cache": false,
+      "url": "https://www.dd373.com/s-rj8jp0-jrvkvk-nfkh7v-0-0-0-tk989m-0-0-0-0-1-20-3-1.html?KeyWord=%E8%A6%86%E9%93%81%E7%94%B2"
+    },
+    {
+      "label": "关键词",
+      "page": 1,
+      "count": 9,
+      "has_more": false,
+      "warning": null,
+      "from_cache": false,
+      "url": "https://www.dd373.com/s-rj8jp0-jrvkvk-nfkh7v-0-0-0-tk989m-0-0-0-0-1-20-3-1.html?KeyWord=%E9%92%BB%E7%9F%B3%E7%94%B2"
+    },
+    {
+      "label": "关键词",
+      "page": 1,
+      "count": 9,
+      "has_more": false,
+      "warning": null,
+      "from_cache": false,
+      "url": "https://www.dd373.com/s-rj8jp0-jrvkvk-nfkh7v-0-0-0-tk989m-0-0-0-0-1-20-3-1.html?KeyWord=%E9%AA%A8%E7%BB%87%E7%94%B2"
+    },
+    {
+      "label": "关键词",
+      "page": 1,
+      "count": 20,
+      "has_more": true,
+      "warning": null,
+      "from_cache": false,
+      "url": "https://www.dd373.com/s-rj8jp0-jrvkvk-nfkh7v-0-0-0-tk989m-0-0-0-0-1-20-3-1.html?KeyWord=%E9%BE%99%E7%9A%AE%E7%94%B2"
+    },
+    {
+      "label": "关键词",
+      "page": 2,
+      "count": 1,
+      "has_more": false,
+      "warning": null,
+      "from_cache": false,
+      "url": "https://www.dd373.com/s-rj8jp0-jrvkvk-nfkh7v-0-0-0-tk989m-0-0-0-0-2-20-3-1.html?KeyWord=%E9%BE%99%E7%9A%AE%E7%94%B2"
+    },
+    {
+      "label": "关键词",
+      "page": 1,
+      "count": 20,
+      "has_more": true,
+      "warning": null,
+      "from_cache": false,
+      "url": "https://www.dd373.com/s-rj8jp0-jrvkvk-nfkh7v-0-0-0-tk989m-0-0-0-0-1-20-3-1.html?KeyWord=%E6%9A%97%E5%BD%B1%E6%9D%BF%E7%94%B2"
+    },
+    {
+      "label": "关键词",
+      "page": 2,
+      "count": 1,
+      "has_more": false,
+      "warning": null,
+      "from_cache": false,
+      "url": "https://www.dd373.com/s-rj8jp0-jrvkvk-nfkh7v-0-0-0-tk989m-0-0-0-0-2-20-3-1.html?KeyWord=%E6%9A%97%E5%BD%B1%E6%9D%BF%E7%94%B2"
+    },
+    {
+      "label": "关键词",
+      "page": 1,
+      "count": 20,
+      "has_more": true,
+      "warning": null,
+      "from_cache": false,
+      "url": "https://www.dd373.com/s-rj8jp0-jrvkvk-nfkh7v-0-0-0-tk989m-0-0-0-0-1-20-3-1.html?KeyWord=%E6%BC%86%E7%94%B2"
+    },
+    {
+      "label": "关键词",
+      "page": 2,
+      "count": 20,
+      "has_more": true,
+      "warning": null,
+      "from_cache": false,
+      "url": "https://www.dd373.com/s-rj8jp0-jrvkvk-nfkh7v-0-0-0-tk989m-0-0-0-0-2-20-3-1.html?KeyWord=%E6%BC%86%E7%94%B2"
+    },
+    {
+      "label": "关键词",
+      "page": 1,
+      "count": 20,
+      "has_more": true,
+      "warning": null,
+      "from_cache": false,
+      "url": "https://www.dd373.com/s-rj8jp0-jrvkvk-nfkh7v-0-0-0-tk989m-0-0-0-0-1-20-3-1.html?KeyWord=%E7%A5%9E%E5%9C%A3%E9%93%A0%E7%94%B2"
+    },
+    {
+      "label": "关键词",
+      "page": 2,
+      "count": 14,
+      "has_more": false,
+      "warning": null,
+      "from_cache": false,
+      "url": "https://www.dd373.com/s-rj8jp0-jrvkvk-nfkh7v-0-0-0-tk989m-0-0-0-0-2-20-3-1.html?KeyWord=%E7%A5%9E%E5%9C%A3%E9%93%A0%E7%94%B2"
+    }
+  ],
+  "errors": [],
+  "verification": null,
+  "summary": {
+    "listings": 346,
+    "by_slot": {
+      "": 346
+    },
+    "markers": {
+      "socket": 206,
+      "ethereal": 141,
+      "enhanced": 142,
+      "defense": 179,
+      "skill": 0,
+      "runeword_intent": 121,
+      "bundle": 1,
+      "service": 45
+    },
+    "examples": {
+      "socket": [
+        "【4孔无形】圣甲虫壳皮甲 658",
+        "【3孔极品】5ED 10NJ 498防御 圣甲虫壳皮甲 95低力量需求 谜团、催促、喧嚣、背信",
+        "4孔有型任选：①统御者铠甲，统治者板甲防470 ②圣甲虫壳防御468 ③钻石甲514防 ④龙皮甲452防 ⑤灰幕寿衣382防 ⑥羊绒皮甲439防",
+        "4孔11ed圣甲虫壳，527防御",
+        "4孔 12ed 圣甲虫壳 刚毅底材 石块底材",
+        "天生3孔-无形-圣甲虫壳皮甲 51级81力量558防 力量低的佣兵好物",
+        "3孔 10ed 圣甲虫壳甲，谜团强制底材",
+        "4孔无形圣甲虫壳刚毅底材石块底材"
+      ],
+      "ethereal": [
+        "【4孔无形】圣甲虫壳皮甲 658",
+        "天生3孔-无形-圣甲虫壳皮甲 51级81力量558防 力量低的佣兵好物",
+        "4孔无形圣甲虫壳刚毅底材石块底材",
+        "无形645圣甲虫壳皮甲",
+        "无形804防御，圣甲虫壳甲，任务4孔",
+        "无形圣甲虫壳皮甲，防御678，任务打孔4孔",
+        "15ed无形818圣甲虫壳皮甲",
+        "3孔无形圣甲虫壳610防轻甲"
+      ],
+      "enhanced": [
+        "【3孔极品】5ED 10NJ 498防御 圣甲虫壳皮甲 95低力量需求 谜团、催促、喧嚣、背信",
+        "圣甲虫壳 11ED 无毛 谜团 刚毅底子",
+        "4孔11ed圣甲虫壳，527防御",
+        "4孔 12ed 圣甲虫壳 刚毅底材 石块底材",
+        "3孔 10ed 圣甲虫壳甲，谜团强制底材",
+        "811圣甲虫壳皮甲14ed",
+        "15ed无形818圣甲虫壳皮甲",
+        "818防御15ED无毛圣甲虫壳皮甲"
+      ],
+      "defense": [
+        "【3孔极品】5ED 10NJ 498防御 圣甲虫壳皮甲 95低力量需求 谜团、催促、喧嚣、背信",
+        "4孔有型任选：①统御者铠甲，统治者板甲防470 ②圣甲虫壳防御468 ③钻石甲514防 ④龙皮甲452防 ⑤灰幕寿衣382防 ⑥羊绒皮甲439防",
+        "4孔11ed圣甲虫壳，527防御",
+        "天生3孔-无形-圣甲虫壳皮甲 51级81力量558防 力量低的佣兵好物",
+        "无形804防御，圣甲虫壳甲，任务4孔",
+        "818防御15ED无毛圣甲虫壳皮甲",
+        "4孔圣甲虫壳皮甲，15增防15耐久，546防御",
+        "3孔无形圣甲虫壳610防轻甲"
+      ],
+      "skill": [],
+      "runeword_intent": [
+        "【3孔极品】5ED 10NJ 498防御 圣甲虫壳皮甲 95低力量需求 谜团、催促、喧嚣、背信",
+        "圣甲虫壳 11ED 无毛 谜团 刚毅底子",
+        "4孔 12ed 圣甲虫壳 刚毅底材 石块底材",
+        "3孔 10ed 圣甲虫壳甲，谜团强制底材",
+        "4孔无形圣甲虫壳刚毅底材石块底材",
+        "3孔15ed圣甲虫壳皮甲，谜团底材",
+        "546防御15ed3孔 圣甲虫皮甲 圣甲虫壳 精华轻甲+5%移速 需求低防御高 优质谜团材料",
+        "6ed地狱铸甲，843防御，荣耀刚毅"
+      ],
+      "bundle": [
+        "4孔有型任选：①统御者铠甲，统治者板甲防470 ②圣甲虫壳防御468 ③钻石甲514防 ④龙皮甲452防 ⑤灰幕寿衣382防 ⑥羊绒皮甲439防"
+      ],
+      "service": [
+        "无形804防御，圣甲虫壳甲，任务4孔",
+        "无形圣甲虫壳皮甲，防御678，任务打孔4孔",
+        "无形圣甲虫壳 15ED 15耐久 任务4S",
+        "无形 地狱铸甲 723防御 任务4孔",
+        "地狱铸甲 无形 7ed 851防 任务4孔 荣耀之链 刚毅底材",
+        "14ed无形大半身甲，858防，无形巨型鳞铠胸甲，无形巨胸，任务4孔",
+        "无形 6ED 深海巨妖之壳 833防御 任务4孔 刚毅底材",
+        "636防御无形灰幕寿衣 任务4孔 佣兵刚毅底材 力量要求低"
+      ]
+    }
+  },
+  "listings": [
+    {
+      "title": "【4孔无形】圣甲虫壳皮甲 658",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-DB20261124140359-32439.html",
+      "shop_number": "DB20261124140359-32439",
+      "slot": "",
+      "source": [
+        "圣甲虫壳第1页"
+      ]
+    },
+    {
+      "title": "【3孔极品】5ED 10NJ 498防御 圣甲虫壳皮甲 95低力量需求 谜团、催促、喧嚣、背信",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-DB20261118214026-11423.html",
+      "shop_number": "DB20261118214026-11423",
+      "slot": "",
+      "source": [
+        "圣甲虫壳第1页"
+      ]
+    },
+    {
+      "title": "4孔有型任选：①统御者铠甲，统治者板甲防470 ②圣甲虫壳防御468 ③钻石甲514防 ④龙皮甲452防 ⑤灰幕寿衣382防 ⑥羊绒皮甲439防",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-DB20261116101902-10311.html",
+      "shop_number": "DB20261116101902-10311",
+      "slot": "",
+      "source": [
+        "圣甲虫壳第1页",
+        "灰幕寿衣第1页",
+        "统治者板甲第1页",
+        "羊绒皮甲第1页",
+        "钻石甲第1页",
+        "龙皮甲第1页"
+      ]
+    },
+    {
+      "title": "圣甲虫壳 11ED 无毛 谜团 刚毅底子",
+      "price": "1.30",
+      "url": "https://www.dd373.com/detail-DB20261125102603-67984.html",
+      "shop_number": "DB20261125102603-67984",
+      "slot": "",
+      "source": [
+        "圣甲虫壳第1页"
+      ]
+    },
+    {
+      "title": "4孔11ed圣甲虫壳，527防御",
+      "price": "2.00",
+      "url": "https://www.dd373.com/detail-DB20261115074512-39042.html",
+      "shop_number": "DB20261115074512-39042",
+      "slot": "",
+      "source": [
+        "圣甲虫壳第1页"
+      ]
+    },
+    {
+      "title": "4孔 12ed 圣甲虫壳 刚毅底材 石块底材",
+      "price": "2.80",
+      "url": "https://www.dd373.com/detail-DB20261125210316-74413.html",
+      "shop_number": "DB20261125210316-74413",
+      "slot": "",
+      "source": [
+        "圣甲虫壳第1页"
+      ]
+    },
+    {
+      "title": "天生3孔-无形-圣甲虫壳皮甲 51级81力量558防 力量低的佣兵好物",
+      "price": "2.80",
+      "url": "https://www.dd373.com/detail-DB20261124230130-11154.html",
+      "shop_number": "DB20261124230130-11154",
+      "slot": "",
+      "source": [
+        "圣甲虫壳第1页"
+      ]
+    },
+    {
+      "title": "3孔 10ed 圣甲虫壳甲，谜团强制底材",
+      "price": "3.00",
+      "url": "https://www.dd373.com/detail-DB20261122193906-87931.html",
+      "shop_number": "DB20261122193906-87931",
+      "slot": "",
+      "source": [
+        "圣甲虫壳第1页"
+      ]
+    },
+    {
+      "title": "4孔无形圣甲虫壳刚毅底材石块底材",
+      "price": "3.00",
+      "url": "https://www.dd373.com/detail-DB20261118200758-77254.html",
+      "shop_number": "DB20261118200758-77254",
+      "slot": "",
+      "source": [
+        "圣甲虫壳第1页"
+      ]
+    },
+    {
+      "title": "无形645圣甲虫壳皮甲",
+      "price": "3.00",
+      "url": "https://www.dd373.com/detail-DB20261115091924-39063.html",
+      "shop_number": "DB20261115091924-39063",
+      "slot": "",
+      "source": [
+        "圣甲虫壳第1页"
+      ]
+    },
+    {
+      "title": "无形804防御，圣甲虫壳甲，任务4孔",
+      "price": "3.50",
+      "url": "https://www.dd373.com/detail-DB20261123210358-18486.html",
+      "shop_number": "DB20261123210358-18486",
+      "slot": "",
+      "source": [
+        "圣甲虫壳第1页"
+      ]
+    },
+    {
+      "title": "无形圣甲虫壳皮甲，防御678，任务打孔4孔",
+      "price": "4.00",
+      "url": "https://www.dd373.com/detail-DB20261121104929-43642.html",
+      "shop_number": "DB20261121104929-43642",
+      "slot": "",
+      "source": [
+        "圣甲虫壳第1页"
+      ]
+    },
+    {
+      "title": "811圣甲虫壳皮甲14ed",
+      "price": "5.00",
+      "url": "https://www.dd373.com/detail-DB20261118021049-61354.html",
+      "shop_number": "DB20261118021049-61354",
+      "slot": "",
+      "source": [
+        "圣甲虫壳第1页"
+      ]
+    },
+    {
+      "title": "15ed无形818圣甲虫壳皮甲",
+      "price": "7.00",
+      "url": "https://www.dd373.com/detail-DB20261125174827-26024.html",
+      "shop_number": "DB20261125174827-26024",
+      "slot": "",
+      "source": [
+        "圣甲虫壳第1页"
+      ]
+    },
+    {
+      "title": "818防御15ED无毛圣甲虫壳皮甲",
+      "price": "8.00",
+      "url": "https://www.dd373.com/detail-DB20261120212357-27380.html",
+      "shop_number": "DB20261120212357-27380",
+      "slot": "",
+      "source": [
+        "圣甲虫壳第1页"
+      ]
+    },
+    {
+      "title": "圣甲虫壳皮甲 13ED",
+      "price": "10.00",
+      "url": "https://www.dd373.com/detail-JS20261120125614-60360.html",
+      "shop_number": "JS20261120125614-60360",
+      "slot": "",
+      "source": [
+        "圣甲虫壳第1页"
+      ]
+    },
+    {
+      "title": "4孔圣甲虫壳皮甲，15增防15耐久，546防御",
+      "price": "10.00",
+      "url": "https://www.dd373.com/detail-DB20261125140847-85773.html",
+      "shop_number": "DB20261125140847-85773",
+      "slot": "",
+      "source": [
+        "圣甲虫壳第1页"
+      ]
+    },
+    {
+      "title": "3孔无形圣甲虫壳610防轻甲",
+      "price": "12.00",
+      "url": "https://www.dd373.com/detail-DB20261115144243-61351.html",
+      "shop_number": "DB20261115144243-61351",
+      "slot": "",
+      "source": [
+        "圣甲虫壳第1页"
+      ]
+    },
+    {
+      "title": "无形圣甲虫壳 15ED 15耐久 任务4S",
+      "price": "14.00",
+      "url": "https://www.dd373.com/detail-DB20261123133148-84342.html",
+      "shop_number": "DB20261123133148-84342",
+      "slot": "",
+      "source": [
+        "圣甲虫壳第1页"
+      ]
+    },
+    {
+      "title": "15ed无形818圣甲虫壳皮甲",
+      "price": "14.00",
+      "url": "https://www.dd373.com/detail-DB20261121000715-46499.html",
+      "shop_number": "DB20261121000715-46499",
+      "slot": "",
+      "source": [
+        "圣甲虫壳第1页"
+      ]
+    },
+    {
+      "title": "圣甲虫壳皮甲15ed满防极品",
+      "price": "14.90",
+      "url": "https://www.dd373.com/detail-DB20261118232830-75071.html",
+      "shop_number": "DB20261118232830-75071",
+      "slot": "",
+      "source": [
+        "圣甲虫壳第2页"
+      ]
+    },
+    {
+      "title": "3孔15ed圣甲虫壳皮甲，谜团底材",
+      "price": "15.00",
+      "url": "https://www.dd373.com/detail-DB20261122180237-54353.html",
+      "shop_number": "DB20261122180237-54353",
+      "slot": "",
+      "source": [
+        "圣甲虫壳第2页"
+      ]
+    },
+    {
+      "title": "546防御15ed3孔 圣甲虫皮甲 圣甲虫壳 精华轻甲+5%移速 需求低防御高 优质谜团材料",
+      "price": "25.00",
+      "url": "https://www.dd373.com/detail-DB20261116213029-15138.html",
+      "shop_number": "DB20261116213029-15138",
+      "slot": "",
+      "source": [
+        "圣甲虫壳第2页"
+      ]
+    },
+    {
+      "title": "圣甲虫壳皮甲 15ed 15耐久",
+      "price": "50.00",
+      "url": "https://www.dd373.com/detail-DB20261117220151-18295.html",
+      "shop_number": "DB20261117220151-18295",
+      "slot": "",
+      "source": [
+        "圣甲虫壳第2页"
+      ]
+    },
+    {
+      "title": "无形 地狱铸甲 723防御 任务4孔",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-DB20261125111552-12408.html",
+      "shop_number": "DB20261125111552-12408",
+      "slot": "",
+      "source": [
+        "地狱铸甲第1页"
+      ]
+    },
+    {
+      "title": "无形地狱铸甲 744ed",
+      "price": "1.50",
+      "url": "https://www.dd373.com/detail-DB20261123203425-14664.html",
+      "shop_number": "DB20261123203425-14664",
+      "slot": "",
+      "source": [
+        "地狱铸甲第1页"
+      ]
+    },
+    {
+      "title": "754防御 地狱铸甲 无形",
+      "price": "1.80",
+      "url": "https://www.dd373.com/detail-DB20261119192210-28281.html",
+      "shop_number": "DB20261119192210-28281",
+      "slot": "",
+      "source": [
+        "地狱铸甲第1页"
+      ]
+    },
+    {
+      "title": "6ed地狱铸甲，843防御，荣耀刚毅",
+      "price": "3.00",
+      "url": "https://www.dd373.com/detail-DB20261115124245-86422.html",
+      "shop_number": "DB20261115124245-86422",
+      "slot": "",
+      "source": [
+        "地狱铸甲第1页"
+      ]
+    },
+    {
+      "title": "无形4孔 789防御 地狱铸甲 低需求 刚毅 荣耀之链 底材",
+      "price": "3.00",
+      "url": "https://www.dd373.com/detail-DB20261115105435-94031.html",
+      "shop_number": "DB20261115105435-94031",
+      "slot": "",
+      "source": [
+        "地狱铸甲第1页"
+      ]
+    },
+    {
+      "title": "4孔地狱铸甲754",
+      "price": "3.30",
+      "url": "https://www.dd373.com/detail-DB20261123125906-30397.html",
+      "shop_number": "DB20261123125906-30397",
+      "slot": "",
+      "source": [
+        "地狱铸甲第1页"
+      ]
+    },
+    {
+      "title": "9ed无形地狱铸甲，867防御，荣耀刚毅 人在",
+      "price": "5.00",
+      "url": "https://www.dd373.com/detail-DB20261119133403-17216.html",
+      "shop_number": "DB20261119133403-17216",
+      "slot": "",
+      "source": [
+        "地狱铸甲第1页"
+      ]
+    },
+    {
+      "title": "地狱铸甲832防御",
+      "price": "5.00",
+      "url": "https://www.dd373.com/detail-DB20261116112955-20595.html",
+      "shop_number": "DB20261116112955-20595",
+      "slot": "",
+      "source": [
+        "地狱铸甲第1页"
+      ]
+    },
+    {
+      "title": "地狱铸甲 无形 7ed 851防 任务4孔 荣耀之链 刚毅底材",
+      "price": "9.00",
+      "url": "https://www.dd373.com/detail-DB20261125120447-25423.html",
+      "shop_number": "DB20261125120447-25423",
+      "slot": "",
+      "source": [
+        "地狱铸甲第1页"
+      ]
+    },
+    {
+      "title": "8%ed 859 无形地狱铸甲",
+      "price": "9.00",
+      "url": "https://www.dd373.com/detail-DB20261119154240-14229.html",
+      "shop_number": "DB20261119154240-14229",
+      "slot": "",
+      "source": [
+        "地狱铸甲第1页"
+      ]
+    },
+    {
+      "title": "4孔地狱铸甲，防867",
+      "price": "10.00",
+      "url": "https://www.dd373.com/detail-DB20261123190008-84009.html",
+      "shop_number": "DB20261123190008-84009",
+      "slot": "",
+      "source": [
+        "地狱铸甲第1页"
+      ]
+    },
+    {
+      "title": "无毛4孔 无形【 915】防 满15ed 无形 精良地狱甲 无形刚毅底材 无形 地狱铸甲 地狱锻甲 荣耀之链底材",
+      "price": "40.00",
+      "url": "https://www.dd373.com/detail-DB20261119120822-93789.html",
+      "shop_number": "DB20261119120822-93789",
+      "slot": "",
+      "source": [
+        "地狱铸甲第1页"
+      ]
+    },
+    {
+      "title": "大半身甲/3孔/485防",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-DB20261125172538-37873.html",
+      "shop_number": "DB20261125172538-37873",
+      "slot": "",
+      "source": [
+        "大半身甲第1页"
+      ]
+    },
+    {
+      "title": "有形3孔巨型鳞铠胸甲大半身甲 12ed562防 关联执政官铠甲",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-DB20261122210259-96436.html",
+      "shop_number": "DB20261122210259-96436",
+      "slot": "",
+      "source": [
+        "大半身甲第1页"
+      ]
+    },
+    {
+      "title": "4孔鳞铠胸甲 4孔大半身甲 497防",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-DB20261119201917-26119.html",
+      "shop_number": "DB20261119201917-26119",
+      "slot": "",
+      "source": [
+        "大半身甲第1页"
+      ]
+    },
+    {
+      "title": "【4孔无形】大半身甲 609防 ✰混混出品✰",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-DB20261118151256-98178.html",
+      "shop_number": "DB20261118151256-98178",
+      "slot": "",
+      "source": [
+        "大半身甲第1页"
+      ]
+    },
+    {
+      "title": "4孔鳞铠胸甲 4孔大半身甲 496防 ✰混混出品✰",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-DB20261117165957-17304.html",
+      "shop_number": "DB20261117165957-17304",
+      "slot": "",
+      "source": [
+        "大半身甲第1页"
+      ]
+    },
+    {
+      "title": "无形大半身甲 670防御",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-DB20261116203626-31628.html",
+      "shop_number": "DB20261116203626-31628",
+      "slot": "",
+      "source": [
+        "大半身甲第1页"
+      ]
+    },
+    {
+      "title": "3孔甲 轻甲 大半身甲 精英",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-DB20261115233946-39440.html",
+      "shop_number": "DB20261115233946-39440",
+      "slot": "",
+      "source": [
+        "大半身甲第1页"
+      ]
+    },
+    {
+      "title": "巨型鳞铠胸甲 轻甲 567防御 极品防御！刚毅 大半身甲 巨胸甲 和执政官铠甲一样",
+      "price": "1.50",
+      "url": "https://www.dd373.com/detail-JS20261124085544-90183.html",
+      "shop_number": "JS20261124085544-90183",
+      "slot": "",
+      "source": [
+        "大半身甲第1页"
+      ]
+    },
+    {
+      "title": "无形大半身甲 705ed",
+      "price": "1.50",
+      "url": "https://www.dd373.com/detail-DB20261124181656-73053.html",
+      "shop_number": "DB20261124181656-73053",
+      "slot": "",
+      "source": [
+        "大半身甲第1页"
+      ]
+    },
+    {
+      "title": "大半身甲 轻甲493防",
+      "price": "1.50",
+      "url": "https://www.dd373.com/detail-DB20261120210126-58209.html",
+      "shop_number": "DB20261120210126-58209",
+      "slot": "",
+      "source": [
+        "大半身甲第1页"
+      ]
+    },
+    {
+      "title": "龙皮甲 轻甲 536防御 极品防御！大半身甲 巨胸甲 和执政官铠甲一样",
+      "price": "2.00",
+      "url": "https://www.dd373.com/detail-JS20261124085700-71187.html",
+      "shop_number": "JS20261124085700-71187",
+      "slot": "",
+      "source": [
+        "大半身甲第1页",
+        "龙皮甲第1页"
+      ]
+    },
+    {
+      "title": "3孔 6ed 大半身甲 532防御",
+      "price": "2.00",
+      "url": "https://www.dd373.com/detail-DB20261123085847-76917.html",
+      "shop_number": "DB20261123085847-76917",
+      "slot": "",
+      "source": [
+        "大半身甲第1页"
+      ]
+    },
+    {
+      "title": "3孔 大半身甲 499防御 差两点满变",
+      "price": "2.00",
+      "url": "https://www.dd373.com/detail-DB20261123085755-51858.html",
+      "shop_number": "DB20261123085755-51858",
+      "slot": "",
+      "source": [
+        "大半身甲第1页"
+      ]
+    },
+    {
+      "title": "462防 三孔大半身甲",
+      "price": "2.00",
+      "url": "https://www.dd373.com/detail-DB20261116222953-79416.html",
+      "shop_number": "DB20261116222953-79416",
+      "slot": "",
+      "source": [
+        "大半身甲第1页"
+      ]
+    },
+    {
+      "title": "7ED 3孔 巨型麟铠胸甲/大半身甲",
+      "price": "2.50",
+      "url": "https://www.dd373.com/detail-DB20261122093543-40511.html",
+      "shop_number": "DB20261122093543-40511",
+      "slot": "",
+      "source": [
+        "大半身甲第1页"
+      ]
+    },
+    {
+      "title": "11ED 3孔巨型麟铠胸甲/大半身甲",
+      "price": "2.80",
+      "url": "https://www.dd373.com/detail-DB20261122161356-89708.html",
+      "shop_number": "DB20261122161356-89708",
+      "slot": "",
+      "source": [
+        "大半身甲第1页"
+      ]
+    },
+    {
+      "title": "无形715大半身甲，轻甲，关联同样是轻甲的统治者板甲",
+      "price": "3.00",
+      "url": "https://www.dd373.com/detail-DB20261120194540-64796.html",
+      "shop_number": "DB20261120194540-64796",
+      "slot": "",
+      "source": [
+        "大半身甲第1页",
+        "统治者板甲第2页"
+      ]
+    },
+    {
+      "title": "15ed 大半身甲 / 巨胸 / 极品低需刚毅底材~~",
+      "price": "3.00",
+      "url": "https://www.dd373.com/detail-DB20261116181924-57662.html",
+      "shop_number": "DB20261116181924-57662",
+      "slot": "",
+      "source": [
+        "大半身甲第1页"
+      ]
+    },
+    {
+      "title": "15ed 无毛 大半身甲",
+      "price": "4.80",
+      "url": "https://www.dd373.com/detail-DB20261116023846-50224.html",
+      "shop_number": "DB20261116023846-50224",
+      "slot": "",
+      "source": [
+        "大半身甲第1页"
+      ]
+    },
+    {
+      "title": "3孔大半身甲 谜团底材 12ed 562防御",
+      "price": "5.00",
+      "url": "https://www.dd373.com/detail-DB20261120083601-29404.html",
+      "shop_number": "DB20261120083601-29404",
+      "slot": "",
+      "source": [
+        "大半身甲第1页"
+      ]
+    },
+    {
+      "title": "大半身甲，无形，724防御",
+      "price": "5.00",
+      "url": "https://www.dd373.com/detail-DB20261118153932-62261.html",
+      "shop_number": "DB20261118153932-62261",
+      "slot": "",
+      "source": [
+        "大半身甲第2页"
+      ]
+    },
+    {
+      "title": "大半身甲，巨型鳞铠胸甲，亚马逊最好看的刚毅底材，15ED，14耐久，4孔",
+      "price": "5.00",
+      "url": "https://www.dd373.com/detail-DB20261116223708-48251.html",
+      "shop_number": "DB20261116223708-48251",
+      "slot": "",
+      "source": [
+        "大半身甲第2页"
+      ]
+    },
+    {
+      "title": "极品 无形巨型鳞铠胸甲 无形大半身甲 轻甲820防御 9ED无毛 刚毅底材",
+      "price": "6.00",
+      "url": "https://www.dd373.com/detail-DB20261124100719-86607.html",
+      "shop_number": "DB20261124100719-86607",
+      "slot": "",
+      "source": [
+        "大半身甲第2页"
+      ]
+    },
+    {
+      "title": "双15满变鳞铠胸甲，15ED，15耐久，大半身甲",
+      "price": "8.00",
+      "url": "https://www.dd373.com/detail-DB20261123083008-68895.html",
+      "shop_number": "DB20261123083008-68895",
+      "slot": "",
+      "source": [
+        "大半身甲第2页"
+      ]
+    },
+    {
+      "title": "14ed/12耐久 天然三孔 大半身甲 大链甲衫",
+      "price": "10.00",
+      "url": "https://www.dd373.com/detail-DB20261125172145-41537.html",
+      "shop_number": "DB20261125172145-41537",
+      "slot": "",
+      "source": [
+        "大半身甲第2页"
+      ]
+    },
+    {
+      "title": "双15大半身甲",
+      "price": "12.00",
+      "url": "https://www.dd373.com/detail-DB20261117145351-89839.html",
+      "shop_number": "DB20261117145351-89839",
+      "slot": "",
+      "source": [
+        "大半身甲第2页"
+      ]
+    },
+    {
+      "title": "大半身甲 刚毅 石块材料 14ed 14耐久无形",
+      "price": "12.00",
+      "url": "https://www.dd373.com/detail-DB20261115003349-54628.html",
+      "shop_number": "DB20261115003349-54628",
+      "slot": "",
+      "source": [
+        "大半身甲第2页"
+      ]
+    },
+    {
+      "title": "【15ED】3孔大半身甲 鳞铠胸甲 谜团底团 577防 ✰混混出品✰",
+      "price": "13.00",
+      "url": "https://www.dd373.com/detail-DB20261124134335-48959.html",
+      "shop_number": "DB20261124134335-48959",
+      "slot": "",
+      "source": [
+        "大半身甲第2页"
+      ]
+    },
+    {
+      "title": "-----大半身甲---118力量需求高防御--精英级轻甲---谜团底材---天然3孔-----",
+      "price": "14.88",
+      "url": "https://www.dd373.com/detail-DB20261124214536-60054.html",
+      "shop_number": "DB20261124214536-60054",
+      "slot": "",
+      "source": [
+        "大半身甲第2页"
+      ]
+    },
+    {
+      "title": "巨胸甲，大半身甲，15ed",
+      "price": "15.00",
+      "url": "https://www.dd373.com/detail-DB20261122221530-73080.html",
+      "shop_number": "DB20261122221530-73080",
+      "slot": "",
+      "source": [
+        "大半身甲第2页"
+      ]
+    },
+    {
+      "title": "双15满变巨型鳞铠胸甲，15ED，15耐久，大半身甲",
+      "price": "18.00",
+      "url": "https://www.dd373.com/detail-DB20261116212024-60735.html",
+      "shop_number": "DB20261116212024-60735",
+      "slot": "",
+      "source": [
+        "大半身甲第2页"
+      ]
+    },
+    {
+      "title": "14ed无形大半身甲，858防，无形巨型鳞铠胸甲，无形巨胸，任务4孔",
+      "price": "18.80",
+      "url": "https://www.dd373.com/detail-DB20261125195640-21478.html",
+      "shop_number": "DB20261125195640-21478",
+      "slot": "",
+      "source": [
+        "大半身甲第2页"
+      ]
+    },
+    {
+      "title": "850防御13ed 无形 （轻甲） 精良大半身甲 巨型鳞铠胸甲 比漆甲移速快 无形 刚毅底材",
+      "price": "20.00",
+      "url": "https://www.dd373.com/detail-DB20261123192722-31125.html",
+      "shop_number": "DB20261123192722-31125",
+      "slot": "",
+      "source": [
+        "大半身甲第2页"
+      ]
+    },
+    {
+      "title": "15ED无毛大半身甲（精轻底材）",
+      "price": "20.00",
+      "url": "https://www.dd373.com/detail-DB20261121090203-47197.html",
+      "shop_number": "DB20261121090203-47197",
+      "slot": "",
+      "source": [
+        "大半身甲第2页"
+      ]
+    },
+    {
+      "title": "双15 有型 巨型麟铠胸甲/大半身甲 刚毅极品底材 （满城尽带黄金甲）",
+      "price": "30.00",
+      "url": "https://www.dd373.com/detail-DB20261119144653-63055.html",
+      "shop_number": "DB20261119144653-63055",
+      "slot": "",
+      "source": [
+        "大半身甲第2页"
+      ]
+    },
+    {
+      "title": "894防御10ed 无形4孔漆甲 漆护铠甲 精华中甲 (荣耀之链 刚毅 石块材料 关联执政官 统治者铠甲 漆甲 漆护铠甲 大半身甲)",
+      "price": "44.00",
+      "url": "https://www.dd373.com/detail-DB20261121230940-30950.html",
+      "shop_number": "DB20261121230940-30950",
+      "slot": "",
+      "source": [
+        "大半身甲第2页"
+      ]
+    },
+    {
+      "title": "918防御13ed13ED 无形4孔漆甲 漆护铠甲 精华中甲 (荣耀之链 刚毅 石块材料 关联执政官 统治者铠甲 漆甲 漆护铠甲 大半身甲)",
+      "price": "47.00",
+      "url": "https://www.dd373.com/detail-DB20261124201947-56728.html",
+      "shop_number": "DB20261124201947-56728",
+      "slot": "",
+      "source": [
+        "大半身甲第2页"
+      ]
+    },
+    {
+      "title": "934防御15ed准满变无形3孔漆甲 漆护铠甲 精华中甲 (荣耀之链 刚毅 石块材料 关联执政官 统治者铠甲 漆甲 漆护铠甲 大半身甲)",
+      "price": "64.00",
+      "url": "https://www.dd373.com/detail-DB20261123230323-55380.html",
+      "shop_number": "DB20261123230323-55380",
+      "slot": "",
+      "source": [
+        "大半身甲第2页"
+      ]
+    },
+    {
+      "title": "934防御15ed13nj 无形4孔漆甲 漆护铠甲 精华中甲 (荣耀之链 刚毅 石块材料 关联执政官 统治者铠甲 漆甲 漆护铠甲 大半身甲)",
+      "price": "174.00",
+      "url": "https://www.dd373.com/detail-DB20261124230108-97126.html",
+      "shop_number": "DB20261124230108-97126",
+      "slot": "",
+      "source": [
+        "大半身甲第2页"
+      ]
+    },
+    {
+      "title": "有形3孔深海巨妖之壳 防御576",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-DB20261120202712-24808.html",
+      "shop_number": "DB20261120202712-24808",
+      "slot": "",
+      "source": [
+        "深海巨妖之壳第1页"
+      ]
+    },
+    {
+      "title": "4孔 海妖壳甲 深海巨妖之壳",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-DB20261118015002-32364.html",
+      "shop_number": "DB20261118015002-32364",
+      "slot": "",
+      "source": [
+        "深海巨妖之壳第1页"
+      ]
+    },
+    {
+      "title": "2孔无形深海巨妖之壳，防御772",
+      "price": "1.30",
+      "url": "https://www.dd373.com/detail-DB20261124162811-45031.html",
+      "shop_number": "DB20261124162811-45031",
+      "slot": "",
+      "source": [
+        "深海巨妖之壳第1页"
+      ]
+    },
+    {
+      "title": "451防御2S 海妖之壳 深海巨妖之壳 烟雾甲",
+      "price": "2.00",
+      "url": "https://www.dd373.com/detail-DB20261121161830-15186.html",
+      "shop_number": "DB20261121161830-15186",
+      "slot": "",
+      "source": [
+        "深海巨妖之壳第1页"
+      ]
+    },
+    {
+      "title": "4孔深海巨妖之壳473防御",
+      "price": "2.00",
+      "url": "https://www.dd373.com/detail-DB20261115124336-89521.html",
+      "shop_number": "DB20261115124336-89521",
+      "slot": "",
+      "source": [
+        "深海巨妖之壳第1页"
+      ]
+    },
+    {
+      "title": "无形783深海巨妖之壳，低力量需求，荣耀之链底材",
+      "price": "5.00",
+      "url": "https://www.dd373.com/detail-DB20261124214955-43638.html",
+      "shop_number": "DB20261124214955-43638",
+      "slot": "",
+      "source": [
+        "深海巨妖之壳第1页"
+      ]
+    },
+    {
+      "title": "无形757深海巨妖之壳，低力量需求，荣耀之链底材",
+      "price": "5.00",
+      "url": "https://www.dd373.com/detail-DB20261120233006-80096.html",
+      "shop_number": "DB20261120233006-80096",
+      "slot": "",
+      "source": [
+        "深海巨妖之壳第1页"
+      ]
+    },
+    {
+      "title": "无形 6ED 深海巨妖之壳 833防御 任务4孔 刚毅底材",
+      "price": "8.00",
+      "url": "https://www.dd373.com/detail-DB20261125111441-11343.html",
+      "shop_number": "DB20261125111441-11343",
+      "slot": "",
+      "source": [
+        "深海巨妖之壳第1页"
+      ]
+    },
+    {
+      "title": "无形三孔海怪之壳 深海巨妖之壳 15ED 背信强制好底材",
+      "price": "20.00",
+      "url": "https://www.dd373.com/detail-DB20261124160530-97579.html",
+      "shop_number": "DB20261124160530-97579",
+      "slot": "",
+      "source": [
+        "深海巨妖之壳第1页"
+      ]
+    },
+    {
+      "title": "干净无毛[ 903+] 极品 满变 15ed+ 已打4孔 无形精良深海巨妖之壳 无形 极品 刚毅底材 4孔",
+      "price": "40.00",
+      "url": "https://www.dd373.com/detail-DB20261117160305-18385.html",
+      "shop_number": "DB20261117160305-18385",
+      "slot": "",
+      "source": [
+        "深海巨妖之壳第1页"
+      ]
+    },
+    {
+      "title": "无形灰幕寿衣 天然4孔精英轻甲 刚毅底材 荣耀之链底材 石块底材",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-DB20261125151929-92367.html",
+      "shop_number": "DB20261125151929-92367",
+      "slot": "",
+      "source": [
+        "灰幕寿衣第1页"
+      ]
+    },
+    {
+      "title": "灰幕寿衣365（3孔）",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-DB20261125121544-65565.html",
+      "shop_number": "DB20261125121544-65565",
+      "slot": "",
+      "source": [
+        "灰幕寿衣第1页"
+      ]
+    },
+    {
+      "title": "3孔灰幕寿衣463def",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-DB20261125105901-57734.html",
+      "shop_number": "DB20261125105901-57734",
+      "slot": "",
+      "source": [
+        "灰幕寿衣第1页"
+      ]
+    },
+    {
+      "title": "636防御无形灰幕寿衣 任务4孔 佣兵刚毅底材 力量要求低",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-DB20261123224935-50448.html",
+      "shop_number": "DB20261123224935-50448",
+      "slot": "",
+      "source": [
+        "灰幕寿衣第1页"
+      ]
+    },
+    {
+      "title": "有形3孔灰幕寿衣 456防 关联执政官铠甲",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-DB20261123223335-41663.html",
+      "shop_number": "DB20261123223335-41663",
+      "slot": "",
+      "source": [
+        "灰幕寿衣第1页"
+      ]
+    },
+    {
+      "title": "灰幕寿衣 3孔 434防",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-DB20261122081433-27387.html",
+      "shop_number": "DB20261122081433-27387",
+      "slot": "",
+      "source": [
+        "灰幕寿衣第1页"
+      ]
+    },
+    {
+      "title": "3孔灰幕寿衣 443ed",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-DB20261122010917-76379.html",
+      "shop_number": "DB20261122010917-76379",
+      "slot": "",
+      "source": [
+        "灰幕寿衣第1页"
+      ]
+    },
+    {
+      "title": "3孔灰幕寿衣，谜团底材，462防御3元，3孔双11法铠1元",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-DB20261121215018-31962.html",
+      "shop_number": "DB20261121215018-31962",
+      "slot": "",
+      "source": [
+        "灰幕寿衣第1页"
+      ]
+    },
+    {
+      "title": "灰幕寿衣 15ed538防御带毛 任务4孔 人物刚毅底材",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-DB20261120211910-47716.html",
+      "shop_number": "DB20261120211910-47716",
+      "slot": "",
+      "source": [
+        "灰幕寿衣第1页"
+      ]
+    },
+    {
+      "title": "3孔灰幕寿衣 455ed",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-DB20261120181756-51337.html",
+      "shop_number": "DB20261120181756-51337",
+      "slot": "",
+      "source": [
+        "灰幕寿衣第1页"
+      ]
+    },
+    {
+      "title": "精良灰幕寿衣，14%强化防御，533防御",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-DB20261119165510-86415.html",
+      "shop_number": "DB20261119165510-86415",
+      "slot": "",
+      "source": [
+        "灰幕寿衣第1页"
+      ]
+    },
+    {
+      "title": "灰幕寿衣8ED，，505防御，任务4孔，刚毅底材，石块，荣耀之链底材",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-DB20261119132127-97775.html",
+      "shop_number": "DB20261119132127-97775",
+      "slot": "",
+      "source": [
+        "灰幕寿衣第1页"
+      ]
+    },
+    {
+      "title": "3孔 灰幕寿衣 456防御",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-DB20261117232743-15708.html",
+      "shop_number": "DB20261117232743-15708",
+      "slot": "",
+      "source": [
+        "灰幕寿衣第1页"
+      ]
+    },
+    {
+      "title": "精英级3S轻甲 灰幕寿衣",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-DB20261117215739-90514.html",
+      "shop_number": "DB20261117215739-90514",
+      "slot": "",
+      "source": [
+        "灰幕寿衣第1页"
+      ]
+    },
+    {
+      "title": "3孔衣服，344防御，灰幕寿衣",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-DB20261117172702-89657.html",
+      "shop_number": "DB20261117172702-89657",
+      "slot": "",
+      "source": [
+        "灰幕寿衣第1页"
+      ]
+    },
+    {
+      "title": "灰幕寿衣 456防 3孔",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-DB20261116221342-24592.html",
+      "shop_number": "DB20261116221342-24592",
+      "slot": "",
+      "source": [
+        "灰幕寿衣第1页"
+      ]
+    },
+    {
+      "title": "灰暮罩衣 灰幕寿衣 446防 ✰混混出品✰",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-DB20261116150408-68482.html",
+      "shop_number": "DB20261116150408-68482",
+      "slot": "",
+      "source": [
+        "灰幕寿衣第1页"
+      ]
+    },
+    {
+      "title": "灰幕寿衣 463防 ✰混混出品✰",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-DB20261115202154-39018.html",
+      "shop_number": "DB20261115202154-39018",
+      "slot": "",
+      "source": [
+        "灰幕寿衣第1页"
+      ]
+    },
+    {
+      "title": "9ed12耐久灰幕寿衣",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-DB20261115100650-77740.html",
+      "shop_number": "DB20261115100650-77740",
+      "slot": "",
+      "source": [
+        "灰幕寿衣第1页"
+      ]
+    },
+    {
+      "title": "4孔 无形 灰幕寿衣 697防御 差3点满变",
+      "price": "1.50",
+      "url": "https://www.dd373.com/detail-DB20261123091016-71735.html",
+      "shop_number": "DB20261123091016-71735",
+      "slot": "",
+      "source": [
+        "灰幕寿衣第2页"
+      ]
+    },
+    {
+      "title": "灰幕寿衣 14ed13耐久",
+      "price": "1.50",
+      "url": "https://www.dd373.com/detail-DB20261122081550-53427.html",
+      "shop_number": "DB20261122081550-53427",
+      "slot": "",
+      "source": [
+        "灰幕寿衣第2页"
+      ]
+    },
+    {
+      "title": "有形4孔12ed灰幕寿衣",
+      "price": "1.99",
+      "url": "https://www.dd373.com/detail-DB20261121111731-75658.html",
+      "shop_number": "DB20261121111731-75658",
+      "slot": "",
+      "source": [
+        "灰幕寿衣第2页"
+      ]
+    },
+    {
+      "title": "无形691防御 灰幕寿衣 任务4孔",
+      "price": "2.00",
+      "url": "https://www.dd373.com/detail-DB20261121161448-59773.html",
+      "shop_number": "DB20261121161448-59773",
+      "slot": "",
+      "source": [
+        "灰幕寿衣第2页"
+      ]
+    },
+    {
+      "title": "无形灰幕寿衣防御744",
+      "price": "2.00",
+      "url": "https://www.dd373.com/detail-DB20261120141555-96625.html",
+      "shop_number": "DB20261120141555-96625",
+      "slot": "",
+      "source": [
+        "灰幕寿衣第2页"
+      ]
+    },
+    {
+      "title": "灰幕寿衣 15ED 无毛底材 人物刚毅底材",
+      "price": "2.00",
+      "url": "https://www.dd373.com/detail-DB20261119213424-44146.html",
+      "shop_number": "DB20261119213424-44146",
+      "slot": "",
+      "source": [
+        "灰幕寿衣第2页"
+      ]
+    },
+    {
+      "title": "3孔灰幕寿衣 429防御",
+      "price": "2.00",
+      "url": "https://www.dd373.com/detail-DB20261116170144-21215.html",
+      "shop_number": "DB20261116170144-21215",
+      "slot": "",
+      "source": [
+        "灰幕寿衣第2页"
+      ]
+    },
+    {
+      "title": "灰幕寿衣 15ed 538防",
+      "price": "2.00",
+      "url": "https://www.dd373.com/detail-DB20261116095550-11147.html",
+      "shop_number": "DB20261116095550-11147",
+      "slot": "",
+      "source": [
+        "灰幕寿衣第2页"
+      ]
+    },
+    {
+      "title": "四孔灰幕寿衣",
+      "price": "2.00",
+      "url": "https://www.dd373.com/detail-DB20261114183052-83315.html",
+      "shop_number": "DB20261114183052-83315",
+      "slot": "",
+      "source": [
+        "灰幕寿衣第2页"
+      ]
+    },
+    {
+      "title": "防御758 无形灰幕寿衣 雇佣兵 力量67",
+      "price": "2.50",
+      "url": "https://www.dd373.com/detail-DB20261119135944-65909.html",
+      "shop_number": "DB20261119135944-65909",
+      "slot": "",
+      "source": [
+        "灰幕寿衣第2页"
+      ]
+    },
+    {
+      "title": "11ed无毛3孔灰幕寿衣",
+      "price": "3.00",
+      "url": "https://www.dd373.com/detail-DB20261124203254-12627.html",
+      "shop_number": "DB20261124203254-12627",
+      "slot": "",
+      "source": [
+        "灰幕寿衣第2页"
+      ]
+    },
+    {
+      "title": "双15 4孔灰幕寿衣",
+      "price": "3.00",
+      "url": "https://www.dd373.com/detail-DB20261123120720-98725.html",
+      "shop_number": "DB20261123120720-98725",
+      "slot": "",
+      "source": [
+        "灰幕寿衣第2页"
+      ]
+    },
+    {
+      "title": "524防灰幕寿衣",
+      "price": "3.00",
+      "url": "https://www.dd373.com/detail-DB20261122234455-56034.html",
+      "shop_number": "DB20261122234455-56034",
+      "slot": "",
+      "source": [
+        "灰幕寿衣第2页"
+      ]
+    },
+    {
+      "title": "15ed无毛满变灰幕寿衣任务四孔",
+      "price": "3.00",
+      "url": "https://www.dd373.com/detail-DB20261120103018-23722.html",
+      "shop_number": "DB20261120103018-23722",
+      "slot": "",
+      "source": [
+        "灰幕寿衣第2页"
+      ]
+    },
+    {
+      "title": "14ed,4孔灰幕寿衣",
+      "price": "3.90",
+      "url": "https://www.dd373.com/detail-DB20261120235330-27038.html",
+      "shop_number": "DB20261120235330-27038",
+      "slot": "",
+      "source": [
+        "灰幕寿衣第2页"
+      ]
+    },
+    {
+      "title": "4孔 灰幕寿衣",
+      "price": "5.00",
+      "url": "https://www.dd373.com/detail-DB20261117163818-98146.html",
+      "shop_number": "DB20261117163818-98146",
+      "slot": "",
+      "source": [
+        "灰幕寿衣第2页"
+      ]
+    },
+    {
+      "title": "13ED 4孔 灰幕寿衣 弓马刚毅材料",
+      "price": "5.00",
+      "url": "https://www.dd373.com/detail-DB20261116182127-62941.html",
+      "shop_number": "DB20261116182127-62941",
+      "slot": "",
+      "source": [
+        "灰幕寿衣第2页"
+      ]
+    },
+    {
+      "title": "【东风速发】15ED 干净无毛 灰幕寿衣 人穿刚毅极品底材 人在秒发",
+      "price": "6.88",
+      "url": "https://www.dd373.com/detail-DB20261120172621-74929.html",
+      "shop_number": "DB20261120172621-74929",
+      "slot": "",
+      "source": [
+        "灰幕寿衣第2页"
+      ]
+    },
+    {
+      "title": "无形精良灰幕寿衣，10%强化防御，772防御",
+      "price": "10.00",
+      "url": "https://www.dd373.com/detail-DB20261125184709-46519.html",
+      "shop_number": "DB20261125184709-46519",
+      "slot": "",
+      "source": [
+        "灰幕寿衣第2页"
+      ]
+    },
+    {
+      "title": "任务4孔无形灰幕寿衣刚毅底材793防御13ed15md",
+      "price": "12.00",
+      "url": "https://www.dd373.com/detail-DB20261116051850-42213.html",
+      "shop_number": "DB20261116051850-42213",
+      "slot": "",
+      "source": [
+        "灰幕寿衣第2页"
+      ]
+    },
+    {
+      "title": "649防 无形 圣甲虫甲 684防 无形 灰幕 无形漆甲 关联执政官海妖巨胸大半身神圣炎魔皮",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-JS20261121234335-77323.html",
+      "shop_number": "JS20261121234335-77323",
+      "slot": "",
+      "source": [
+        "炎魔皮第1页",
+        "漆甲第1页"
+      ]
+    },
+    {
+      "title": "549防，有形炎魔皮板甲，任务4孔",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-DB20261125153419-17783.html",
+      "shop_number": "DB20261125153419-17783",
+      "slot": "",
+      "source": [
+        "炎魔皮第1页"
+      ]
+    },
+    {
+      "title": "669防御 无形炎魔皮 任务4孔",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-DB20261124003727-49202.html",
+      "shop_number": "DB20261124003727-49202",
+      "slot": "",
+      "source": [
+        "炎魔皮第1页"
+      ]
+    },
+    {
+      "title": "无形炎魔皮，防御673，无形统治者板甲，防御658，任务4孔，或者盒子打孔，刚毅，石块👍一元一件",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-DB20261120231903-23014.html",
+      "shop_number": "DB20261120231903-23014",
+      "slot": "",
+      "source": [
+        "炎魔皮第1页",
+        "统治者板甲第1页"
+      ]
+    },
+    {
+      "title": "炎魔皮板甲14ED（4孔）",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-DB20261119161716-93990.html",
+      "shop_number": "DB20261119161716-93990",
+      "slot": "",
+      "source": [
+        "炎魔皮第1页"
+      ]
+    },
+    {
+      "title": "无形 678def 炎魔皮板甲 任务4孔",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-DB20261119082925-71780.html",
+      "shop_number": "DB20261119082925-71780",
+      "slot": "",
+      "source": [
+        "炎魔皮第1页"
+      ]
+    },
+    {
+      "title": "炎魔皮 3孔权威 强制 背信底材",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-DB20261118005240-42793.html",
+      "shop_number": "DB20261118005240-42793",
+      "slot": "",
+      "source": [
+        "炎魔皮第1页"
+      ]
+    },
+    {
+      "title": "4孔炎魔皮甲 14ed/590防 刚毅底材",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-DB20261117162406-26303.html",
+      "shop_number": "DB20261117162406-26303",
+      "slot": "",
+      "source": [
+        "炎魔皮第1页"
+      ]
+    },
+    {
+      "title": "4孔 炎魔皮",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-DB20261115172333-25169.html",
+      "shop_number": "DB20261115172333-25169",
+      "slot": "",
+      "source": [
+        "炎魔皮第1页"
+      ]
+    },
+    {
+      "title": "683防御 678防 4孔 无形巨胸大半 关联执政官 海妖 巨胸大半 炎魔皮 轻甲",
+      "price": "1.50",
+      "url": "https://www.dd373.com/detail-JS20261121234114-14305.html",
+      "shop_number": "JS20261121234114-14305",
+      "slot": "",
+      "source": [
+        "炎魔皮第1页"
+      ]
+    },
+    {
+      "title": "无形炎魔皮 基础防御739 刚毅底材 荣耀之链底材 打孔必4孔",
+      "price": "1.50",
+      "url": "https://www.dd373.com/detail-DB20261125151739-85134.html",
+      "shop_number": "DB20261125151739-85134",
+      "slot": "",
+      "source": [
+        "炎魔皮第1页"
+      ]
+    },
+    {
+      "title": "693防御 无形炎魔皮 任务4孔",
+      "price": "1.50",
+      "url": "https://www.dd373.com/detail-DB20261124003815-12248.html",
+      "shop_number": "DB20261124003815-12248",
+      "slot": "",
+      "source": [
+        "炎魔皮第1页"
+      ]
+    },
+    {
+      "title": "无形炎魔皮板甲 ⭐人在秒发",
+      "price": "1.50",
+      "url": "https://www.dd373.com/detail-DB20261119224617-66670.html",
+      "shop_number": "DB20261119224617-66670",
+      "slot": "",
+      "source": [
+        "炎魔皮第1页"
+      ]
+    },
+    {
+      "title": "580防御三孔3孔炎魔皮12%防御",
+      "price": "1.89",
+      "url": "https://www.dd373.com/detail-DB20261116120820-66778.html",
+      "shop_number": "DB20261116120820-66778",
+      "slot": "",
+      "source": [
+        "炎魔皮第1页"
+      ]
+    },
+    {
+      "title": "4孔无形炎魔皮板甲658 石块刚毅底材",
+      "price": "2.00",
+      "url": "https://www.dd373.com/detail-DB20261125121650-95670.html",
+      "shop_number": "DB20261125121650-95670",
+      "slot": "",
+      "source": [
+        "炎魔皮第1页"
+      ]
+    },
+    {
+      "title": "721防御无形漆甲 关联执政官海妖巨胸大半身神圣炎魔皮",
+      "price": "2.00",
+      "url": "https://www.dd373.com/detail-DB20261121122618-70272.html",
+      "shop_number": "DB20261121122618-70272",
+      "slot": "",
+      "source": [
+        "炎魔皮第1页",
+        "漆甲第1页"
+      ]
+    },
+    {
+      "title": "炎魔皮甲12ED",
+      "price": "2.00",
+      "url": "https://www.dd373.com/detail-DB20261115192133-68977.html",
+      "shop_number": "DB20261115192133-68977",
+      "slot": "",
+      "source": [
+        "炎魔皮第1页"
+      ]
+    },
+    {
+      "title": "14ed 4孔 炎魔皮甲人穿刚毅底材",
+      "price": "2.80",
+      "url": "https://www.dd373.com/detail-DB20261119093134-43040.html",
+      "shop_number": "DB20261119093134-43040",
+      "slot": "",
+      "source": [
+        "炎魔皮第1页"
+      ]
+    },
+    {
+      "title": "炎魔皮板甲，3孔，10ED，15耐",
+      "price": "3.00",
+      "url": "https://www.dd373.com/detail-DB20261125125228-71987.html",
+      "shop_number": "DB20261125125228-71987",
+      "slot": "",
+      "source": [
+        "炎魔皮第1页"
+      ]
+    },
+    {
+      "title": "3孔759防御炎魔皮板甲，强制背信底材，比执政官铠甲，海妖壳甲划算",
+      "price": "3.00",
+      "url": "https://www.dd373.com/detail-DB20261122155024-52670.html",
+      "shop_number": "DB20261122155024-52670",
+      "slot": "",
+      "source": [
+        "炎魔皮第1页"
+      ]
+    },
+    {
+      "title": "590防 14ed 4s 炎魔皮板甲 人穿刚毅好材料",
+      "price": "3.00",
+      "url": "https://www.dd373.com/detail-DB20261115153311-96490.html",
+      "shop_number": "DB20261115153311-96490",
+      "slot": "",
+      "source": [
+        "炎魔皮第2页"
+      ]
+    },
+    {
+      "title": "666防御 无形 4孔 炎魔皮板甲",
+      "price": "3.00",
+      "url": "https://www.dd373.com/detail-DB20261115055022-26612.html",
+      "shop_number": "DB20261115055022-26612",
+      "slot": "",
+      "source": [
+        "炎魔皮第2页"
+      ]
+    },
+    {
+      "title": "炎魔皮板甲 4孔 590防14ed",
+      "price": "5.00",
+      "url": "https://www.dd373.com/detail-DB20261123161955-85043.html",
+      "shop_number": "DB20261123161955-85043",
+      "slot": "",
+      "source": [
+        "炎魔皮第2页"
+      ]
+    },
+    {
+      "title": "炎魔皮板甲769防御自带4孔",
+      "price": "5.00",
+      "url": "https://www.dd373.com/detail-DB20261123141356-74525.html",
+      "shop_number": "DB20261123141356-74525",
+      "slot": "",
+      "source": [
+        "炎魔皮第2页"
+      ]
+    },
+    {
+      "title": "⭐有形3孔 15ED 炎魔皮板甲 干净无毛 595防御，催促甲 强制 背信 神话 谜团底材，⭐低价出售24H在线秒发👌",
+      "price": "5.00",
+      "url": "https://www.dd373.com/detail-DB20261119122812-93864.html",
+      "shop_number": "DB20261119122812-93864",
+      "slot": "",
+      "source": [
+        "炎魔皮第2页"
+      ]
+    },
+    {
+      "title": "590防 14ed 4s 炎魔皮板甲 人穿刚毅好材料",
+      "price": "6.00",
+      "url": "https://www.dd373.com/detail-DB20261115004100-95149.html",
+      "shop_number": "DB20261115004100-95149",
+      "slot": "",
+      "source": [
+        "炎魔皮第2页"
+      ]
+    },
+    {
+      "title": "无形炎魔皮板甲12ed 870F 中甲 类同漆甲 任务4孔",
+      "price": "6.60",
+      "url": "https://www.dd373.com/detail-DB20261123214021-53743.html",
+      "shop_number": "DB20261123214021-53743",
+      "slot": "",
+      "source": [
+        "炎魔皮第2页"
+      ]
+    },
+    {
+      "title": "无形炎魔皮板甲831防，任务四孔，刚毅、荣耀之链底材，晚上基本都在，白天掌机慢点",
+      "price": "6.80",
+      "url": "https://www.dd373.com/detail-DB20261118002622-61944.html",
+      "shop_number": "DB20261118002622-61944",
+      "slot": "",
+      "source": [
+        "炎魔皮第2页"
+      ]
+    },
+    {
+      "title": "781防御海妖战甲 关联 执政官巨胸大半身炎魔皮神圣漆甲",
+      "price": "7.00",
+      "url": "https://www.dd373.com/detail-DB20261122211225-68654.html",
+      "shop_number": "DB20261122211225-68654",
+      "slot": "",
+      "source": [
+        "炎魔皮第2页"
+      ]
+    },
+    {
+      "title": "4孔无形炎魔皮板甲，8增防，839防御，刚毅荣耀底材",
+      "price": "13.88",
+      "url": "https://www.dd373.com/detail-DB20261119215940-30688.html",
+      "shop_number": "DB20261119215940-30688",
+      "slot": "",
+      "source": [
+        "炎魔皮第2页"
+      ]
+    },
+    {
+      "title": "佣兵刚毅甲！炎魔皮！低力量高防御！",
+      "price": "15.00",
+      "url": "https://www.dd373.com/detail-DB20261125194055-11608.html",
+      "shop_number": "DB20261125194055-11608",
+      "slot": "",
+      "source": [
+        "炎魔皮第2页"
+      ]
+    },
+    {
+      "title": "炎魔皮板甲 15ed",
+      "price": "15.00",
+      "url": "https://www.dd373.com/detail-DB20261116010338-14199.html",
+      "shop_number": "DB20261116010338-14199",
+      "slot": "",
+      "source": [
+        "炎魔皮第2页"
+      ]
+    },
+    {
+      "title": "无形706防御极品炎魔皮板甲。力量需求155",
+      "price": "18.00",
+      "url": "https://www.dd373.com/detail-DB20261115005501-98038.html",
+      "shop_number": "DB20261115005501-98038",
+      "slot": "",
+      "source": [
+        "炎魔皮第2页"
+      ]
+    },
+    {
+      "title": "炎魔皮板甲 15ed 双15满防 刚毅极品底材 4孔",
+      "price": "20.00",
+      "url": "https://www.dd373.com/detail-DB20261120124643-96288.html",
+      "shop_number": "DB20261120124643-96288",
+      "slot": "",
+      "source": [
+        "炎魔皮第2页"
+      ]
+    },
+    {
+      "title": "干净无毛 14ed 无形 885防极品底材 精良炎魔皮防御 中甲 高防 低力量要求 搭配治愈头 不需要安头 极品刚毅底材",
+      "price": "22.00",
+      "url": "https://www.dd373.com/detail-DB20261123233820-95831.html",
+      "shop_number": "DB20261123233820-95831",
+      "slot": "",
+      "source": [
+        "炎魔皮第2页"
+      ]
+    },
+    {
+      "title": "无形炎魔皮9ed846防任务4孔",
+      "price": "22.80",
+      "url": "https://www.dd373.com/detail-DB20261118152106-28130.html",
+      "shop_number": "DB20261118152106-28130",
+      "slot": "",
+      "source": [
+        "炎魔皮第2页"
+      ]
+    },
+    {
+      "title": "无形3孔15ED14耐久炎魔皮，强压背信极品底材",
+      "price": "25.00",
+      "url": "https://www.dd373.com/detail-DB20261117165912-31140.html",
+      "shop_number": "DB20261117165912-31140",
+      "slot": "",
+      "source": [
+        "炎魔皮第2页"
+      ]
+    },
+    {
+      "title": "878防御13ED 无形炎魔皮中甲 878防御无毛 任务4孔",
+      "price": "33.00",
+      "url": "https://www.dd373.com/detail-DB20261115082422-36825.html",
+      "shop_number": "DB20261115082422-36825",
+      "slot": "",
+      "source": [
+        "炎魔皮第2页"
+      ]
+    },
+    {
+      "title": "无形11ed炎魔皮862防御刚毅底材",
+      "price": "40.00",
+      "url": "https://www.dd373.com/detail-DB20261118141143-22397.html",
+      "shop_number": "DB20261118141143-22397",
+      "slot": "",
+      "source": [
+        "炎魔皮第2页"
+      ]
+    },
+    {
+      "title": "赛季无形15ed炎魔皮板甲893防御佣兵刚毅，荣耀底材",
+      "price": "50.00",
+      "url": "https://www.dd373.com/detail-DB20261115234549-44956.html",
+      "shop_number": "DB20261115234549-44956",
+      "slot": "",
+      "source": [
+        "炎魔皮第2页"
+      ]
+    },
+    {
+      "title": "天生4孔统治者板甲。500+高防",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-DB20261125222155-21393.html",
+      "shop_number": "DB20261125222155-21393",
+      "slot": "",
+      "source": [
+        "统治者板甲第1页"
+      ]
+    },
+    {
+      "title": "3孔统治者板甲 439防 ✰混混出品✰",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-DB20261124184832-43265.html",
+      "shop_number": "DB20261124184832-43265",
+      "slot": "",
+      "source": [
+        "统治者板甲第1页"
+      ]
+    },
+    {
+      "title": "4孔干净无毛统治者板甲 精英轻甲移速快 荣耀之链 刚毅底材",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-DB20261123225808-85289.html",
+      "shop_number": "DB20261123225808-85289",
+      "slot": "",
+      "source": [
+        "统治者板甲第1页"
+      ]
+    },
+    {
+      "title": "统治者板甲刚毅底材 任务打孔4孔",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-DB20261123225132-54627.html",
+      "shop_number": "DB20261123225132-54627",
+      "slot": "",
+      "source": [
+        "统治者板甲第1页"
+      ]
+    },
+    {
+      "title": "四孔统治者板甲",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-DB20261120184228-89678.html",
+      "shop_number": "DB20261120184228-89678",
+      "slot": "",
+      "source": [
+        "统治者板甲第1页"
+      ]
+    },
+    {
+      "title": "4孔统治者板甲 492防 ✰混混出品✰",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-DB20261117165957-12308.html",
+      "shop_number": "DB20261117165957-12308",
+      "slot": "",
+      "source": [
+        "统治者板甲第1页"
+      ]
+    },
+    {
+      "title": "统治者板甲 统御者板甲427防 ✰混混出品✰",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-DB20261115202153-86012.html",
+      "shop_number": "DB20261115202153-86012",
+      "slot": "",
+      "source": [
+        "统治者板甲第1页"
+      ]
+    },
+    {
+      "title": "统治者板甲 统御者板甲412防 ✰混混出品✰",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-DB20261115202153-28014.html",
+      "shop_number": "DB20261115202153-28014",
+      "slot": "",
+      "source": [
+        "统治者板甲第1页"
+      ]
+    },
+    {
+      "title": "3孔 执政官铠甲 统治者板甲 谜团底材",
+      "price": "1.50",
+      "url": "https://www.dd373.com/detail-DB20261125025059-70917.html",
+      "shop_number": "DB20261125025059-70917",
+      "slot": "",
+      "source": [
+        "统治者板甲第1页"
+      ]
+    },
+    {
+      "title": "3孔统治者板甲 471防 ✰混混出品✰",
+      "price": "1.50",
+      "url": "https://www.dd373.com/detail-DB20261122113854-57747.html",
+      "shop_number": "DB20261122113854-57747",
+      "slot": "",
+      "source": [
+        "统治者板甲第1页"
+      ]
+    },
+    {
+      "title": "无形统治者板甲",
+      "price": "1.95",
+      "url": "https://www.dd373.com/detail-DB20261124204000-36645.html",
+      "shop_number": "DB20261124204000-36645",
+      "slot": "",
+      "source": [
+        "统治者板甲第1页"
+      ]
+    },
+    {
+      "title": "衣服统治者板甲 无形699防",
+      "price": "2.00",
+      "url": "https://www.dd373.com/detail-DB20261123184833-43321.html",
+      "shop_number": "DB20261123184833-43321",
+      "slot": "",
+      "source": [
+        "统治者板甲第1页"
+      ]
+    },
+    {
+      "title": "3孔 统治者板甲 457防御",
+      "price": "2.00",
+      "url": "https://www.dd373.com/detail-DB20261119003135-19476.html",
+      "shop_number": "DB20261119003135-19476",
+      "slot": "",
+      "source": [
+        "统治者板甲第1页"
+      ]
+    },
+    {
+      "title": "3孔 统治者板甲 473防御",
+      "price": "2.00",
+      "url": "https://www.dd373.com/detail-DB20261119003057-88422.html",
+      "shop_number": "DB20261119003057-88422",
+      "slot": "",
+      "source": [
+        "统治者板甲第1页"
+      ]
+    },
+    {
+      "title": "执政官铠甲 统御者铠甲 统治者板甲 ✅3孔 433防御 ✅谜团 财富 背信 强制 催促 符文之雨底材 ✅轻甲移速块 需求低✅下单人在秒发~",
+      "price": "2.00",
+      "url": "https://www.dd373.com/detail-DB20261118135420-63554.html",
+      "shop_number": "DB20261118135420-63554",
+      "slot": "",
+      "source": [
+        "统治者板甲第1页"
+      ]
+    },
+    {
+      "title": "统治者板甲 9ED 572防御 任务4孔",
+      "price": "2.00",
+      "url": "https://www.dd373.com/detail-DB20261117142923-82680.html",
+      "shop_number": "DB20261117142923-82680",
+      "slot": "",
+      "source": [
+        "统治者板甲第1页"
+      ]
+    },
+    {
+      "title": "4孔统治者板甲 521ed",
+      "price": "2.45",
+      "url": "https://www.dd373.com/detail-DB20261123164013-96958.html",
+      "shop_number": "DB20261123164013-96958",
+      "slot": "",
+      "source": [
+        "统治者板甲第1页"
+      ]
+    },
+    {
+      "title": "统治者板甲，502防，3孔，谜团底材",
+      "price": "3.00",
+      "url": "https://www.dd373.com/detail-DB20261125214136-98715.html",
+      "shop_number": "DB20261125214136-98715",
+      "slot": "",
+      "source": [
+        "统治者板甲第1页"
+      ]
+    },
+    {
+      "title": "3孔统治者板甲 497防",
+      "price": "3.00",
+      "url": "https://www.dd373.com/detail-DB20261125144342-58887.html",
+      "shop_number": "DB20261125144342-58887",
+      "slot": "",
+      "source": [
+        "统治者板甲第2页"
+      ]
+    },
+    {
+      "title": "520防御 AP+ 统治者板甲 精英轻甲",
+      "price": "3.00",
+      "url": "https://www.dd373.com/detail-DB20261122185017-80222.html",
+      "shop_number": "DB20261122185017-80222",
+      "slot": "",
+      "source": [
+        "统治者板甲第2页"
+      ]
+    },
+    {
+      "title": "4孔执政官 统治者板甲515防",
+      "price": "3.00",
+      "url": "https://www.dd373.com/detail-DB20261120212602-54652.html",
+      "shop_number": "DB20261120212602-54652",
+      "slot": "",
+      "source": [
+        "统治者板甲第2页"
+      ]
+    },
+    {
+      "title": "统治者板甲 13ed干净无毛",
+      "price": "3.50",
+      "url": "https://www.dd373.com/detail-DB20261124122029-47689.html",
+      "shop_number": "DB20261124122029-47689",
+      "slot": "",
+      "source": [
+        "统治者板甲第2页"
+      ]
+    },
+    {
+      "title": "3孔统治者板甲 498ed",
+      "price": "3.50",
+      "url": "https://www.dd373.com/detail-DB20261122202620-48997.html",
+      "shop_number": "DB20261122202620-48997",
+      "slot": "",
+      "source": [
+        "统治者板甲第2页"
+      ]
+    },
+    {
+      "title": "无形执政官统治者板甲，3孔，防御652",
+      "price": "4.00",
+      "url": "https://www.dd373.com/detail-JS20261120174018-69280.html",
+      "shop_number": "JS20261120174018-69280",
+      "slot": "",
+      "source": [
+        "统治者板甲第2页"
+      ]
+    },
+    {
+      "title": "统治者板甲，486",
+      "price": "4.00",
+      "url": "https://www.dd373.com/detail-DB20261120213817-58394.html",
+      "shop_number": "DB20261120213817-58394",
+      "slot": "",
+      "source": [
+        "统治者板甲第2页"
+      ]
+    },
+    {
+      "title": "统治者板甲，11ed",
+      "price": "4.00",
+      "url": "https://www.dd373.com/detail-DB20261118125843-20239.html",
+      "shop_number": "DB20261118125843-20239",
+      "slot": "",
+      "source": [
+        "统治者板甲第2页"
+      ]
+    },
+    {
+      "title": "统治者板甲，509",
+      "price": "4.00",
+      "url": "https://www.dd373.com/detail-DB20261117225601-89934.html",
+      "shop_number": "DB20261117225601-89934",
+      "slot": "",
+      "source": [
+        "统治者板甲第2页"
+      ]
+    },
+    {
+      "title": "统治者板甲 519防 天然4孔，刚毅，荣耀，荆棘最优底材",
+      "price": "4.50",
+      "url": "https://www.dd373.com/detail-DB20261120122341-65598.html",
+      "shop_number": "DB20261120122341-65598",
+      "slot": "",
+      "source": [
+        "统治者板甲第2页"
+      ]
+    },
+    {
+      "title": "4孔556防御统治者板甲",
+      "price": "5.00",
+      "url": "https://www.dd373.com/detail-DB20261124180316-74416.html",
+      "shop_number": "DB20261124180316-74416",
+      "slot": "",
+      "source": [
+        "统治者板甲第2页"
+      ]
+    },
+    {
+      "title": "统治者板甲，645",
+      "price": "5.00",
+      "url": "https://www.dd373.com/detail-DB20261120122938-32354.html",
+      "shop_number": "DB20261120122938-32354",
+      "slot": "",
+      "source": [
+        "统治者板甲第2页"
+      ]
+    },
+    {
+      "title": "(8)511防御统治者板甲，执政官，谜团底材",
+      "price": "5.00",
+      "url": "https://www.dd373.com/detail-DB20261120071638-66213.html",
+      "shop_number": "DB20261120071638-66213",
+      "slot": "",
+      "source": [
+        "统治者板甲第2页"
+      ]
+    },
+    {
+      "title": "3孔 504防 干净统御 统治者板甲",
+      "price": "5.00",
+      "url": "https://www.dd373.com/detail-DB20261117224140-80935.html",
+      "shop_number": "DB20261117224140-80935",
+      "slot": "",
+      "source": [
+        "统治者板甲第2页"
+      ]
+    },
+    {
+      "title": "统治者板甲 刚毅底材",
+      "price": "5.00",
+      "url": "https://www.dd373.com/detail-DB20261117192814-98393.html",
+      "shop_number": "DB20261117192814-98393",
+      "slot": "",
+      "source": [
+        "统治者板甲第2页"
+      ]
+    },
+    {
+      "title": "3孔统治者板甲，执政官，防504",
+      "price": "5.00",
+      "url": "https://www.dd373.com/detail-DB20261117124255-87360.html",
+      "shop_number": "DB20261117124255-87360",
+      "slot": "",
+      "source": [
+        "统治者板甲第2页"
+      ]
+    },
+    {
+      "title": "统治者板甲3孔无毛",
+      "price": "5.00",
+      "url": "https://www.dd373.com/detail-DB20261116100300-86490.html",
+      "shop_number": "DB20261116100300-86490",
+      "slot": "",
+      "source": [
+        "统治者板甲第2页"
+      ]
+    },
+    {
+      "title": "无毛统治者板甲3孔",
+      "price": "5.00",
+      "url": "https://www.dd373.com/detail-DB20261116081705-96741.html",
+      "shop_number": "DB20261116081705-96741",
+      "slot": "",
+      "source": [
+        "统治者板甲第2页"
+      ]
+    },
+    {
+      "title": "(52)3孔统治者板甲513防御",
+      "price": "5.50",
+      "url": "https://www.dd373.com/detail-DB20261125092337-11313.html",
+      "shop_number": "DB20261125092337-11313",
+      "slot": "",
+      "source": [
+        "统治者板甲第2页"
+      ]
+    },
+    {
+      "title": "羊绒皮甲/15ed",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-DB20261125172616-80082.html",
+      "shop_number": "DB20261125172616-80082",
+      "slot": "",
+      "source": [
+        "羊绒皮甲第1页"
+      ]
+    },
+    {
+      "title": "3孔羊绒皮甲防御422",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-DB20261122154203-44772.html",
+      "shop_number": "DB20261122154203-44772",
+      "slot": "",
+      "source": [
+        "羊绒皮甲第1页"
+      ]
+    },
+    {
+      "title": "3孔羊绒皮甲 433ed",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-DB20261118135845-65077.html",
+      "shop_number": "DB20261118135845-65077",
+      "slot": "",
+      "source": [
+        "羊绒皮甲第1页"
+      ]
+    },
+    {
+      "title": "3孔 羊绒皮甲 470防御",
+      "price": "1.50",
+      "url": "https://www.dd373.com/detail-DB20261125114241-87719.html",
+      "shop_number": "DB20261125114241-87719",
+      "slot": "",
+      "source": [
+        "羊绒皮甲第1页"
+      ]
+    },
+    {
+      "title": "羊绒皮甲 鋼線毛皮甲 绵羊毛皮甲（轻甲） 无形 4孔 696防 高防",
+      "price": "1.59",
+      "url": "https://www.dd373.com/detail-DB20261118215221-44158.html",
+      "shop_number": "DB20261118215221-44158",
+      "slot": "",
+      "source": [
+        "羊绒皮甲第1页"
+      ]
+    },
+    {
+      "title": "羊绒皮甲 无形 满防 721防 钢线毛皮甲/绵羊毛皮甲",
+      "price": "2.80",
+      "url": "https://www.dd373.com/detail-DB20261119091724-50696.html",
+      "shop_number": "DB20261119091724-50696",
+      "slot": "",
+      "source": [
+        "羊绒皮甲第1页"
+      ]
+    },
+    {
+      "title": "羊绒皮甲 3孔 11ED 535防 钢线毛皮甲/绵羊毛皮甲",
+      "price": "3.80",
+      "url": "https://www.dd373.com/detail-JS20261124085401-44176.html",
+      "shop_number": "JS20261124085401-44176",
+      "slot": "",
+      "source": [
+        "羊绒皮甲第1页"
+      ]
+    },
+    {
+      "title": "816防羊绒皮甲 鋼線毛皮甲 绵羊毛皮甲（轻甲） 无形13ED 816防人在",
+      "price": "10.00",
+      "url": "https://www.dd373.com/detail-DB20261125110037-49039.html",
+      "shop_number": "DB20261125110037-49039",
+      "slot": "",
+      "source": [
+        "羊绒皮甲第1页"
+      ]
+    },
+    {
+      "title": "【15ED 干净无毛 】15ED 3孔羊绒皮甲 谜团底材",
+      "price": "10.00",
+      "url": "https://www.dd373.com/detail-DB20261123212515-95047.html",
+      "shop_number": "DB20261123212515-95047",
+      "slot": "",
+      "source": [
+        "羊绒皮甲第1页"
+      ]
+    },
+    {
+      "title": "轻甲，无形3孔，高703防，羊绒皮甲，佣兵强制背信好底材",
+      "price": "15.00",
+      "url": "https://www.dd373.com/detail-DB20261115163928-84551.html",
+      "shop_number": "DB20261115163928-84551",
+      "slot": "",
+      "source": [
+        "羊绒皮甲第1页"
+      ]
+    },
+    {
+      "title": "15%极品羊绒皮甲，谜团好底材",
+      "price": "20.00",
+      "url": "https://www.dd373.com/detail-DB20261125202527-22196.html",
+      "shop_number": "DB20261125202527-22196",
+      "slot": "",
+      "source": [
+        "羊绒皮甲第1页"
+      ]
+    },
+    {
+      "title": "羊绒皮甲",
+      "price": "41.00",
+      "url": "https://www.dd373.com/detail-DB20261119192146-68229.html",
+      "shop_number": "DB20261119192146-68229",
+      "slot": "",
+      "source": [
+        "羊绒皮甲第1页"
+      ]
+    },
+    {
+      "title": "甲壳铠鳞甲覆铁甲",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-DB20261118093138-49128.html",
+      "shop_number": "DB20261118093138-49128",
+      "slot": "",
+      "source": [
+        "覆铁甲第1页"
+      ]
+    },
+    {
+      "title": "3孔 571防 15ED 覆铁甲 需要力量149",
+      "price": "1.88",
+      "url": "https://www.dd373.com/detail-DB20261118224418-91380.html",
+      "shop_number": "DB20261118224418-91380",
+      "slot": "",
+      "source": [
+        "覆铁甲第1页"
+      ]
+    },
+    {
+      "title": "3孔覆铁甲",
+      "price": "2.00",
+      "url": "https://www.dd373.com/detail-DB20261115165535-54461.html",
+      "shop_number": "DB20261115165535-54461",
+      "slot": "",
+      "source": [
+        "覆铁甲第1页"
+      ]
+    },
+    {
+      "title": "覆铁甲15ed刚毅底材石块底材",
+      "price": "3.20",
+      "url": "https://www.dd373.com/detail-DB20261115203523-34921.html",
+      "shop_number": "DB20261115203523-34921",
+      "slot": "",
+      "source": [
+        "覆铁甲第1页"
+      ]
+    },
+    {
+      "title": "无形9ed覆铁甲 812防御",
+      "price": "5.80",
+      "url": "https://www.dd373.com/detail-DB20261114212612-86381.html",
+      "shop_number": "DB20261114212612-86381",
+      "slot": "",
+      "source": [
+        "覆铁甲第1页"
+      ]
+    },
+    {
+      "title": "3孔钻石甲 防御470",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-DB20261119164309-40917.html",
+      "shop_number": "DB20261119164309-40917",
+      "slot": "",
+      "source": [
+        "钻石甲第1页"
+      ]
+    },
+    {
+      "title": "钻石甲 3孔强制 背信底材 防御478",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-DB20261118133730-16429.html",
+      "shop_number": "DB20261118133730-16429",
+      "slot": "",
+      "source": [
+        "钻石甲第1页"
+      ]
+    },
+    {
+      "title": "钻石甲 鑽石鎖甲 钻石锁子甲 5ed 514防 3孔 3s",
+      "price": "1.99",
+      "url": "https://www.dd373.com/detail-DB20261116024203-93312.html",
+      "shop_number": "DB20261116024203-93312",
+      "slot": "",
+      "source": [
+        "钻石甲第1页"
+      ]
+    },
+    {
+      "title": "钻石甲9ED",
+      "price": "2.00",
+      "url": "https://www.dd373.com/detail-DB20261116132724-58774.html",
+      "shop_number": "DB20261116132724-58774",
+      "slot": "",
+      "source": [
+        "钻石甲第1页"
+      ]
+    },
+    {
+      "title": "无形钻石甲，无形钻石锁子甲，无形中甲防御793",
+      "price": "3.00",
+      "url": "https://www.dd373.com/detail-DB20261123212857-89415.html",
+      "shop_number": "DB20261123212857-89415",
+      "slot": "",
+      "source": [
+        "钻石甲第1页"
+      ]
+    },
+    {
+      "title": "0孔 无形 钻石锁子甲 钻石甲 733满防",
+      "price": "3.00",
+      "url": "https://www.dd373.com/detail-DB20261121152541-68507.html",
+      "shop_number": "DB20261121152541-68507",
+      "slot": "",
+      "source": [
+        "钻石甲第1页"
+      ]
+    },
+    {
+      "title": "无形 7ed 钻石甲 786防御 刚毅底材 任务4孔",
+      "price": "3.00",
+      "url": "https://www.dd373.com/detail-DB20261118104856-43198.html",
+      "shop_number": "DB20261118104856-43198",
+      "slot": "",
+      "source": [
+        "钻石甲第1页"
+      ]
+    },
+    {
+      "title": "712防 / 无形3孔 / 钻石甲 / 佣兵衣服 / 强制 背信 狂乱 底材 ~~~~~(需要改的 可给15号洗)",
+      "price": "5.00",
+      "url": "https://www.dd373.com/detail-DB20261115230608-27317.html",
+      "shop_number": "DB20261115230608-27317",
+      "slot": "",
+      "source": [
+        "钻石甲第1页"
+      ]
+    },
+    {
+      "title": "无形4孔 609防 骨织甲 需要力量148",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-DB20261123112641-79736.html",
+      "shop_number": "DB20261123112641-79736",
+      "slot": "",
+      "source": [
+        "骨织甲第1页"
+      ]
+    },
+    {
+      "title": "无形4孔 636防 骨织甲 需要力量148",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-DB20261120120750-25829.html",
+      "shop_number": "DB20261120120750-25829",
+      "slot": "",
+      "source": [
+        "骨织甲第1页"
+      ]
+    },
+    {
+      "title": "骨织甲 3孔强制 背信底材",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-DB20261119201703-93783.html",
+      "shop_number": "DB20261119201703-93783",
+      "slot": "",
+      "source": [
+        "骨织甲第1页"
+      ]
+    },
+    {
+      "title": "3孔 骨织甲 430防御",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-DB20261115022814-43836.html",
+      "shop_number": "DB20261115022814-43836",
+      "slot": "",
+      "source": [
+        "骨织甲第1页"
+      ]
+    },
+    {
+      "title": "3孔 骨织甲 504防御 差一点满变",
+      "price": "2.00",
+      "url": "https://www.dd373.com/detail-DB20261119003426-79654.html",
+      "shop_number": "DB20261119003426-79654",
+      "slot": "",
+      "source": [
+        "骨织甲第1页"
+      ]
+    },
+    {
+      "title": "3孔骨织甲7ed541防御背信底材强制底材喧嚣底材财富底",
+      "price": "3.00",
+      "url": "https://www.dd373.com/detail-DB20261117003608-79083.html",
+      "shop_number": "DB20261117003608-79083",
+      "slot": "",
+      "source": [
+        "骨织甲第1页"
+      ]
+    },
+    {
+      "title": "4孔无形骨织甲610防御石块底材刚毅底材",
+      "price": "3.50",
+      "url": "https://www.dd373.com/detail-DB20261116152515-84813.html",
+      "shop_number": "DB20261116152515-84813",
+      "slot": "",
+      "source": [
+        "骨织甲第1页"
+      ]
+    },
+    {
+      "title": "无形骨织甲 10ed/834防御",
+      "price": "4.50",
+      "url": "https://www.dd373.com/detail-DB20261123132835-86074.html",
+      "shop_number": "DB20261123132835-86074",
+      "slot": "",
+      "source": [
+        "骨织甲第1页"
+      ]
+    },
+    {
+      "title": "骨织甲/骸骨链甲/15ED/满581防御",
+      "price": "5.00",
+      "url": "https://www.dd373.com/detail-DB20261121153202-66157.html",
+      "shop_number": "DB20261121153202-66157",
+      "slot": "",
+      "source": [
+        "骨织甲第1页"
+      ]
+    },
+    {
+      "title": "470防御（无ED满防） 4S龙皮甲",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-DB20261125152841-30246.html",
+      "shop_number": "DB20261125152841-30246",
+      "slot": "",
+      "source": [
+        "龙皮甲第1页"
+      ]
+    },
+    {
+      "title": "①法师铠甲259防(请拍2) ②3孔龙皮甲，防御442",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-DB20261117151542-73895.html",
+      "shop_number": "DB20261117151542-73895",
+      "slot": "",
+      "source": [
+        "龙皮甲第1页"
+      ]
+    },
+    {
+      "title": "龙皮甲（无形4孔）",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-DB20261117143009-11909.html",
+      "shop_number": "DB20261117143009-11909",
+      "slot": "",
+      "source": [
+        "龙皮甲第1页"
+      ]
+    },
+    {
+      "title": "4孔龙皮甲 防御532",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-DB20261115234532-11926.html",
+      "shop_number": "DB20261115234532-11926",
+      "slot": "",
+      "source": [
+        "龙皮甲第1页"
+      ]
+    },
+    {
+      "title": "有形龙皮甲，10ED，518防御，石块，刚毅底材",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-DB20261115095914-45561.html",
+      "shop_number": "DB20261115095914-45561",
+      "slot": "",
+      "source": [
+        "龙皮甲第1页"
+      ]
+    },
+    {
+      "title": "11ED 522防御 龙皮甲",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-DB20261114181217-40552.html",
+      "shop_number": "DB20261114181217-40552",
+      "slot": "",
+      "source": [
+        "龙皮甲第1页"
+      ]
+    },
+    {
+      "title": "有形3孔龙皮甲防御447",
+      "price": "1.20",
+      "url": "https://www.dd373.com/detail-DB20261119105320-59079.html",
+      "shop_number": "DB20261119105320-59079",
+      "slot": "",
+      "source": [
+        "龙皮甲第1页"
+      ]
+    },
+    {
+      "title": "无形 龙皮甲 616防 任务4孔",
+      "price": "1.50",
+      "url": "https://www.dd373.com/detail-DB20261125210553-75721.html",
+      "shop_number": "DB20261125210553-75721",
+      "slot": "",
+      "source": [
+        "龙皮甲第1页"
+      ]
+    },
+    {
+      "title": "3孔龙皮甲 423防",
+      "price": "1.88",
+      "url": "https://www.dd373.com/detail-DB20261116170641-38634.html",
+      "shop_number": "DB20261116170641-38634",
+      "slot": "",
+      "source": [
+        "龙皮甲第1页"
+      ]
+    },
+    {
+      "title": "龙皮甲669（无形4孔）",
+      "price": "1.90",
+      "url": "https://www.dd373.com/detail-DB20261121105556-26279.html",
+      "shop_number": "DB20261121105556-26279",
+      "slot": "",
+      "source": [
+        "龙皮甲第1页"
+      ]
+    },
+    {
+      "title": "14ED 14耐久 龙皮甲 536防",
+      "price": "2.00",
+      "url": "https://www.dd373.com/detail-DB20261125185441-70382.html",
+      "shop_number": "DB20261125185441-70382",
+      "slot": "",
+      "source": [
+        "龙皮甲第1页"
+      ]
+    },
+    {
+      "title": "14ED 龙皮甲 536防",
+      "price": "3.00",
+      "url": "https://www.dd373.com/detail-DB20261117121830-72858.html",
+      "shop_number": "DB20261117121830-72858",
+      "slot": "",
+      "source": [
+        "龙皮甲第1页"
+      ]
+    },
+    {
+      "title": "龙皮甲15ed 无毛 541防 3孔 谜团底材",
+      "price": "5.00",
+      "url": "https://www.dd373.com/detail-DB20261125125444-82203.html",
+      "shop_number": "DB20261125125444-82203",
+      "slot": "",
+      "source": [
+        "龙皮甲第1页"
+      ]
+    },
+    {
+      "title": "无形4孔龙皮甲7ED755防御",
+      "price": "5.00",
+      "url": "https://www.dd373.com/detail-DB20261123135339-16783.html",
+      "shop_number": "DB20261123135339-16783",
+      "slot": "",
+      "source": [
+        "龙皮甲第1页"
+      ]
+    },
+    {
+      "title": "佣兵刚毅，无形龙皮甲9ed低需求769防御",
+      "price": "10.00",
+      "url": "https://www.dd373.com/detail-DB20261123004502-26397.html",
+      "shop_number": "DB20261123004502-26397",
+      "slot": "",
+      "source": [
+        "龙皮甲第1页"
+      ]
+    },
+    {
+      "title": "满变龙皮甲15ED，任务四孔",
+      "price": "10.00",
+      "url": "https://www.dd373.com/detail-DB20261115100106-86119.html",
+      "shop_number": "DB20261115100106-86119",
+      "slot": "",
+      "source": [
+        "龙皮甲第1页"
+      ]
+    },
+    {
+      "title": "15增防古龙皮甲，谜团飞龙底材",
+      "price": "20.00",
+      "url": "https://www.dd373.com/detail-DB20261123152015-15660.html",
+      "shop_number": "DB20261123152015-15660",
+      "slot": "",
+      "source": [
+        "龙皮甲第1页"
+      ]
+    },
+    {
+      "title": "龙皮甲 古龙皮 双15ED有形刚毅低需求",
+      "price": "20.00",
+      "url": "https://www.dd373.com/detail-DB20261118113040-67145.html",
+      "shop_number": "DB20261118113040-67145",
+      "slot": "",
+      "source": [
+        "龙皮甲第1页"
+      ]
+    },
+    {
+      "title": "佣兵刚毅，无形龙皮甲13ed低需求797防御",
+      "price": "20.00",
+      "url": "https://www.dd373.com/detail-DB20261114184005-96148.html",
+      "shop_number": "DB20261114184005-96148",
+      "slot": "",
+      "source": [
+        "龙皮甲第2页"
+      ]
+    },
+    {
+      "title": "无形暗影板甲 810ed 刚毅底材",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-DB20261118210512-29866.html",
+      "shop_number": "DB20261118210512-29866",
+      "slot": "",
+      "source": [
+        "暗影板甲第1页"
+      ]
+    },
+    {
+      "title": "无形暗影板甲 817防 无形阴影铠甲 817防 ✰混混出品✰",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-DB20261117170422-77136.html",
+      "shop_number": "DB20261117170422-77136",
+      "slot": "",
+      "source": [
+        "暗影板甲第1页"
+      ]
+    },
+    {
+      "title": "暗影板甲，829防御，刚毅底材，荣耀之链底材",
+      "price": "1.99",
+      "url": "https://www.dd373.com/detail-DB20261123222613-45849.html",
+      "shop_number": "DB20261123222613-45849",
+      "slot": "",
+      "source": [
+        "暗影板甲第1页"
+      ]
+    },
+    {
+      "title": "⭐766防御⭐任务4孔 ⭐无形暗影板甲⭐无形阴影铠甲⭐最好的刚毅底材⭐石块底材⭐刚毅地材⭐人在秒发⭐",
+      "price": "2.00",
+      "url": "https://www.dd373.com/detail-JS20261121101309-63084.html",
+      "shop_number": "JS20261121101309-63084",
+      "slot": "",
+      "source": [
+        "暗影板甲第1页"
+      ]
+    },
+    {
+      "title": "⭐738防⭐任务4孔 ⭐无形暗影板甲⭐无形阴影铠甲⭐最好的刚毅底材⭐石块底材⭐刚毅地材⭐人在秒发⭐",
+      "price": "2.00",
+      "url": "https://www.dd373.com/detail-JS20261121101216-32078.html",
+      "shop_number": "JS20261121101216-32078",
+      "slot": "",
+      "source": [
+        "暗影板甲第1页"
+      ]
+    },
+    {
+      "title": "4孔无形暗影板甲石块底材刚毅底材",
+      "price": "2.00",
+      "url": "https://www.dd373.com/detail-DB20261118200626-28072.html",
+      "shop_number": "DB20261118200626-28072",
+      "slot": "",
+      "source": [
+        "暗影板甲第1页"
+      ]
+    },
+    {
+      "title": "⭐823防御⭐任务4孔 ⭐无形暗影板甲⭐无形阴影铠甲⭐最好的刚毅底材⭐石块底材⭐刚毅地材⭐人在秒发⭐",
+      "price": "2.50",
+      "url": "https://www.dd373.com/detail-DB20261121203430-71799.html",
+      "shop_number": "DB20261121203430-71799",
+      "slot": "",
+      "source": [
+        "暗影板甲第1页"
+      ]
+    },
+    {
+      "title": "⭐817防御⭐任务4孔 ⭐无形暗影板甲⭐无形阴影铠甲⭐最好的刚毅底材⭐石块底材⭐刚毅地材⭐人在秒发⭐",
+      "price": "2.80",
+      "url": "https://www.dd373.com/detail-JS20261121100912-51055.html",
+      "shop_number": "JS20261121100912-51055",
+      "slot": "",
+      "source": [
+        "暗影板甲第1页"
+      ]
+    },
+    {
+      "title": "4孔无形暗影板甲 817防 无形阴影铠甲 817防",
+      "price": "2.80",
+      "url": "https://www.dd373.com/detail-DB20261119145115-87621.html",
+      "shop_number": "DB20261119145115-87621",
+      "slot": "",
+      "source": [
+        "暗影板甲第1页"
+      ]
+    },
+    {
+      "title": "766防御 无形 任务必4孔 暗影板甲",
+      "price": "2.80",
+      "url": "https://www.dd373.com/detail-DB20261116141103-86049.html",
+      "shop_number": "DB20261116141103-86049",
+      "slot": "",
+      "source": [
+        "暗影板甲第1页"
+      ]
+    },
+    {
+      "title": "3孔 8ED 602防御 暗影板甲 野蛮人重甲",
+      "price": "3.00",
+      "url": "https://www.dd373.com/detail-DB20261123090118-19098.html",
+      "shop_number": "DB20261123090118-19098",
+      "slot": "",
+      "source": [
+        "暗影板甲第1页"
+      ]
+    },
+    {
+      "title": "无形 防御784 暗影板甲 阴影铠甲 任务4空",
+      "price": "5.00",
+      "url": "https://www.dd373.com/detail-DB20261125204836-47108.html",
+      "shop_number": "DB20261125204836-47108",
+      "slot": "",
+      "source": [
+        "暗影板甲第1页"
+      ]
+    },
+    {
+      "title": "无形 4孔 阴影 暗影板甲 929防御 9ed",
+      "price": "5.00",
+      "url": "https://www.dd373.com/detail-DB20261125101046-65770.html",
+      "shop_number": "DB20261125101046-65770",
+      "slot": "",
+      "source": [
+        "暗影板甲第1页"
+      ]
+    },
+    {
+      "title": "无形 4孔 阴影 暗影板甲 912防御 9ed",
+      "price": "5.00",
+      "url": "https://www.dd373.com/detail-DB20261124071315-96173.html",
+      "shop_number": "DB20261124071315-96173",
+      "slot": "",
+      "source": [
+        "暗影板甲第1页"
+      ]
+    },
+    {
+      "title": "暗影板甲820",
+      "price": "5.00",
+      "url": "https://www.dd373.com/detail-DB20261117225929-59371.html",
+      "shop_number": "DB20261117225929-59371",
+      "slot": "",
+      "source": [
+        "暗影板甲第1页"
+      ]
+    },
+    {
+      "title": "无形暗影板甲，820防御，刚毅底材",
+      "price": "6.00",
+      "url": "https://www.dd373.com/detail-DB20261116152204-43381.html",
+      "shop_number": "DB20261116152204-43381",
+      "slot": "",
+      "source": [
+        "暗影板甲第1页"
+      ]
+    },
+    {
+      "title": "4孔13ed无形暗影板甲，945防御，刚毅底材，关联神圣铠甲",
+      "price": "15.00",
+      "url": "https://www.dd373.com/detail-DB20261115125231-64042.html",
+      "shop_number": "DB20261115125231-64042",
+      "slot": "",
+      "source": [
+        "暗影板甲第1页",
+        "神圣铠甲第2页"
+      ]
+    },
+    {
+      "title": "无毛【962+】4孔无形 15ed 满变 暗影板甲 刚毅底材 荣耀之链底材",
+      "price": "26.00",
+      "url": "https://www.dd373.com/detail-DB20261123102652-42473.html",
+      "shop_number": "DB20261123102652-42473",
+      "slot": "",
+      "source": [
+        "暗影板甲第1页"
+      ]
+    },
+    {
+      "title": "佣兵刚毅甲，暗影板甲底材，900+防御，力量要求高可通过钢铁面纱提升，完美！便宜出",
+      "price": "28.00",
+      "url": "https://www.dd373.com/detail-DB20261120063352-48340.html",
+      "shop_number": "DB20261120063352-48340",
+      "slot": "",
+      "source": [
+        "暗影板甲第1页"
+      ]
+    },
+    {
+      "title": "15ed无形暗影板甲 阴影铠甲 962满防御 刚毅底材 任务4孔，",
+      "price": "34.50",
+      "url": "https://www.dd373.com/detail-DB20261123132707-45933.html",
+      "shop_number": "DB20261123132707-45933",
+      "slot": "",
+      "source": [
+        "暗影板甲第1页"
+      ]
+    },
+    {
+      "title": "无形双15暗影板甲（防御最高佣兵刚毅甲地菜）",
+      "price": "43.00",
+      "url": "https://www.dd373.com/detail-DB20261120134644-50747.html",
+      "shop_number": "DB20261120134644-50747",
+      "slot": "",
+      "source": [
+        "暗影板甲第2页"
+      ]
+    },
+    {
+      "title": "漆甲 无形 706防御",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-DB20261125160132-32167.html",
+      "shop_number": "DB20261125160132-32167",
+      "slot": "",
+      "source": [
+        "漆甲第1页"
+      ]
+    },
+    {
+      "title": "漆甲 4孔无形 678防和698防2件",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-DB20261123152849-45601.html",
+      "shop_number": "DB20261123152849-45601",
+      "slot": "",
+      "source": [
+        "漆甲第1页"
+      ]
+    },
+    {
+      "title": "3孔漆甲背信底材强制底材喧嚣底材财富底材",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-DB20261119185834-78904.html",
+      "shop_number": "DB20261119185834-78904",
+      "slot": "",
+      "source": [
+        "漆甲第1页"
+      ]
+    },
+    {
+      "title": "有形漆甲601防御便宜卖",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-DB20261118122037-45511.html",
+      "shop_number": "DB20261118122037-45511",
+      "slot": "",
+      "source": [
+        "漆甲第1页"
+      ]
+    },
+    {
+      "title": "3孔漆甲",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-DB20261117181434-65111.html",
+      "shop_number": "DB20261117181434-65111",
+      "slot": "",
+      "source": [
+        "漆甲第1页"
+      ]
+    },
+    {
+      "title": "14ED漆甲617防御，任务4孔刚毅底材",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-DB20261117162926-64970.html",
+      "shop_number": "DB20261117162926-64970",
+      "slot": "",
+      "source": [
+        "漆甲第1页"
+      ]
+    },
+    {
+      "title": "无形4孔漆甲材料",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-DB20261116204100-28222.html",
+      "shop_number": "DB20261116204100-28222",
+      "slot": "",
+      "source": [
+        "漆甲第1页"
+      ]
+    },
+    {
+      "title": "【3孔有形】 漆甲 漆护铠甲 谜团 财富 催促 背信 旋风蛮子极品谜团底材",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-DB20261116201538-22058.html",
+      "shop_number": "DB20261116201538-22058",
+      "slot": "",
+      "source": [
+        "漆甲第1页"
+      ]
+    },
+    {
+      "title": "14ed漆甲",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-DB20261116122407-89842.html",
+      "shop_number": "DB20261116122407-89842",
+      "slot": "",
+      "source": [
+        "漆甲第1页"
+      ]
+    },
+    {
+      "title": "无形漆甲742防御",
+      "price": "1.50",
+      "url": "https://www.dd373.com/detail-DB20261124152259-85733.html",
+      "shop_number": "DB20261124152259-85733",
+      "slot": "",
+      "source": [
+        "漆甲第1页"
+      ]
+    },
+    {
+      "title": "735防御无形漆甲 石块 刚毅",
+      "price": "1.80",
+      "url": "https://www.dd373.com/detail-DB20261116184406-84727.html",
+      "shop_number": "DB20261116184406-84727",
+      "slot": "",
+      "source": [
+        "漆甲第1页"
+      ]
+    },
+    {
+      "title": "无形漆甲747防，任务4孔，刚毅/石块底材",
+      "price": "2.00",
+      "url": "https://www.dd373.com/detail-DB20261123221828-34933.html",
+      "shop_number": "DB20261123221828-34933",
+      "slot": "",
+      "source": [
+        "漆甲第1页"
+      ]
+    },
+    {
+      "title": "漆甲，3孔，增强9防御，有形",
+      "price": "2.00",
+      "url": "https://www.dd373.com/detail-DB20261121211224-86524.html",
+      "shop_number": "DB20261121211224-86524",
+      "slot": "",
+      "source": [
+        "漆甲第1页"
+      ]
+    },
+    {
+      "title": "745防 无形漆甲 秒发",
+      "price": "2.00",
+      "url": "https://www.dd373.com/detail-DB20261118090640-35437.html",
+      "shop_number": "DB20261118090640-35437",
+      "slot": "",
+      "source": [
+        "漆甲第1页"
+      ]
+    },
+    {
+      "title": "无形 漆甲708防御",
+      "price": "2.00",
+      "url": "https://www.dd373.com/detail-DB20261117210450-56540.html",
+      "shop_number": "DB20261117210450-56540",
+      "slot": "",
+      "source": [
+        "漆甲第1页"
+      ]
+    },
+    {
+      "title": "729防御 无形漆甲 7+",
+      "price": "2.00",
+      "url": "https://www.dd373.com/detail-DB20261116185528-37397.html",
+      "shop_number": "DB20261116185528-37397",
+      "slot": "",
+      "source": [
+        "漆甲第1页"
+      ]
+    },
+    {
+      "title": "748 漆甲 任务4S",
+      "price": "2.00",
+      "url": "https://www.dd373.com/detail-DB20261116185440-85296.html",
+      "shop_number": "DB20261116185440-85296",
+      "slot": "",
+      "source": [
+        "漆甲第1页"
+      ]
+    },
+    {
+      "title": "无形 漆甲 729 秒发",
+      "price": "2.00",
+      "url": "https://www.dd373.com/detail-DB20261115233731-72217.html",
+      "shop_number": "DB20261115233731-72217",
+      "slot": "",
+      "source": [
+        "漆甲第1页"
+      ]
+    },
+    {
+      "title": "漆甲 4孔 527防御",
+      "price": "2.00",
+      "url": "https://www.dd373.com/detail-DB20261115160849-12212.html",
+      "shop_number": "DB20261115160849-12212",
+      "slot": "",
+      "source": [
+        "漆甲第2页"
+      ]
+    },
+    {
+      "title": "漆甲",
+      "price": "2.00",
+      "url": "https://www.dd373.com/detail-DB20261114221333-72674.html",
+      "shop_number": "DB20261114221333-72674",
+      "slot": "",
+      "source": [
+        "漆甲第2页"
+      ]
+    },
+    {
+      "title": "762防无形漆甲，任务4孔，刚毅底材",
+      "price": "2.50",
+      "url": "https://www.dd373.com/detail-DB20261124230427-36485.html",
+      "shop_number": "DB20261124230427-36485",
+      "slot": "",
+      "source": [
+        "漆甲第2页"
+      ]
+    },
+    {
+      "title": "711防御无形4孔漆甲",
+      "price": "2.50",
+      "url": "https://www.dd373.com/detail-DB20261124101326-37258.html",
+      "shop_number": "DB20261124101326-37258",
+      "slot": "",
+      "source": [
+        "漆甲第2页"
+      ]
+    },
+    {
+      "title": "漆甲 13ED",
+      "price": "2.80",
+      "url": "https://www.dd373.com/detail-DB20261122095112-90719.html",
+      "shop_number": "DB20261122095112-90719",
+      "slot": "",
+      "source": [
+        "漆甲第2页"
+      ]
+    },
+    {
+      "title": "3孔防御708的漆甲材料",
+      "price": "3.00",
+      "url": "https://www.dd373.com/detail-DB20261123000256-28176.html",
+      "shop_number": "DB20261123000256-28176",
+      "slot": "",
+      "source": [
+        "漆甲第2页"
+      ]
+    },
+    {
+      "title": "【15ED】3孔漆甲 623防 ✰混混出品✰",
+      "price": "3.00",
+      "url": "https://www.dd373.com/detail-DB20261121153803-80762.html",
+      "shop_number": "DB20261121153803-80762",
+      "slot": "",
+      "source": [
+        "漆甲第2页"
+      ]
+    },
+    {
+      "title": "漆甲 8ED 585防御",
+      "price": "3.00",
+      "url": "https://www.dd373.com/detail-DB20261119064900-29461.html",
+      "shop_number": "DB20261119064900-29461",
+      "slot": "",
+      "source": [
+        "漆甲第2页"
+      ]
+    },
+    {
+      "title": "无形漆甲天然四孔，def721",
+      "price": "3.00",
+      "url": "https://www.dd373.com/detail-DB20261116145612-98380.html",
+      "shop_number": "DB20261116145612-98380",
+      "slot": "",
+      "source": [
+        "漆甲第2页"
+      ]
+    },
+    {
+      "title": "3孔无形漆甲",
+      "price": "4.00",
+      "url": "https://www.dd373.com/detail-DB20261125214054-60650.html",
+      "shop_number": "DB20261125214054-60650",
+      "slot": "",
+      "source": [
+        "漆甲第2页"
+      ]
+    },
+    {
+      "title": "漆甲无形4孔",
+      "price": "4.00",
+      "url": "https://www.dd373.com/detail-DB20261116154501-45960.html",
+      "shop_number": "DB20261116154501-45960",
+      "slot": "",
+      "source": [
+        "漆甲第2页"
+      ]
+    },
+    {
+      "title": "无形漆甲，792防，刚毅材料，人在秒发",
+      "price": "4.88",
+      "url": "https://www.dd373.com/detail-DB20261122130553-17711.html",
+      "shop_number": "DB20261122130553-17711",
+      "slot": "",
+      "source": [
+        "漆甲第2页"
+      ]
+    },
+    {
+      "title": "14ed漆甲",
+      "price": "5.00",
+      "url": "https://www.dd373.com/detail-DB20261125214242-46832.html",
+      "shop_number": "DB20261125214242-46832",
+      "slot": "",
+      "source": [
+        "漆甲第2页"
+      ]
+    },
+    {
+      "title": "3孔无形漆甲！精中！背信强制底材，让你小弟坚挺不倒！",
+      "price": "5.00",
+      "url": "https://www.dd373.com/detail-DB20261122111708-14859.html",
+      "shop_number": "DB20261122111708-14859",
+      "slot": "",
+      "source": [
+        "漆甲第2页"
+      ]
+    },
+    {
+      "title": "有形三孔漆甲，战士谜团毕业底材，539防",
+      "price": "5.00",
+      "url": "https://www.dd373.com/detail-DB20261118011151-45593.html",
+      "shop_number": "DB20261118011151-45593",
+      "slot": "",
+      "source": [
+        "漆甲第2页"
+      ]
+    },
+    {
+      "title": "无形漆甲 796f防 4孔 4s",
+      "price": "5.00",
+      "url": "https://www.dd373.com/detail-DB20261116212812-25797.html",
+      "shop_number": "DB20261116212812-25797",
+      "slot": "",
+      "source": [
+        "漆甲第2页"
+      ]
+    },
+    {
+      "title": "【3孔有形】617防御 14ED 10NJ 漆甲 漆护铠甲 谜团 财富 催促 背信 旋风蛮子极品谜团底材",
+      "price": "5.00",
+      "url": "https://www.dd373.com/detail-DB20261116171601-71742.html",
+      "shop_number": "DB20261116171601-71742",
+      "slot": "",
+      "source": [
+        "漆甲第2页"
+      ]
+    },
+    {
+      "title": "4孔漆甲",
+      "price": "5.00",
+      "url": "https://www.dd373.com/detail-DB20261115092745-69008.html",
+      "shop_number": "DB20261115092745-69008",
+      "slot": "",
+      "source": [
+        "漆甲第2页"
+      ]
+    },
+    {
+      "title": "4孔无形漆甲，刚毅、石块底材，人在秒发。",
+      "price": "5.90",
+      "url": "https://www.dd373.com/detail-DB20261116165135-40627.html",
+      "shop_number": "DB20261116165135-40627",
+      "slot": "",
+      "source": [
+        "漆甲第2页"
+      ]
+    },
+    {
+      "title": "无形4孔漆甲漆护铠甲7+ 774防 刚毅底材",
+      "price": "6.00",
+      "url": "https://www.dd373.com/detail-DB20261123192800-20209.html",
+      "shop_number": "DB20261123192800-20209",
+      "slot": "",
+      "source": [
+        "漆甲第2页"
+      ]
+    },
+    {
+      "title": "无形神圣铠甲",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-DB20261119105123-27883.html",
+      "shop_number": "DB20261119105123-27883",
+      "slot": "",
+      "source": [
+        "神圣铠甲第1页"
+      ]
+    },
+    {
+      "title": "无形神圣铠甲，防760",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-DB20261118004223-72112.html",
+      "shop_number": "DB20261118004223-72112",
+      "slot": "",
+      "source": [
+        "神圣铠甲第1页"
+      ]
+    },
+    {
+      "title": "神圣铠甲 14ed",
+      "price": "2.00",
+      "url": "https://www.dd373.com/detail-DB20261120104021-45786.html",
+      "shop_number": "DB20261120104021-45786",
+      "slot": "",
+      "source": [
+        "神圣铠甲第1页"
+      ]
+    },
+    {
+      "title": "神圣铠甲刚毅底材831防御",
+      "price": "2.66",
+      "url": "https://www.dd373.com/detail-DB20261119210218-12458.html",
+      "shop_number": "DB20261119210218-12458",
+      "slot": "",
+      "source": [
+        "神圣铠甲第1页"
+      ]
+    },
+    {
+      "title": "无形神圣铠甲",
+      "price": "3.00",
+      "url": "https://www.dd373.com/detail-DB20261122202140-86307.html",
+      "shop_number": "DB20261122202140-86307",
+      "slot": "",
+      "source": [
+        "神圣铠甲第1页"
+      ]
+    },
+    {
+      "title": "蛮子用神圣铠甲，14ED12耐久，685防。",
+      "price": "3.00",
+      "url": "https://www.dd373.com/detail-DB20261116224658-79331.html",
+      "shop_number": "DB20261116224658-79331",
+      "slot": "",
+      "source": [
+        "神圣铠甲第1页"
+      ]
+    },
+    {
+      "title": "805防，无形神圣铠甲",
+      "price": "3.00",
+      "url": "https://www.dd373.com/detail-DB20261115124027-86091.html",
+      "shop_number": "DB20261115124027-86091",
+      "slot": "",
+      "source": [
+        "神圣铠甲第1页"
+      ]
+    },
+    {
+      "title": "870高防御无形神圣铠甲 刚毅底材 任务4孔",
+      "price": "4.00",
+      "url": "https://www.dd373.com/detail-DB20261125111641-66480.html",
+      "shop_number": "DB20261125111641-66480",
+      "slot": "",
+      "source": [
+        "神圣铠甲第1页"
+      ]
+    },
+    {
+      "title": "867防御无形神圣铠甲 神圣战甲",
+      "price": "4.00",
+      "url": "https://www.dd373.com/detail-DB20261120160621-87694.html",
+      "shop_number": "DB20261120160621-87694",
+      "slot": "",
+      "source": [
+        "神圣铠甲第1页"
+      ]
+    },
+    {
+      "title": "3孔神圣铠甲防御825",
+      "price": "4.00",
+      "url": "https://www.dd373.com/detail-DB20261117010817-86450.html",
+      "shop_number": "DB20261117010817-86450",
+      "slot": "",
+      "source": [
+        "神圣铠甲第1页"
+      ]
+    },
+    {
+      "title": "无形神圣铠甲，832防御，任务打孔4孔，刚毅底材",
+      "price": "4.00",
+      "url": "https://www.dd373.com/detail-DB20261115172331-54164.html",
+      "shop_number": "DB20261115172331-54164",
+      "slot": "",
+      "source": [
+        "神圣铠甲第1页"
+      ]
+    },
+    {
+      "title": "赛季 有型14ed,13耐久685防御神圣铠甲 人形刚毅底材 任务四孔",
+      "price": "4.50",
+      "url": "https://www.dd373.com/detail-DB20261124194245-94979.html",
+      "shop_number": "DB20261124194245-94979",
+      "slot": "",
+      "source": [
+        "神圣铠甲第1页"
+      ]
+    },
+    {
+      "title": "3孔 6ed 神圣铠甲 谜团底材",
+      "price": "5.00",
+      "url": "https://www.dd373.com/detail-DB20261123205553-38888.html",
+      "shop_number": "DB20261123205553-38888",
+      "slot": "",
+      "source": [
+        "神圣铠甲第1页"
+      ]
+    },
+    {
+      "title": "无形神圣铠甲 刚毅底材 最强中甲 防御888 任务4孔",
+      "price": "5.00",
+      "url": "https://www.dd373.com/detail-DB20261118151202-88059.html",
+      "shop_number": "DB20261118151202-88059",
+      "slot": "",
+      "source": [
+        "神圣铠甲第1页"
+      ]
+    },
+    {
+      "title": "15ED无毛神圣铠甲",
+      "price": "5.00",
+      "url": "https://www.dd373.com/detail-DB20261118103857-67095.html",
+      "shop_number": "DB20261118103857-67095",
+      "slot": "",
+      "source": [
+        "神圣铠甲第1页"
+      ]
+    },
+    {
+      "title": "神圣铠甲，14ED 14耐久",
+      "price": "5.00",
+      "url": "https://www.dd373.com/detail-DB20261117220336-36657.html",
+      "shop_number": "DB20261117220336-36657",
+      "slot": "",
+      "source": [
+        "神圣铠甲第1页"
+      ]
+    },
+    {
+      "title": "神圣铠甲 14ED 15耐久",
+      "price": "5.00",
+      "url": "https://www.dd373.com/detail-DB20261116223459-73011.html",
+      "shop_number": "DB20261116223459-73011",
+      "slot": "",
+      "source": [
+        "神圣铠甲第1页"
+      ]
+    },
+    {
+      "title": "4孔无形888防神圣盔甲，神圣铠甲，刚毅底材已有4孔",
+      "price": "5.50",
+      "url": "https://www.dd373.com/detail-DB20261125201238-28258.html",
+      "shop_number": "DB20261125201238-28258",
+      "slot": "",
+      "source": [
+        "神圣铠甲第1页"
+      ]
+    },
+    {
+      "title": "870防神圣铠甲，刚毅底材",
+      "price": "6.00",
+      "url": "https://www.dd373.com/detail-DB20261122143341-24966.html",
+      "shop_number": "DB20261122143341-24966",
+      "slot": "",
+      "source": [
+        "神圣铠甲第1页"
+      ]
+    },
+    {
+      "title": "856防御神圣铠甲",
+      "price": "6.00",
+      "url": "https://www.dd373.com/detail-DB20261116191014-32633.html",
+      "shop_number": "DB20261116191014-32633",
+      "slot": "",
+      "source": [
+        "神圣铠甲第1页"
+      ]
+    },
+    {
+      "title": "无形神圣铠甲，891防御，任务打孔4孔，刚毅底材 人在",
+      "price": "8.00",
+      "url": "https://www.dd373.com/detail-DB20261123140713-15876.html",
+      "shop_number": "DB20261123140713-15876",
+      "slot": "",
+      "source": [
+        "神圣铠甲第2页"
+      ]
+    },
+    {
+      "title": "有形神圣铠甲，15ED，人物刚毅最好底材，691防",
+      "price": "8.00",
+      "url": "https://www.dd373.com/detail-DB20261115220516-24810.html",
+      "shop_number": "DB20261115220516-24810",
+      "slot": "",
+      "source": [
+        "神圣铠甲第2页"
+      ]
+    },
+    {
+      "title": "888 无形神圣铠甲 无形神圣盔甲 无形神圣战甲",
+      "price": "8.80",
+      "url": "https://www.dd373.com/detail-DB20261125101817-71349.html",
+      "shop_number": "DB20261125101817-71349",
+      "slot": "",
+      "source": [
+        "神圣铠甲第2页"
+      ]
+    },
+    {
+      "title": "神圣铠甲898ED",
+      "price": "9.00",
+      "url": "https://www.dd373.com/detail-DB20261118214638-97299.html",
+      "shop_number": "DB20261118214638-97299",
+      "slot": "",
+      "source": [
+        "神圣铠甲第2页"
+      ]
+    },
+    {
+      "title": "882神圣铠甲无形 jp底材",
+      "price": "9.00",
+      "url": "https://www.dd373.com/detail-DB20261115181148-20492.html",
+      "shop_number": "DB20261115181148-20492",
+      "slot": "",
+      "source": [
+        "神圣铠甲第2页"
+      ]
+    },
+    {
+      "title": "15ED无毛有形神圣铠甲任务4孔",
+      "price": "15.00",
+      "url": "https://www.dd373.com/detail-DB20261115202819-80022.html",
+      "shop_number": "DB20261115202819-80022",
+      "slot": "",
+      "source": [
+        "神圣铠甲第2页"
+      ]
+    },
+    {
+      "title": "神圣铠甲 无形 12ED 1009防御",
+      "price": "18.00",
+      "url": "https://www.dd373.com/detail-DB20261122204800-16557.html",
+      "shop_number": "DB20261122204800-16557",
+      "slot": "",
+      "source": [
+        "神圣铠甲第2页"
+      ]
+    },
+    {
+      "title": "无形神圣铠甲12ed 1009防御",
+      "price": "18.00",
+      "url": "https://www.dd373.com/detail-DB20261118233904-73059.html",
+      "shop_number": "DB20261118233904-73059",
+      "slot": "",
+      "source": [
+        "神圣铠甲第2页"
+      ]
+    },
+    {
+      "title": "12ed无形神圣铠甲 任务四孔",
+      "price": "20.00",
+      "url": "https://www.dd373.com/detail-DB20261123094920-47525.html",
+      "shop_number": "DB20261123094920-47525",
+      "slot": "",
+      "source": [
+        "神圣铠甲第2页"
+      ]
+    },
+    {
+      "title": "12ED/15耐久 3孔 神圣盔甲/SA甲/神圣铠甲 谜团底材",
+      "price": "25.00",
+      "url": "https://www.dd373.com/detail-DB20261123192754-54176.html",
+      "shop_number": "DB20261123192754-54176",
+      "slot": "",
+      "source": [
+        "神圣铠甲第2页"
+      ]
+    },
+    {
+      "title": "14无形无毛神圣铠甲，1027超高防御",
+      "price": "66.00",
+      "url": "https://www.dd373.com/detail-DB20261120093750-14808.html",
+      "shop_number": "DB20261120093750-14808",
+      "slot": "",
+      "source": [
+        "神圣铠甲第2页"
+      ]
+    },
+    {
+      "title": "1018超高防神圣铠甲，13ed无毛，刚毅荣耀好底材,已经打孔",
+      "price": "66.00",
+      "url": "https://www.dd373.com/detail-DB20261115233210-57710.html",
+      "shop_number": "DB20261115233210-57710",
+      "slot": "",
+      "source": [
+        "神圣铠甲第2页"
+      ]
+    },
+    {
+      "title": "15ed三孔神圣铠甲",
+      "price": "88.00",
+      "url": "https://www.dd373.com/detail-DB20261125201208-90191.html",
+      "shop_number": "DB20261125201208-90191",
+      "slot": "",
+      "source": [
+        "神圣铠甲第2页"
+      ]
+    }
+  ]
+}

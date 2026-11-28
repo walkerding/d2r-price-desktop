@@ -1,0 +1,221 @@
+{
+  "schema_version": 1,
+  "source": {
+    "provider": "D2Core + DD373 non-season market",
+    "item_type": "jewl / rare jewel",
+    "data_version": "3.4.0",
+    "checked_at": "2026-11-27"
+  },
+  "affixes": [
+    {
+      "key": "enhanced_damage",
+      "label": "强化伤害",
+      "minimum": 0,
+      "maximum": 40,
+      "aliases": ["强化伤害", "增强伤害", "伤害强化", "增伤", "ED"]
+    },
+    {
+      "key": "ias",
+      "label": "攻击速度",
+      "minimum": 0,
+      "maximum": 15,
+      "aliases": ["攻击速度", "攻速", "提速", "IAS"]
+    },
+    {
+      "key": "max_damage",
+      "label": "最大伤害",
+      "minimum": 0,
+      "maximum": 30,
+      "aliases": ["最大伤害值", "最大伤害", "最大伤", "最大", "MAX"]
+    },
+    {
+      "key": "min_damage",
+      "label": "最小伤害",
+      "minimum": 0,
+      "maximum": 18,
+      "aliases": ["最小伤害值", "最小伤害", "最小伤", "最小", "MIN"]
+    },
+    {
+      "key": "attack_rating",
+      "label": "命中率",
+      "minimum": 0,
+      "maximum": 100,
+      "aliases": ["攻击准确率", "准确率", "准确", "命中率", "命中", "AR"]
+    },
+    {
+      "key": "life",
+      "label": "生命",
+      "minimum": 0,
+      "maximum": 20,
+      "aliases": ["生命"]
+    },
+    {
+      "key": "mana",
+      "label": "法力",
+      "minimum": 0,
+      "maximum": 20,
+      "aliases": ["法力", "Mana"]
+    },
+    {
+      "key": "energy",
+      "label": "精力",
+      "minimum": 0,
+      "maximum": 9,
+      "aliases": ["精力", "能量", "ENR", "ENG", "Eng"]
+    },
+    {
+      "key": "strength",
+      "label": "力量",
+      "minimum": 0,
+      "maximum": 9,
+      "aliases": ["力量", "STR", "Str"]
+    },
+    {
+      "key": "dexterity",
+      "label": "敏捷",
+      "minimum": 0,
+      "maximum": 9,
+      "aliases": ["敏捷", "DEX", "Dex"]
+    },
+    {
+      "key": "all_resistance",
+      "label": "全抗",
+      "minimum": 0,
+      "maximum": 15,
+      "aliases": ["所有抗性", "所以抗性", "全抗", "四抗"]
+    },
+    {
+      "key": "fire_resistance",
+      "label": "火焰抗性",
+      "minimum": 0,
+      "maximum": 45,
+      "aliases": ["火焰抗性", "火抗", "火炕", "抗火", "FR"]
+    },
+    {
+      "key": "cold_resistance",
+      "label": "冰霜抗性",
+      "minimum": 0,
+      "maximum": 45,
+      "aliases": ["冰霜抗性", "冰寒抗性", "冰抗", "抗寒", "寒抗", "CR"]
+    },
+    {
+      "key": "lightning_resistance",
+      "label": "闪电抗性",
+      "minimum": 0,
+      "maximum": 45,
+      "aliases": ["闪电抗性", "电抗", "抗电", "电脑", "LR"]
+    },
+    {
+      "key": "poison_resistance",
+      "label": "毒素抗性",
+      "minimum": 0,
+      "maximum": 45,
+      "aliases": ["毒素抗性", "毒抗", "抗毒", "PR"]
+    },
+    {
+      "key": "defense",
+      "label": "防御",
+      "minimum": 0,
+      "maximum": 64,
+      "aliases": ["防御", "防"]
+    },
+    {
+      "key": "fhr",
+      "label": "打击恢复",
+      "minimum": 0,
+      "maximum": 7,
+      "aliases": ["快速打击恢复", "打击恢复", "打击回复", "快打", "打回", "FHR"]
+    },
+    {
+      "key": "magic_find",
+      "label": "MF",
+      "minimum": 0,
+      "maximum": 17,
+      "aliases": ["魔法装备", "打宝", "寻宝", "MF"]
+    },
+    {
+      "key": "gold_find",
+      "label": "额外金币",
+      "minimum": 0,
+      "maximum": 30,
+      "aliases": ["额外金币", "金币提高", "金币", "打钱", "EG"]
+    },
+    {
+      "key": "mana_after_kill",
+      "label": "击杀回蓝",
+      "minimum": 0,
+      "maximum": 3,
+      "aliases": ["每击杀", "击杀回蓝", "击杀后回蓝", "击杀", "EK"]
+    },
+    {
+      "key": "damage_to_mana",
+      "label": "伤害转化为法力",
+      "minimum": 0,
+      "maximum": 12,
+      "aliases": ["受损生命转法力", "伤害转法力", "生命转法力", "受伤回蓝", "受伤转蓝", "转化法力", "DTM"]
+    },
+    {
+      "key": "requirements_reduction",
+      "label": "需求降低",
+      "minimum": 0,
+      "maximum": 15,
+      "aliases": ["降低需求", "需求降低", "减少需求", "减需", "需求"]
+    },
+    {
+      "key": "replenish_life",
+      "label": "生命恢复",
+      "minimum": 0,
+      "maximum": 4,
+      "aliases": ["生命恢复", "回血"]
+    },
+    {
+      "key": "thorns",
+      "label": "攻击者反伤",
+      "minimum": 0,
+      "maximum": 5,
+      "aliases": ["攻击者受到伤害", "攻击者反伤", "反伤", "反弹"]
+    },
+    {
+      "key": "stamina",
+      "label": "耐力",
+      "minimum": 0,
+      "maximum": 25,
+      "aliases": ["最大耐力", "耐力"]
+    },
+    {
+      "key": "replenish_stamina",
+      "label": "回复耐力",
+      "minimum": 0,
+      "maximum": 15,
+      "aliases": ["回复耐力", "耐力回复"]
+    },
+    {
+      "key": "fire_damage",
+      "label": "火焰伤害",
+      "minimum": 0,
+      "maximum": 50,
+      "aliases": ["火焰伤害", "火伤"]
+    },
+    {
+      "key": "cold_damage",
+      "label": "冰冷伤害",
+      "minimum": 0,
+      "maximum": 15,
+      "aliases": ["冰冷伤害", "冰霜伤害", "冰冻伤害", "冰伤", "CD"]
+    },
+    {
+      "key": "lightning_damage",
+      "label": "闪电伤害",
+      "minimum": 0,
+      "maximum": 100,
+      "aliases": ["闪电伤害", "电系伤害", "电伤", "LD"]
+    },
+    {
+      "key": "poison_damage",
+      "label": "毒素伤害",
+      "minimum": 0,
+      "maximum": 100,
+      "aliases": ["毒素伤害", "毒伤", "PD"]
+    }
+  ]
+}

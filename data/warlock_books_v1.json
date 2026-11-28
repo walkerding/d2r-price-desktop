@@ -1,0 +1,336 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-11-25T16:58:31+00:00",
+  "source": {
+    "provider": "D2Core",
+    "url": "https://cdn.d2core.com/data/d2r/3.4.0/planner.json?env=prod&v=2026110606",
+    "game_version": "3.3.93847",
+    "data_version": "3.4.0",
+    "sha256": "d8d61d9350d8d68d91a0265c15920777727757890effee1c672a4957667a2397"
+  },
+  "rules": {
+    "max_sockets": 2,
+    "forms": [
+      "有形",
+      "无形"
+    ],
+    "selection": "主+3技能、可选副技能、0/2孔"
+  },
+  "family": "术士书",
+  "items": [
+    {
+      "slug": "warlock-book-wa2",
+      "code": "wa2",
+      "name": "典籍",
+      "name_en": "Tome",
+      "name_tw": "秘典",
+      "legacy_name": null,
+      "aliases": [
+        "典籍",
+        "Tome",
+        "秘典"
+      ],
+      "grade": "普通",
+      "required_level": 6,
+      "required_strength": 14,
+      "defense_min": 4,
+      "defense_max": 8,
+      "max_sockets": 2,
+      "class_restriction": "术士",
+      "can_roll_skill_mods": true
+    },
+    {
+      "slug": "warlock-book-wa1",
+      "code": "wa1",
+      "name": "古书",
+      "name_en": "Old Book",
+      "name_tw": "舊書",
+      "legacy_name": null,
+      "aliases": [
+        "古书",
+        "Old Book",
+        "舊書"
+      ],
+      "grade": "普通",
+      "required_level": 3,
+      "required_strength": 12,
+      "defense_min": 2,
+      "defense_max": 5,
+      "max_sockets": 2,
+      "class_restriction": "术士",
+      "can_roll_skill_mods": true
+    },
+    {
+      "slug": "warlock-book-wa3",
+      "code": "wa3",
+      "name": "法典",
+      "name_en": "Codex",
+      "name_tw": "寶典",
+      "legacy_name": null,
+      "aliases": [
+        "法典",
+        "Codex",
+        "寶典"
+      ],
+      "grade": "普通",
+      "required_level": 12,
+      "required_strength": 18,
+      "defense_min": 6,
+      "defense_max": 10,
+      "max_sockets": 2,
+      "class_restriction": "术士",
+      "can_roll_skill_mods": true
+    },
+    {
+      "slug": "warlock-book-wa4",
+      "code": "wa4",
+      "name": "纲要",
+      "name_en": "Compendium",
+      "name_tw": "綱要",
+      "legacy_name": null,
+      "aliases": [
+        "纲要",
+        "Compendium",
+        "綱要"
+      ],
+      "grade": "普通",
+      "required_level": 15,
+      "required_strength": 20,
+      "defense_min": 10,
+      "defense_max": 16,
+      "max_sockets": 2,
+      "class_restriction": "术士",
+      "can_roll_skill_mods": true
+    },
+    {
+      "slug": "warlock-book-wa5",
+      "code": "wa5",
+      "name": "魔典",
+      "name_en": "Grimoire",
+      "name_tw": "魔典",
+      "legacy_name": null,
+      "aliases": [
+        "魔典",
+        "Grimoire"
+      ],
+      "grade": "普通",
+      "required_level": 18,
+      "required_strength": 25,
+      "defense_min": 15,
+      "defense_max": 20,
+      "max_sockets": 2,
+      "class_restriction": "术士",
+      "can_roll_skill_mods": true
+    },
+    {
+      "slug": "warlock-book-wa6",
+      "code": "wa6",
+      "name": "焦黑文本",
+      "name_en": "Burnt Text",
+      "name_tw": "焦灼書冊",
+      "legacy_name": null,
+      "aliases": [
+        "焦黑文本",
+        "Burnt Text",
+        "焦灼書冊"
+      ],
+      "grade": "扩展",
+      "required_level": 24,
+      "required_strength": 38,
+      "defense_min": 38,
+      "defense_max": 48,
+      "max_sockets": 2,
+      "class_restriction": "术士",
+      "can_roll_skill_mods": true
+    },
+    {
+      "slug": "warlock-book-wa9",
+      "code": "wa9",
+      "name": "魔附纲要",
+      "name_en": "Possessed Compendium",
+      "name_tw": "著魔綱要",
+      "legacy_name": null,
+      "aliases": [
+        "魔附纲要",
+        "Possessed Compendium",
+        "著魔綱要"
+      ],
+      "grade": "扩展",
+      "required_level": 36,
+      "required_strength": 50,
+      "defense_min": 50,
+      "defense_max": 64,
+      "max_sockets": 2,
+      "class_restriction": "术士",
+      "can_roll_skill_mods": true
+    },
+    {
+      "slug": "warlock-book-waa",
+      "code": "waa",
+      "name": "魔附魔典",
+      "name_en": "Possessed Grimoire",
+      "name_tw": "著魔魔典",
+      "legacy_name": null,
+      "aliases": [
+        "魔附魔典",
+        "Possessed Grimoire",
+        "著魔魔典"
+      ],
+      "grade": "扩展",
+      "required_level": 40,
+      "required_strength": 58,
+      "defense_min": 58,
+      "defense_max": 70,
+      "max_sockets": 2,
+      "class_restriction": "术士",
+      "can_roll_skill_mods": true
+    },
+    {
+      "slug": "warlock-book-wa7",
+      "code": "wa7",
+      "name": "黑暗典籍",
+      "name_en": "Dark Tome",
+      "name_tw": "黑暗秘典",
+      "legacy_name": null,
+      "aliases": [
+        "黑暗典籍",
+        "Dark Tome",
+        "黑暗秘典"
+      ],
+      "grade": "扩展",
+      "required_level": 29,
+      "required_strength": 41,
+      "defense_min": 41,
+      "defense_max": 52,
+      "max_sockets": 2,
+      "class_restriction": "术士",
+      "can_roll_skill_mods": true
+    },
+    {
+      "slug": "warlock-book-wa8",
+      "code": "wa8",
+      "name": "黑暗法典",
+      "name_en": "Dark Codex",
+      "name_tw": "黑暗寶典",
+      "legacy_name": null,
+      "aliases": [
+        "黑暗法典",
+        "Dark Codex",
+        "黑暗寶典"
+      ],
+      "grade": "扩展",
+      "required_level": 33,
+      "required_strength": 47,
+      "defense_min": 44,
+      "defense_max": 55,
+      "max_sockets": 2,
+      "class_restriction": "术士",
+      "can_roll_skill_mods": true
+    },
+    {
+      "slug": "warlock-book-wae",
+      "code": "wae",
+      "name": "亵渎纲要",
+      "name_en": "Blasphemous Compendium",
+      "name_tw": "褻瀆綱要",
+      "legacy_name": null,
+      "aliases": [
+        "亵渎纲要",
+        "Blasphemous Compendium",
+        "褻瀆綱要"
+      ],
+      "grade": "精华",
+      "required_level": 60,
+      "required_strength": 95,
+      "defense_min": 100,
+      "defense_max": 146,
+      "max_sockets": 2,
+      "class_restriction": "术士",
+      "can_roll_skill_mods": true
+    },
+    {
+      "slug": "warlock-book-waf",
+      "code": "waf",
+      "name": "亵渎魔典",
+      "name_en": "Blasphemous Grimoire",
+      "name_tw": "褻瀆魔典",
+      "legacy_name": null,
+      "aliases": [
+        "亵渎魔典",
+        "Blasphemous Grimoire",
+        "褻瀆魔典"
+      ],
+      "grade": "精华",
+      "required_level": 65,
+      "required_strength": 106,
+      "defense_min": 103,
+      "defense_max": 148,
+      "max_sockets": 2,
+      "class_restriction": "术士",
+      "can_roll_skill_mods": true
+    },
+    {
+      "slug": "warlock-book-wac",
+      "code": "wac",
+      "name": "神秘典籍",
+      "name_en": "Occult Tome",
+      "name_tw": "神秘秘典",
+      "legacy_name": null,
+      "aliases": [
+        "神秘典籍",
+        "Occult Tome",
+        "神秘秘典"
+      ],
+      "grade": "精华",
+      "required_level": 49,
+      "required_strength": 82,
+      "defense_min": 96,
+      "defense_max": 141,
+      "max_sockets": 2,
+      "class_restriction": "术士",
+      "can_roll_skill_mods": true
+    },
+    {
+      "slug": "warlock-book-wad",
+      "code": "wad",
+      "name": "神秘法典",
+      "name_en": "Occult Codex",
+      "name_tw": "神秘寶典",
+      "legacy_name": null,
+      "aliases": [
+        "神秘法典",
+        "Occult Codex",
+        "神秘寶典"
+      ],
+      "grade": "精华",
+      "required_level": 50,
+      "required_strength": 91,
+      "defense_min": 98,
+      "defense_max": 142,
+      "max_sockets": 2,
+      "class_restriction": "术士",
+      "can_roll_skill_mods": true
+    },
+    {
+      "slug": "warlock-book-wab",
+      "code": "wab",
+      "name": "遗世卷册",
+      "name_en": "Forgotten Volume",
+      "name_tw": "被遺忘的書冊",
+      "legacy_name": null,
+      "aliases": [
+        "遗世卷册",
+        "Forgotten Volume",
+        "被遺忘的書冊"
+      ],
+      "grade": "精华",
+      "required_level": 44,
+      "required_strength": 77,
+      "defense_min": 95,
+      "defense_max": 139,
+      "max_sockets": 2,
+      "class_restriction": "术士",
+      "can_roll_skill_mods": true
+    }
+  ]
+}

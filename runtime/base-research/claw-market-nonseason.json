@@ -1,0 +1,3182 @@
+{
+  "generated_at": "2026-11-26T19:17:34",
+  "realm": {
+    "season": "非赛季",
+    "mode": "普通",
+    "version": "术士君临",
+    "label": "非赛季·术士君临·普通",
+    "is_default": false
+  },
+  "cookie_loaded": true,
+  "targets": [
+    "符文刃爪",
+    "符文爪",
+    "剪咬手推剑",
+    "近身剪",
+    "狂野钩爪",
+    "猛禽爪",
+    "手推剑",
+    "腕剑",
+    "战斗缠刃拳套",
+    "战争拳套",
+    "大型刃爪",
+    "巨鹰爪",
+    "大型手爪刀",
+    "刀刃拳套",
+    "剪咬拳刃",
+    "拳刃",
+    "手镰",
+    "腕刺",
+    "缠刃拳套",
+    "斧刃拳套",
+    "剪咬拳剑",
+    "拳剑",
+    "刃爪",
+    "手爪刀",
+    "腕刃",
+    "爪子",
+    "拳套"
+  ],
+  "reports": [
+    {
+      "label": "关键词",
+      "page": 1,
+      "count": 12,
+      "has_more": false,
+      "warning": null,
+      "from_cache": false,
+      "url": "https://www.dd373.com/s-rj8jp0-hbq9n0-f3cjxb-0-0-0-tk989m-0-0-0-0-1-20-3-1.html?KeyWord=%E7%AC%A6%E6%96%87%E5%88%83%E7%88%AA"
+    },
+    {
+      "label": "关键词",
+      "page": 1,
+      "count": 20,
+      "has_more": true,
+      "warning": null,
+      "from_cache": false,
+      "url": "https://www.dd373.com/s-rj8jp0-hbq9n0-f3cjxb-0-0-0-tk989m-0-0-0-0-1-20-3-1.html?KeyWord=%E7%AC%A6%E6%96%87%E7%88%AA"
+    },
+    {
+      "label": "关键词",
+      "page": 2,
+      "count": 20,
+      "has_more": true,
+      "warning": null,
+      "from_cache": false,
+      "url": "https://www.dd373.com/s-rj8jp0-hbq9n0-f3cjxb-0-0-0-tk989m-0-0-0-0-2-20-3-1.html?KeyWord=%E7%AC%A6%E6%96%87%E7%88%AA"
+    },
+    {
+      "label": "关键词",
+      "page": 3,
+      "count": 20,
+      "has_more": true,
+      "warning": null,
+      "from_cache": false,
+      "url": "https://www.dd373.com/s-rj8jp0-hbq9n0-f3cjxb-0-0-0-tk989m-0-0-0-0-3-20-3-1.html?KeyWord=%E7%AC%A6%E6%96%87%E7%88%AA"
+    },
+    {
+      "label": "关键词",
+      "page": 4,
+      "count": 11,
+      "has_more": false,
+      "warning": null,
+      "from_cache": false,
+      "url": "https://www.dd373.com/s-rj8jp0-hbq9n0-f3cjxb-0-0-0-tk989m-0-0-0-0-4-20-3-1.html?KeyWord=%E7%AC%A6%E6%96%87%E7%88%AA"
+    },
+    {
+      "label": "关键词",
+      "page": 1,
+      "count": 0,
+      "has_more": false,
+      "warning": "really_empty",
+      "from_cache": false,
+      "url": "https://www.dd373.com/s-rj8jp0-hbq9n0-f3cjxb-0-0-0-tk989m-0-0-0-0-1-20-3-1.html?KeyWord=%E5%89%AA%E5%92%AC%E6%89%8B%E6%8E%A8%E5%89%91"
+    },
+    {
+      "label": "关键词",
+      "page": 1,
+      "count": 2,
+      "has_more": false,
+      "warning": null,
+      "from_cache": false,
+      "url": "https://www.dd373.com/s-rj8jp0-hbq9n0-f3cjxb-0-0-0-tk989m-0-0-0-0-1-20-3-1.html?KeyWord=%E8%BF%91%E8%BA%AB%E5%89%AA"
+    },
+    {
+      "label": "关键词",
+      "page": 1,
+      "count": 9,
+      "has_more": false,
+      "warning": null,
+      "from_cache": false,
+      "url": "https://www.dd373.com/s-rj8jp0-hbq9n0-f3cjxb-0-0-0-tk989m-0-0-0-0-1-20-3-1.html?KeyWord=%E7%8B%82%E9%87%8E%E9%92%A9%E7%88%AA"
+    },
+    {
+      "label": "关键词",
+      "page": 1,
+      "count": 20,
+      "has_more": true,
+      "warning": null,
+      "from_cache": false,
+      "url": "https://www.dd373.com/s-rj8jp0-hbq9n0-f3cjxb-0-0-0-tk989m-0-0-0-0-1-20-3-1.html?KeyWord=%E7%8C%9B%E7%A6%BD%E7%88%AA"
+    },
+    {
+      "label": "关键词",
+      "page": 2,
+      "count": 0,
+      "has_more": false,
+      "warning": "really_empty",
+      "from_cache": false,
+      "url": "https://www.dd373.com/s-rj8jp0-hbq9n0-f3cjxb-0-0-0-tk989m-0-0-0-0-2-20-3-1.html?KeyWord=%E7%8C%9B%E7%A6%BD%E7%88%AA"
+    },
+    {
+      "label": "关键词",
+      "page": 1,
+      "count": 7,
+      "has_more": false,
+      "warning": null,
+      "from_cache": false,
+      "url": "https://www.dd373.com/s-rj8jp0-hbq9n0-f3cjxb-0-0-0-tk989m-0-0-0-0-1-20-3-1.html?KeyWord=%E6%89%8B%E6%8E%A8%E5%89%91"
+    },
+    {
+      "label": "关键词",
+      "page": 1,
+      "count": 11,
+      "has_more": false,
+      "warning": null,
+      "from_cache": false,
+      "url": "https://www.dd373.com/s-rj8jp0-hbq9n0-f3cjxb-0-0-0-tk989m-0-0-0-0-1-20-3-1.html?KeyWord=%E8%85%95%E5%89%91"
+    },
+    {
+      "label": "关键词",
+      "page": 1,
+      "count": 0,
+      "has_more": false,
+      "warning": "really_empty",
+      "from_cache": false,
+      "url": "https://www.dd373.com/s-rj8jp0-hbq9n0-f3cjxb-0-0-0-tk989m-0-0-0-0-1-20-3-1.html?KeyWord=%E6%88%98%E6%96%97%E7%BC%A0%E5%88%83%E6%8B%B3%E5%A5%97"
+    },
+    {
+      "label": "关键词",
+      "page": 1,
+      "count": 1,
+      "has_more": false,
+      "warning": null,
+      "from_cache": false,
+      "url": "https://www.dd373.com/s-rj8jp0-hbq9n0-f3cjxb-0-0-0-tk989m-0-0-0-0-1-20-3-1.html?KeyWord=%E6%88%98%E4%BA%89%E6%8B%B3%E5%A5%97"
+    },
+    {
+      "label": "关键词",
+      "page": 1,
+      "count": 20,
+      "has_more": true,
+      "warning": null,
+      "from_cache": false,
+      "url": "https://www.dd373.com/s-rj8jp0-hbq9n0-f3cjxb-0-0-0-tk989m-0-0-0-0-1-20-3-1.html?KeyWord=%E5%A4%A7%E5%9E%8B%E5%88%83%E7%88%AA"
+    },
+    {
+      "label": "关键词",
+      "page": 2,
+      "count": 20,
+      "has_more": true,
+      "warning": null,
+      "from_cache": false,
+      "url": "https://www.dd373.com/s-rj8jp0-hbq9n0-f3cjxb-0-0-0-tk989m-0-0-0-0-2-20-3-1.html?KeyWord=%E5%A4%A7%E5%9E%8B%E5%88%83%E7%88%AA"
+    },
+    {
+      "label": "关键词",
+      "page": 3,
+      "count": 16,
+      "has_more": false,
+      "warning": null,
+      "from_cache": false,
+      "url": "https://www.dd373.com/s-rj8jp0-hbq9n0-f3cjxb-0-0-0-tk989m-0-0-0-0-3-20-3-1.html?KeyWord=%E5%A4%A7%E5%9E%8B%E5%88%83%E7%88%AA"
+    },
+    {
+      "label": "关键词",
+      "page": 1,
+      "count": 20,
+      "has_more": true,
+      "warning": null,
+      "from_cache": false,
+      "url": "https://www.dd373.com/s-rj8jp0-hbq9n0-f3cjxb-0-0-0-tk989m-0-0-0-0-1-20-3-1.html?KeyWord=%E5%B7%A8%E9%B9%B0%E7%88%AA"
+    },
+    {
+      "label": "关键词",
+      "page": 2,
+      "count": 20,
+      "has_more": true,
+      "warning": null,
+      "from_cache": false,
+      "url": "https://www.dd373.com/s-rj8jp0-hbq9n0-f3cjxb-0-0-0-tk989m-0-0-0-0-2-20-3-1.html?KeyWord=%E5%B7%A8%E9%B9%B0%E7%88%AA"
+    },
+    {
+      "label": "关键词",
+      "page": 3,
+      "count": 20,
+      "has_more": true,
+      "warning": null,
+      "from_cache": false,
+      "url": "https://www.dd373.com/s-rj8jp0-hbq9n0-f3cjxb-0-0-0-tk989m-0-0-0-0-3-20-3-1.html?KeyWord=%E5%B7%A8%E9%B9%B0%E7%88%AA"
+    },
+    {
+      "label": "关键词",
+      "page": 4,
+      "count": 20,
+      "has_more": true,
+      "warning": null,
+      "from_cache": false,
+      "url": "https://www.dd373.com/s-rj8jp0-hbq9n0-f3cjxb-0-0-0-tk989m-0-0-0-0-4-20-3-1.html?KeyWord=%E5%B7%A8%E9%B9%B0%E7%88%AA"
+    },
+    {
+      "label": "关键词",
+      "page": 5,
+      "count": 20,
+      "has_more": true,
+      "warning": null,
+      "from_cache": false,
+      "url": "https://www.dd373.com/s-rj8jp0-hbq9n0-f3cjxb-0-0-0-tk989m-0-0-0-0-5-20-3-1.html?KeyWord=%E5%B7%A8%E9%B9%B0%E7%88%AA"
+    },
+    {
+      "label": "关键词",
+      "page": 6,
+      "count": 20,
+      "has_more": true,
+      "warning": null,
+      "from_cache": false,
+      "url": "https://www.dd373.com/s-rj8jp0-hbq9n0-f3cjxb-0-0-0-tk989m-0-0-0-0-6-20-3-1.html?KeyWord=%E5%B7%A8%E9%B9%B0%E7%88%AA"
+    },
+    {
+      "label": "关键词",
+      "page": 7,
+      "count": 8,
+      "has_more": false,
+      "warning": null,
+      "from_cache": false,
+      "url": "https://www.dd373.com/s-rj8jp0-hbq9n0-f3cjxb-0-0-0-tk989m-0-0-0-0-7-20-3-1.html?KeyWord=%E5%B7%A8%E9%B9%B0%E7%88%AA"
+    },
+    {
+      "label": "关键词",
+      "page": 1,
+      "count": 10,
+      "has_more": false,
+      "warning": null,
+      "from_cache": false,
+      "url": "https://www.dd373.com/s-rj8jp0-hbq9n0-f3cjxb-0-0-0-tk989m-0-0-0-0-1-20-3-1.html?KeyWord=%E5%A4%A7%E5%9E%8B%E6%89%8B%E7%88%AA%E5%88%80"
+    },
+    {
+      "label": "关键词",
+      "page": 1,
+      "count": 0,
+      "has_more": false,
+      "warning": "really_empty",
+      "from_cache": false,
+      "url": "https://www.dd373.com/s-rj8jp0-hbq9n0-f3cjxb-0-0-0-tk989m-0-0-0-0-1-20-3-1.html?KeyWord=%E5%88%80%E5%88%83%E6%8B%B3%E5%A5%97"
+    },
+    {
+      "label": "关键词",
+      "page": 1,
+      "count": 2,
+      "has_more": false,
+      "warning": null,
+      "from_cache": false,
+      "url": "https://www.dd373.com/s-rj8jp0-hbq9n0-f3cjxb-0-0-0-tk989m-0-0-0-0-1-20-3-1.html?KeyWord=%E5%89%AA%E5%92%AC%E6%8B%B3%E5%88%83"
+    },
+    {
+      "label": "关键词",
+      "page": 1,
+      "count": 2,
+      "has_more": false,
+      "warning": null,
+      "from_cache": false,
+      "url": "https://www.dd373.com/s-rj8jp0-hbq9n0-f3cjxb-0-0-0-tk989m-0-0-0-0-1-20-3-1.html?KeyWord=%E6%8B%B3%E5%88%83"
+    },
+    {
+      "label": "关键词",
+      "page": 1,
+      "count": 0,
+      "has_more": false,
+      "warning": "really_empty",
+      "from_cache": false,
+      "url": "https://www.dd373.com/s-rj8jp0-hbq9n0-f3cjxb-0-0-0-tk989m-0-0-0-0-1-20-3-1.html?KeyWord=%E6%89%8B%E9%95%B0"
+    },
+    {
+      "label": "关键词",
+      "page": 1,
+      "count": 0,
+      "has_more": false,
+      "warning": "really_empty",
+      "from_cache": false,
+      "url": "https://www.dd373.com/s-rj8jp0-hbq9n0-f3cjxb-0-0-0-tk989m-0-0-0-0-1-20-3-1.html?KeyWord=%E8%85%95%E5%88%BA"
+    },
+    {
+      "label": "关键词",
+      "page": 1,
+      "count": 0,
+      "has_more": false,
+      "warning": "really_empty",
+      "from_cache": false,
+      "url": "https://www.dd373.com/s-rj8jp0-hbq9n0-f3cjxb-0-0-0-tk989m-0-0-0-0-1-20-3-1.html?KeyWord=%E7%BC%A0%E5%88%83%E6%8B%B3%E5%A5%97"
+    },
+    {
+      "label": "关键词",
+      "page": 1,
+      "count": 0,
+      "has_more": false,
+      "warning": "really_empty",
+      "from_cache": false,
+      "url": "https://www.dd373.com/s-rj8jp0-hbq9n0-f3cjxb-0-0-0-tk989m-0-0-0-0-1-20-3-1.html?KeyWord=%E6%96%A7%E5%88%83%E6%8B%B3%E5%A5%97"
+    },
+    {
+      "label": "关键词",
+      "page": 1,
+      "count": 0,
+      "has_more": false,
+      "warning": "really_empty",
+      "from_cache": false,
+      "url": "https://www.dd373.com/s-rj8jp0-hbq9n0-f3cjxb-0-0-0-tk989m-0-0-0-0-1-20-3-1.html?KeyWord=%E5%89%AA%E5%92%AC%E6%8B%B3%E5%89%91"
+    },
+    {
+      "label": "关键词",
+      "page": 1,
+      "count": 0,
+      "has_more": false,
+      "warning": "really_empty",
+      "from_cache": false,
+      "url": "https://www.dd373.com/s-rj8jp0-hbq9n0-f3cjxb-0-0-0-tk989m-0-0-0-0-1-20-3-1.html?KeyWord=%E6%8B%B3%E5%89%91"
+    },
+    {
+      "label": "关键词",
+      "page": 1,
+      "count": 20,
+      "has_more": true,
+      "warning": null,
+      "from_cache": false,
+      "url": "https://www.dd373.com/s-rj8jp0-hbq9n0-f3cjxb-0-0-0-tk989m-0-0-0-0-1-20-3-1.html?KeyWord=%E5%88%83%E7%88%AA"
+    },
+    {
+      "label": "关键词",
+      "page": 2,
+      "count": 20,
+      "has_more": true,
+      "warning": null,
+      "from_cache": false,
+      "url": "https://www.dd373.com/s-rj8jp0-hbq9n0-f3cjxb-0-0-0-tk989m-0-0-0-0-2-20-3-1.html?KeyWord=%E5%88%83%E7%88%AA"
+    },
+    {
+      "label": "关键词",
+      "page": 3,
+      "count": 20,
+      "has_more": true,
+      "warning": null,
+      "from_cache": false,
+      "url": "https://www.dd373.com/s-rj8jp0-hbq9n0-f3cjxb-0-0-0-tk989m-0-0-0-0-3-20-3-1.html?KeyWord=%E5%88%83%E7%88%AA"
+    },
+    {
+      "label": "关键词",
+      "page": 4,
+      "count": 8,
+      "has_more": false,
+      "warning": null,
+      "from_cache": false,
+      "url": "https://www.dd373.com/s-rj8jp0-hbq9n0-f3cjxb-0-0-0-tk989m-0-0-0-0-4-20-3-1.html?KeyWord=%E5%88%83%E7%88%AA"
+    },
+    {
+      "label": "关键词",
+      "page": 1,
+      "count": 11,
+      "has_more": false,
+      "warning": null,
+      "from_cache": false,
+      "url": "https://www.dd373.com/s-rj8jp0-hbq9n0-f3cjxb-0-0-0-tk989m-0-0-0-0-1-20-3-1.html?KeyWord=%E6%89%8B%E7%88%AA%E5%88%80"
+    },
+    {
+      "label": "关键词",
+      "page": 1,
+      "count": 0,
+      "has_more": false,
+      "warning": "really_empty",
+      "from_cache": false,
+      "url": "https://www.dd373.com/s-rj8jp0-hbq9n0-f3cjxb-0-0-0-tk989m-0-0-0-0-1-20-3-1.html?KeyWord=%E8%85%95%E5%88%83"
+    },
+    {
+      "label": "关键词",
+      "page": 1,
+      "count": 12,
+      "has_more": false,
+      "warning": null,
+      "from_cache": false,
+      "url": "https://www.dd373.com/s-rj8jp0-hbq9n0-f3cjxb-0-0-0-tk989m-0-0-0-0-1-20-3-1.html?KeyWord=%E7%88%AA%E5%AD%90"
+    },
+    {
+      "label": "关键词",
+      "page": 1,
+      "count": 1,
+      "has_more": false,
+      "warning": null,
+      "from_cache": false,
+      "url": "https://www.dd373.com/s-rj8jp0-hbq9n0-f3cjxb-0-0-0-tk989m-0-0-0-0-1-20-3-1.html?KeyWord=%E6%8B%B3%E5%A5%97"
+    }
+  ],
+  "errors": [],
+  "verification": null,
+  "summary": {
+    "listings": 251,
+    "by_slot": {
+      "": 251
+    },
+    "markers": {
+      "socket": 96,
+      "ethereal": 0,
+      "enhanced": 17,
+      "defense": 0,
+      "skill": 9,
+      "runeword_intent": 67,
+      "bundle": 4,
+      "service": 31
+    },
+    "examples": {
+      "socket": [
+        "符文刃爪 3孔 2凤凰攻击 符文爪",
+        "符文刃爪，2雷电爪，任务3孔，刺客马赛克底材，模糊，符文爪",
+        "符文刃爪 3神龙摆尾 3孔 符文爪",
+        "符文刃爪 3凤凰攻击2寒冰刃 3镶孔 | 3凤凰击2冰爪 3孔 符文爪 cl16",
+        "3凤凰2寒冰符文刃爪 攻速最快爪 任务3孔",
+        "符文刃爪 +3凤凰攻击 +1雷电爪 +2利刃之怒 3镶孔 | 符文爪 3凤凰击 1电爪 2利刃之盾 3孔 CX12",
+        "符文刃爪 +3凤凰攻击 +1雷电爪 +1寒冰刃 3镶孔 | 符文爪 3凤凰击 1电爪 1冰爪 3孔 CX13",
+        "3孔2寒冰刃的符文爪 马赛克底材"
+      ],
+      "ethereal": [],
+      "enhanced": [
+        "一对6雷电1刃盾14/13电伤符文爪对爪，高ed+元素伤 符文爪-30最快攻速和巨鹰爪一样，秒发 关联 3凤凰 6凤凰 巨鹰爪 大型刃爪 符文爪 15电",
+        "🔰 24小时秒发 🔰 刺客PK极品333符文爪爪 9ED 2AR 3翔龙脚 3寒冰刃 3雷光卫哨 3孔《刺客极品》",
+        "一对263/254ed6凤凰1寒冰巨鹰爪+巨爪马赛克成品，元素3伤均高变量，最佳底材3凤凰巨鹰爪搭配副手巨爪制作，秒发 大型刃爪 关联 3凤巨鹰爪 3凤凰巨鹰爪6凤凰 大型刃爪 符文爪 15电 模糊 马赛克",
+        "狂野钩爪，2凤凰，1死亡守卫，13ED，1命中，任务3孔，马赛克底材",
+        "猛禽爪 3凤凰 12ed 2命中",
+        "3孔腕剑，15增伤12耐久3凤凰击",
+        "巨鹰爪/大型刃爪1凤凰1飞龙1寒冰刃14ed人在线秒发货",
+        "大型刃爪 巨鹰爪 15ED3涂毒 秒发"
+      ],
+      "defense": [],
+      "skill": [
+        "2凤凰符文爪，带其他随机技能",
+        "2凤1寒冰1飞龙符文爪，全是有用技能，速度最快",
+        "1对电陷阱符文爪3雷光守卫其他技能看图",
+        "一对14电 4凤凰1心灵1影散1龙摆尾 马赛克巨鹰爪巨爪搭配 元素3伤均高变量，最佳底材巨鹰爪搭配副手巨爪制作，节省过路多个技能点，秒发 大型刃爪 关联 3凤巨鹰爪 3凤凰巨鹰爪6凤凰 大型刃爪 符文爪 15电 模糊 马赛克",
+        "一对4凤凰4寒冰2暗影符文爪猛禽对爪，高元素伤 符文爪-30最快攻速和巨鹰爪一样搭配副手猛禽技能叠满，秒发 关联 3凤凰 6凤凰 巨鹰爪 大型刃爪 符文爪 15电",
+        "大型刃爪/巨鹰爪 有毛 2影身大师 1飞龙在飞 1心灵震爆 节省路过技能点",
+        "已做成品马赛克，最好的巨鹰爪底材，带凤凰攻击，心灵爆震，飞龙在天，省6技能模糊爪",
+        "3孔 1凤 1心灵震爆 巨鹰爪 省3点技能点"
+      ],
+      "runeword_intent": [
+        "+1凤凰攻击 +2寒冰刃 符文刃爪 符文爪 马赛克底材",
+        "符文刃爪，2雷电爪，任务3孔，刺客马赛克底材，模糊，符文爪",
+        "3孔2寒冰刃的符文爪 马赛克底材",
+        "3孔2灵蛇击符文爪 马赛克底材",
+        "符文爪，3寒冰刃，2涂毒，模糊底材，马赛克",
+        "符文爪+2凤凰击2利刃1；雷光守卫任务3孔马赛克底材",
+        "+2凤凰击符文爪马赛克底材",
+        "符文爪 3神龙摆尾 3飞龙在天 1寒冰刃 龙虎 龙虎凤刺客最好底材 攻速最快 马赛克 模糊 关联巨鹰爪 3孔"
+      ],
+      "bundle": [
+        "一对14电 4凤凰1心灵1影散1龙摆尾 马赛克巨鹰爪巨爪搭配 元素3伤均高变量，最佳底材巨鹰爪搭配副手巨爪制作，节省过路多个技能点，秒发 大型刃爪 关联 3凤巨鹰爪 3凤凰巨鹰爪6凤凰 大型刃爪 符文爪 15电 模糊 马赛克",
+        "巨鹰爪+2凤凰击任务3孔马赛克底材任选",
+        "马赛克底材（巨鹰爪）❤️❤️❤️❤️❶+2凤凰 +1飞龙在天 ❷+3寒冰刃 +1飞龙在天 每单任选一件",
+        "巨鹰爪+2凤凰击 3利刃之盾 1死亡首位 任务3孔马赛克底材任选"
+      ],
+      "service": [
+        "符文刃爪，2雷电爪，任务3孔，刺客马赛克底材，模糊，符文爪",
+        "3凤凰2寒冰符文刃爪 攻速最快爪 任务3孔",
+        "1凤 符文爪 任务3孔",
+        "符文爪+2凤凰击2利刃1；雷光守卫任务3孔马赛克底材",
+        "2凤凰攻击，1飞龙在天，符文爪，任务3孔",
+        "2凤 1冰 符文爪 任务3孔",
+        "刺客333极品符文爪 3凤凰击 3心灵爆震 3地狱卫哨3孔《极品333》任务3孔",
+        "狂野钩爪，3雷光守卫，任务3孔"
+      ]
+    }
+  },
+  "listings": [
+    {
+      "title": "符文刃爪 3孔 2凤凰攻击 符文爪",
+      "price": "2.80",
+      "url": "https://www.dd373.com/detail-DB20261123072703-28567.html",
+      "shop_number": "DB20261123072703-28567",
+      "slot": "",
+      "source": [
+        "符文刃爪第1页",
+        "符文爪第1页",
+        "刃爪第1页"
+      ]
+    },
+    {
+      "title": "+1凤凰攻击 +2寒冰刃 符文刃爪 符文爪 马赛克底材",
+      "price": "3.00",
+      "url": "https://www.dd373.com/detail-DB20261011215301-40678.html",
+      "shop_number": "DB20261011215301-40678",
+      "slot": "",
+      "source": [
+        "符文刃爪第1页",
+        "符文爪第1页",
+        "刃爪第1页"
+      ]
+    },
+    {
+      "title": "符文刃爪，2雷电爪，任务3孔，刺客马赛克底材，模糊，符文爪",
+      "price": "3.00",
+      "url": "https://www.dd373.com/detail-DB20260804122342-26967.html",
+      "shop_number": "DB20260804122342-26967",
+      "slot": "",
+      "source": [
+        "符文刃爪第1页",
+        "符文爪第1页",
+        "刃爪第1页"
+      ]
+    },
+    {
+      "title": "符文刃爪2凤凰2消隐1火",
+      "price": "4.00",
+      "url": "https://www.dd373.com/detail-DB20261121201131-12786.html",
+      "shop_number": "DB20261121201131-12786",
+      "slot": "",
+      "source": [
+        "符文刃爪第1页",
+        "刃爪第1页"
+      ]
+    },
+    {
+      "title": "符文刃爪 3神龙摆尾 3孔 符文爪",
+      "price": "7.80",
+      "url": "https://www.dd373.com/detail-DB20261114150933-94995.html",
+      "shop_number": "DB20261114150933-94995",
+      "slot": "",
+      "source": [
+        "符文刃爪第1页",
+        "符文爪第2页",
+        "刃爪第1页"
+      ]
+    },
+    {
+      "title": "符文刃爪3雷光守卫",
+      "price": "8.00",
+      "url": "https://www.dd373.com/detail-DB20260310215023-24619.html",
+      "shop_number": "DB20260310215023-24619",
+      "slot": "",
+      "source": [
+        "符文刃爪第1页",
+        "刃爪第1页"
+      ]
+    },
+    {
+      "title": "符文刃爪，3雷光守卫，2狱火尾焰。随时发货。",
+      "price": "10.00",
+      "url": "https://www.dd373.com/detail-DB20261111183513-59994.html",
+      "shop_number": "DB20261111183513-59994",
+      "slot": "",
+      "source": [
+        "符文刃爪第1页",
+        "刃爪第1页"
+      ]
+    },
+    {
+      "title": "符文刃爪，3心灵，3雷光守卫，1暗影斗篷",
+      "price": "50.00",
+      "url": "https://www.dd373.com/detail-DB20260302192417-63778.html",
+      "shop_number": "DB20260302192417-63778",
+      "slot": "",
+      "source": [
+        "符文刃爪第1页",
+        "刃爪第3页"
+      ]
+    },
+    {
+      "title": "符文刃爪 3凤凰攻击2寒冰刃 3镶孔 | 3凤凰击2冰爪 3孔 符文爪 cl16",
+      "price": "68.00",
+      "url": "https://www.dd373.com/detail-DB20261107115603-28024.html",
+      "shop_number": "DB20261107115603-28024",
+      "slot": "",
+      "source": [
+        "符文刃爪第1页",
+        "符文爪第3页",
+        "刃爪第3页"
+      ]
+    },
+    {
+      "title": "3凤凰2寒冰符文刃爪 攻速最快爪 任务3孔",
+      "price": "88.00",
+      "url": "https://www.dd373.com/detail-DB20261031205036-32584.html",
+      "shop_number": "DB20261031205036-32584",
+      "slot": "",
+      "source": [
+        "符文刃爪第1页",
+        "刃爪第3页"
+      ]
+    },
+    {
+      "title": "符文刃爪 +3凤凰攻击 +1雷电爪 +2利刃之怒 3镶孔 | 符文爪 3凤凰击 1电爪 2利刃之盾 3孔 CX12",
+      "price": "128.00",
+      "url": "https://www.dd373.com/detail-DB20261011201151-93126.html",
+      "shop_number": "DB20261011201151-93126",
+      "slot": "",
+      "source": [
+        "符文刃爪第1页",
+        "符文爪第4页",
+        "刃爪第4页"
+      ]
+    },
+    {
+      "title": "符文刃爪 +3凤凰攻击 +1雷电爪 +1寒冰刃 3镶孔 | 符文爪 3凤凰击 1电爪 1冰爪 3孔 CX13",
+      "price": "158.00",
+      "url": "https://www.dd373.com/detail-DB20261011201151-50125.html",
+      "shop_number": "DB20261011201151-50125",
+      "slot": "",
+      "source": [
+        "符文刃爪第1页",
+        "符文爪第4页",
+        "刃爪第4页"
+      ]
+    },
+    {
+      "title": "3孔2寒冰刃的符文爪 马赛克底材",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-JS20261009225400-16178.html",
+      "shop_number": "JS20261009225400-16178",
+      "slot": "",
+      "source": [
+        "符文爪第1页"
+      ]
+    },
+    {
+      "title": "3孔2灵蛇击符文爪 马赛克底材",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-JS20260916215052-49167.html",
+      "shop_number": "JS20260916215052-49167",
+      "slot": "",
+      "source": [
+        "符文爪第1页"
+      ]
+    },
+    {
+      "title": "符文爪 2凤凰击 有2件 先来先选",
+      "price": "1.50",
+      "url": "https://www.dd373.com/detail-DB20261010132342-90322.html",
+      "shop_number": "DB20261010132342-90322",
+      "slot": "",
+      "source": [
+        "符文爪第1页"
+      ]
+    },
+    {
+      "title": "2凤凰符文爪，带其他随机技能",
+      "price": "1.80",
+      "url": "https://www.dd373.com/detail-DB20261023215043-23274.html",
+      "shop_number": "DB20261023215043-23274",
+      "slot": "",
+      "source": [
+        "符文爪第1页"
+      ]
+    },
+    {
+      "title": "1凤凰击2雷电爪符文爪-1bc",
+      "price": "2.00",
+      "url": "https://www.dd373.com/detail-DB20261009102918-38424.html",
+      "shop_number": "DB20261009102918-38424",
+      "slot": "",
+      "source": [
+        "符文爪第1页"
+      ]
+    },
+    {
+      "title": "符文爪 2电",
+      "price": "2.00",
+      "url": "https://www.dd373.com/detail-DB20261001142007-19474.html",
+      "shop_number": "DB20261001142007-19474",
+      "slot": "",
+      "source": [
+        "符文爪第1页"
+      ]
+    },
+    {
+      "title": "符文爪 1凤凰 1寒冰 3电能守卫",
+      "price": "2.80",
+      "url": "https://www.dd373.com/detail-JS20260711205820-68106.html",
+      "shop_number": "JS20260711205820-68106",
+      "slot": "",
+      "source": [
+        "符文爪第1页"
+      ]
+    },
+    {
+      "title": "1凤 符文爪 任务3孔",
+      "price": "2.80",
+      "url": "https://www.dd373.com/detail-DB20261126153953-68650.html",
+      "shop_number": "DB20261126153953-68650",
+      "slot": "",
+      "source": [
+        "符文爪第1页"
+      ]
+    },
+    {
+      "title": "2凤凰 符文爪",
+      "price": "3.00",
+      "url": "https://www.dd373.com/detail-DB20261109165648-58108.html",
+      "shop_number": "DB20261109165648-58108",
+      "slot": "",
+      "source": [
+        "符文爪第1页"
+      ]
+    },
+    {
+      "title": "2凤凰 符文爪",
+      "price": "3.00",
+      "url": "https://www.dd373.com/detail-DB20261109095053-50803.html",
+      "shop_number": "DB20261109095053-50803",
+      "slot": "",
+      "source": [
+        "符文爪第1页"
+      ]
+    },
+    {
+      "title": "符文爪，3寒冰刃，2涂毒，模糊底材，马赛克",
+      "price": "3.00",
+      "url": "https://www.dd373.com/detail-DB20260920221731-42121.html",
+      "shop_number": "DB20260920221731-42121",
+      "slot": "",
+      "source": [
+        "符文爪第1页"
+      ]
+    },
+    {
+      "title": "1寒冰刃，符文爪",
+      "price": "3.00",
+      "url": "https://www.dd373.com/detail-DB20260420200805-88988.html",
+      "shop_number": "DB20260420200805-88988",
+      "slot": "",
+      "source": [
+        "符文爪第1页"
+      ]
+    },
+    {
+      "title": "符文爪 2凤凰 1雷电 1亡者",
+      "price": "4.00",
+      "url": "https://www.dd373.com/detail-DB20261110183000-20022.html",
+      "shop_number": "DB20261110183000-20022",
+      "slot": "",
+      "source": [
+        "符文爪第1页"
+      ]
+    },
+    {
+      "title": "2凤2冰符文爪",
+      "price": "4.00",
+      "url": "https://www.dd373.com/detail-DB20261107224425-84110.html",
+      "shop_number": "DB20261107224425-84110",
+      "slot": "",
+      "source": [
+        "符文爪第1页"
+      ]
+    },
+    {
+      "title": "符文爪+2凤凰击2利刃1；雷光守卫任务3孔马赛克底材",
+      "price": "4.00",
+      "url": "https://www.dd373.com/detail-DB20261010165407-94742.html",
+      "shop_number": "DB20261010165407-94742",
+      "slot": "",
+      "source": [
+        "符文爪第1页"
+      ]
+    },
+    {
+      "title": "+2凤凰击符文爪马赛克底材",
+      "price": "4.00",
+      "url": "https://www.dd373.com/detail-DB20260927194651-62615.html",
+      "shop_number": "DB20260927194651-62615",
+      "slot": "",
+      "source": [
+        "符文爪第1页"
+      ]
+    },
+    {
+      "title": "2凤凰攻击，1飞龙在天，符文爪，任务3孔",
+      "price": "4.00",
+      "url": "https://www.dd373.com/detail-DB20260908214630-30730.html",
+      "shop_number": "DB20260908214630-30730",
+      "slot": "",
+      "source": [
+        "符文爪第1页"
+      ]
+    },
+    {
+      "title": "2凤凰击3孔符文爪",
+      "price": "4.80",
+      "url": "https://www.dd373.com/detail-DB20261122160847-19139.html",
+      "shop_number": "DB20261122160847-19139",
+      "slot": "",
+      "source": [
+        "符文爪第2页"
+      ]
+    },
+    {
+      "title": "3孔 1凤 1飞龙在天 符文爪 攻速最快爪",
+      "price": "5.00",
+      "url": "https://www.dd373.com/detail-DB20261126153601-56284.html",
+      "shop_number": "DB20261126153601-56284",
+      "slot": "",
+      "source": [
+        "符文爪第2页"
+      ]
+    },
+    {
+      "title": "符文爪+2凤凰击3飞龙1龙摆尾马赛克",
+      "price": "6.00",
+      "url": "https://www.dd373.com/detail-DB20261005222918-43060.html",
+      "shop_number": "DB20261005222918-43060",
+      "slot": "",
+      "source": [
+        "符文爪第2页"
+      ]
+    },
+    {
+      "title": "3雷光守卫 1暗影战士 1魔影斗篷 符文爪",
+      "price": "7.00",
+      "url": "https://www.dd373.com/detail-DB20260804115806-10254.html",
+      "shop_number": "DB20260804115806-10254",
+      "slot": "",
+      "source": [
+        "符文爪第2页"
+      ]
+    },
+    {
+      "title": "2凤1寒冰1飞龙符文爪，全是有用技能，速度最快",
+      "price": "8.00",
+      "url": "https://www.dd373.com/detail-DB20261125205851-52376.html",
+      "shop_number": "DB20261125205851-52376",
+      "slot": "",
+      "source": [
+        "符文爪第2页"
+      ]
+    },
+    {
+      "title": "3孔 符文爪 2凤凰攻击",
+      "price": "8.00",
+      "url": "https://www.dd373.com/detail-DB20261113145333-51777.html",
+      "shop_number": "DB20261113145333-51777",
+      "slot": "",
+      "source": [
+        "符文爪第2页"
+      ]
+    },
+    {
+      "title": "符文爪 3雷光守卫 1心灵震爆",
+      "price": "8.88",
+      "url": "https://www.dd373.com/detail-DB20261103181938-16819.html",
+      "shop_number": "DB20261103181938-16819",
+      "slot": "",
+      "source": [
+        "符文爪第2页"
+      ]
+    },
+    {
+      "title": "3影散2心灵爆震符文爪 pk",
+      "price": "10.00",
+      "url": "https://www.dd373.com/detail-DB20261120115726-25141.html",
+      "shop_number": "DB20261120115726-25141",
+      "slot": "",
+      "source": [
+        "符文爪第2页"
+      ]
+    },
+    {
+      "title": "3凤3孔符文爪，马赛克攻速最快毕业爪",
+      "price": "10.00",
+      "url": "https://www.dd373.com/detail-DB20261113222104-88474.html",
+      "shop_number": "DB20261113222104-88474",
+      "slot": "",
+      "source": [
+        "符文爪第2页"
+      ]
+    },
+    {
+      "title": "符文爪 3神龙摆尾 3飞龙在天 1寒冰刃 龙虎 龙虎凤刺客最好底材 攻速最快 马赛克 模糊 关联巨鹰爪 3孔",
+      "price": "10.00",
+      "url": "https://www.dd373.com/detail-DB20261023142403-18482.html",
+      "shop_number": "DB20261023142403-18482",
+      "slot": "",
+      "source": [
+        "符文爪第2页",
+        "巨鹰爪第3页"
+      ]
+    },
+    {
+      "title": "2凤凰2心灵 符文爪 马赛克",
+      "price": "10.00",
+      "url": "https://www.dd373.com/detail-DB20260701162219-12530.html",
+      "shop_number": "DB20260701162219-12530",
+      "slot": "",
+      "source": [
+        "符文爪第2页"
+      ]
+    },
+    {
+      "title": "3凤凰符文爪不是猛禽爪 攻速最快的底材 干净无毛",
+      "price": "14.80",
+      "url": "https://www.dd373.com/detail-DB20261116194441-91364.html",
+      "shop_number": "DB20261116194441-91364",
+      "slot": "",
+      "source": [
+        "符文爪第2页",
+        "猛禽爪第1页"
+      ]
+    },
+    {
+      "title": "3孔 3雷光守卫 1死亡守卫 1涂毒 符文爪",
+      "price": "15.00",
+      "url": "https://www.dd373.com/detail-DB20261126154133-76844.html",
+      "shop_number": "DB20261126154133-76844",
+      "slot": "",
+      "source": [
+        "符文爪第2页"
+      ]
+    },
+    {
+      "title": "3凤凰攻击 符文爪 攻速最快 马赛克 模糊 烟花刺客",
+      "price": "15.00",
+      "url": "https://www.dd373.com/detail-DB20261123130534-78625.html",
+      "shop_number": "DB20261123130534-78625",
+      "slot": "",
+      "source": [
+        "符文爪第2页"
+      ]
+    },
+    {
+      "title": "3凤凰攻击 符文爪 攻速最快 马赛克 模糊 烟花刺客 关联巨鹰爪",
+      "price": "15.00",
+      "url": "https://www.dd373.com/detail-DB20261110170640-75691.html",
+      "shop_number": "DB20261110170640-75691",
+      "slot": "",
+      "source": [
+        "符文爪第2页",
+        "巨鹰爪第3页"
+      ]
+    },
+    {
+      "title": "3雷光1影身 瘟疫 符文爪",
+      "price": "15.00",
+      "url": "https://www.dd373.com/detail-DB20260827093458-21265.html",
+      "shop_number": "DB20260827093458-21265",
+      "slot": "",
+      "source": [
+        "符文爪第2页"
+      ]
+    },
+    {
+      "title": "2凤 1冰 符文爪 任务3孔",
+      "price": "15.60",
+      "url": "https://www.dd373.com/detail-DB20261126154029-49727.html",
+      "shop_number": "DB20261126154029-49727",
+      "slot": "",
+      "source": [
+        "符文爪第2页"
+      ]
+    },
+    {
+      "title": "3凤凰 符文爪 力量敏捷需求81 攻速最快底材",
+      "price": "18.00",
+      "url": "https://www.dd373.com/detail-DB20261111101034-41731.html",
+      "shop_number": "DB20261111101034-41731",
+      "slot": "",
+      "source": [
+        "符文爪第2页"
+      ]
+    },
+    {
+      "title": "3雷光守卫3影散1心灵震爆符文爪 瘟疫爪毕业底才",
+      "price": "20.00",
+      "url": "https://www.dd373.com/detail-DB20261112161148-11825.html",
+      "shop_number": "DB20261112161148-11825",
+      "slot": "",
+      "source": [
+        "符文爪第2页"
+      ]
+    },
+    {
+      "title": "3神龙摆尾1凤凰击符文爪 龙虎马赛克攻速最快底才",
+      "price": "20.00",
+      "url": "https://www.dd373.com/detail-DB20261112160838-14510.html",
+      "shop_number": "DB20261112160838-14510",
+      "slot": "",
+      "source": [
+        "符文爪第3页"
+      ]
+    },
+    {
+      "title": "1对电陷阱符文爪3雷光守卫其他技能看图",
+      "price": "20.00",
+      "url": "https://www.dd373.com/detail-DB20261108121107-10822.html",
+      "shop_number": "DB20261108121107-10822",
+      "slot": "",
+      "source": [
+        "符文爪第3页"
+      ]
+    },
+    {
+      "title": "S3 符文爪 3孔 3雷光 2眼镜蛇 1心灵爆震",
+      "price": "20.00",
+      "url": "https://www.dd373.com/detail-DB20260610021526-65329.html",
+      "shop_number": "DB20260610021526-65329",
+      "slot": "",
+      "source": [
+        "符文爪第3页"
+      ]
+    },
+    {
+      "title": "符文爪 3雷光守卫 2神龙摆尾 2雷电爪",
+      "price": "28.88",
+      "url": "https://www.dd373.com/detail-DB20261107145019-54425.html",
+      "shop_number": "DB20261107145019-54425",
+      "slot": "",
+      "source": [
+        "符文爪第3页"
+      ]
+    },
+    {
+      "title": "符文爪3神龙摆尾龙虎马赛克毕业已做好",
+      "price": "30.00",
+      "url": "https://www.dd373.com/detail-DB20261112113623-12033.html",
+      "shop_number": "DB20261112113623-12033",
+      "slot": "",
+      "source": [
+        "符文爪第3页"
+      ]
+    },
+    {
+      "title": "符文爪3神龙摆尾龙虎马赛克毕业已做好",
+      "price": "30.00",
+      "url": "https://www.dd373.com/detail-DB20261112113556-44937.html",
+      "shop_number": "DB20261112113556-44937",
+      "slot": "",
+      "source": [
+        "符文爪第3页"
+      ]
+    },
+    {
+      "title": "巨爪3凤凰1暗影斗篷3电能守卫+ 符文爪2凤凰2雷电爪1消隐3孔 一对",
+      "price": "44.00",
+      "url": "https://www.dd373.com/detail-DB20261004185607-59484.html",
+      "shop_number": "DB20261004185607-59484",
+      "slot": "",
+      "source": [
+        "符文爪第3页"
+      ]
+    },
+    {
+      "title": "一对2凤+1凤1冰 1飞龙巨鹰爪+巨爪马赛克最佳底材 巨鹰爪搭配副手巨爪制作 秒发 大型刃爪 关联 3凤巨鹰爪 3凤凰巨鹰爪6凤凰 大型刃爪 符文爪 15电 模糊 马赛克",
+      "price": "48.00",
+      "url": "https://www.dd373.com/detail-DB20261114232904-26248.html",
+      "shop_number": "DB20261114232904-26248",
+      "slot": "",
+      "source": [
+        "符文爪第3页",
+        "大型刃爪第2页",
+        "巨鹰爪第5页",
+        "刃爪第2页"
+      ]
+    },
+    {
+      "title": "一对6雷电1刃盾14/13电伤符文爪对爪，高ed+元素伤 符文爪-30最快攻速和巨鹰爪一样，秒发 关联 3凤凰 6凤凰 巨鹰爪 大型刃爪 符文爪 15电",
+      "price": "49.00",
+      "url": "https://www.dd373.com/detail-DB20260722141125-31993.html",
+      "shop_number": "DB20260722141125-31993",
+      "slot": "",
+      "source": [
+        "符文爪第3页",
+        "大型刃爪第2页",
+        "巨鹰爪第5页",
+        "刃爪第2页"
+      ]
+    },
+    {
+      "title": "一对4凤凰2心灵马赛克巨鹰爪对爪，12-13-14双胞胎元素伤均高变量 最佳底材巨鹰爪制作，秒发 大型刃爪 关联 3凤巨鹰爪 3凤凰巨鹰爪6凤凰 大型刃爪 符文爪 15电 模糊 马赛克",
+      "price": "65.00",
+      "url": "https://www.dd373.com/detail-DB20261114232833-36200.html",
+      "shop_number": "DB20261114232833-36200",
+      "slot": "",
+      "source": [
+        "符文爪第3页",
+        "大型刃爪第2页",
+        "巨鹰爪第5页",
+        "刃爪第3页"
+      ]
+    },
+    {
+      "title": "一对6凤凰1龙摆尾符文爪对爪，符文爪-30最快攻速同巨鹰爪，搭配副手猛禽爪顶等级，秒发 大型刃爪 关联 3凤巨鹰爪 3凤凰巨鹰爪6凤凰 大型刃爪 符文爪 15电 模糊 马赛克",
+      "price": "75.00",
+      "url": "https://www.dd373.com/detail-DB20261114232833-92199.html",
+      "shop_number": "DB20261114232833-92199",
+      "slot": "",
+      "source": [
+        "符文爪第3页",
+        "猛禽爪第1页",
+        "大型刃爪第2页",
+        "巨鹰爪第5页",
+        "刃爪第3页"
+      ]
+    },
+    {
+      "title": "一对14电 4凤凰1心灵1影散1龙摆尾 马赛克巨鹰爪巨爪搭配 元素3伤均高变量，最佳底材巨鹰爪搭配副手巨爪制作，节省过路多个技能点，秒发 大型刃爪 关联 3凤巨鹰爪 3凤凰巨鹰爪6凤凰 大型刃爪 符文爪 15电 模糊 马赛克",
+      "price": "79.00",
+      "url": "https://www.dd373.com/detail-DB20261114232834-53201.html",
+      "shop_number": "DB20261114232834-53201",
+      "slot": "",
+      "source": [
+        "符文爪第3页",
+        "大型刃爪第2页",
+        "巨鹰爪第6页",
+        "刃爪第3页"
+      ]
+    },
+    {
+      "title": "一对6凤凰符文爪对爪，高元素伤 符文爪-30最快攻速和巨鹰爪一样，秒发 关联 3凤凰 6凤凰 巨鹰爪 大型刃爪 符文爪 15电",
+      "price": "85.00",
+      "url": "https://www.dd373.com/detail-DB20260722141125-85992.html",
+      "shop_number": "DB20260722141125-85992",
+      "slot": "",
+      "source": [
+        "符文爪第3页",
+        "大型刃爪第3页",
+        "巨鹰爪第6页",
+        "刃爪第3页"
+      ]
+    },
+    {
+      "title": "一对4凤凰4寒冰2暗影符文爪猛禽对爪，高元素伤 符文爪-30最快攻速和巨鹰爪一样搭配副手猛禽技能叠满，秒发 关联 3凤凰 6凤凰 巨鹰爪 大型刃爪 符文爪 15电",
+      "price": "85.00",
+      "url": "https://www.dd373.com/detail-DB20260722141125-53991.html",
+      "shop_number": "DB20260722141125-53991",
+      "slot": "",
+      "source": [
+        "符文爪第3页",
+        "大型刃爪第3页",
+        "巨鹰爪第6页",
+        "刃爪第3页"
+      ]
+    },
+    {
+      "title": "🔰 24小时秒发 🔰 刺客PK极品333符文爪爪 9ED 2AR 3翔龙脚 3寒冰刃 3雷光卫哨 3孔《刺客极品》",
+      "price": "85.00",
+      "url": "https://www.dd373.com/detail-DB20260316191357-77917.html",
+      "shop_number": "DB20260316191357-77917",
+      "slot": "",
+      "source": [
+        "符文爪第3页"
+      ]
+    },
+    {
+      "title": "3凤凰1冰1心灵震爆符文爪已做成品",
+      "price": "88.00",
+      "url": "https://www.dd373.com/detail-DB20261120052042-46184.html",
+      "shop_number": "DB20261120052042-46184",
+      "slot": "",
+      "source": [
+        "符文爪第3页"
+      ]
+    },
+    {
+      "title": "一对15/14电 4凤凰4寒冰符文爪猛禽对爪，符文爪-30最快攻速同巨鹰爪，搭配副手猛禽爪顶等级，秒发 大型刃爪 关联 3凤巨鹰爪 3凤凰巨鹰爪6凤凰 大型刃爪 符文爪 15电 模糊 马赛克",
+      "price": "98.00",
+      "url": "https://www.dd373.com/detail-DB20261114232833-51196.html",
+      "shop_number": "DB20261114232833-51196",
+      "slot": "",
+      "source": [
+        "符文爪第3页",
+        "猛禽爪第1页",
+        "大型刃爪第3页",
+        "巨鹰爪第6页",
+        "刃爪第3页"
+      ]
+    },
+    {
+      "title": "一对6凤凰3利刃护盾15/15电符文爪对爪，元素伤均高变量符文爪-30最快攻速和巨鹰爪一样，秒发 关联 3凤凰 6凤凰 巨鹰爪 大型刃爪 符文爪 15电 洗了几十次",
+      "price": "98.00",
+      "url": "https://www.dd373.com/detail-DB20261109162404-62727.html",
+      "shop_number": "DB20261109162404-62727",
+      "slot": "",
+      "source": [
+        "符文爪第3页",
+        "大型刃爪第3页",
+        "巨鹰爪第6页",
+        "刃爪第3页"
+      ]
+    },
+    {
+      "title": "一对满15电 6凤凰符文爪+猛禽爪，符文爪-30最快攻速同巨鹰爪，搭配副手猛禽爪顶等级，秒发 大型刃爪 关联 3凤巨鹰爪 3凤凰巨鹰爪6凤凰 大型刃爪 符文爪 15电 模糊 马赛克",
+      "price": "108.00",
+      "url": "https://www.dd373.com/detail-DB20261114232833-96194.html",
+      "shop_number": "DB20261114232833-96194",
+      "slot": "",
+      "source": [
+        "符文爪第3页",
+        "猛禽爪第1页",
+        "大型刃爪第3页",
+        "巨鹰爪第6页",
+        "刃爪第3页"
+      ]
+    },
+    {
+      "title": "《331刺客极品》符文爪 3心灵爆震 3雷光守卫 1神龙摆尾《瘟疫 混沌 暴怒 怨恨》PK专属",
+      "price": "110.00",
+      "url": "https://www.dd373.com/detail-DB20260423151237-58505.html",
+      "shop_number": "DB20260423151237-58505",
+      "slot": "",
+      "source": [
+        "符文爪第4页"
+      ]
+    },
+    {
+      "title": "一对15/14电 6凤凰1寒冰符文爪+猛禽爪，符文爪-30最快攻速同巨鹰爪，搭配副手猛禽爪顶等级，秒发 大型刃爪 关联 3凤巨鹰爪 3凤凰巨鹰爪6凤凰 大型刃爪 符文爪 15电 模糊 马赛克",
+      "price": "115.00",
+      "url": "https://www.dd373.com/detail-DB20261114232833-56192.html",
+      "shop_number": "DB20261114232833-56192",
+      "slot": "",
+      "source": [
+        "符文爪第4页",
+        "猛禽爪第1页",
+        "大型刃爪第3页",
+        "巨鹰爪第6页",
+        "刃爪第3页"
+      ]
+    },
+    {
+      "title": "一对14电 4凤凰2雷电1寒冰2暗影马赛克巨鹰爪巨爪对爪，双14电元素伤均高变量，巨鹰爪巨爪最佳组合，秒发 大型刃爪 关联 3凤巨鹰爪 3凤凰巨鹰爪6凤凰 大型刃爪 符文爪 15电 模糊 马赛克",
+      "price": "115.00",
+      "url": "https://www.dd373.com/detail-DB20261114232833-55189.html",
+      "shop_number": "DB20261114232833-55189",
+      "slot": "",
+      "source": [
+        "符文爪第4页",
+        "大型刃爪第3页",
+        "巨鹰爪第6页",
+        "刃爪第3页"
+      ]
+    },
+    {
+      "title": "一对6凤凰1暗影15/14电符文爪对爪，元素伤均高变量符文爪-30最快攻速和巨鹰爪一样，秒发 关联 3凤凰 6凤凰 巨鹰爪 大型刃爪 符文爪 15电",
+      "price": "115.00",
+      "url": "https://www.dd373.com/detail-DB20260722141125-76990.html",
+      "shop_number": "DB20260722141125-76990",
+      "slot": "",
+      "source": [
+        "符文爪第4页",
+        "大型刃爪第3页",
+        "巨鹰爪第6页",
+        "刃爪第3页"
+      ]
+    },
+    {
+      "title": "一对14/13电6凤凰3淬毒巨鹰爪+巨爪马赛克成品，元素伤均高变量 最佳底材3凤凰巨鹰爪搭配副手巨爪制作 秒发 大型刃爪 关联 3凤巨鹰爪 3凤凰巨鹰爪6凤凰 大型刃爪 符文爪 15电 模糊 马赛克",
+      "price": "145.00",
+      "url": "https://www.dd373.com/detail-DB20261114232833-50187.html",
+      "shop_number": "DB20261114232833-50187",
+      "slot": "",
+      "source": [
+        "符文爪第4页",
+        "大型刃爪第3页",
+        "巨鹰爪第6页",
+        "刃爪第4页"
+      ]
+    },
+    {
+      "title": "一对14电6凤凰巨鹰爪+巨爪马赛克成品，元素伤均高变量 最佳底材3凤凰巨鹰爪搭配副手巨爪制作 秒发 大型刃爪 关联 3凤巨鹰爪 3凤凰巨鹰爪6凤凰 大型刃爪 符文爪 15电 模糊 马赛克",
+      "price": "148.00",
+      "url": "https://www.dd373.com/detail-DB20261114232833-55185.html",
+      "shop_number": "DB20261114232833-55185",
+      "slot": "",
+      "source": [
+        "符文爪第4页",
+        "大型刃爪第3页",
+        "巨鹰爪第6页",
+        "刃爪第4页"
+      ]
+    },
+    {
+      "title": "刺客333极品符文爪 3凤凰击 3心灵爆震 3地狱卫哨3孔《极品333》任务3孔",
+      "price": "150.00",
+      "url": "https://www.dd373.com/detail-DB20260316181658-58853.html",
+      "shop_number": "DB20260316181658-58853",
+      "slot": "",
+      "source": [
+        "符文爪第4页"
+      ]
+    },
+    {
+      "title": "一对263/254ed6凤凰1寒冰巨鹰爪+巨爪马赛克成品，元素3伤均高变量，最佳底材3凤凰巨鹰爪搭配副手巨爪制作，秒发 大型刃爪 关联 3凤巨鹰爪 3凤凰巨鹰爪6凤凰 大型刃爪 符文爪 15电 模糊 马赛克",
+      "price": "175.00",
+      "url": "https://www.dd373.com/detail-DB20261114232833-14183.html",
+      "shop_number": "DB20261114232833-14183",
+      "slot": "",
+      "source": [
+        "符文爪第4页",
+        "大型刃爪第3页",
+        "巨鹰爪第6页",
+        "刃爪第4页"
+      ]
+    },
+    {
+      "title": "Pk底材，3雷光，3武器格挡，2飞龙在天3孔符文爪",
+      "price": "1500.00",
+      "url": "https://www.dd373.com/detail-DB20260611111052-67918.html",
+      "shop_number": "DB20260611111052-67918",
+      "slot": "",
+      "source": [
+        "符文爪第4页"
+      ]
+    },
+    {
+      "title": "3凤凰 1亡者 3孔 近身剪 马赛克/模糊/嵌饰 底材",
+      "price": "4.00",
+      "url": "https://www.dd373.com/detail-DB20261126120955-14812.html",
+      "shop_number": "DB20261126120955-14812",
+      "slot": "",
+      "source": [
+        "近身剪第1页"
+      ]
+    },
+    {
+      "title": "3孔近身剪，3凤凰击1狱火守卫",
+      "price": "8.00",
+      "url": "https://www.dd373.com/detail-DB20261024112557-51506.html",
+      "shop_number": "DB20261024112557-51506",
+      "slot": "",
+      "source": [
+        "近身剪第1页"
+      ]
+    },
+    {
+      "title": "狂野钩爪，3雷光守卫，任务3孔",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-DB20260802203836-68240.html",
+      "shop_number": "DB20260802203836-68240",
+      "slot": "",
+      "source": [
+        "狂野钩爪第1页"
+      ]
+    },
+    {
+      "title": "2凤凰击3孔狂野钩爪-1bd",
+      "price": "3.00",
+      "url": "https://www.dd373.com/detail-DB20260213195539-59120.html",
+      "shop_number": "DB20260213195539-59120",
+      "slot": "",
+      "source": [
+        "狂野钩爪第1页"
+      ]
+    },
+    {
+      "title": "狂野钩爪，2凤凰，1死亡守卫，13ED，1命中，任务3孔，马赛克底材",
+      "price": "5.00",
+      "url": "https://www.dd373.com/detail-DB20261030161104-13941.html",
+      "shop_number": "DB20261030161104-13941",
+      "slot": "",
+      "source": [
+        "狂野钩爪第1页"
+      ]
+    },
+    {
+      "title": "2凤凰击狂野钩爪-1ad",
+      "price": "6.00",
+      "url": "https://www.dd373.com/detail-DB20260214110400-51614.html",
+      "shop_number": "DB20260214110400-51614",
+      "slot": "",
+      "source": [
+        "狂野钩爪第1页"
+      ]
+    },
+    {
+      "title": "2凤凰击狂野钩爪-1ad",
+      "price": "8.00",
+      "url": "https://www.dd373.com/detail-DB20260214110343-36567.html",
+      "shop_number": "DB20260214110343-36567",
+      "slot": "",
+      "source": [
+        "狂野钩爪第1页"
+      ]
+    },
+    {
+      "title": "狂野钩爪 猛禽爪 3飞龙df 3格挡wb 有2把，1把模糊",
+      "price": "18.00",
+      "url": "https://www.dd373.com/detail-DB20260920102734-44427.html",
+      "shop_number": "DB20260920102734-44427",
+      "slot": "",
+      "source": [
+        "狂野钩爪第1页",
+        "猛禽爪第1页"
+      ]
+    },
+    {
+      "title": "3雷光守卫 1飞龙在天 1涂毒，狂野钩爪",
+      "price": "20.00",
+      "url": "https://www.dd373.com/detail-DB20261101091829-68242.html",
+      "shop_number": "DB20261101091829-68242",
+      "slot": "",
+      "source": [
+        "狂野钩爪第1页"
+      ]
+    },
+    {
+      "title": "狂野钩爪 3凤凰攻击1死亡守卫1雷电爪 3镶孔 | 3凤凰击1死亡卫哨1电爪 3孔 蛮兽爪 模糊爪/嵌饰爪/马赛克爪底材 cy51",
+      "price": "48.00",
+      "url": "https://www.dd373.com/detail-DB20261015182316-89110.html",
+      "shop_number": "DB20261015182316-89110",
+      "slot": "",
+      "source": [
+        "狂野钩爪第1页"
+      ]
+    },
+    {
+      "title": "狂野钩爪 3凤凰攻击3雷电爪2影身战士 3镶孔 | 蛮兽爪/猛禽爪 3凤凰攻击3电爪2影子战士 3孔 cx72",
+      "price": "308.00",
+      "url": "https://www.dd373.com/detail-DB20261112223528-58932.html",
+      "shop_number": "DB20261112223528-58932",
+      "slot": "",
+      "source": [
+        "狂野钩爪第1页",
+        "猛禽爪第1页"
+      ]
+    },
+    {
+      "title": "猛禽爪任务3孔1凤凰1飞龙1雷光",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-DB20261114091647-23723.html",
+      "shop_number": "DB20261114091647-23723",
+      "slot": "",
+      "source": [
+        "猛禽爪第1页"
+      ]
+    },
+    {
+      "title": "猛禽爪，1凤凰击，1雷电爪，马赛克底材",
+      "price": "2.00",
+      "url": "https://www.dd373.com/detail-DB20260622205043-12843.html",
+      "shop_number": "DB20260622205043-12843",
+      "slot": "",
+      "source": [
+        "猛禽爪第1页"
+      ]
+    },
+    {
+      "title": "3凤凰2涂毒1利刃之怒3孔猛禽爪",
+      "price": "4.00",
+      "url": "https://www.dd373.com/detail-DB20261121145446-88443.html",
+      "shop_number": "DB20261121145446-88443",
+      "slot": "",
+      "source": [
+        "猛禽爪第1页"
+      ]
+    },
+    {
+      "title": "3凤凰击2神龙摆尾3AR猛禽爪",
+      "price": "4.00",
+      "url": "https://www.dd373.com/detail-DB20261030162215-95774.html",
+      "shop_number": "DB20261030162215-95774",
+      "slot": "",
+      "source": [
+        "猛禽爪第1页"
+      ]
+    },
+    {
+      "title": "3凤凰猛禽爪",
+      "price": "5.00",
+      "url": "https://www.dd373.com/detail-DB20261125202848-43619.html",
+      "shop_number": "DB20261125202848-43619",
+      "slot": "",
+      "source": [
+        "猛禽爪第1页"
+      ]
+    },
+    {
+      "title": "猛禽爪 3凤凰 1斗篷",
+      "price": "5.00",
+      "url": "https://www.dd373.com/detail-DB20260902194252-73337.html",
+      "shop_number": "DB20260902194252-73337",
+      "slot": "",
+      "source": [
+        "猛禽爪第1页"
+      ]
+    },
+    {
+      "title": "猛禽爪 3雷光",
+      "price": "5.00",
+      "url": "https://www.dd373.com/detail-DB20260702180947-45940.html",
+      "shop_number": "DB20260702180947-45940",
+      "slot": "",
+      "source": [
+        "猛禽爪第1页"
+      ]
+    },
+    {
+      "title": "3孔猛禽爪，3凤凰击，3凤凰击1狱火守卫",
+      "price": "8.00",
+      "url": "https://www.dd373.com/detail-DB20261017151645-44899.html",
+      "shop_number": "DB20261017151645-44899",
+      "slot": "",
+      "source": [
+        "猛禽爪第1页"
+      ]
+    },
+    {
+      "title": "猛禽爪 3凤凰 1龙摆尾 任务打孔三孔",
+      "price": "8.00",
+      "url": "https://www.dd373.com/detail-DB20261006140030-81049.html",
+      "shop_number": "DB20261006140030-81049",
+      "slot": "",
+      "source": [
+        "猛禽爪第1页"
+      ]
+    },
+    {
+      "title": "3孔猛禽爪，3凤凰击1焰痕守卫",
+      "price": "8.88",
+      "url": "https://www.dd373.com/detail-DB20261013092230-91850.html",
+      "shop_number": "DB20261013092230-91850",
+      "slot": "",
+      "source": [
+        "猛禽爪第1页"
+      ]
+    },
+    {
+      "title": "3孔猛禽爪，3凤凰击2心灵震爆",
+      "price": "9.00",
+      "url": "https://www.dd373.com/detail-DB20261107125300-39822.html",
+      "shop_number": "DB20261107125300-39822",
+      "slot": "",
+      "source": [
+        "猛禽爪第1页"
+      ]
+    },
+    {
+      "title": "猛禽爪 3凤凰 12ed 2命中",
+      "price": "9.80",
+      "url": "https://www.dd373.com/detail-DB20261110110247-45229.html",
+      "shop_number": "DB20261110110247-45229",
+      "slot": "",
+      "source": [
+        "猛禽爪第1页"
+      ]
+    },
+    {
+      "title": "+2凤凰击+3雷电爪+1眼镜蛇 猛禽爪 关闭马赛克了收藏下",
+      "price": "49.98",
+      "url": "https://www.dd373.com/detail-DB20260224081830-68890.html",
+      "shop_number": "DB20260224081830-68890",
+      "slot": "",
+      "source": [
+        "猛禽爪第1页"
+      ]
+    },
+    {
+      "title": "3孔3凤凰攻击近身刃 手推剑，马赛克底材",
+      "price": "3.40",
+      "url": "https://www.dd373.com/detail-DB20260927201025-81465.html",
+      "shop_number": "DB20260927201025-81465",
+      "slot": "",
+      "source": [
+        "手推剑第1页"
+      ]
+    },
+    {
+      "title": "手推剑 2电能守卫 2雷电爪 3消隐",
+      "price": "3.80",
+      "url": "https://www.dd373.com/detail-JS20260711205953-23110.html",
+      "shop_number": "JS20260711205953-23110",
+      "slot": "",
+      "source": [
+        "手推剑第1页"
+      ]
+    },
+    {
+      "title": "手推剑 近身刃 2刀盾bs 3格挡wb",
+      "price": "8.00",
+      "url": "https://www.dd373.com/detail-DB20260920102025-97798.html",
+      "shop_number": "DB20260920102025-97798",
+      "slot": "",
+      "source": [
+        "手推剑第1页"
+      ]
+    },
+    {
+      "title": "手推剑 近身刃 3心灵 2雷光ls 1飞镖",
+      "price": "10.00",
+      "url": "https://www.dd373.com/detail-DB20260920102528-92251.html",
+      "shop_number": "DB20260920102528-92251",
+      "slot": "",
+      "source": [
+        "手推剑第1页"
+      ]
+    },
+    {
+      "title": "手推剑 近身刃 3心灵 3雷光ls",
+      "price": "19.00",
+      "url": "https://www.dd373.com/detail-DB20260920102401-78130.html",
+      "shop_number": "DB20260920102401-78130",
+      "slot": "",
+      "source": [
+        "手推剑第1页"
+      ]
+    },
+    {
+      "title": "刺客爪子 手推剑 近身刃 3凤凰 2飞龙 2雷光 马赛克底材 3孔",
+      "price": "20.00",
+      "url": "https://www.dd373.com/detail-DB20260724211353-10482.html",
+      "shop_number": "DB20260724211353-10482",
+      "slot": "",
+      "source": [
+        "手推剑第1页",
+        "爪子第1页"
+      ]
+    },
+    {
+      "title": "《刺客爪PK极品》近身刃《手推剑》3心灵爆震 2能量消解 1雷电爪《瘟疫 混沌 暴怒 怨恨》",
+      "price": "55.00",
+      "url": "https://www.dd373.com/detail-DB20260423144116-73801.html",
+      "shop_number": "DB20260423144116-73801",
+      "slot": "",
+      "source": [
+        "手推剑第1页"
+      ]
+    },
+    {
+      "title": "三孔腕剑，3心灵震爆，1飞龙在天。随时发货。",
+      "price": "5.00",
+      "url": "https://www.dd373.com/detail-DB20261111182543-40357.html",
+      "shop_number": "DB20261111182543-40357",
+      "slot": "",
+      "source": [
+        "腕剑第1页"
+      ]
+    },
+    {
+      "title": "超强腕剑 3雷光 1心灵 2影散",
+      "price": "5.00",
+      "url": "https://www.dd373.com/detail-DB20260727200612-54607.html",
+      "shop_number": "DB20260727200612-54607",
+      "slot": "",
+      "source": [
+        "腕剑第1页"
+      ]
+    },
+    {
+      "title": "腕剑 3凤凰击 马赛克副手底材",
+      "price": "6.00",
+      "url": "https://www.dd373.com/detail-DB20261001230251-25330.html",
+      "shop_number": "DB20261001230251-25330",
+      "slot": "",
+      "source": [
+        "腕剑第1页"
+      ]
+    },
+    {
+      "title": "3孔腕剑，15增伤12耐久3凤凰击",
+      "price": "8.00",
+      "url": "https://www.dd373.com/detail-DB20261104112316-91045.html",
+      "shop_number": "DB20261104112316-91045",
+      "slot": "",
+      "source": [
+        "腕剑第1页"
+      ]
+    },
+    {
+      "title": "3孔腕剑，3凤凰击",
+      "price": "8.00",
+      "url": "https://www.dd373.com/detail-DB20261031000432-41270.html",
+      "shop_number": "DB20261031000432-41270",
+      "slot": "",
+      "source": [
+        "腕剑第1页"
+      ]
+    },
+    {
+      "title": "3孔腕剑，3凤凰击2飞龙在天，3凤凰击2电能守卫，3凤凰击2雷光守卫",
+      "price": "8.88",
+      "url": "https://www.dd373.com/detail-DB20261013092327-17884.html",
+      "shop_number": "DB20261013092327-17884",
+      "slot": "",
+      "source": [
+        "腕剑第1页"
+      ]
+    },
+    {
+      "title": "刺客爪子 腕剑 +2死亡守卫 +2寒冰刃 +2消隐",
+      "price": "10.00",
+      "url": "https://www.dd373.com/detail-DB20261004201147-16509.html",
+      "shop_number": "DB20261004201147-16509",
+      "slot": "",
+      "source": [
+        "腕剑第1页",
+        "爪子第1页"
+      ]
+    },
+    {
+      "title": "刺客 爪子 腕剑 +3雷光守卫 +1涂毒",
+      "price": "10.00",
+      "url": "https://www.dd373.com/detail-DB20260819020006-23004.html",
+      "shop_number": "DB20260819020006-23004",
+      "slot": "",
+      "source": [
+        "腕剑第1页",
+        "爪子第1页"
+      ]
+    },
+    {
+      "title": "非赛 腕剑 底材刺客武器 3雷光 3飞龙 任务必然3孔",
+      "price": "10.00",
+      "url": "https://www.dd373.com/detail-DB20260320174314-70793.html",
+      "shop_number": "DB20260320174314-70793",
+      "slot": "",
+      "source": [
+        "腕剑第1页"
+      ]
+    },
+    {
+      "title": "腕剑 3凤凰 2翔龙 任务3孔",
+      "price": "12.00",
+      "url": "https://www.dd373.com/detail-DB20260911201501-81681.html",
+      "shop_number": "DB20260911201501-81681",
+      "slot": "",
+      "source": [
+        "腕剑第1页"
+      ]
+    },
+    {
+      "title": "腕剑3雷光卫哨1心灵震爆1淬毒 混沌材料 瘟疫材料",
+      "price": "28.00",
+      "url": "https://www.dd373.com/detail-DB20260302163854-42309.html",
+      "shop_number": "DB20260302163854-42309",
+      "slot": "",
+      "source": [
+        "腕剑第1页"
+      ]
+    },
+    {
+      "title": "2雷光守卫，2飞龙在天，1涂毒，战争拳套，任务3孔，人在秒发",
+      "price": "3.00",
+      "url": "https://www.dd373.com/detail-DB20261103003746-81046.html",
+      "shop_number": "DB20261103003746-81046",
+      "slot": "",
+      "source": [
+        "战争拳套第1页",
+        "拳套第1页"
+      ]
+    },
+    {
+      "title": "1凤凰攻击巨鹰爪 大型刃爪",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-DB20261125124358-37184.html",
+      "shop_number": "DB20261125124358-37184",
+      "slot": "",
+      "source": [
+        "大型刃爪第1页",
+        "巨鹰爪第1页",
+        "刃爪第1页"
+      ]
+    },
+    {
+      "title": "大型刃爪，3雷电爪，任务3孔",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-DB20261123195502-75041.html",
+      "shop_number": "DB20261123195502-75041",
+      "slot": "",
+      "source": [
+        "大型刃爪第1页",
+        "刃爪第1页"
+      ]
+    },
+    {
+      "title": "3孔，巨鹰爪，1寒冰刃，马赛克底材，模糊，大型刃爪",
+      "price": "2.00",
+      "url": "https://www.dd373.com/detail-DB20260812113653-52142.html",
+      "shop_number": "DB20260812113653-52142",
+      "slot": "",
+      "source": [
+        "大型刃爪第1页",
+        "巨鹰爪第1页",
+        "刃爪第1页"
+      ]
+    },
+    {
+      "title": "巨鹰爪/大型刃爪1凤凰1飞龙1寒冰刃14ed人在线秒发货",
+      "price": "2.50",
+      "url": "https://www.dd373.com/detail-DB20260930211148-27470.html",
+      "shop_number": "DB20260930211148-27470",
+      "slot": "",
+      "source": [
+        "大型刃爪第1页",
+        "巨鹰爪第1页",
+        "刃爪第1页"
+      ]
+    },
+    {
+      "title": "巨鹰爪，1凤凰，大型刃爪",
+      "price": "3.00",
+      "url": "https://www.dd373.com/detail-DB20261101221941-55162.html",
+      "shop_number": "DB20261101221941-55162",
+      "slot": "",
+      "source": [
+        "大型刃爪第1页",
+        "巨鹰爪第1页",
+        "刃爪第1页"
+      ]
+    },
+    {
+      "title": "+2凤凰攻击巨鹰爪大型刃爪 3 孔",
+      "price": "4.00",
+      "url": "https://www.dd373.com/detail-DB20261107222633-26453.html",
+      "shop_number": "DB20261107222633-26453",
+      "slot": "",
+      "source": [
+        "大型刃爪第1页",
+        "巨鹰爪第1页",
+        "刃爪第1页"
+      ]
+    },
+    {
+      "title": "大型刃爪，2飞龙在天，2神龙摆尾，1影身大师。随时发货。",
+      "price": "5.00",
+      "url": "https://www.dd373.com/detail-DB20261111184205-55715.html",
+      "shop_number": "DB20261111184205-55715",
+      "slot": "",
+      "source": [
+        "大型刃爪第1页",
+        "刃爪第1页"
+      ]
+    },
+    {
+      "title": "3孔 1凤凰 2寒冰刃，巨鹰爪/大型刃爪。我的秒发！",
+      "price": "5.00",
+      "url": "https://www.dd373.com/detail-DB20261101171913-81211.html",
+      "shop_number": "DB20261101171913-81211",
+      "slot": "",
+      "source": [
+        "大型刃爪第1页",
+        "巨鹰爪第1页",
+        "刃爪第1页"
+      ]
+    },
+    {
+      "title": "大型刃爪，巨鹰爪，1凤凰攻击，1雷光守卫",
+      "price": "5.00",
+      "url": "https://www.dd373.com/detail-DB20260901172935-33367.html",
+      "shop_number": "DB20260901172935-33367",
+      "slot": "",
+      "source": [
+        "大型刃爪第1页",
+        "巨鹰爪第1页",
+        "刃爪第1页"
+      ]
+    },
+    {
+      "title": "巨鹰爪 大型刃爪 2凤凰 3孔 马赛克实用底材",
+      "price": "6.00",
+      "url": "https://www.dd373.com/detail-DB20261121154145-71171.html",
+      "shop_number": "DB20261121154145-71171",
+      "slot": "",
+      "source": [
+        "大型刃爪第1页",
+        "巨鹰爪第2页",
+        "刃爪第1页"
+      ]
+    },
+    {
+      "title": "巨鹰爪 3孔 2凤凰攻击 大型刃爪",
+      "price": "6.80",
+      "url": "https://www.dd373.com/detail-DB20261123072945-24619.html",
+      "shop_number": "DB20261123072945-24619",
+      "slot": "",
+      "source": [
+        "大型刃爪第1页",
+        "巨鹰爪第2页",
+        "刃爪第1页"
+      ]
+    },
+    {
+      "title": "巨鹰爪，3寒冰刃，2影散，1斗篷，大型刃爪，马赛克，模糊，底材",
+      "price": "8.00",
+      "url": "https://www.dd373.com/detail-DB20260903161716-27133.html",
+      "shop_number": "DB20260903161716-27133",
+      "slot": "",
+      "source": [
+        "大型刃爪第1页",
+        "巨鹰爪第2页",
+        "刃爪第1页"
+      ]
+    },
+    {
+      "title": "巨鹰爪/大型刃爪+2凤凰击+1心灵震爆+1龙摆尾",
+      "price": "10.00",
+      "url": "https://www.dd373.com/detail-DB20261102171619-98640.html",
+      "shop_number": "DB20261102171619-98640",
+      "slot": "",
+      "source": [
+        "大型刃爪第1页",
+        "巨鹰爪第3页",
+        "刃爪第1页"
+      ]
+    },
+    {
+      "title": "大型刃爪/巨鹰爪 有毛 2影身大师 1飞龙在飞 1心灵震爆 节省路过技能点",
+      "price": "10.00",
+      "url": "https://www.dd373.com/detail-DB20260721164338-53994.html",
+      "shop_number": "DB20260721164338-53994",
+      "slot": "",
+      "source": [
+        "大型刃爪第1页",
+        "巨鹰爪第3页",
+        "刃爪第2页"
+      ]
+    },
+    {
+      "title": "大型刃爪 巨鹰爪 15ED3涂毒 秒发",
+      "price": "15.00",
+      "url": "https://www.dd373.com/detail-DB20261110194427-16882.html",
+      "shop_number": "DB20261110194427-16882",
+      "slot": "",
+      "source": [
+        "大型刃爪第1页",
+        "巨鹰爪第3页",
+        "刃爪第2页"
+      ]
+    },
+    {
+      "title": "刺客爪子 大型刃爪 巨鹰爪 +3死亡守卫 +1寒冰刃",
+      "price": "15.00",
+      "url": "https://www.dd373.com/detail-DB20260827211537-29370.html",
+      "shop_number": "DB20260827211537-29370",
+      "slot": "",
+      "source": [
+        "大型刃爪第1页",
+        "巨鹰爪第3页",
+        "刃爪第2页",
+        "爪子第1页"
+      ]
+    },
+    {
+      "title": "【高攻速】3雷光守卫3孔大型刃爪（巨鹰爪）【瘟疫】精品底材",
+      "price": "15.88",
+      "url": "https://www.dd373.com/detail-DB20260822130055-50076.html",
+      "shop_number": "DB20260822130055-50076",
+      "slot": "",
+      "source": [
+        "大型刃爪第1页",
+        "巨鹰爪第3页",
+        "刃爪第2页"
+      ]
+    },
+    {
+      "title": "3孔 大型刃爪（巨鹰爪） 2凤凰攻击 13ed 3ar 2心灵爆震 1暗影斗篷",
+      "price": "17.00",
+      "url": "https://www.dd373.com/detail-DB20261113145652-78036.html",
+      "shop_number": "DB20261113145652-78036",
+      "slot": "",
+      "source": [
+        "大型刃爪第1页",
+        "巨鹰爪第3页",
+        "刃爪第2页"
+      ]
+    },
+    {
+      "title": "大型刃爪 巨鹰爪 3雷光守卫 1武器格挡 最强瘟疫底材 任务3孔",
+      "price": "17.50",
+      "url": "https://www.dd373.com/detail-DB20260804115806-74255.html",
+      "shop_number": "DB20260804115806-74255",
+      "slot": "",
+      "source": [
+        "大型刃爪第1页",
+        "巨鹰爪第3页",
+        "刃爪第2页"
+      ]
+    },
+    {
+      "title": "3孔，大型刃爪，2凤凰攻击，1飞龙在天，模糊最佳底材，马赛克，巨鹰爪",
+      "price": "20.00",
+      "url": "https://www.dd373.com/detail-DB20261008003609-34373.html",
+      "shop_number": "DB20261008003609-34373",
+      "slot": "",
+      "source": [
+        "大型刃爪第1页",
+        "巨鹰爪第4页",
+        "刃爪第2页"
+      ]
+    },
+    {
+      "title": "巨鹰爪 3死亡守卫 2雷光守卫 2神龙摆尾 3孔 大型刃爪",
+      "price": "24.00",
+      "url": "https://www.dd373.com/detail-DB20261110184112-53424.html",
+      "shop_number": "DB20261110184112-53424",
+      "slot": "",
+      "source": [
+        "大型刃爪第2页",
+        "巨鹰爪第4页",
+        "刃爪第2页"
+      ]
+    },
+    {
+      "title": "3凤凰击巨鹰，大型刃爪，干净无毛修理便宜",
+      "price": "28.00",
+      "url": "https://www.dd373.com/detail-DB20261120113150-55735.html",
+      "shop_number": "DB20261120113150-55735",
+      "slot": "",
+      "source": [
+        "大型刃爪第2页",
+        "刃爪第2页"
+      ]
+    },
+    {
+      "title": "3雷电爪，3雷光守卫，2飞龙在天，大型刃爪，攻速最快爪，马赛克瘟疫极品底材，任务3孔，人在秒发",
+      "price": "35.00",
+      "url": "https://www.dd373.com/detail-DB20261102231946-52536.html",
+      "shop_number": "DB20261102231946-52536",
+      "slot": "",
+      "source": [
+        "大型刃爪第2页",
+        "刃爪第2页"
+      ]
+    },
+    {
+      "title": "3凤凰 巨鹰爪 大型刃爪 已打孔做成模糊",
+      "price": "35.00",
+      "url": "https://www.dd373.com/detail-DB20261029001909-29217.html",
+      "shop_number": "DB20261029001909-29217",
+      "slot": "",
+      "source": [
+        "大型刃爪第2页",
+        "巨鹰爪第4页",
+        "刃爪第2页"
+      ]
+    },
+    {
+      "title": "巨鹰爪 3神龙摆尾 1凤凰攻击 1涂毒 3孔 大型刃爪",
+      "price": "36.00",
+      "url": "https://www.dd373.com/detail-DB20261121142907-23040.html",
+      "shop_number": "DB20261121142907-23040",
+      "slot": "",
+      "source": [
+        "大型刃爪第2页",
+        "巨鹰爪第4页",
+        "刃爪第2页"
+      ]
+    },
+    {
+      "title": "【火陷阱刺客】3伏地火1狱火尾焰3孔大型刃爪（巨鹰爪）【瘟疫】精品底材",
+      "price": "38.00",
+      "url": "https://www.dd373.com/detail-DB20261105002301-82191.html",
+      "shop_number": "DB20261105002301-82191",
+      "slot": "",
+      "source": [
+        "大型刃爪第2页",
+        "巨鹰爪第4页",
+        "刃爪第2页"
+      ]
+    },
+    {
+      "title": "大型刃爪 +3凤凰攻击 3镶孔 | 原版巨鹰爪 +3凤凰击 3孔 无毛 cy02",
+      "price": "38.00",
+      "url": "https://www.dd373.com/detail-DB20261028230633-12618.html",
+      "shop_number": "DB20261028230633-12618",
+      "slot": "",
+      "source": [
+        "大型刃爪第2页",
+        "巨鹰爪第5页",
+        "刃爪第2页"
+      ]
+    },
+    {
+      "title": "巨鹰爪 《大型刃爪》2雷光守卫 3心灵爆震 2神龙摆尾《瘟疫 混沌 暴怒 怨恨》PK极品",
+      "price": "45.00",
+      "url": "https://www.dd373.com/detail-DB20260423144717-42029.html",
+      "shop_number": "DB20260423144717-42029",
+      "slot": "",
+      "source": [
+        "大型刃爪第2页",
+        "巨鹰爪第5页",
+        "刃爪第2页"
+      ]
+    },
+    {
+      "title": "巨鹰爪3孔 3雷光守卫 2死亡守卫 1寒冰刃 大型刃爪",
+      "price": "48.00",
+      "url": "https://www.dd373.com/detail-DB20261117143909-43942.html",
+      "shop_number": "DB20261117143909-43942",
+      "slot": "",
+      "source": [
+        "大型刃爪第2页",
+        "巨鹰爪第5页",
+        "刃爪第2页"
+      ]
+    },
+    {
+      "title": "大型刃爪 3凤凰攻击1影身大师1武器格挡 3镶孔 | 巨鹰爪 3凤凰击1影子大师1格挡 3孔 cx74",
+      "price": "48.00",
+      "url": "https://www.dd373.com/detail-DB20261112223527-44930.html",
+      "shop_number": "DB20261112223527-44930",
+      "slot": "",
+      "source": [
+        "大型刃爪第2页",
+        "巨鹰爪第5页",
+        "刃爪第2页"
+      ]
+    },
+    {
+      "title": "3神龙摆尾3武器格挡1暗影宗师巨鹰爪/大型刃爪 龙虎马赛克顶级底才",
+      "price": "50.00",
+      "url": "https://www.dd373.com/detail-DB20261105162031-61776.html",
+      "shop_number": "DB20261105162031-61776",
+      "slot": "",
+      "source": [
+        "大型刃爪第2页",
+        "巨鹰爪第5页",
+        "刃爪第2页"
+      ]
+    },
+    {
+      "title": "3凤凰 1寒冰刃 1飞龙在天 巨鹰爪 大型刃爪 3孔",
+      "price": "55.00",
+      "url": "https://www.dd373.com/detail-DB20261124025323-20114.html",
+      "shop_number": "DB20261124025323-20114",
+      "slot": "",
+      "source": [
+        "大型刃爪第2页",
+        "巨鹰爪第5页",
+        "刃爪第3页"
+      ]
+    },
+    {
+      "title": "3凤凰攻击，2寒冰刃，马赛克底材，模糊底材，大型巨鹰爪，手抓刃，大型刃爪，任务3孔",
+      "price": "55.99",
+      "url": "https://www.dd373.com/detail-DB20260625171734-82463.html",
+      "shop_number": "DB20260625171734-82463",
+      "slot": "",
+      "source": [
+        "大型刃爪第2页",
+        "巨鹰爪第5页",
+        "刃爪第3页"
+      ]
+    },
+    {
+      "title": "3凤凰巨鹰爪，15电伤马赛克，嵌饰，模糊。3凤凰击大型刃爪",
+      "price": "60.00",
+      "url": "https://www.dd373.com/detail-DB20261115123849-53865.html",
+      "shop_number": "DB20261115123849-53865",
+      "slot": "",
+      "source": [
+        "大型刃爪第2页",
+        "巨鹰爪第5页",
+        "刃爪第3页"
+      ]
+    },
+    {
+      "title": "大型刃爪巨鹰爪3凤凰3雷光守卫2寒冰3孔",
+      "price": "68.00",
+      "url": "https://www.dd373.com/detail-DB20261120114353-36194.html",
+      "shop_number": "DB20261120114353-36194",
+      "slot": "",
+      "source": [
+        "大型刃爪第2页",
+        "巨鹰爪第5页",
+        "刃爪第3页"
+      ]
+    },
+    {
+      "title": "3凤2冰2雷光，巨鹰爪，大型刃爪，3凤凰击2寒冰刃2雷光",
+      "price": "88.00",
+      "url": "https://www.dd373.com/detail-DB20261022221409-98098.html",
+      "shop_number": "DB20261022221409-98098",
+      "slot": "",
+      "source": [
+        "大型刃爪第3页",
+        "巨鹰爪第6页",
+        "刃爪第3页"
+      ]
+    },
+    {
+      "title": "3凤凰击 1雷电爪 2暗影斗篷 巨鹰爪/大型刃爪，马赛克刺客极品底材，低需求，任务3孔！关联3雷电爪/3寒冰刃/模糊/嵌饰",
+      "price": "128.00",
+      "url": "https://www.dd373.com/detail-DB20261110091157-53685.html",
+      "shop_number": "DB20261110091157-53685",
+      "slot": "",
+      "source": [
+        "大型刃爪第3页",
+        "巨鹰爪第6页",
+        "刃爪第3页"
+      ]
+    },
+    {
+      "title": "3凤凰击，1雷电爪巨鹰爪，15电伤马赛克，嵌饰，模糊。3凤凰击大型刃爪",
+      "price": "180.00",
+      "url": "https://www.dd373.com/detail-DB20261115151235-23626.html",
+      "shop_number": "DB20261115151235-23626",
+      "slot": "",
+      "source": [
+        "大型刃爪第3页",
+        "巨鹰爪第7页",
+        "刃爪第4页"
+      ]
+    },
+    {
+      "title": "3凤凰击 3寒冰刃 巨鹰爪/大型刃爪 3凤凰巨鹰爪 3孔",
+      "price": "255.00",
+      "url": "https://www.dd373.com/detail-DB20260531165405-47586.html",
+      "shop_number": "DB20260531165405-47586",
+      "slot": "",
+      "source": [
+        "大型刃爪第3页",
+        "巨鹰爪第7页",
+        "刃爪第4页"
+      ]
+    },
+    {
+      "title": "大型刃爪 / 巨鹰爪 +3凤凰击 +2寒冰刃 +2消隐",
+      "price": "400.00",
+      "url": "https://www.dd373.com/detail-DB20260826204109-10860.html",
+      "shop_number": "DB20260826204109-10860",
+      "slot": "",
+      "source": [
+        "大型刃爪第3页",
+        "巨鹰爪第7页",
+        "刃爪第4页"
+      ]
+    },
+    {
+      "title": "+3利刃之盾巨鹰爪攻速最快的爪子",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-JS20260901171214-64016.html",
+      "shop_number": "JS20260901171214-64016",
+      "slot": "",
+      "source": [
+        "巨鹰爪第1页",
+        "爪子第1页"
+      ]
+    },
+    {
+      "title": "巨鹰爪+1凤凰击3孔马赛克底",
+      "price": "2.90",
+      "url": "https://www.dd373.com/detail-DB20260919123934-93853.html",
+      "shop_number": "DB20260919123934-93853",
+      "slot": "",
+      "source": [
+        "巨鹰爪第1页"
+      ]
+    },
+    {
+      "title": "1凤凰 2涂毒 1利刃之怒 巨鹰爪 马赛克底材",
+      "price": "3.00",
+      "url": "https://www.dd373.com/detail-DB20261110104423-61582.html",
+      "shop_number": "DB20261110104423-61582",
+      "slot": "",
+      "source": [
+        "巨鹰爪第1页"
+      ]
+    },
+    {
+      "title": "巨鹰爪1凤凰随机发",
+      "price": "3.00",
+      "url": "https://www.dd373.com/detail-DB20260924112613-84845.html",
+      "shop_number": "DB20260924112613-84845",
+      "slot": "",
+      "source": [
+        "巨鹰爪第1页"
+      ]
+    },
+    {
+      "title": "2凤凰巨鹰爪，马赛克极品底材，打孔3孔",
+      "price": "3.00",
+      "url": "https://www.dd373.com/detail-DB20260821094407-56746.html",
+      "shop_number": "DB20260821094407-56746",
+      "slot": "",
+      "source": [
+        "巨鹰爪第1页"
+      ]
+    },
+    {
+      "title": "+1凤凰 +1寒冰刃 巨鹰爪",
+      "price": "3.00",
+      "url": "https://www.dd373.com/detail-DB20260625000618-95242.html",
+      "shop_number": "DB20260625000618-95242",
+      "slot": "",
+      "source": [
+        "巨鹰爪第1页"
+      ]
+    },
+    {
+      "title": "巨鹰爪，+2心灵震爆，2雷光守卫。。",
+      "price": "3.60",
+      "url": "https://www.dd373.com/detail-DB20261003150314-96344.html",
+      "shop_number": "DB20261003150314-96344",
+      "slot": "",
+      "source": [
+        "巨鹰爪第1页"
+      ]
+    },
+    {
+      "title": "+3寒冰 +3狱火守卫 +11ED 巨鹰爪 任务3孔",
+      "price": "4.00",
+      "url": "https://www.dd373.com/detail-DB20261122231427-96559.html",
+      "shop_number": "DB20261122231427-96559",
+      "slot": "",
+      "source": [
+        "巨鹰爪第1页"
+      ]
+    },
+    {
+      "title": "2凤凰 巨鹰爪，马赛克底材",
+      "price": "4.00",
+      "url": "https://www.dd373.com/detail-DB20261119152837-71635.html",
+      "shop_number": "DB20261119152837-71635",
+      "slot": "",
+      "source": [
+        "巨鹰爪第1页"
+      ]
+    },
+    {
+      "title": "3雷电巨鹰爪 马赛克底材",
+      "price": "4.00",
+      "url": "https://www.dd373.com/detail-DB20261110103926-97077.html",
+      "shop_number": "DB20261110103926-97077",
+      "slot": "",
+      "source": [
+        "巨鹰爪第1页"
+      ]
+    },
+    {
+      "title": "3孔 1凤 巨鹰爪",
+      "price": "5.00",
+      "url": "https://www.dd373.com/detail-DB20261126153315-77874.html",
+      "shop_number": "DB20261126153315-77874",
+      "slot": "",
+      "source": [
+        "巨鹰爪第1页"
+      ]
+    },
+    {
+      "title": "2凤凰1寒冰巨鹰爪",
+      "price": "5.00",
+      "url": "https://www.dd373.com/detail-DB20261110113207-88689.html",
+      "shop_number": "DB20261110113207-88689",
+      "slot": "",
+      "source": [
+        "巨鹰爪第1页"
+      ]
+    },
+    {
+      "title": "2凤凰巨鹰爪 马赛克最好底材 一个2凤凰 2暗影宗师 一个2凤凰",
+      "price": "5.00",
+      "url": "https://www.dd373.com/detail-DB20261109163719-19341.html",
+      "shop_number": "DB20261109163719-19341",
+      "slot": "",
+      "source": [
+        "巨鹰爪第1页"
+      ]
+    },
+    {
+      "title": "【 嵌式 模糊 符文之语 符文套 】【23号+25号+11号+15号】【5元/套】 AAAAAAAAAAAAAAAAAAAAA 关联：巨鹰爪 3凤凰",
+      "price": "5.00",
+      "url": "https://www.dd373.com/detail-DB20260829100405-18280.html",
+      "shop_number": "DB20260829100405-18280",
+      "slot": "",
+      "source": [
+        "巨鹰爪第2页"
+      ]
+    },
+    {
+      "title": "巨鹰爪+2凤凰击任务3孔马赛克底材任选",
+      "price": "5.90",
+      "url": "https://www.dd373.com/detail-DB20260718182928-18209.html",
+      "shop_number": "DB20260718182928-18209",
+      "slot": "",
+      "source": [
+        "巨鹰爪第2页"
+      ]
+    },
+    {
+      "title": "巨鹰爪 2雷光 2心灵",
+      "price": "6.00",
+      "url": "https://www.dd373.com/detail-DB20260903104724-24346.html",
+      "shop_number": "DB20260903104724-24346",
+      "slot": "",
+      "source": [
+        "巨鹰爪第2页"
+      ]
+    },
+    {
+      "title": "3雷光巨鹰爪",
+      "price": "6.00",
+      "url": "https://www.dd373.com/detail-DB20260815222143-49330.html",
+      "shop_number": "DB20260815222143-49330",
+      "slot": "",
+      "source": [
+        "巨鹰爪第2页"
+      ]
+    },
+    {
+      "title": "马赛克底材（巨鹰爪）❤️❤️❤️❤️❶+2凤凰 +1飞龙在天 ❷+3寒冰刃 +1飞龙在天 每单任选一件",
+      "price": "6.00",
+      "url": "https://www.dd373.com/detail-DB20260419172935-49280.html",
+      "shop_number": "DB20260419172935-49280",
+      "slot": "",
+      "source": [
+        "巨鹰爪第2页"
+      ]
+    },
+    {
+      "title": "3孔 3雷光守卫 1飞龙在天 巨鹰爪",
+      "price": "6.60",
+      "url": "https://www.dd373.com/detail-DB20261126154301-17978.html",
+      "shop_number": "DB20261126154301-17978",
+      "slot": "",
+      "source": [
+        "巨鹰爪第2页"
+      ]
+    },
+    {
+      "title": "14ED 1AR 2利刃之盾 3雷光守卫 巨鹰爪",
+      "price": "6.88",
+      "url": "https://www.dd373.com/detail-DB20261112165540-29184.html",
+      "shop_number": "DB20261112165540-29184",
+      "slot": "",
+      "source": [
+        "巨鹰爪第2页"
+      ]
+    },
+    {
+      "title": "3凤凰击 1心灵爆震 1刀刃之盾 精英爪，马赛克好底材，任务3孔，和符纹爪同级别，巨鹰爪升级款！关联模糊/嵌饰",
+      "price": "6.99",
+      "url": "https://www.dd373.com/detail-DB20261110085252-24573.html",
+      "shop_number": "DB20261110085252-24573",
+      "slot": "",
+      "source": [
+        "巨鹰爪第2页"
+      ]
+    },
+    {
+      "title": "+3寒冰刃 巨鹰爪 马赛克 极品 主爪",
+      "price": "7.00",
+      "url": "https://www.dd373.com/detail-DB20261123233945-80956.html",
+      "shop_number": "DB20261123233945-80956",
+      "slot": "",
+      "source": [
+        "巨鹰爪第2页"
+      ]
+    },
+    {
+      "title": "巨鹰爪，3雷电爪",
+      "price": "7.00",
+      "url": "https://www.dd373.com/detail-DB20261104211322-37821.html",
+      "shop_number": "DB20261104211322-37821",
+      "slot": "",
+      "source": [
+        "巨鹰爪第2页"
+      ]
+    },
+    {
+      "title": "巨鹰爪+2凤凰击 3利刃之盾 1死亡首位 任务3孔马赛克底材任选",
+      "price": "7.77",
+      "url": "https://www.dd373.com/detail-DB20261125014125-77110.html",
+      "shop_number": "DB20261125014125-77110",
+      "slot": "",
+      "source": [
+        "巨鹰爪第2页"
+      ]
+    },
+    {
+      "title": "巨鹰爪，3雷电爪",
+      "price": "8.00",
+      "url": "https://www.dd373.com/detail-DB20261113182955-32483.html",
+      "shop_number": "DB20261113182955-32483",
+      "slot": "",
+      "source": [
+        "巨鹰爪第2页"
+      ]
+    },
+    {
+      "title": "2凤凰 2影散 巨鹰爪",
+      "price": "8.00",
+      "url": "https://www.dd373.com/detail-DB20261113094053-35704.html",
+      "shop_number": "DB20261113094053-35704",
+      "slot": "",
+      "source": [
+        "巨鹰爪第2页"
+      ]
+    },
+    {
+      "title": "3死亡守卫巨鹰爪",
+      "price": "8.00",
+      "url": "https://www.dd373.com/detail-DB20261005072912-90267.html",
+      "shop_number": "DB20261005072912-90267",
+      "slot": "",
+      "source": [
+        "巨鹰爪第2页"
+      ]
+    },
+    {
+      "title": "巨鹰爪+2凤凰击3灵蛇击任务3孔马赛克底材",
+      "price": "8.00",
+      "url": "https://www.dd373.com/detail-DB20261003183614-89686.html",
+      "shop_number": "DB20261003183614-89686",
+      "slot": "",
+      "source": [
+        "巨鹰爪第2页"
+      ]
+    },
+    {
+      "title": "2凤凰2寒冰巨鹰爪马赛克性价比底材",
+      "price": "9.90",
+      "url": "https://www.dd373.com/detail-DB20261104223956-57265.html",
+      "shop_number": "DB20261104223956-57265",
+      "slot": "",
+      "source": [
+        "巨鹰爪第2页"
+      ]
+    },
+    {
+      "title": "2凤凰击 1心灵震爆 1电能守卫 巨鹰爪 马赛克嵌饰底材",
+      "price": "10.00",
+      "url": "https://www.dd373.com/detail-DB20261112165345-19046.html",
+      "shop_number": "DB20261112165345-19046",
+      "slot": "",
+      "source": [
+        "巨鹰爪第2页"
+      ]
+    },
+    {
+      "title": "3雷电爪 巨鹰爪 大型手爪刀 攻速最快 马赛克 模糊 烟花刺客",
+      "price": "10.00",
+      "url": "https://www.dd373.com/detail-DB20261110170734-37780.html",
+      "shop_number": "DB20261110170734-37780",
+      "slot": "",
+      "source": [
+        "巨鹰爪第3页",
+        "大型手爪刀第1页",
+        "手爪刀第1页"
+      ]
+    },
+    {
+      "title": "2凤凰2飞龙在天（翔龙脚）巨鹰爪 最好的底子，性价比超高",
+      "price": "10.00",
+      "url": "https://www.dd373.com/detail-DB20261102214607-45687.html",
+      "shop_number": "DB20261102214607-45687",
+      "slot": "",
+      "source": [
+        "巨鹰爪第3页"
+      ]
+    },
+    {
+      "title": "巨爪+3凤凰击任务3孔马赛克嵌饰底材关联巨鹰爪",
+      "price": "10.00",
+      "url": "https://www.dd373.com/detail-DB20260912215314-30297.html",
+      "shop_number": "DB20260912215314-30297",
+      "slot": "",
+      "source": [
+        "巨鹰爪第3页"
+      ]
+    },
+    {
+      "title": "3寒冰刃巨鹰爪",
+      "price": "10.00",
+      "url": "https://www.dd373.com/detail-DB20260803122700-53799.html",
+      "shop_number": "DB20260803122700-53799",
+      "slot": "",
+      "source": [
+        "巨鹰爪第3页"
+      ]
+    },
+    {
+      "title": "巨鹰爪2凤凰击1雷电2雷光守卫任务3孔马赛克底材",
+      "price": "12.00",
+      "url": "https://www.dd373.com/detail-DB20260910003056-68729.html",
+      "shop_number": "DB20260910003056-68729",
+      "slot": "",
+      "source": [
+        "巨鹰爪第3页"
+      ]
+    },
+    {
+      "title": "凤凰击巨鹰爪",
+      "price": "12.00",
+      "url": "https://www.dd373.com/detail-DB20260716003343-82050.html",
+      "shop_number": "DB20260716003343-82050",
+      "slot": "",
+      "source": [
+        "巨鹰爪第3页"
+      ]
+    },
+    {
+      "title": "3孔 2凤凰 巨鹰爪 15ed 3ar 马赛克底材",
+      "price": "15.00",
+      "url": "https://www.dd373.com/detail-DB20260327163259-97197.html",
+      "shop_number": "DB20260327163259-97197",
+      "slot": "",
+      "source": [
+        "巨鹰爪第3页"
+      ]
+    },
+    {
+      "title": "已做成品马赛克，最好的巨鹰爪底材，带凤凰攻击，心灵爆震，飞龙在天，省6技能模糊爪",
+      "price": "15.88",
+      "url": "https://www.dd373.com/detail-DB20260821082626-98002.html",
+      "shop_number": "DB20260821082626-98002",
+      "slot": "",
+      "source": [
+        "巨鹰爪第3页"
+      ]
+    },
+    {
+      "title": "3孔 1凤 1心灵震爆 巨鹰爪 省3点技能点",
+      "price": "18.00",
+      "url": "https://www.dd373.com/detail-DB20261126153521-13215.html",
+      "shop_number": "DB20261126153521-13215",
+      "slot": "",
+      "source": [
+        "巨鹰爪第3页"
+      ]
+    },
+    {
+      "title": "3孔 2凤 1冰 巨鹰爪",
+      "price": "18.80",
+      "url": "https://www.dd373.com/detail-DB20261126153414-82024.html",
+      "shop_number": "DB20261126153414-82024",
+      "slot": "",
+      "source": [
+        "巨鹰爪第3页"
+      ]
+    },
+    {
+      "title": "3雷光 1武器格挡 1心灵爆震 巨鹰爪 瘟疫好底材",
+      "price": "20.00",
+      "url": "https://www.dd373.com/detail-DB20261103122013-73637.html",
+      "shop_number": "DB20261103122013-73637",
+      "slot": "",
+      "source": [
+        "巨鹰爪第3页"
+      ]
+    },
+    {
+      "title": "准极品有效5缀技能巨鹰爪",
+      "price": "20.00",
+      "url": "https://www.dd373.com/detail-DB20261024125753-63535.html",
+      "shop_number": "DB20261024125753-63535",
+      "slot": "",
+      "source": [
+        "巨鹰爪第4页"
+      ]
+    },
+    {
+      "title": "3凤凰巨鹰爪",
+      "price": "23.00",
+      "url": "https://www.dd373.com/detail-DB20261124230222-62252.html",
+      "shop_number": "DB20261124230222-62252",
+      "slot": "",
+      "source": [
+        "巨鹰爪第4页"
+      ]
+    },
+    {
+      "title": "3凤凰巨鹰爪",
+      "price": "24.00",
+      "url": "https://www.dd373.com/detail-DB20261124230059-94114.html",
+      "shop_number": "DB20261124230059-94114",
+      "slot": "",
+      "source": [
+        "巨鹰爪第4页"
+      ]
+    },
+    {
+      "title": "2凤凰击 2雷电爪 1影战士 巨爪/大型手爪刀，马赛克刺客好底材，伤害超越3凤凰击，巨鹰爪平替款！关联3凤凰击/3雷电爪/3寒冰刃/模糊/嵌饰",
+      "price": "24.99",
+      "url": "https://www.dd373.com/detail-DB20261110092345-79355.html",
+      "shop_number": "DB20261110092345-79355",
+      "slot": "",
+      "source": [
+        "巨鹰爪第4页",
+        "大型手爪刀第1页",
+        "手爪刀第1页"
+      ]
+    },
+    {
+      "title": "马赛克顶级底材，3凤凰击巨鹰爪",
+      "price": "25.00",
+      "url": "https://www.dd373.com/detail-DB20261105130945-37947.html",
+      "shop_number": "DB20261105130945-37947",
+      "slot": "",
+      "source": [
+        "巨鹰爪第4页"
+      ]
+    },
+    {
+      "title": "巨鹰爪-2凤凰-3寒冰-2心灵爆震",
+      "price": "28.80",
+      "url": "https://www.dd373.com/detail-DB20261124160507-69542.html",
+      "shop_number": "DB20261124160507-69542",
+      "slot": "",
+      "source": [
+        "巨鹰爪第4页"
+      ]
+    },
+    {
+      "title": "巨鹰爪模糊极品底材 3凤凰1利刃之盾巨鹰爪",
+      "price": "29.90",
+      "url": "https://www.dd373.com/detail-DB20261103173052-49796.html",
+      "shop_number": "DB20261103173052-49796",
+      "slot": "",
+      "source": [
+        "巨鹰爪第4页"
+      ]
+    },
+    {
+      "title": "全天在线秒发，3凤凰击巨鹰爪",
+      "price": "30.00",
+      "url": "https://www.dd373.com/detail-DB20261124021435-72367.html",
+      "shop_number": "DB20261124021435-72367",
+      "slot": "",
+      "source": [
+        "巨鹰爪第4页"
+      ]
+    },
+    {
+      "title": "3雷电爪2寒冰刃巨鹰爪",
+      "price": "30.00",
+      "url": "https://www.dd373.com/detail-DB20261112161552-84104.html",
+      "shop_number": "DB20261112161552-84104",
+      "slot": "",
+      "source": [
+        "巨鹰爪第4页"
+      ]
+    },
+    {
+      "title": "2雷光3电能 巨鹰爪",
+      "price": "30.00",
+      "url": "https://www.dd373.com/detail-DB20260907133442-37349.html",
+      "shop_number": "DB20260907133442-37349",
+      "slot": "",
+      "source": [
+        "巨鹰爪第4页"
+      ]
+    },
+    {
+      "title": "巨鹰爪，嵌饰马赛克极品底材 +3至凤凰攻击 +1至死亡守卫+1至眼镜蛇攻击",
+      "price": "35.00",
+      "url": "https://www.dd373.com/detail-DB20261102135937-44467.html",
+      "shop_number": "DB20261102135937-44467",
+      "slot": "",
+      "source": [
+        "巨鹰爪第4页"
+      ]
+    },
+    {
+      "title": "3凤凰爪一对，一个巨鹰爪一个巨爪 正好配套",
+      "price": "35.00",
+      "url": "https://www.dd373.com/detail-DB20261004184252-47905.html",
+      "shop_number": "DB20261004184252-47905",
+      "slot": "",
+      "source": [
+        "巨鹰爪第4页"
+      ]
+    },
+    {
+      "title": "巨鹰爪 3凤凰击 2武器格挡",
+      "price": "36.00",
+      "url": "https://www.dd373.com/detail-DB20261122221256-37760.html",
+      "shop_number": "DB20261122221256-37760",
+      "slot": "",
+      "source": [
+        "巨鹰爪第4页"
+      ]
+    },
+    {
+      "title": "巨鹰爪 3神龙摆尾 1暗影宗师 龙虎刺客最强爪",
+      "price": "38.00",
+      "url": "https://www.dd373.com/detail-DB20261109142736-60949.html",
+      "shop_number": "DB20261109142736-60949",
+      "slot": "",
+      "source": [
+        "巨鹰爪第4页"
+      ]
+    },
+    {
+      "title": "巨鹰爪 3神龙摆尾 2寒冰刃 龙虎刺客最强爪",
+      "price": "38.00",
+      "url": "https://www.dd373.com/detail-DB20261109142547-80745.html",
+      "shop_number": "DB20261109142547-80745",
+      "slot": "",
+      "source": [
+        "巨鹰爪第4页"
+      ]
+    },
+    {
+      "title": "最好的马赛克镶嵌底材 3凤凰攻击1影身大师2神龙摆尾 巨鹰爪 任务3孔",
+      "price": "38.00",
+      "url": "https://www.dd373.com/detail-DB20261022130625-76252.html",
+      "shop_number": "DB20261022130625-76252",
+      "slot": "",
+      "source": [
+        "巨鹰爪第5页"
+      ]
+    },
+    {
+      "title": "📢非赛📢3凤凰击 成品15电-12冰 【巨鹰爪】大型爪刃马赛克/模糊///在线秒发",
+      "price": "40.00",
+      "url": "https://www.dd373.com/detail-DB20261103181924-83798.html",
+      "shop_number": "DB20261103181924-83798",
+      "slot": "",
+      "source": [
+        "巨鹰爪第5页"
+      ]
+    },
+    {
+      "title": "2凤凰 3寒冰刃 1飞龙在天 巨鹰爪 大型手抓刀 巨爪 最好的底材",
+      "price": "40.00",
+      "url": "https://www.dd373.com/detail-DB20260820232644-79728.html",
+      "shop_number": "DB20260820232644-79728",
+      "slot": "",
+      "source": [
+        "巨鹰爪第5页"
+      ]
+    },
+    {
+      "title": "3凤凰爪一对，一个巨鹰爪一个巨爪 正好配套",
+      "price": "41.00",
+      "url": "https://www.dd373.com/detail-DB20261004184512-82190.html",
+      "shop_number": "DB20261004184512-82190",
+      "slot": "",
+      "source": [
+        "巨鹰爪第5页"
+      ]
+    },
+    {
+      "title": "8ED2凤凰2寒冰2雷光，巨鹰爪",
+      "price": "50.00",
+      "url": "https://www.dd373.com/detail-DB20261101130115-86453.html",
+      "shop_number": "DB20261101130115-86453",
+      "slot": "",
+      "source": [
+        "巨鹰爪第5页"
+      ]
+    },
+    {
+      "title": "巨鹰爪3凤凰1狱火尾焰 15ED1AR 巨爪2凤凰2雷电1利刃之怒",
+      "price": "55.00",
+      "url": "https://www.dd373.com/detail-DB20261004185424-44296.html",
+      "shop_number": "DB20261004185424-44296",
+      "slot": "",
+      "source": [
+        "巨鹰爪第5页"
+      ]
+    },
+    {
+      "title": "《322刺客PK极品》巨鹰爪 11ED 3心灵爆震 2雷光守卫 2神龙摆尾 任务打3孔 马赛克《瘟疫 混沌 暴怒 怨恨》",
+      "price": "75.00",
+      "url": "https://www.dd373.com/detail-DB20260423141503-29531.html",
+      "shop_number": "DB20260423141503-29531",
+      "slot": "",
+      "source": [
+        "巨鹰爪第5页"
+      ]
+    },
+    {
+      "title": "📢非赛📢巨鹰爪 【+3凤凰击+3心灵爆震】【成品双15电伤】大型爪刃模糊马赛克底材在线秒发",
+      "price": "80.00",
+      "url": "https://www.dd373.com/detail-DB20260926195633-24566.html",
+      "shop_number": "DB20260926195633-24566",
+      "slot": "",
+      "source": [
+        "巨鹰爪第6页"
+      ]
+    },
+    {
+      "title": "3凤凰 2寒冰刃 巨鹰爪 大型手抓刀 巨爪 最好的底材",
+      "price": "80.00",
+      "url": "https://www.dd373.com/detail-DB20260820232256-47545.html",
+      "shop_number": "DB20260820232256-47545",
+      "slot": "",
+      "source": [
+        "巨鹰爪第6页"
+      ]
+    },
+    {
+      "title": "3凤凰2寒冰刃，巨鹰爪，3凤2冰，马赛克底材",
+      "price": "88.00",
+      "url": "https://www.dd373.com/detail-DB20260928122904-64403.html",
+      "shop_number": "DB20260928122904-64403",
+      "slot": "",
+      "source": [
+        "巨鹰爪第6页"
+      ]
+    },
+    {
+      "title": "巨鹰爪 3神龙摆尾 3寒冰刃 带回非赛 龙虎刺客最强爪",
+      "price": "88.00",
+      "url": "https://www.dd373.com/detail-DB20260814204655-57285.html",
+      "shop_number": "DB20260814204655-57285",
+      "slot": "",
+      "source": [
+        "巨鹰爪第6页"
+      ]
+    },
+    {
+      "title": "巨鹰爪 3雷光守卫2武器格挡1死亡守卫 瘟疫最佳底材",
+      "price": "98.00",
+      "url": "https://www.dd373.com/detail-DB20261016141803-71530.html",
+      "shop_number": "DB20261016141803-71530",
+      "slot": "",
+      "source": [
+        "巨鹰爪第6页"
+      ]
+    },
+    {
+      "title": "巨鹰爪 2雷光守卫 3心灵爆震 3利刃之怒 瘟疫底材 任务3孔",
+      "price": "100.00",
+      "url": "https://www.dd373.com/detail-DB20261017203702-80981.html",
+      "shop_number": "DB20261017203702-80981",
+      "slot": "",
+      "source": [
+        "巨鹰爪第6页"
+      ]
+    },
+    {
+      "title": "📢非赛📢巨鹰爪【3凤凰击3寒冰】 成品15电-14冰 不满意可再洗 【巨鹰爪】大型爪刃马赛克/模糊///在线秒发",
+      "price": "180.00",
+      "url": "https://www.dd373.com/detail-DB20261114223515-67318.html",
+      "shop_number": "DB20261114223515-67318",
+      "slot": "",
+      "source": [
+        "巨鹰爪第7页"
+      ]
+    },
+    {
+      "title": "15ed巨鹰爪，3凤凰，1雷电",
+      "price": "188.00",
+      "url": "https://www.dd373.com/detail-DB20261001085915-47308.html",
+      "shop_number": "DB20261001085915-47308",
+      "slot": "",
+      "source": [
+        "巨鹰爪第7页"
+      ]
+    },
+    {
+      "title": "📢非赛📢【巨鹰爪2凤凰击-3雷电】【3凤凰-3雷电-巨爪】【1对5凤凰6雷电】 成品如图30电-26冰 不满意可再洗 【巨鹰爪】大型爪刃马赛克/模糊///在线秒发",
+      "price": "700.00",
+      "url": "https://www.dd373.com/detail-DB20261122175911-77665.html",
+      "shop_number": "DB20261122175911-77665",
+      "slot": "",
+      "source": [
+        "巨鹰爪第7页"
+      ]
+    },
+    {
+      "title": "3凤凰3寒冰刃 巨鹰爪底子，马赛克超级材料，天然3孔",
+      "price": "1420.00",
+      "url": "https://www.dd373.com/detail-DB20261110185605-16386.html",
+      "shop_number": "DB20261110185605-16386",
+      "slot": "",
+      "source": [
+        "巨鹰爪第7页"
+      ]
+    },
+    {
+      "title": "巨鹰爪3凤凰击3寒冰刃2雷电爪3孔马赛克底材",
+      "price": "2600.00",
+      "url": "https://www.dd373.com/detail-DB20261120224020-88220.html",
+      "shop_number": "DB20261120224020-88220",
+      "slot": "",
+      "source": [
+        "巨鹰爪第7页"
+      ]
+    },
+    {
+      "title": "大型手爪刀，2寒冰刃，1雷光守卫。随时发货。",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-DB20261112003704-16157.html",
+      "shop_number": "DB20261112003704-16157",
+      "slot": "",
+      "source": [
+        "大型手爪刀第1页",
+        "手爪刀第1页"
+      ]
+    },
+    {
+      "title": "大型手爪刀，3孔，3心灵爆震，打使者好用，马赛克底材，模糊",
+      "price": "3.00",
+      "url": "https://www.dd373.com/detail-DB20261017174610-30014.html",
+      "shop_number": "DB20261017174610-30014",
+      "slot": "",
+      "source": [
+        "大型手爪刀第1页",
+        "手爪刀第1页"
+      ]
+    },
+    {
+      "title": "大型手爪刀，2凤凰巨爪任务必三孔副手搭配",
+      "price": "4.00",
+      "url": "https://www.dd373.com/detail-DB20261110121448-47272.html",
+      "shop_number": "DB20261110121448-47272",
+      "slot": "",
+      "source": [
+        "大型手爪刀第1页",
+        "手爪刀第1页"
+      ]
+    },
+    {
+      "title": "大型手爪刀，2凤凰击，1神龙摆尾，1影身战士。随时发货。",
+      "price": "5.00",
+      "url": "https://www.dd373.com/detail-DB20261111183720-16261.html",
+      "shop_number": "DB20261111183720-16261",
+      "slot": "",
+      "source": [
+        "大型手爪刀第1页",
+        "手爪刀第1页"
+      ]
+    },
+    {
+      "title": "大型手爪刀+2凤凰击+2寒冰刃+1心灵震爆",
+      "price": "5.00",
+      "url": "https://www.dd373.com/detail-DB20261102172228-29294.html",
+      "shop_number": "DB20261102172228-29294",
+      "slot": "",
+      "source": [
+        "大型手爪刀第1页",
+        "手爪刀第1页"
+      ]
+    },
+    {
+      "title": "大型手爪刀，3凤凰巨爪三孔副手搭配",
+      "price": "7.00",
+      "url": "https://www.dd373.com/detail-DB20261110121554-23357.html",
+      "shop_number": "DB20261110121554-23357",
+      "slot": "",
+      "source": [
+        "大型手爪刀第1页",
+        "手爪刀第1页"
+      ]
+    },
+    {
+      "title": "3凤凰大型手爪刀 1消隐2雷光守卫",
+      "price": "9.99",
+      "url": "https://www.dd373.com/detail-DB20261110110949-33914.html",
+      "shop_number": "DB20261110110949-33914",
+      "slot": "",
+      "source": [
+        "大型手爪刀第1页",
+        "手爪刀第1页"
+      ]
+    },
+    {
+      "title": "巨爪 3雷光守卫 2电能守卫 2神龙摆尾 3孔 大型手爪刀",
+      "price": "46.00",
+      "url": "https://www.dd373.com/detail-DB20261108175914-87405.html",
+      "shop_number": "DB20261108175914-87405",
+      "slot": "",
+      "source": [
+        "大型手爪刀第1页",
+        "手爪刀第1页"
+      ]
+    },
+    {
+      "title": "剪咬拳刃 3凤凰 1寒冰刃 1飞龙在天 3孔 格斗剪",
+      "price": "9.80",
+      "url": "https://www.dd373.com/detail-DB20261112135856-20599.html",
+      "shop_number": "DB20261112135856-20599",
+      "slot": "",
+      "source": [
+        "剪咬拳刃第1页",
+        "拳刃第1页"
+      ]
+    },
+    {
+      "title": "剪咬拳刃 3凤凰攻击1涂毒1雷电爪 3镶孔 | 格斗剪/格斗剪刃 3凤凰击1淬毒1电爪 3孔 cx75",
+      "price": "48.00",
+      "url": "https://www.dd373.com/detail-DB20261112223527-62929.html",
+      "shop_number": "DB20261112223527-62929",
+      "slot": "",
+      "source": [
+        "剪咬拳刃第1页",
+        "拳刃第1页"
+      ]
+    },
+    {
+      "title": "刺客 3孔 手爪刀 3雷电 2伏地火 速度非常快马赛克最优底材 低需求最好的马赛克底材",
+      "price": "66.00",
+      "url": "https://www.dd373.com/detail-DB20260213180141-67336.html",
+      "shop_number": "DB20260213180141-67336",
+      "slot": "",
+      "source": [
+        "手爪刀第1页"
+      ]
+    },
+    {
+      "title": "任务三孔，2雷电马赛克爪子",
+      "price": "3.00",
+      "url": "https://www.dd373.com/detail-DB20260618222621-26206.html",
+      "shop_number": "DB20260618222621-26206",
+      "slot": "",
+      "source": [
+        "爪子第1页"
+      ]
+    },
+    {
+      "title": "刺客加3寒冰刃马赛克爪子",
+      "price": "5.00",
+      "url": "https://www.dd373.com/detail-DB20260817213214-98060.html",
+      "shop_number": "DB20260817213214-98060",
+      "slot": "",
+      "source": [
+        "爪子第1页"
+      ]
+    },
+    {
+      "title": "刺客爪子 3死亡守卫 2狱火 1心灵震爆",
+      "price": "8.00",
+      "url": "https://www.dd373.com/detail-DB20260826164935-57418.html",
+      "shop_number": "DB20260826164935-57418",
+      "slot": "",
+      "source": [
+        "爪子第1页"
+      ]
+    },
+    {
+      "title": "加2雷电爪15ed马赛克爪子",
+      "price": "8.80",
+      "url": "https://www.dd373.com/detail-DB20260923151451-40031.html",
+      "shop_number": "DB20260923151451-40031",
+      "slot": "",
+      "source": [
+        "爪子第1页"
+      ]
+    },
+    {
+      "title": "+3雷光守卫 爪子一对 具体看图",
+      "price": "19.80",
+      "url": "https://www.dd373.com/detail-DB20260315093434-27280.html",
+      "shop_number": "DB20260315093434-27280",
+      "slot": "",
+      "source": [
+        "爪子第1页"
+      ]
+    },
+    {
+      "title": "3狱火守卫爪子一对 合计6狱火 4暗影战士 1影散 1心灵震爆",
+      "price": "25.80",
+      "url": "https://www.dd373.com/detail-DB20260518155611-90666.html",
+      "shop_number": "DB20260518155611-90666",
+      "slot": "",
+      "source": [
+        "爪子第1页"
+      ]
+    },
+    {
+      "title": "👑马赛克极品主手 3凤凰击 3寒冰刃 +2AR +12NJ，爪子极品底材👑低价出售24H在线秒发👌",
+      "price": "300.00",
+      "url": "https://www.dd373.com/detail-DB20260917150140-78161.html",
+      "shop_number": "DB20260917150140-78161",
+      "slot": "",
+      "source": [
+        "爪子第1页"
+      ]
+    }
+  ]
+}

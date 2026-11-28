@@ -1,0 +1,155 @@
+{
+  "schema_version": 1,
+  "source": {
+    "provider": "D2Core",
+    "data_version": "3.4.0",
+    "checked_at": "2026-11-26"
+  },
+  "items": [
+    {
+      "key": "cure",
+      "name": "解药",
+      "aliases": ["解药", "治愈", "治愈头", "净化头"],
+      "search_terms": ["解药", "治愈", "解药头", "治愈头", "净化头"],
+      "sockets": 3,
+      "fixed": ["净化灵气", "毒素持续时间减少 50%", "生命上限 +5%"],
+      "variables": [
+        {
+          "key": "enhanced_defense",
+          "label": "强化防御",
+          "minimum": 75,
+          "maximum": 100,
+          "aliases": ["强化防御", "增强防御", "ED"]
+        },
+        {
+          "key": "poison_resist",
+          "label": "毒抗",
+          "minimum": 10,
+          "maximum": 30,
+          "aliases": ["毒抗", "毒素抗性"]
+        }
+      ]
+    },
+    {
+      "key": "flickering_flame",
+      "name": "闪烁火焰",
+      "aliases": ["闪烁火焰", "闪耀火焰", "摇曳焰火", "摇曳火焰"],
+      "search_terms": ["闪烁火焰", "闪耀火焰", "摇曳焰火", "摇曳火焰"],
+      "sockets": 3,
+      "fixed": ["+3 火焰技能", "冰寒时间减半", "毒素持续时间减少 50%"],
+      "variables": [
+        {
+          "key": "aura",
+          "label": "抗火光环",
+          "minimum": 4,
+          "maximum": 8,
+          "aliases": ["抗火光环", "灵气", "光环"]
+        },
+        {
+          "key": "fire_pierce",
+          "label": "敌人火抗降低",
+          "minimum": 10,
+          "maximum": 15,
+          "aliases": ["敌人火抗", "减火抗", "火炕", "火抗"]
+        },
+        {
+          "key": "mana",
+          "label": "法力",
+          "minimum": 50,
+          "maximum": 75,
+          "aliases": ["法力", "蓝"]
+        }
+      ]
+    },
+    {
+      "key": "metamorphosis",
+      "name": "变形",
+      "aliases": ["变形", "变化", "变形头", "变化头"],
+      "search_terms": ["变形", "变化", "变形头", "变化头"],
+      "sockets": 3,
+      "fixed": ["+5 变形技能", "+10 全抗", "25% 压碎性打击"],
+      "variables": [
+        {
+          "key": "enhanced_defense",
+          "label": "强化防御",
+          "minimum": 50,
+          "maximum": 80,
+          "aliases": ["强化防御", "增强防御", "ED"]
+        }
+      ]
+    },
+    {
+      "key": "lore",
+      "name": "学识",
+      "aliases": ["学识", "学识头", "知识", "知识头"],
+      "search_terms": ["学识", "学识头", "知识", "知识头"],
+      "sockets": 2,
+      "fixed": ["+1 所有技能", "+10 能量", "+2 照亮范围", "+2 每击杀获得法力"],
+      "variables": []
+    },
+    {
+      "key": "dream",
+      "name": "梦境",
+      "aliases": ["梦境", "梦境头", "梦境头盔"],
+      "search_terms": ["梦境", "梦境头", "梦境头盔"],
+      "sockets": 3,
+      "fixed": ["装备时获得等级 15 神圣冲击", "10–15% 概率受击施放等级 15 迷乱"],
+      "variables": [
+        {
+          "key": "fhr",
+          "label": "快速打击恢复",
+          "minimum": 20,
+          "maximum": 30,
+          "aliases": ["FHR", "快速打击恢复", "打击恢复", "打击"]
+        },
+        {
+          "key": "all_resistance",
+          "label": "全抗",
+          "minimum": 5,
+          "maximum": 20,
+          "aliases": ["全抗", "所有抗性", "四抗", "RES"]
+        },
+        {
+          "key": "magic_find",
+          "label": "MF",
+          "minimum": 12,
+          "maximum": 25,
+          "aliases": ["MF", "打宝", "魔法装备"]
+        }
+      ]
+    },
+    {
+      "key": "delirium",
+      "name": "迷狂",
+      "aliases": ["迷狂", "迪勒瑞姆", "精神错乱"],
+      "search_terms": ["迷狂", "迪勒瑞姆", "精神错乱"],
+      "sockets": 3,
+      "fixed": ["+2 所有技能", "+261 防御", "11–18% 概率受击施放迷乱", "6–14% 概率受击施放心灵爆震"],
+      "variables": []
+    },
+    {
+      "key": "coven",
+      "name": "女巫团",
+      "aliases": ["女巫团", "巫师会"],
+      "search_terms": ["女巫团", "巫师会"],
+      "sockets": 3,
+      "fixed": ["+1 所有技能", "20% 快速施法", "1–5 每击杀回复生命"],
+      "variables": [
+        {
+          "key": "enhanced_defense",
+          "label": "强化防御",
+          "minimum": 30,
+          "maximum": 50,
+          "aliases": ["强化防御", "增强防御", "ED"]
+        },
+        {
+          "key": "magic_find",
+          "label": "MF",
+          "minimum": 1,
+          "maximum": 15,
+          "aliases": ["MF", "打宝", "魔法装备"]
+        }
+      ]
+    }
+  ]
+}

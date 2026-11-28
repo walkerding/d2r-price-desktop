@@ -1,0 +1,314 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-11-25T14:11:38+00:00",
+  "source": {
+    "provider": "D2Core",
+    "planner_url": "https://cdn.d2core.com/data/d2r/3.4.0/planner.json?env=prod&v=2026110606",
+    "strings_url": "https://cdn.d2core.com/data/d2r/3.4.0/strings_zhCN.json?env=prod&v=2026110606",
+    "game_version": "3.3.93847",
+    "data_version": "3.4.0",
+    "planner_sha256": "d8d61d9350d8d68d91a0265c15920777727757890effee1c672a4957667a2397"
+  },
+  "items": [
+    {
+      "id": 221,
+      "key": "Raven",
+      "name": "渡鸦",
+      "required_level": 1,
+      "aliases": [
+        "渡鸦",
+        "Raven"
+      ]
+    },
+    {
+      "id": 222,
+      "key": "Plague Poppy",
+      "name": "毒花藤",
+      "required_level": 1,
+      "aliases": [
+        "毒花藤",
+        "Plague Poppy"
+      ]
+    },
+    {
+      "id": 223,
+      "key": "Wearwolf",
+      "name": "狼人变化",
+      "required_level": 1,
+      "aliases": [
+        "狼人变化",
+        "Wearwolf"
+      ]
+    },
+    {
+      "id": 224,
+      "key": "Shape Shifting",
+      "name": "变形术",
+      "required_level": 1,
+      "aliases": [
+        "变形术",
+        "Shape Shifting"
+      ]
+    },
+    {
+      "id": 225,
+      "key": "Firestorm",
+      "name": "火焰风暴",
+      "required_level": 1,
+      "aliases": [
+        "火焰风暴",
+        "Firestorm"
+      ]
+    },
+    {
+      "id": 226,
+      "key": "Oak Sage",
+      "name": "橡木智灵",
+      "required_level": 6,
+      "aliases": [
+        "橡木智灵",
+        "Oak Sage"
+      ]
+    },
+    {
+      "id": 227,
+      "key": "Summon Spirit Wolf",
+      "name": "召唤灵狼",
+      "required_level": 6,
+      "aliases": [
+        "召唤灵狼",
+        "Summon Spirit Wolf"
+      ]
+    },
+    {
+      "id": 228,
+      "key": "Wearbear",
+      "name": "熊人变化",
+      "required_level": 6,
+      "aliases": [
+        "熊人变化",
+        "Wearbear"
+      ]
+    },
+    {
+      "id": 229,
+      "key": "Molten Boulder",
+      "name": "熔岩巨石",
+      "required_level": 6,
+      "aliases": [
+        "熔岩巨石",
+        "Molten Boulder"
+      ]
+    },
+    {
+      "id": 230,
+      "key": "Arctic Blast",
+      "name": "极地冰暴",
+      "required_level": 6,
+      "aliases": [
+        "极地冰暴",
+        "Arctic Blast"
+      ]
+    },
+    {
+      "id": 231,
+      "key": "Cycle of Life",
+      "name": "食腐藤",
+      "required_level": 12,
+      "aliases": [
+        "食腐藤",
+        "Cycle of Life"
+      ]
+    },
+    {
+      "id": 232,
+      "key": "Feral Rage",
+      "name": "野性狂暴",
+      "required_level": 12,
+      "aliases": [
+        "野性狂暴",
+        "Feral Rage"
+      ]
+    },
+    {
+      "id": 233,
+      "key": "Maul",
+      "name": "猛槌",
+      "required_level": 12,
+      "aliases": [
+        "猛槌",
+        "Maul"
+      ]
+    },
+    {
+      "id": 234,
+      "key": "Eruption",
+      "name": "熔岩裂地",
+      "required_level": 12,
+      "aliases": [
+        "熔岩裂地",
+        "Eruption"
+      ]
+    },
+    {
+      "id": 235,
+      "key": "Cyclone Armor",
+      "name": "气旋护甲",
+      "required_level": 12,
+      "aliases": [
+        "气旋护甲",
+        "Cyclone Armor"
+      ]
+    },
+    {
+      "id": 236,
+      "key": "Heart of Wolverine",
+      "name": "狼獾之心",
+      "required_level": 18,
+      "aliases": [
+        "狼獾之心",
+        "Heart of Wolverine"
+      ]
+    },
+    {
+      "id": 237,
+      "key": "Summon Fenris",
+      "name": "召唤狂狼",
+      "required_level": 18,
+      "aliases": [
+        "召唤狂狼",
+        "Summon Fenris"
+      ]
+    },
+    {
+      "id": 238,
+      "key": "Rabies",
+      "name": "狂犬",
+      "required_level": 18,
+      "aliases": [
+        "狂犬",
+        "Rabies"
+      ]
+    },
+    {
+      "id": 239,
+      "key": "Fire Claws",
+      "name": "焰爪",
+      "required_level": 18,
+      "aliases": [
+        "焰爪",
+        "Fire Claws"
+      ]
+    },
+    {
+      "id": 240,
+      "key": "Twister",
+      "name": "小旋风",
+      "required_level": 18,
+      "aliases": [
+        "小旋风",
+        "Twister"
+      ]
+    },
+    {
+      "id": 241,
+      "key": "Vines",
+      "name": "太阳藤",
+      "required_level": 24,
+      "aliases": [
+        "太阳藤",
+        "Vines"
+      ]
+    },
+    {
+      "id": 242,
+      "key": "Hunger",
+      "name": "饥饿",
+      "required_level": 24,
+      "aliases": [
+        "饥饿",
+        "Hunger"
+      ]
+    },
+    {
+      "id": 243,
+      "key": "Shock Wave",
+      "name": "震波",
+      "required_level": 24,
+      "aliases": [
+        "震波",
+        "Shock Wave"
+      ]
+    },
+    {
+      "id": 244,
+      "key": "Volcano",
+      "name": "火山爆",
+      "required_level": 24,
+      "aliases": [
+        "火山爆",
+        "Volcano"
+      ]
+    },
+    {
+      "id": 245,
+      "key": "Tornado",
+      "name": "龙卷风",
+      "required_level": 24,
+      "aliases": [
+        "龙卷风",
+        "Tornado"
+      ]
+    },
+    {
+      "id": 246,
+      "key": "Spirit of Barbs",
+      "name": "棘灵",
+      "required_level": 30,
+      "aliases": [
+        "棘灵",
+        "Spirit of Barbs"
+      ]
+    },
+    {
+      "id": 247,
+      "key": "Summon Grizzly",
+      "name": "召唤灰熊",
+      "required_level": 30,
+      "aliases": [
+        "召唤灰熊",
+        "Summon Grizzly"
+      ]
+    },
+    {
+      "id": 248,
+      "key": "Fury",
+      "name": "狼怒",
+      "required_level": 30,
+      "aliases": [
+        "狼怒",
+        "Fury"
+      ]
+    },
+    {
+      "id": 249,
+      "key": "Armageddon",
+      "name": "毁天灭地",
+      "required_level": 30,
+      "aliases": [
+        "毁天灭地",
+        "Armageddon"
+      ]
+    },
+    {
+      "id": 250,
+      "key": "Hurricane",
+      "name": "飓风",
+      "required_level": 30,
+      "aliases": [
+        "飓风",
+        "Hurricane"
+      ]
+    }
+  ]
+}

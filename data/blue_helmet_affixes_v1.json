@@ -1,0 +1,137 @@
+{
+  "schema_version": 1,
+  "source": {
+    "provider": "D2Core + DD373 non-season market",
+    "item_type": "blue magic circlet / general helmet",
+    "data_version": "3.4.0",
+    "checked_at": "2026-11-27"
+  },
+  "affixes": [
+    {
+      "key": "sockets",
+      "label": "孔数",
+      "ranges": {"circlet": [0, 3], "general": [0, 3]},
+      "aliases": ["孔", "镶孔", "S"]
+    },
+    {
+      "key": "fcr",
+      "label": "施法速度",
+      "ranges": {"circlet": [0, 20]},
+      "aliases": ["快速施法", "施法速度", "FCR", "FRC", "施法"]
+    },
+    {
+      "key": "frw",
+      "label": "高跑",
+      "ranges": {"circlet": [0, 30]},
+      "aliases": ["高速跑步", "高跑", "跑速", "FRW"]
+    },
+    {
+      "key": "life",
+      "label": "生命",
+      "ranges": {"circlet": [0, 100], "general": [0, 60]},
+      "aliases": ["生命", "血"]
+    },
+    {
+      "key": "mana",
+      "label": "法力",
+      "ranges": {"circlet": [0, 120], "general": [0, 40]},
+      "aliases": ["法力", "Mana"]
+    },
+    {
+      "key": "energy",
+      "label": "精力",
+      "ranges": {"circlet": [0, 30], "general": [0, 15]},
+      "aliases": ["精力", "能量", "ENR"]
+    },
+    {
+      "key": "strength",
+      "label": "力量",
+      "ranges": {"circlet": [0, 30], "general": [0, 15]},
+      "aliases": ["力量", "STR"]
+    },
+    {
+      "key": "dexterity",
+      "label": "敏捷",
+      "ranges": {"circlet": [0, 30]},
+      "aliases": ["敏捷", "DEX"]
+    },
+    {
+      "key": "all_resistance",
+      "label": "全抗",
+      "ranges": {"circlet": [0, 30]},
+      "aliases": ["所有抗性", "所以抗性", "全抗", "四抗"]
+    },
+    {
+      "key": "fire_resistance",
+      "label": "火焰抗性",
+      "ranges": {"circlet": [0, 40]},
+      "aliases": ["火焰抗性", "火抗", "火炕", "FR"]
+    },
+    {
+      "key": "cold_resistance",
+      "label": "冰霜抗性",
+      "ranges": {"circlet": [0, 40]},
+      "aliases": ["冰霜抗性", "冰抗", "CR"]
+    },
+    {
+      "key": "lightning_resistance",
+      "label": "闪电抗性",
+      "ranges": {"circlet": [0, 40]},
+      "aliases": ["闪电抗性", "电抗", "LR"]
+    },
+    {
+      "key": "poison_resistance",
+      "label": "毒素抗性",
+      "ranges": {"circlet": [0, 40], "general": [0, 30]},
+      "aliases": ["毒素抗性", "毒抗", "PR"]
+    },
+    {
+      "key": "magic_find",
+      "label": "MF",
+      "ranges": {"circlet": [0, 35]},
+      "aliases": ["魔法装备", "打宝", "MF"]
+    },
+    {
+      "key": "gold_find",
+      "label": "额外金币",
+      "ranges": {"circlet": [0, 80]},
+      "aliases": ["额外金币", "金币", "打钱", "EG"]
+    },
+    {
+      "key": "life_steal",
+      "label": "生命偷取",
+      "ranges": {"circlet": [0, 8]},
+      "aliases": ["生命偷取", "吸血", "LL"]
+    },
+    {
+      "key": "mana_steal",
+      "label": "法力偷取",
+      "ranges": {"circlet": [0, 8]},
+      "aliases": ["法力偷取", "吸蓝", "LM"]
+    },
+    {
+      "key": "damage_reduction",
+      "label": "物理伤害降低",
+      "ranges": {"circlet": [0, 15], "general": [0, 15]},
+      "aliases": ["物理伤害降低", "伤害降低", "物免", "DR"]
+    },
+    {
+      "key": "magic_damage_reduction",
+      "label": "魔法伤害降低",
+      "ranges": {"circlet": [0, 6], "general": [0, 6]},
+      "aliases": ["魔法伤害降低", "法术伤害降低", "MDR"]
+    },
+    {
+      "key": "poison_length_reduction",
+      "label": "毒素时间降低",
+      "ranges": {"circlet": [0, 75], "general": [0, 75]},
+      "aliases": ["中毒时间缩短", "毒素时间降低", "毒缩", "PLR"]
+    },
+    {
+      "key": "requirements_reduction",
+      "label": "需求降低",
+      "ranges": {"circlet": [0, 40], "general": [0, 40]},
+      "aliases": ["降低需求", "需求降低", "减需", "需求"]
+    }
+  ]
+}

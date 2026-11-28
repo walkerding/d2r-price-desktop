@@ -1,0 +1,352 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-11-25T16:58:31+00:00",
+  "source": {
+    "provider": "D2Core",
+    "url": "https://cdn.d2core.com/data/d2r/3.4.0/planner.json?env=prod&v=2026110606",
+    "game_version": "3.3.93847",
+    "data_version": "3.4.0",
+    "sha256": "d8d61d9350d8d68d91a0265c15920777727757890effee1c672a4957667a2397"
+  },
+  "rules": {
+    "max_sockets": 2,
+    "forms": [
+      "有形",
+      "无形"
+    ],
+    "selection": "主+3技能、可选副技能、0/2孔"
+  },
+  "family": "死灵首级",
+  "items": [
+    {
+      "slug": "necro-head-ne1",
+      "code": "ne1",
+      "name": "保存完好的头骨",
+      "name_en": "Preserved Head",
+      "name_tw": "防腐頭顱",
+      "legacy_name": "防腐之首",
+      "aliases": [
+        "保存完好的头骨",
+        "Preserved Head",
+        "防腐頭顱",
+        "防腐之首"
+      ],
+      "grade": "普通",
+      "required_level": 3,
+      "required_strength": 12,
+      "defense_min": 2,
+      "defense_max": 5,
+      "max_sockets": 2,
+      "class_restriction": "死灵法师",
+      "can_roll_skill_mods": true
+    },
+    {
+      "slug": "necro-head-ne3",
+      "code": "ne3",
+      "name": "剖壳者头骨",
+      "name_en": "Unraveller Head",
+      "name_tw": "解繃者頭顱",
+      "legacy_name": "揭露者之首",
+      "aliases": [
+        "剖壳者头骨",
+        "Unraveller Head",
+        "解繃者頭顱",
+        "揭露者之首"
+      ],
+      "grade": "普通",
+      "required_level": 12,
+      "required_strength": 18,
+      "defense_min": 6,
+      "defense_max": 10,
+      "max_sockets": 2,
+      "class_restriction": "死灵法师",
+      "can_roll_skill_mods": true
+    },
+    {
+      "slug": "necro-head-ne5",
+      "code": "ne5",
+      "name": "恶魔头骨",
+      "name_en": "Demon Head",
+      "name_tw": "惡魔頭顱",
+      "legacy_name": "恶魔之首",
+      "aliases": [
+        "恶魔头骨",
+        "Demon Head",
+        "惡魔頭顱",
+        "恶魔之首"
+      ],
+      "grade": "普通",
+      "required_level": 18,
+      "required_strength": 25,
+      "defense_min": 15,
+      "defense_max": 20,
+      "max_sockets": 2,
+      "class_restriction": "死灵法师",
+      "can_roll_skill_mods": true
+    },
+    {
+      "slug": "necro-head-ne4",
+      "code": "ne4",
+      "name": "石像鬼头骨",
+      "name_en": "Gargoyle Head",
+      "name_tw": "石像鬼頭顱",
+      "legacy_name": "石像鬼之首",
+      "aliases": [
+        "石像鬼头骨",
+        "Gargoyle Head",
+        "石像鬼頭顱",
+        "石像鬼之首"
+      ],
+      "grade": "普通",
+      "required_level": 15,
+      "required_strength": 20,
+      "defense_min": 10,
+      "defense_max": 16,
+      "max_sockets": 2,
+      "class_restriction": "死灵法师",
+      "can_roll_skill_mods": true
+    },
+    {
+      "slug": "necro-head-ne2",
+      "code": "ne2",
+      "name": "邪身头骨",
+      "name_en": "Zombie Head",
+      "name_tw": "殭屍頭顱",
+      "legacy_name": "僵尸之首",
+      "aliases": [
+        "邪身头骨",
+        "Zombie Head",
+        "殭屍頭顱",
+        "僵尸之首"
+      ],
+      "grade": "普通",
+      "required_level": 6,
+      "required_strength": 14,
+      "defense_min": 4,
+      "defense_max": 8,
+      "max_sockets": 2,
+      "class_restriction": "死灵法师",
+      "can_roll_skill_mods": true
+    },
+    {
+      "slug": "necro-head-ne8",
+      "code": "ne8",
+      "name": "司事法器",
+      "name_en": "Sexton Trophy",
+      "name_tw": "司事首級",
+      "legacy_name": "司事印记",
+      "aliases": [
+        "司事法器",
+        "Sexton Trophy",
+        "司事首級",
+        "司事印记"
+      ],
+      "grade": "扩展",
+      "required_level": 33,
+      "required_strength": 47,
+      "defense_min": 44,
+      "defense_max": 55,
+      "max_sockets": 2,
+      "class_restriction": "死灵法师",
+      "can_roll_skill_mods": true
+    },
+    {
+      "slug": "necro-head-nea",
+      "code": "nea",
+      "name": "圣师法器",
+      "name_en": "Hierophant Trophy",
+      "name_tw": "祭司首級",
+      "legacy_name": "祭司印记",
+      "aliases": [
+        "圣师法器",
+        "Hierophant Trophy",
+        "祭司首級",
+        "祭司印记"
+      ],
+      "grade": "扩展",
+      "required_level": 40,
+      "required_strength": 58,
+      "defense_min": 58,
+      "defense_max": 70,
+      "max_sockets": 2,
+      "class_restriction": "死灵法师",
+      "can_roll_skill_mods": true
+    },
+    {
+      "slug": "necro-head-ne6",
+      "code": "ne6",
+      "name": "木乃伊法器",
+      "name_en": "Mummified Trophy",
+      "name_tw": "木乃伊首級",
+      "legacy_name": "木乃伊印记",
+      "aliases": [
+        "木乃伊法器",
+        "Mummified Trophy",
+        "木乃伊首級",
+        "木乃伊印记"
+      ],
+      "grade": "扩展",
+      "required_level": 24,
+      "required_strength": 38,
+      "defense_min": 38,
+      "defense_max": 48,
+      "max_sockets": 2,
+      "class_restriction": "死灵法师",
+      "can_roll_skill_mods": true
+    },
+    {
+      "slug": "necro-head-ne9",
+      "code": "ne9",
+      "name": "领唱者法器",
+      "name_en": "Cantor Trophy",
+      "name_tw": "領唱者首級",
+      "legacy_name": "领唱者印记",
+      "aliases": [
+        "领唱者法器",
+        "Cantor Trophy",
+        "領唱者首級",
+        "领唱者印记"
+      ],
+      "grade": "扩展",
+      "required_level": 36,
+      "required_strength": 50,
+      "defense_min": 50,
+      "defense_max": 64,
+      "max_sockets": 2,
+      "class_restriction": "死灵法师",
+      "can_roll_skill_mods": true
+    },
+    {
+      "slug": "necro-head-ne7",
+      "code": "ne7",
+      "name": "鬼娃法器",
+      "name_en": "Fetish Trophy",
+      "name_tw": "鬼娃首級",
+      "legacy_name": "物神印记",
+      "aliases": [
+        "鬼娃法器",
+        "Fetish Trophy",
+        "鬼娃首級",
+        "物神印记"
+      ],
+      "grade": "扩展",
+      "required_level": 29,
+      "required_strength": 41,
+      "defense_min": 41,
+      "defense_max": 52,
+      "max_sockets": 2,
+      "class_restriction": "死灵法师",
+      "can_roll_skill_mods": true
+    },
+    {
+      "slug": "necro-head-neg",
+      "code": "neg",
+      "name": "地狱魔颅骨",
+      "name_en": "Hellspawn Skull",
+      "name_tw": "地獄爪牙顱骨",
+      "legacy_name": "地狱爪之骨",
+      "aliases": [
+        "地狱魔颅骨",
+        "Hellspawn Skull",
+        "地獄爪牙顱骨",
+        "地狱爪之骨"
+      ],
+      "grade": "精华",
+      "required_level": 50,
+      "required_strength": 82,
+      "defense_min": 96,
+      "defense_max": 141,
+      "max_sockets": 2,
+      "class_restriction": "死灵法师",
+      "can_roll_skill_mods": true
+    },
+    {
+      "slug": "necro-head-neb",
+      "code": "neb",
+      "name": "爪牙颅骨",
+      "name_en": "Minion Skull",
+      "name_tw": "僕從顱骨",
+      "legacy_name": "随侍之骨",
+      "aliases": [
+        "爪牙颅骨",
+        "Minion Skull",
+        "僕從顱骨",
+        "随侍之骨"
+      ],
+      "grade": "精华",
+      "required_level": 44,
+      "required_strength": 77,
+      "defense_min": 95,
+      "defense_max": 139,
+      "max_sockets": 2,
+      "class_restriction": "死灵法师",
+      "can_roll_skill_mods": true
+    },
+    {
+      "slug": "necro-head-ned",
+      "code": "ned",
+      "name": "督军颅骨",
+      "name_en": "Overseer Skull",
+      "name_tw": "督軍顱骨",
+      "legacy_name": "监视者之骨",
+      "aliases": [
+        "督军颅骨",
+        "Overseer Skull",
+        "督軍顱骨",
+        "监视者之骨"
+      ],
+      "grade": "精华",
+      "required_level": 49,
+      "required_strength": 91,
+      "defense_min": 98,
+      "defense_max": 142,
+      "max_sockets": 2,
+      "class_restriction": "死灵法师",
+      "can_roll_skill_mods": true
+    },
+    {
+      "slug": "necro-head-nef",
+      "code": "nef",
+      "name": "精华领主颅骨",
+      "name_en": "Bloodlord Skull",
+      "name_tw": "鮮血之王顱骨",
+      "legacy_name": "血王之骨",
+      "aliases": [
+        "精华领主颅骨",
+        "Bloodlord Skull",
+        "鮮血之王顱骨",
+        "血王之骨"
+      ],
+      "grade": "精华",
+      "required_level": 65,
+      "required_strength": 106,
+      "defense_min": 103,
+      "defense_max": 148,
+      "max_sockets": 2,
+      "class_restriction": "死灵法师",
+      "can_roll_skill_mods": true
+    },
+    {
+      "slug": "necro-head-nee",
+      "code": "nee",
+      "name": "魅魔颅骨",
+      "name_en": "Succubus Skull",
+      "name_tw": "魅魔顱骨",
+      "legacy_name": "女妖之骨",
+      "aliases": [
+        "魅魔颅骨",
+        "Succubus Skull",
+        "魅魔顱骨",
+        "女妖之骨"
+      ],
+      "grade": "精华",
+      "required_level": 60,
+      "required_strength": 95,
+      "defense_min": 100,
+      "defense_max": 146,
+      "max_sockets": 2,
+      "class_restriction": "死灵法师",
+      "can_roll_skill_mods": true
+    }
+  ]
+}

@@ -1,0 +1,1882 @@
+{
+  "generated_at": "2026-11-26T01:24:13",
+  "realm": {
+    "season": "新赛季",
+    "mode": "普通",
+    "version": "术士君临",
+    "label": "新赛季·术士君临·普通",
+    "is_default": true
+  },
+  "cookie_loaded": true,
+  "targets": [
+    "女杰",
+    "女族长弓",
+    "大院长",
+    "仕女长",
+    "九头蛇弓",
+    "暗影弓",
+    "蜘蛛弓",
+    "钻石弓",
+    "十字军弓",
+    "重弓",
+    "弩",
+    "十字弓"
+  ],
+  "reports": [
+    {
+      "label": "关键词",
+      "page": 1,
+      "count": 11,
+      "has_more": false,
+      "warning": null,
+      "from_cache": false,
+      "url": "https://www.dd373.com/s-rj8jp0-jrvkvk-nfkh7v-0-0-0-tk989m-0-0-0-0-1-20-3-1.html?KeyWord=%E5%A5%B3%E6%9D%B0"
+    },
+    {
+      "label": "关键词",
+      "page": 1,
+      "count": 20,
+      "has_more": true,
+      "warning": null,
+      "from_cache": false,
+      "url": "https://www.dd373.com/s-rj8jp0-jrvkvk-nfkh7v-0-0-0-tk989m-0-0-0-0-1-20-3-1.html?KeyWord=%E5%A5%B3%E6%97%8F%E9%95%BF%E5%BC%93"
+    },
+    {
+      "label": "关键词",
+      "page": 2,
+      "count": 19,
+      "has_more": false,
+      "warning": null,
+      "from_cache": false,
+      "url": "https://www.dd373.com/s-rj8jp0-jrvkvk-nfkh7v-0-0-0-tk989m-0-0-0-0-2-20-3-1.html?KeyWord=%E5%A5%B3%E6%97%8F%E9%95%BF%E5%BC%93"
+    },
+    {
+      "label": "关键词",
+      "page": 1,
+      "count": 20,
+      "has_more": true,
+      "warning": null,
+      "from_cache": false,
+      "url": "https://www.dd373.com/s-rj8jp0-jrvkvk-nfkh7v-0-0-0-tk989m-0-0-0-0-1-20-3-1.html?KeyWord=%E5%A4%A7%E9%99%A2%E9%95%BF"
+    },
+    {
+      "label": "关键词",
+      "page": 2,
+      "count": 20,
+      "has_more": true,
+      "warning": null,
+      "from_cache": false,
+      "url": "https://www.dd373.com/s-rj8jp0-jrvkvk-nfkh7v-0-0-0-tk989m-0-0-0-0-2-20-3-1.html?KeyWord=%E5%A4%A7%E9%99%A2%E9%95%BF"
+    },
+    {
+      "label": "关键词",
+      "page": 3,
+      "count": 20,
+      "has_more": true,
+      "warning": null,
+      "from_cache": false,
+      "url": "https://www.dd373.com/s-rj8jp0-jrvkvk-nfkh7v-0-0-0-tk989m-0-0-0-0-3-20-3-1.html?KeyWord=%E5%A4%A7%E9%99%A2%E9%95%BF"
+    },
+    {
+      "label": "关键词",
+      "page": 1,
+      "count": 18,
+      "has_more": false,
+      "warning": null,
+      "from_cache": false,
+      "url": "https://www.dd373.com/s-rj8jp0-jrvkvk-nfkh7v-0-0-0-tk989m-0-0-0-0-1-20-3-1.html?KeyWord=%E4%BB%95%E5%A5%B3%E9%95%BF"
+    },
+    {
+      "label": "关键词",
+      "page": 1,
+      "count": 3,
+      "has_more": false,
+      "warning": null,
+      "from_cache": false,
+      "url": "https://www.dd373.com/s-rj8jp0-jrvkvk-nfkh7v-0-0-0-tk989m-0-0-0-0-1-20-3-1.html?KeyWord=%E4%B9%9D%E5%A4%B4%E8%9B%87%E5%BC%93"
+    },
+    {
+      "label": "关键词",
+      "page": 1,
+      "count": 6,
+      "has_more": false,
+      "warning": null,
+      "from_cache": false,
+      "url": "https://www.dd373.com/s-rj8jp0-jrvkvk-nfkh7v-0-0-0-tk989m-0-0-0-0-1-20-3-1.html?KeyWord=%E6%9A%97%E5%BD%B1%E5%BC%93"
+    },
+    {
+      "label": "关键词",
+      "page": 1,
+      "count": 0,
+      "has_more": false,
+      "warning": "really_empty",
+      "from_cache": false,
+      "url": "https://www.dd373.com/s-rj8jp0-jrvkvk-nfkh7v-0-0-0-tk989m-0-0-0-0-1-20-3-1.html?KeyWord=%E8%9C%98%E8%9B%9B%E5%BC%93"
+    },
+    {
+      "label": "关键词",
+      "page": 1,
+      "count": 15,
+      "has_more": false,
+      "warning": null,
+      "from_cache": false,
+      "url": "https://www.dd373.com/s-rj8jp0-jrvkvk-nfkh7v-0-0-0-tk989m-0-0-0-0-1-20-3-1.html?KeyWord=%E9%92%BB%E7%9F%B3%E5%BC%93"
+    },
+    {
+      "label": "关键词",
+      "page": 1,
+      "count": 2,
+      "has_more": false,
+      "warning": null,
+      "from_cache": false,
+      "url": "https://www.dd373.com/s-rj8jp0-jrvkvk-nfkh7v-0-0-0-tk989m-0-0-0-0-1-20-3-1.html?KeyWord=%E5%8D%81%E5%AD%97%E5%86%9B%E5%BC%93"
+    },
+    {
+      "label": "关键词",
+      "page": 1,
+      "count": 0,
+      "has_more": false,
+      "warning": "really_empty",
+      "from_cache": false,
+      "url": "https://www.dd373.com/s-rj8jp0-jrvkvk-nfkh7v-0-0-0-tk989m-0-0-0-0-1-20-3-1.html?KeyWord=%E9%87%8D%E5%BC%93"
+    },
+    {
+      "label": "关键词",
+      "page": 1,
+      "count": 20,
+      "has_more": true,
+      "warning": null,
+      "from_cache": false,
+      "url": "https://www.dd373.com/s-rj8jp0-jrvkvk-nfkh7v-0-0-0-tk989m-0-0-0-0-1-20-3-1.html?KeyWord=%E5%BC%A9"
+    },
+    {
+      "label": "关键词",
+      "page": 2,
+      "count": 10,
+      "has_more": false,
+      "warning": null,
+      "from_cache": false,
+      "url": "https://www.dd373.com/s-rj8jp0-jrvkvk-nfkh7v-0-0-0-tk989m-0-0-0-0-2-20-3-1.html?KeyWord=%E5%BC%A9"
+    },
+    {
+      "label": "关键词",
+      "page": 1,
+      "count": 8,
+      "has_more": false,
+      "warning": null,
+      "from_cache": false,
+      "url": "https://www.dd373.com/s-rj8jp0-jrvkvk-nfkh7v-0-0-0-tk989m-0-0-0-0-1-20-3-1.html?KeyWord=%E5%8D%81%E5%AD%97%E5%BC%93"
+    }
+  ],
+  "errors": [],
+  "verification": null,
+  "summary": {
+    "listings": 160,
+    "by_slot": {
+      "": 160
+    },
+    "markers": {
+      "socket": 114,
+      "ethereal": 0,
+      "enhanced": 91,
+      "defense": 0,
+      "skill": 93,
+      "runeword_intent": 79,
+      "bundle": 3,
+      "service": 31
+    },
+    "examples": {
+      "socket": [
+        "4孔有型3技能女族长矛，女杰长矛，无ed无耐久",
+        "女族长弓 3技能3准确 5孔 女杰弓",
+        "女杰长矛3标枪与长矛技能4孔女族长之矛，攻速0的电矛马最佳无限底材。",
+        "女杰之弓，3弓与弩，4孔",
+        "⭐4孔女杰之弓 ⭐4孔女族长⭐+3弓与弩技能⭐极品信心底材⭐攻速快⭐",
+        "3 标与长矛技能 3 技能 4 孔 无限底材 矛马毕业底材女杰长矛 女族长之矛",
+        "4孔 +3技能 女杰长矛 女族长长矛 极品地材",
+        "极品 4孔女族长弓 +3技能 信心凤凰寒冰底材"
+      ],
+      "ethereal": [],
+      "enhanced": [
+        "女杰之弓 女族长弓 13ED 2命中 3技能 ✰混混出品✰",
+        "4孔有型3技能女族长矛，女杰长矛，无ed无耐久",
+        "女杰长矛底材，3标枪，7ed",
+        "3技能 14ed 女族长弓 女杰之弓",
+        "女族长之弓/女杰之弓 2技能15ed",
+        "3技能10ED女族长弓，永恒底材，任务5S",
+        "女族长弓 3技能7ED 2准确 5孔",
+        "女族长弓 3技能 13ED"
+      ],
+      "defense": [],
+      "skill": [
+        "女杰之弓 女族长弓 13ED 2命中 3技能 ✰混混出品✰",
+        "4孔有型3技能女族长矛，女杰长矛，无ed无耐久",
+        "女族长弓 3技能3准确 5孔 女杰弓",
+        "女杰长矛3标枪与长矛技能4孔女族长之矛，攻速0的电矛马最佳无限底材。",
+        "⭐4孔女杰之弓 ⭐4孔女族长⭐+3弓与弩技能⭐极品信心底材⭐攻速快⭐",
+        "3技能 14ed 女族长弓 女杰之弓",
+        "3 标与长矛技能 3 技能 4 孔 无限底材 矛马毕业底材女杰长矛 女族长之矛",
+        "女族长之弓/女杰之弓 2技能15ed"
+      ],
+      "runeword_intent": [
+        "女杰长矛底材，3标枪，7ed",
+        "女杰长矛3标枪与长矛技能4孔女族长之矛，攻速0的电矛马最佳无限底材。",
+        "⭐4孔女杰之弓 ⭐4孔女族长⭐+3弓与弩技能⭐极品信心底材⭐攻速快⭐",
+        "3 标与长矛技能 3 技能 4 孔 无限底材 矛马毕业底材女杰长矛 女族长之矛",
+        "极品 4孔女族长弓 +3技能 信心凤凰寒冰底材",
+        "极品4孔女族长弓+1技能+3准确！信心凤凰寒冰底材",
+        "3技能5孔女族长弓，永恒底材",
+        "女族长弓3技能5孔迷雾底材"
+      ],
+      "bundle": [
+        "5孔暗影弓，阴影弓，5孔3技能女族长弓，大院长弓，任选",
+        "3技能女族长弓14ED3命中 永恒 迷雾底材，下单送打孔",
+        "4孔暗影弓，4孔钻石弓，任选"
+      ],
+      "service": [
+        "【g5】女族长弓 +3弓 任务5孔",
+        "3技能10ED女族长弓，永恒底材，任务5S",
+        "女族长弓 +3弓和十字弓技能 +13增强伤害ED，任务开孔好底材",
+        "亚马逊 女族长弓 1技 15ed 2ar 男士弓 任务5孔 永恒底材",
+        "女族长弓 +3技能 15ED 任务5孔 攻速快 极品永恒/迷雾底材",
+        "3技能大院长弓，任务打孔，谜雾永恒底材",
+        "大院长弓+3技能 任务4孔",
+        "3技能大院长 任务5孔（新符文之语 永恒弓），也可自己赌4孔"
+      ]
+    }
+  },
+  "listings": [
+    {
+      "title": "女杰之弓 女族长弓 13ED 2命中 3技能 ✰混混出品✰",
+      "price": "2.00",
+      "url": "https://www.dd373.com/detail-DB20261125135506-62975.html",
+      "shop_number": "DB20261125135506-62975",
+      "slot": "",
+      "source": [
+        "女杰第1页",
+        "女族长弓第1页"
+      ]
+    },
+    {
+      "title": "4孔有型3技能女族长矛，女杰长矛，无ed无耐久",
+      "price": "2.90",
+      "url": "https://www.dd373.com/detail-DB20261125190805-56101.html",
+      "shop_number": "DB20261125190805-56101",
+      "slot": "",
+      "source": [
+        "女杰第1页"
+      ]
+    },
+    {
+      "title": "女族长弓 3技能3准确 5孔 女杰弓",
+      "price": "3.00",
+      "url": "https://www.dd373.com/detail-DB20261118133557-33265.html",
+      "shop_number": "DB20261118133557-33265",
+      "slot": "",
+      "source": [
+        "女杰第1页",
+        "女族长弓第1页"
+      ]
+    },
+    {
+      "title": "女杰长矛底材，3标枪，7ed",
+      "price": "5.00",
+      "url": "https://www.dd373.com/detail-DB20261123120205-34201.html",
+      "shop_number": "DB20261123120205-34201",
+      "slot": "",
+      "source": [
+        "女杰第1页"
+      ]
+    },
+    {
+      "title": "女杰长矛3标枪与长矛技能4孔女族长之矛，攻速0的电矛马最佳无限底材。",
+      "price": "6.00",
+      "url": "https://www.dd373.com/detail-DB20261117024529-29145.html",
+      "shop_number": "DB20261117024529-29145",
+      "slot": "",
+      "source": [
+        "女杰第1页"
+      ]
+    },
+    {
+      "title": "女杰之弓，3弓与弩，4孔",
+      "price": "6.50",
+      "url": "https://www.dd373.com/detail-DB20261123115510-72458.html",
+      "shop_number": "DB20261123115510-72458",
+      "slot": "",
+      "source": [
+        "女杰第1页",
+        "弩第1页"
+      ]
+    },
+    {
+      "title": "⭐4孔女杰之弓 ⭐4孔女族长⭐+3弓与弩技能⭐极品信心底材⭐攻速快⭐",
+      "price": "6.66",
+      "url": "https://www.dd373.com/detail-DB20261115112414-29965.html",
+      "shop_number": "DB20261115112414-29965",
+      "slot": "",
+      "source": [
+        "女杰第1页",
+        "弩第1页"
+      ]
+    },
+    {
+      "title": "3技能 14ed 女族长弓 女杰之弓",
+      "price": "8.00",
+      "url": "https://www.dd373.com/detail-DB20261123163902-26842.html",
+      "shop_number": "DB20261123163902-26842",
+      "slot": "",
+      "source": [
+        "女杰第1页",
+        "女族长弓第2页"
+      ]
+    },
+    {
+      "title": "3 标与长矛技能 3 技能 4 孔 无限底材 矛马毕业底材女杰长矛 女族长之矛",
+      "price": "10.00",
+      "url": "https://www.dd373.com/detail-DB20261114204341-29457.html",
+      "shop_number": "DB20261114204341-29457",
+      "slot": "",
+      "source": [
+        "女杰第1页"
+      ]
+    },
+    {
+      "title": "女族长之弓/女杰之弓 2技能15ed",
+      "price": "20.00",
+      "url": "https://www.dd373.com/detail-DB20261116172038-45421.html",
+      "shop_number": "DB20261116172038-45421",
+      "slot": "",
+      "source": [
+        "女杰第1页"
+      ]
+    },
+    {
+      "title": "4孔 +3技能 女杰长矛 女族长长矛 极品地材",
+      "price": "45.00",
+      "url": "https://www.dd373.com/detail-DB20261114231511-30041.html",
+      "shop_number": "DB20261114231511-30041",
+      "slot": "",
+      "source": [
+        "女杰第1页"
+      ]
+    },
+    {
+      "title": "极品 4孔女族长弓 +3技能 信心凤凰寒冰底材",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-JS20261125213430-64148.html",
+      "shop_number": "JS20261125213430-64148",
+      "slot": "",
+      "source": [
+        "女族长弓第1页"
+      ]
+    },
+    {
+      "title": "【白板】【女族长弓|精】【+3弓和弩技能(仅限亚马逊)】",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-JS20261117012359-13119.html",
+      "shop_number": "JS20261117012359-13119",
+      "slot": "",
+      "source": [
+        "女族长弓第1页",
+        "弩第1页"
+      ]
+    },
+    {
+      "title": "3技能 2AR 4孔 女族长弓",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-DB20261119152954-69773.html",
+      "shop_number": "DB20261119152954-69773",
+      "slot": "",
+      "source": [
+        "女族长弓第1页"
+      ]
+    },
+    {
+      "title": "【g5】女族长弓 +3弓 任务5孔",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-DB20261118162443-28612.html",
+      "shop_number": "DB20261118162443-28612",
+      "slot": "",
+      "source": [
+        "女族长弓第1页"
+      ]
+    },
+    {
+      "title": "5孔暗影弓，阴影弓，5孔3技能女族长弓，大院长弓，任选",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-DB20261116202308-90945.html",
+      "shop_number": "DB20261116202308-90945",
+      "slot": "",
+      "source": [
+        "女族长弓第1页",
+        "大院长第1页",
+        "暗影弓第1页"
+      ]
+    },
+    {
+      "title": "极品4孔女族长弓+1技能+3准确！信心凤凰寒冰底材",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-DB20261114160553-51589.html",
+      "shop_number": "DB20261114160553-51589",
+      "slot": "",
+      "source": [
+        "女族长弓第1页"
+      ]
+    },
+    {
+      "title": "3技能5孔女族长弓，永恒底材",
+      "price": "2.00",
+      "url": "https://www.dd373.com/detail-DB20261119124354-51738.html",
+      "shop_number": "DB20261119124354-51738",
+      "slot": "",
+      "source": [
+        "女族长弓第1页"
+      ]
+    },
+    {
+      "title": "女族长弓3技能5孔迷雾底材",
+      "price": "2.00",
+      "url": "https://www.dd373.com/detail-DB20261118013120-37516.html",
+      "shop_number": "DB20261118013120-37516",
+      "slot": "",
+      "source": [
+        "女族长弓第1页"
+      ]
+    },
+    {
+      "title": "3技能10ED女族长弓，永恒底材，任务5S",
+      "price": "2.88",
+      "url": "https://www.dd373.com/detail-DB20261121140706-55775.html",
+      "shop_number": "DB20261121140706-55775",
+      "slot": "",
+      "source": [
+        "女族长弓第1页"
+      ]
+    },
+    {
+      "title": "女族长弓 4孔 3技能",
+      "price": "2.90",
+      "url": "https://www.dd373.com/detail-DB20261116220639-39778.html",
+      "shop_number": "DB20261116220639-39778",
+      "slot": "",
+      "source": [
+        "女族长弓第1页"
+      ]
+    },
+    {
+      "title": "女族长弓 5孔3技能 迷雾底材",
+      "price": "3.00",
+      "url": "https://www.dd373.com/detail-DB20261115092856-75146.html",
+      "shop_number": "DB20261115092856-75146",
+      "slot": "",
+      "source": [
+        "女族长弓第1页"
+      ]
+    },
+    {
+      "title": "女族长弓 4孔 3技能",
+      "price": "3.50",
+      "url": "https://www.dd373.com/detail-DB20261123160106-71119.html",
+      "shop_number": "DB20261123160106-71119",
+      "slot": "",
+      "source": [
+        "女族长弓第1页"
+      ]
+    },
+    {
+      "title": "5孔女族长弓迷雾底材3技能",
+      "price": "4.00",
+      "url": "https://www.dd373.com/detail-DB20261117132112-18677.html",
+      "shop_number": "DB20261117132112-18677",
+      "slot": "",
+      "source": [
+        "女族长弓第1页"
+      ]
+    },
+    {
+      "title": "女族长弓+3技能4孔",
+      "price": "5.00",
+      "url": "https://www.dd373.com/detail-DB20261121220725-95885.html",
+      "shop_number": "DB20261121220725-95885",
+      "slot": "",
+      "source": [
+        "女族长弓第1页"
+      ]
+    },
+    {
+      "title": "女族长弓 3技能7ED 2准确 5孔",
+      "price": "5.00",
+      "url": "https://www.dd373.com/detail-DB20261119175758-14755.html",
+      "shop_number": "DB20261119175758-14755",
+      "slot": "",
+      "source": [
+        "女族长弓第1页"
+      ]
+    },
+    {
+      "title": "3技能4孔女族长弓眼光信心罗格小妹",
+      "price": "5.00",
+      "url": "https://www.dd373.com/detail-DB20261119155429-39416.html",
+      "shop_number": "DB20261119155429-39416",
+      "slot": "",
+      "source": [
+        "女族长弓第1页"
+      ]
+    },
+    {
+      "title": "3技能 5孔 女族长弓",
+      "price": "5.00",
+      "url": "https://www.dd373.com/detail-DB20261115074431-86014.html",
+      "shop_number": "DB20261115074431-86014",
+      "slot": "",
+      "source": [
+        "女族长弓第1页"
+      ]
+    },
+    {
+      "title": "女族长弓，3技能，5增强伤害",
+      "price": "5.55",
+      "url": "https://www.dd373.com/detail-DB20261119074751-80744.html",
+      "shop_number": "DB20261119074751-80744",
+      "slot": "",
+      "source": [
+        "女族长弓第1页"
+      ]
+    },
+    {
+      "title": "女族长弓 3技能 13ED",
+      "price": "5.80",
+      "url": "https://www.dd373.com/detail-DB20261122114125-24360.html",
+      "shop_number": "DB20261122114125-24360",
+      "slot": "",
+      "source": [
+        "女族长弓第2页"
+      ]
+    },
+    {
+      "title": "5孔，+3技能，12ED，2命中，女族长弓，迷雾 永恒好底材，人在秒发",
+      "price": "7.00",
+      "url": "https://www.dd373.com/detail-DB20261126000815-95417.html",
+      "shop_number": "DB20261126000815-95417",
+      "slot": "",
+      "source": [
+        "女族长弓第2页"
+      ]
+    },
+    {
+      "title": "女族长弓 10ed 迷雾底材",
+      "price": "8.00",
+      "url": "https://www.dd373.com/detail-DB20261115020537-86167.html",
+      "shop_number": "DB20261115020537-86167",
+      "slot": "",
+      "source": [
+        "女族长弓第2页"
+      ]
+    },
+    {
+      "title": "13ed无毛五孔 女族长弓",
+      "price": "10.00",
+      "url": "https://www.dd373.com/detail-DB20261124214025-65436.html",
+      "shop_number": "DB20261124214025-65436",
+      "slot": "",
+      "source": [
+        "女族长弓第2页"
+      ]
+    },
+    {
+      "title": "极品4孔女族长弓+3技能 信心 凤凰 寒冰 底材 眼光",
+      "price": "10.00",
+      "url": "https://www.dd373.com/detail-DB20261115204306-68092.html",
+      "shop_number": "DB20261115204306-68092",
+      "slot": "",
+      "source": [
+        "女族长弓第2页"
+      ]
+    },
+    {
+      "title": "女族长弓 +3弓和十字弓技能 +13增强伤害ED，任务开孔好底材",
+      "price": "12.00",
+      "url": "https://www.dd373.com/detail-DB20261118202153-14260.html",
+      "shop_number": "DB20261118202153-14260",
+      "slot": "",
+      "source": [
+        "女族长弓第2页",
+        "十字弓第1页"
+      ]
+    },
+    {
+      "title": "女族长弓3技能14ed5孔",
+      "price": "15.00",
+      "url": "https://www.dd373.com/detail-DB20261124141534-41622.html",
+      "shop_number": "DB20261124141534-41622",
+      "slot": "",
+      "source": [
+        "女族长弓第2页"
+      ]
+    },
+    {
+      "title": "亚马逊 女族长弓 1技 15ed 2ar 男士弓 任务5孔 永恒底材",
+      "price": "15.00",
+      "url": "https://www.dd373.com/detail-DB20261118010433-68232.html",
+      "shop_number": "DB20261118010433-68232",
+      "slot": "",
+      "source": [
+        "女族长弓第2页"
+      ]
+    },
+    {
+      "title": "3技能女族长弓14ED3命中 永恒 迷雾底材，下单送打孔",
+      "price": "16.80",
+      "url": "https://www.dd373.com/detail-DB20261119190842-97282.html",
+      "shop_number": "DB20261119190842-97282",
+      "slot": "",
+      "source": [
+        "女族长弓第2页"
+      ]
+    },
+    {
+      "title": "女族长弓 +3技能 15ED 任务5孔 攻速快 极品永恒/迷雾底材",
+      "price": "18.00",
+      "url": "https://www.dd373.com/detail-DB20261120232959-78090.html",
+      "shop_number": "DB20261120232959-78090",
+      "slot": "",
+      "source": [
+        "女族长弓第2页"
+      ]
+    },
+    {
+      "title": "3技能 14ed 4孔 女族长弓",
+      "price": "30.00",
+      "url": "https://www.dd373.com/detail-DB20261123144437-49771.html",
+      "shop_number": "DB20261123144437-49771",
+      "slot": "",
+      "source": [
+        "女族长弓第2页"
+      ]
+    },
+    {
+      "title": "女族长弓3技能13ED4孔信心底材关联大院长",
+      "price": "36.00",
+      "url": "https://www.dd373.com/detail-DB20261123141654-38773.html",
+      "shop_number": "DB20261123141654-38773",
+      "slot": "",
+      "source": [
+        "女族长弓第2页",
+        "大院长第3页"
+      ]
+    },
+    {
+      "title": "极品 女族长弓 3技能15ED满4孔",
+      "price": "45.00",
+      "url": "https://www.dd373.com/detail-DB20261120125159-45163.html",
+      "shop_number": "DB20261120125159-45163",
+      "slot": "",
+      "source": [
+        "女族长弓第2页"
+      ]
+    },
+    {
+      "title": "女族长弓 3技能 15ed",
+      "price": "45.00",
+      "url": "https://www.dd373.com/detail-DB20261117154300-71120.html",
+      "shop_number": "DB20261117154300-71120",
+      "slot": "",
+      "source": [
+        "女族长弓第2页"
+      ]
+    },
+    {
+      "title": "女族长弓3技能15ED天生4孔极品底材",
+      "price": "50.00",
+      "url": "https://www.dd373.com/detail-DB20261125003210-87782.html",
+      "shop_number": "DB20261125003210-87782",
+      "slot": "",
+      "source": [
+        "女族长弓第2页"
+      ]
+    },
+    {
+      "title": "女族长弓 3技能 15ed 2ar 永恒最顶底材",
+      "price": "50.00",
+      "url": "https://www.dd373.com/detail-DB20261120110446-24702.html",
+      "shop_number": "DB20261120110446-24702",
+      "slot": "",
+      "source": [
+        "女族长弓第2页"
+      ]
+    },
+    {
+      "title": "极品永恒符文之语底材，女族长弓，3技能-15ED-3AR，全满变，女族长之弓，弓马毕业武器底材。",
+      "price": "79.00",
+      "url": "https://www.dd373.com/detail-DB20261124175734-23309.html",
+      "shop_number": "DB20261124175734-23309",
+      "slot": "",
+      "source": [
+        "女族长弓第2页"
+      ]
+    },
+    {
+      "title": "全满女族长弓 永恒极品底材",
+      "price": "88.88",
+      "url": "https://www.dd373.com/detail-DB20261120231159-59361.html",
+      "shop_number": "DB20261120231159-59361",
+      "slot": "",
+      "source": [
+        "女族长弓第2页"
+      ]
+    },
+    {
+      "title": "大院长弓 仕女长 +3弓技能 5孔 永恒 召唤 迷雾底材",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-JS20261125213159-69140.html",
+      "shop_number": "JS20261125213159-69140",
+      "slot": "",
+      "source": [
+        "大院长第1页",
+        "仕女长第1页"
+      ]
+    },
+    {
+      "title": "3技能大院长弓，任务打孔，谜雾永恒底材",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-JS20261119011632-67087.html",
+      "shop_number": "JS20261119011632-67087",
+      "slot": "",
+      "source": [
+        "大院长第1页"
+      ]
+    },
+    {
+      "title": "【5ED】侍女长之弓 大院长之弓 主母之弓 永恒底材 ✰混混出品✰",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-DB20261121153523-85484.html",
+      "shop_number": "DB20261121153523-85484",
+      "slot": "",
+      "source": [
+        "大院长第1页"
+      ]
+    },
+    {
+      "title": "3技能5孔大院长 永恒底材",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-DB20261118124856-32081.html",
+      "shop_number": "DB20261118124856-32081",
+      "slot": "",
+      "source": [
+        "大院长第1页"
+      ]
+    },
+    {
+      "title": "大院长5孔",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-DB20261118120207-94177.html",
+      "shop_number": "DB20261118120207-94177",
+      "slot": "",
+      "source": [
+        "大院长第1页"
+      ]
+    },
+    {
+      "title": "大院长弓+3技能 任务4孔",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-DB20261117195739-55348.html",
+      "shop_number": "DB20261117195739-55348",
+      "slot": "",
+      "source": [
+        "大院长第1页"
+      ]
+    },
+    {
+      "title": "3技能 大院长弓，仕女长之弓",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-DB20261116201546-62076.html",
+      "shop_number": "DB20261116201546-62076",
+      "slot": "",
+      "source": [
+        "大院长第1页",
+        "仕女长第1页"
+      ]
+    },
+    {
+      "title": "3技能大院长 任务5孔（新符文之语 永恒弓），也可自己赌4孔",
+      "price": "1.80",
+      "url": "https://www.dd373.com/detail-DB20261116153748-82068.html",
+      "shop_number": "DB20261116153748-82068",
+      "slot": "",
+      "source": [
+        "大院长第1页"
+      ]
+    },
+    {
+      "title": "3技能9ed3ar大院长弓，5孔，永恒迷雾底材",
+      "price": "2.00",
+      "url": "https://www.dd373.com/detail-JS20261126010832-79019.html",
+      "shop_number": "JS20261126010832-79019",
+      "slot": "",
+      "source": [
+        "大院长第1页"
+      ]
+    },
+    {
+      "title": "大院长 4孔 3技能 信心底材",
+      "price": "2.00",
+      "url": "https://www.dd373.com/detail-JS20261125213555-77157.html",
+      "shop_number": "JS20261125213555-77157",
+      "slot": "",
+      "source": [
+        "大院长第1页"
+      ]
+    },
+    {
+      "title": "3弓和十字弓技能大院长女族长主母之弓，永恒迷雾眼光信心寒冰凤凰底材",
+      "price": "2.00",
+      "url": "https://www.dd373.com/detail-DB20261123232508-78679.html",
+      "shop_number": "DB20261123232508-78679",
+      "slot": "",
+      "source": [
+        "大院长第1页",
+        "十字弓第1页"
+      ]
+    },
+    {
+      "title": "2技能，4孔，大院长",
+      "price": "2.00",
+      "url": "https://www.dd373.com/detail-DB20261120123735-85221.html",
+      "shop_number": "DB20261120123735-85221",
+      "slot": "",
+      "source": [
+        "大院长第1页"
+      ]
+    },
+    {
+      "title": "3技能 主母之弓 大院长弓 任务5孔",
+      "price": "2.00",
+      "url": "https://www.dd373.com/detail-DB20261119101247-28880.html",
+      "shop_number": "DB20261119101247-28880",
+      "slot": "",
+      "source": [
+        "大院长第1页"
+      ]
+    },
+    {
+      "title": "大院长弓，3技能，任务5孔，也可赌4孔",
+      "price": "2.00",
+      "url": "https://www.dd373.com/detail-DB20261115143459-35367.html",
+      "shop_number": "DB20261115143459-35367",
+      "slot": "",
+      "source": [
+        "大院长第1页"
+      ]
+    },
+    {
+      "title": "大院长3技4孔信心底材",
+      "price": "2.98",
+      "url": "https://www.dd373.com/detail-DB20261120153925-76548.html",
+      "shop_number": "DB20261120153925-76548",
+      "slot": "",
+      "source": [
+        "大院长第1页"
+      ]
+    },
+    {
+      "title": "3技能7ed大院长主母弓永恒材料",
+      "price": "3.00",
+      "url": "https://www.dd373.com/detail-JS20261119133459-42176.html",
+      "shop_number": "JS20261119133459-42176",
+      "slot": "",
+      "source": [
+        "大院长第1页"
+      ]
+    },
+    {
+      "title": "3技能 12ed 任务5孔 仕女长之弓 大院长之弓 主母之弓 永恒底材",
+      "price": "3.00",
+      "url": "https://www.dd373.com/detail-DB20261124202733-77785.html",
+      "shop_number": "DB20261124202733-77785",
+      "slot": "",
+      "source": [
+        "大院长第1页",
+        "仕女长第1页"
+      ]
+    },
+    {
+      "title": "2技能15ed大院长弓，仕女长之弓，任务5孔",
+      "price": "3.00",
+      "url": "https://www.dd373.com/detail-DB20261124171120-24686.html",
+      "shop_number": "DB20261124171120-24686",
+      "slot": "",
+      "source": [
+        "大院长第1页",
+        "仕女长第1页"
+      ]
+    },
+    {
+      "title": "3技能4孔仕女长之弓，主母之弓，大院长之弓",
+      "price": "3.00",
+      "url": "https://www.dd373.com/detail-DB20261122114621-59204.html",
+      "shop_number": "DB20261122114621-59204",
+      "slot": "",
+      "source": [
+        "大院长第1页",
+        "仕女长第1页"
+      ]
+    },
+    {
+      "title": "4孔 3技能 大院长 仕女长之弓",
+      "price": "3.00",
+      "url": "https://www.dd373.com/detail-DB20261121153903-48856.html",
+      "shop_number": "DB20261121153903-48856",
+      "slot": "",
+      "source": [
+        "大院长第2页",
+        "仕女长第1页"
+      ]
+    },
+    {
+      "title": "3技能5孔仕女长之弓，大院长之弓，主母之弓，永恒底材",
+      "price": "3.00",
+      "url": "https://www.dd373.com/detail-DB20261118183115-89466.html",
+      "shop_number": "DB20261118183115-89466",
+      "slot": "",
+      "source": [
+        "大院长第2页",
+        "仕女长第1页"
+      ]
+    },
+    {
+      "title": "3技能 12ed 2ar 大院长弓",
+      "price": "3.00",
+      "url": "https://www.dd373.com/detail-DB20261118152214-82247.html",
+      "shop_number": "DB20261118152214-82247",
+      "slot": "",
+      "source": [
+        "大院长第2页"
+      ]
+    },
+    {
+      "title": "3技能大院长，任务5孔",
+      "price": "3.00",
+      "url": "https://www.dd373.com/detail-DB20261116205825-61507.html",
+      "shop_number": "DB20261116205825-61507",
+      "slot": "",
+      "source": [
+        "大院长第2页"
+      ]
+    },
+    {
+      "title": "仕女长之弓 大院长之弓 +3弓和弩技能 8ED 0S",
+      "price": "3.00",
+      "url": "https://www.dd373.com/detail-DB20261115133606-27825.html",
+      "shop_number": "DB20261115133606-27825",
+      "slot": "",
+      "source": [
+        "大院长第2页",
+        "仕女长第1页",
+        "弩第1页"
+      ]
+    },
+    {
+      "title": "14ed 5孔 大院长 仕女长 永恒极品底材",
+      "price": "3.90",
+      "url": "https://www.dd373.com/detail-DB20261121132822-87011.html",
+      "shop_number": "DB20261121132822-87011",
+      "slot": "",
+      "source": [
+        "大院长第2页",
+        "仕女长第1页"
+      ]
+    },
+    {
+      "title": "3弓技能大院长底材",
+      "price": "4.00",
+      "url": "https://www.dd373.com/detail-DB20261123193412-56907.html",
+      "shop_number": "DB20261123193412-56907",
+      "slot": "",
+      "source": [
+        "大院长第2页"
+      ]
+    },
+    {
+      "title": "3技能4孔大院长弓信心眼光底材",
+      "price": "4.00",
+      "url": "https://www.dd373.com/detail-DB20261119154800-68620.html",
+      "shop_number": "DB20261119154800-68620",
+      "slot": "",
+      "source": [
+        "大院长第2页"
+      ]
+    },
+    {
+      "title": "3技能大院长4孔",
+      "price": "4.00",
+      "url": "https://www.dd373.com/detail-DB20261117130551-52784.html",
+      "shop_number": "DB20261117130551-52784",
+      "slot": "",
+      "source": [
+        "大院长第2页"
+      ]
+    },
+    {
+      "title": "3技能5孔大院长",
+      "price": "4.30",
+      "url": "https://www.dd373.com/detail-DB20261115211655-67211.html",
+      "shop_number": "DB20261115211655-67211",
+      "slot": "",
+      "source": [
+        "大院长第2页"
+      ]
+    },
+    {
+      "title": "3技能4孔大院长弓信心眼光底材",
+      "price": "4.50",
+      "url": "https://www.dd373.com/detail-DB20261118172058-23688.html",
+      "shop_number": "DB20261118172058-23688",
+      "slot": "",
+      "source": [
+        "大院长第2页"
+      ]
+    },
+    {
+      "title": "3技能 4孔 大院长弓",
+      "price": "5.00",
+      "url": "https://www.dd373.com/detail-DB20261125090332-64184.html",
+      "shop_number": "DB20261125090332-64184",
+      "slot": "",
+      "source": [
+        "大院长第2页"
+      ]
+    },
+    {
+      "title": "2技能5孔 13ed 侍女长之弓，大院长之弓，主母之弓，永恒底材",
+      "price": "5.00",
+      "url": "https://www.dd373.com/detail-DB20261119013712-41661.html",
+      "shop_number": "DB20261119013712-41661",
+      "slot": "",
+      "source": [
+        "大院长第2页"
+      ]
+    },
+    {
+      "title": "暗黑2重制版国服 S16 白色大院长弓 特等 +3弓技能 +9ED 0孔 精英弓 迷雾底材 现货秒发",
+      "price": "6.00",
+      "url": "https://www.dd373.com/detail-DB20261125213457-50000.html",
+      "shop_number": "DB20261125213457-50000",
+      "slot": "",
+      "source": [
+        "大院长第2页"
+      ]
+    },
+    {
+      "title": "5孔大院长 12ED 2AR🧡🧡🧡🧡弓马迷雾/永恒极品底材",
+      "price": "6.00",
+      "url": "https://www.dd373.com/detail-DB20261118105826-98517.html",
+      "shop_number": "DB20261118105826-98517",
+      "slot": "",
+      "source": [
+        "大院长第2页"
+      ]
+    },
+    {
+      "title": "大院长 +3技能 14ed 最大五孔",
+      "price": "7.00",
+      "url": "https://www.dd373.com/detail-DB20261121190723-92930.html",
+      "shop_number": "DB20261121190723-92930",
+      "slot": "",
+      "source": [
+        "大院长第2页"
+      ]
+    },
+    {
+      "title": "5孔大院长弓，3技能11增伤2命中，永恒迷雾底材",
+      "price": "8.00",
+      "url": "https://www.dd373.com/detail-DB20261122011142-70476.html",
+      "shop_number": "DB20261122011142-70476",
+      "slot": "",
+      "source": [
+        "大院长第2页"
+      ]
+    },
+    {
+      "title": "+3技能 6ED 3准确 大院长弓 5孔",
+      "price": "8.00",
+      "url": "https://www.dd373.com/detail-DB20261119203248-81804.html",
+      "shop_number": "DB20261119203248-81804",
+      "slot": "",
+      "source": [
+        "大院长第2页"
+      ]
+    },
+    {
+      "title": "迷雾极品底材，3弓12ed大院长",
+      "price": "9.80",
+      "url": "https://www.dd373.com/detail-DB20261117105137-12564.html",
+      "shop_number": "DB20261117105137-12564",
+      "slot": "",
+      "source": [
+        "大院长第2页"
+      ]
+    },
+    {
+      "title": "3弓13ed5孔大院长",
+      "price": "10.00",
+      "url": "https://www.dd373.com/detail-DB20261124111755-29109.html",
+      "shop_number": "DB20261124111755-29109",
+      "slot": "",
+      "source": [
+        "大院长第2页"
+      ]
+    },
+    {
+      "title": "3技能 12ed 大院长弓 侍女长弓",
+      "price": "10.00",
+      "url": "https://www.dd373.com/detail-DB20261119131228-16672.html",
+      "shop_number": "DB20261119131228-16672",
+      "slot": "",
+      "source": [
+        "大院长第3页"
+      ]
+    },
+    {
+      "title": "+3技能，14ED， 2ar大院长弓 准极品",
+      "price": "10.00",
+      "url": "https://www.dd373.com/detail-DB20261118141045-26294.html",
+      "shop_number": "DB20261118141045-26294",
+      "slot": "",
+      "source": [
+        "大院长第3页"
+      ]
+    },
+    {
+      "title": "3技能4孔大院长，便宜卖",
+      "price": "10.00",
+      "url": "https://www.dd373.com/detail-DB20261116010407-13226.html",
+      "shop_number": "DB20261116010407-13226",
+      "slot": "",
+      "source": [
+        "大院长第3页"
+      ]
+    },
+    {
+      "title": "3技能 12ed2ar，大院长弓，仕女长弓，任务打孔必5孔，极品永恒，迷雾底材",
+      "price": "15.00",
+      "url": "https://www.dd373.com/detail-DB20261116160450-11824.html",
+      "shop_number": "DB20261116160450-11824",
+      "slot": "",
+      "source": [
+        "大院长第3页",
+        "仕女长第1页"
+      ]
+    },
+    {
+      "title": "3技能14ed大院长之弓，永恒/迷雾底材",
+      "price": "15.00",
+      "url": "https://www.dd373.com/detail-DB20261116002019-37555.html",
+      "shop_number": "DB20261116002019-37555",
+      "slot": "",
+      "source": [
+        "大院长第3页"
+      ]
+    },
+    {
+      "title": "15ed大院长，主母弓，永恒迷雾底材",
+      "price": "18.80",
+      "url": "https://www.dd373.com/detail-DB20261125211945-90763.html",
+      "shop_number": "DB20261125211945-90763",
+      "slot": "",
+      "source": [
+        "大院长第3页"
+      ]
+    },
+    {
+      "title": "3技能 10ed 5孔 大院长弓/仕女长之弓，精品 永恒/迷雾 材料",
+      "price": "20.00",
+      "url": "https://www.dd373.com/detail-DB20261122225006-78190.html",
+      "shop_number": "DB20261122225006-78190",
+      "slot": "",
+      "source": [
+        "大院长第3页",
+        "仕女长第1页"
+      ]
+    },
+    {
+      "title": "大院长之弓/仕女长之弓/主母之弓/3技能14ED2AR",
+      "price": "20.00",
+      "url": "https://www.dd373.com/detail-DB20261118181546-59227.html",
+      "shop_number": "DB20261118181546-59227",
+      "slot": "",
+      "source": [
+        "大院长第3页",
+        "仕女长第1页"
+      ]
+    },
+    {
+      "title": "3技能弓 5孔大院长，主母之弓 可以做 永恒 符文之语",
+      "price": "20.00",
+      "url": "https://www.dd373.com/detail-DB20261116163952-13185.html",
+      "shop_number": "DB20261116163952-13185",
+      "slot": "",
+      "source": [
+        "大院长第3页"
+      ]
+    },
+    {
+      "title": "3技能大院长任务5孔",
+      "price": "20.00",
+      "url": "https://www.dd373.com/detail-DB20261114155250-84566.html",
+      "shop_number": "DB20261114155250-84566",
+      "slot": "",
+      "source": [
+        "大院长第3页"
+      ]
+    },
+    {
+      "title": "3技能 15ED 仕女长之弓/主母之弓/大院长之弓/Grand Matron Bow",
+      "price": "25.99",
+      "url": "https://www.dd373.com/detail-DB20261118132509-28985.html",
+      "shop_number": "DB20261118132509-28985",
+      "slot": "",
+      "source": [
+        "大院长第3页",
+        "仕女长第1页"
+      ]
+    },
+    {
+      "title": "15ED大院长弓 任务5孔 (需要的话可以帮打孔)",
+      "price": "30.00",
+      "url": "https://www.dd373.com/detail-DB20261125195447-20246.html",
+      "shop_number": "DB20261125195447-20246",
+      "slot": "",
+      "source": [
+        "大院长第3页"
+      ]
+    },
+    {
+      "title": "2技能 15ed 3ar 大院长弓 永恒底材 任务五孔 仕女长弓",
+      "price": "30.00",
+      "url": "https://www.dd373.com/detail-DB20261125120825-13759.html",
+      "shop_number": "DB20261125120825-13759",
+      "slot": "",
+      "source": [
+        "大院长第3页",
+        "仕女长第1页"
+      ]
+    },
+    {
+      "title": "3技能 10ED 3Ar 5孔大院长弓 永恒底材",
+      "price": "30.00",
+      "url": "https://www.dd373.com/detail-DB20261117004509-83668.html",
+      "shop_number": "DB20261117004509-83668",
+      "slot": "",
+      "source": [
+        "大院长第3页"
+      ]
+    },
+    {
+      "title": "差1点极品 超强的大院长弓 打孔5孔 永恒完美底材",
+      "price": "36.00",
+      "url": "https://www.dd373.com/detail-DB20261117165826-85013.html",
+      "shop_number": "DB20261117165826-85013",
+      "slot": "",
+      "source": [
+        "大院长第3页"
+      ]
+    },
+    {
+      "title": "大院长弓+3技能+13ED+永恒+迷雾极品地材+随时",
+      "price": "38.80",
+      "url": "https://www.dd373.com/detail-DB20261115021109-39368.html",
+      "shop_number": "DB20261115021109-39368",
+      "slot": "",
+      "source": [
+        "大院长第3页"
+      ]
+    },
+    {
+      "title": "大院长弓 4孔 3技能 弓马信心底材",
+      "price": "40.00",
+      "url": "https://www.dd373.com/detail-DB20261115200050-25131.html",
+      "shop_number": "DB20261115200050-25131",
+      "slot": "",
+      "source": [
+        "大院长第3页"
+      ]
+    },
+    {
+      "title": "3技能15ed，大院长/仕女长",
+      "price": "43.00",
+      "url": "https://www.dd373.com/detail-DB20261121162612-24077.html",
+      "shop_number": "DB20261121162612-24077",
+      "slot": "",
+      "source": [
+        "大院长第3页",
+        "仕女长第1页"
+      ]
+    },
+    {
+      "title": "大院长之弓 3技能11ED1ar 4孔",
+      "price": "45.00",
+      "url": "https://www.dd373.com/detail-DB20261121180347-73401.html",
+      "shop_number": "DB20261121180347-73401",
+      "slot": "",
+      "source": [
+        "大院长第3页"
+      ]
+    },
+    {
+      "title": "3技能13ed无毛4孔 极品仕女长之弓/大院长之弓/主母之弓 毕业信心底材",
+      "price": "91.00",
+      "url": "https://www.dd373.com/detail-DB20261121231436-56476.html",
+      "shop_number": "DB20261121231436-56476",
+      "slot": "",
+      "source": [
+        "仕女长第1页"
+      ]
+    },
+    {
+      "title": "3技能15增强伤害2命中 15ed2ar 大院长 仕女长之弓 任务5孔 永恒符文之语",
+      "price": "100.00",
+      "url": "https://www.dd373.com/detail-DB20261121203020-71156.html",
+      "shop_number": "DB20261121203020-71156",
+      "slot": "",
+      "source": [
+        "仕女长第1页"
+      ]
+    },
+    {
+      "title": "3弓15增伤大院长弓 15ed 4孔 主母之弓 仕女长之弓",
+      "price": "188.00",
+      "url": "https://www.dd373.com/detail-DB20261124144221-50223.html",
+      "shop_number": "DB20261124144221-50223",
+      "slot": "",
+      "source": [
+        "仕女长第1页"
+      ]
+    },
+    {
+      "title": "信心底材，4孔阴影弓，4孔十字军弓，4孔九头蛇弓",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-DB20261120145451-66893.html",
+      "shop_number": "DB20261120145451-66893",
+      "slot": "",
+      "source": [
+        "九头蛇弓第1页",
+        "十字军弓第1页"
+      ]
+    },
+    {
+      "title": "暗黑2重制版国服 S16 白色九头蛇弓 4孔 精英弓 信心底材 亚马逊弓材料 现货秒发",
+      "price": "2.00",
+      "url": "https://www.dd373.com/detail-DB20261123223833-94190.html",
+      "shop_number": "DB20261123223833-94190",
+      "slot": "",
+      "source": [
+        "九头蛇弓第1页"
+      ]
+    },
+    {
+      "title": "九头蛇弓 10ED 3AR",
+      "price": "4.00",
+      "url": "https://www.dd373.com/detail-DB20261125190522-72672.html",
+      "shop_number": "DB20261125190522-72672",
+      "slot": "",
+      "source": [
+        "九头蛇弓第1页"
+      ]
+    },
+    {
+      "title": "4孔暗影弓，4孔钻石弓，任选",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-DB20261125112741-13410.html",
+      "shop_number": "DB20261125112741-13410",
+      "slot": "",
+      "source": [
+        "暗影弓第1页",
+        "钻石弓第1页"
+      ]
+    },
+    {
+      "title": "阴影弓/暗影弓 15ED 无孔",
+      "price": "3.50",
+      "url": "https://www.dd373.com/detail-DB20261118203319-68900.html",
+      "shop_number": "DB20261118203319-68900",
+      "slot": "",
+      "source": [
+        "暗影弓第1页"
+      ]
+    },
+    {
+      "title": "4孔15ed暗影弓，无限和信心底材",
+      "price": "8.00",
+      "url": "https://www.dd373.com/detail-DB20261121181956-51295.html",
+      "shop_number": "DB20261121181956-51295",
+      "slot": "",
+      "source": [
+        "暗影弓第1页"
+      ]
+    },
+    {
+      "title": "极品底材暗影弓15ed2ar 任务5孔",
+      "price": "14.00",
+      "url": "https://www.dd373.com/detail-DB20261125190033-37051.html",
+      "shop_number": "DB20261125190033-37051",
+      "slot": "",
+      "source": [
+        "暗影弓第1页"
+      ]
+    },
+    {
+      "title": "赛季 15ED 3AR 4S 暗影弓 极品信心底材 关联眼光",
+      "price": "38.88",
+      "url": "https://www.dd373.com/detail-DB20261119224636-37706.html",
+      "shop_number": "DB20261119224636-37706",
+      "slot": "",
+      "source": [
+        "暗影弓第1页"
+      ]
+    },
+    {
+      "title": "【5孔】【钻石弓|精】",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-JS20261116110402-95005.html",
+      "shop_number": "JS20261116110402-95005",
+      "slot": "",
+      "source": [
+        "钻石弓第1页"
+      ]
+    },
+    {
+      "title": "14ed1ar钻石弓 任务5孔",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-DB20261125212932-57380.html",
+      "shop_number": "DB20261125212932-57380",
+      "slot": "",
+      "source": [
+        "钻石弓第1页"
+      ]
+    },
+    {
+      "title": "3孔 钻石弓 +2准确 精品底材",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-DB20261121090213-61211.html",
+      "shop_number": "DB20261121090213-61211",
+      "slot": "",
+      "source": [
+        "钻石弓第1页"
+      ]
+    },
+    {
+      "title": "5孔 钻石弓 精品底材",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-DB20261117091946-26790.html",
+      "shop_number": "DB20261117091946-26790",
+      "slot": "",
+      "source": [
+        "钻石弓第1页"
+      ]
+    },
+    {
+      "title": "钻石弓15ed2ar任务5孔",
+      "price": "3.00",
+      "url": "https://www.dd373.com/detail-DB20261125005544-46920.html",
+      "shop_number": "DB20261125005544-46920",
+      "slot": "",
+      "source": [
+        "钻石弓第1页"
+      ]
+    },
+    {
+      "title": "5孔钻石弓 15ed 2命中 迷雾永恒攻速最快底材 任务打孔五孔",
+      "price": "5.00",
+      "url": "https://www.dd373.com/detail-DB20261123220950-58990.html",
+      "shop_number": "DB20261123220950-58990",
+      "slot": "",
+      "source": [
+        "钻石弓第1页"
+      ]
+    },
+    {
+      "title": "5孔 11ed 钻石弓 永恒底材",
+      "price": "5.00",
+      "url": "https://www.dd373.com/detail-DB20261114204028-30046.html",
+      "shop_number": "DB20261114204028-30046",
+      "slot": "",
+      "source": [
+        "钻石弓第1页"
+      ]
+    },
+    {
+      "title": "钻石弓15ed3ar任务5孔",
+      "price": "10.88",
+      "url": "https://www.dd373.com/detail-DB20261122165341-89710.html",
+      "shop_number": "DB20261122165341-89710",
+      "slot": "",
+      "source": [
+        "钻石弓第1页"
+      ]
+    },
+    {
+      "title": "4孔钻石弓 15ED3AR 全满变",
+      "price": "19.88",
+      "url": "https://www.dd373.com/detail-DB20261125012407-42622.html",
+      "shop_number": "DB20261125012407-42622",
+      "slot": "",
+      "source": [
+        "钻石弓第1页"
+      ]
+    },
+    {
+      "title": "钻石弓。4孔，11强化伤害、3命中值",
+      "price": "20.00",
+      "url": "https://www.dd373.com/detail-DB20261125104214-60215.html",
+      "shop_number": "DB20261125104214-60215",
+      "slot": "",
+      "source": [
+        "钻石弓第1页"
+      ]
+    },
+    {
+      "title": "15ed3ar钻石弓4S底材信心眼光",
+      "price": "20.00",
+      "url": "https://www.dd373.com/detail-DB20261118192249-14327.html",
+      "shop_number": "DB20261118192249-14327",
+      "slot": "",
+      "source": [
+        "钻石弓第1页"
+      ]
+    },
+    {
+      "title": "15ed钻石弓 永和底材 （任务5孔）",
+      "price": "20.00",
+      "url": "https://www.dd373.com/detail-DB20261114214111-18339.html",
+      "shop_number": "DB20261114214111-18339",
+      "slot": "",
+      "source": [
+        "钻石弓第1页"
+      ]
+    },
+    {
+      "title": "15ed钻石弓伤害最平均底材信心眼光",
+      "price": "35.00",
+      "url": "https://www.dd373.com/detail-DB20261114194234-66028.html",
+      "shop_number": "DB20261114194234-66028",
+      "slot": "",
+      "source": [
+        "钻石弓第1页"
+      ]
+    },
+    {
+      "title": "15ed钻石弓 永恒jp底材 （任务5孔）",
+      "price": "45.00",
+      "url": "https://www.dd373.com/detail-DB20261115171650-38271.html",
+      "shop_number": "DB20261115171650-38271",
+      "slot": "",
+      "source": [
+        "钻石弓第1页"
+      ]
+    },
+    {
+      "title": "5孔十字军弓 永痕 迷雾底材",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-DB20261115154921-88490.html",
+      "shop_number": "DB20261115154921-88490",
+      "slot": "",
+      "source": [
+        "十字军弓第1页"
+      ]
+    },
+    {
+      "title": "蛇弩，15ED，1命中，任务5孔，迷雾底材，魔法弩底材",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-DB20261123213408-51014.html",
+      "shop_number": "DB20261123213408-51014",
+      "slot": "",
+      "source": [
+        "弩第1页"
+      ]
+    },
+    {
+      "title": "蛇魔女弩，4孔，符文底材",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-DB20261114182044-94921.html",
+      "shop_number": "DB20261114182044-94921",
+      "slot": "",
+      "source": [
+        "弩第1页"
+      ]
+    },
+    {
+      "title": "5ED 精良的恶魔弩 任务5孔 迷雾底材",
+      "price": "2.00",
+      "url": "https://www.dd373.com/detail-DB20261125003216-41784.html",
+      "shop_number": "DB20261125003216-41784",
+      "slot": "",
+      "source": [
+        "弩第1页"
+      ]
+    },
+    {
+      "title": "暗黑2重制版国服 S16 白色巨神弩 5孔 精英十字弓 迷雾底材 现货秒发",
+      "price": "2.00",
+      "url": "https://www.dd373.com/detail-DB20261123232404-26548.html",
+      "shop_number": "DB20261123232404-26548",
+      "slot": "",
+      "source": [
+        "弩第1页",
+        "十字弓第1页"
+      ]
+    },
+    {
+      "title": "弩，弹丸弩底材，精",
+      "price": "2.60",
+      "url": "https://www.dd373.com/detail-DB20261118113247-12439.html",
+      "shop_number": "DB20261118113247-12439",
+      "slot": "",
+      "source": [
+        "弩第1页"
+      ]
+    },
+    {
+      "title": "9ed恶魔弩 任务5孔 迷雾底材",
+      "price": "5.00",
+      "url": "https://www.dd373.com/detail-DB20261124140726-34798.html",
+      "shop_number": "DB20261124140726-34798",
+      "slot": "",
+      "source": [
+        "弩第1页"
+      ]
+    },
+    {
+      "title": "4孔巨神弩+12ED",
+      "price": "5.00",
+      "url": "https://www.dd373.com/detail-DB20261121235556-63073.html",
+      "shop_number": "DB20261121235556-63073",
+      "slot": "",
+      "source": [
+        "弩第1页"
+      ]
+    },
+    {
+      "title": "魔法弩用15ed巧工弩 任务5孔 迷雾用",
+      "price": "5.00",
+      "url": "https://www.dd373.com/detail-DB20261119153513-49405.html",
+      "shop_number": "DB20261119153513-49405",
+      "slot": "",
+      "source": [
+        "弩第1页"
+      ]
+    },
+    {
+      "title": "4孔巨神弩",
+      "price": "8.00",
+      "url": "https://www.dd373.com/detail-DB20261118132616-96127.html",
+      "shop_number": "DB20261118132616-96127",
+      "slot": "",
+      "source": [
+        "弩第1页"
+      ]
+    },
+    {
+      "title": "14ed巨神弩，干净无毛",
+      "price": "8.00",
+      "url": "https://www.dd373.com/detail-DB20261117005855-75565.html",
+      "shop_number": "DB20261117005855-75565",
+      "slot": "",
+      "source": [
+        "弩第1页"
+      ]
+    },
+    {
+      "title": "12ED 2AR 巨神弩",
+      "price": "8.80",
+      "url": "https://www.dd373.com/detail-DB20261117233450-29463.html",
+      "shop_number": "DB20261117233450-29463",
+      "slot": "",
+      "source": [
+        "弩第1页"
+      ]
+    },
+    {
+      "title": "巨神弩，5孔，底材，迷雾，永恒，神臂弩",
+      "price": "9.00",
+      "url": "https://www.dd373.com/detail-DB20261115183335-97926.html",
+      "shop_number": "DB20261115183335-97926",
+      "slot": "",
+      "source": [
+        "弩第1页"
+      ]
+    },
+    {
+      "title": "15ed1ar巨神弩",
+      "price": "10.00",
+      "url": "https://www.dd373.com/detail-JS20261122205146-98308.html",
+      "shop_number": "JS20261122205146-98308",
+      "slot": "",
+      "source": [
+        "弩第1页"
+      ]
+    },
+    {
+      "title": "永恒弓142底材弩术士好东西",
+      "price": "10.00",
+      "url": "https://www.dd373.com/detail-DB20261119103242-87780.html",
+      "shop_number": "DB20261119103242-87780",
+      "slot": "",
+      "source": [
+        "弩第1页"
+      ]
+    },
+    {
+      "title": "10ed恶魔弩 任务5孔 迷雾底材",
+      "price": "10.00",
+      "url": "https://www.dd373.com/detail-DB20261116221932-74243.html",
+      "shop_number": "DB20261116221932-74243",
+      "slot": "",
+      "source": [
+        "弩第1页"
+      ]
+    },
+    {
+      "title": "术士眼光底材 4孔巨神弩",
+      "price": "10.00",
+      "url": "https://www.dd373.com/detail-DB20261115095006-52417.html",
+      "shop_number": "DB20261115095006-52417",
+      "slot": "",
+      "source": [
+        "弩第1页"
+      ]
+    },
+    {
+      "title": "14ED 巨神弩 巨神十字弓 4孔",
+      "price": "15.00",
+      "url": "https://www.dd373.com/detail-DB20261117203235-60364.html",
+      "shop_number": "DB20261117203235-60364",
+      "slot": "",
+      "source": [
+        "弩第2页",
+        "十字弓第1页"
+      ]
+    },
+    {
+      "title": "14ED 巨神弩 巨神十字弓",
+      "price": "15.00",
+      "url": "https://www.dd373.com/detail-DB20261115173711-71613.html",
+      "shop_number": "DB20261115173711-71613",
+      "slot": "",
+      "source": [
+        "弩第2页",
+        "十字弓第1页"
+      ]
+    },
+    {
+      "title": "巨神弩巨神之弩15ed2ar",
+      "price": "19.00",
+      "url": "https://www.dd373.com/detail-DB20261125180059-38099.html",
+      "shop_number": "DB20261125180059-38099",
+      "slot": "",
+      "source": [
+        "弩第2页"
+      ]
+    },
+    {
+      "title": "巨神弩 迷雾弩",
+      "price": "20.00",
+      "url": "https://www.dd373.com/detail-DB20261114155822-88735.html",
+      "shop_number": "DB20261114155822-88735",
+      "slot": "",
+      "source": [
+        "弩第2页"
+      ]
+    },
+    {
+      "title": "任务打孔5孔，15ED2AR恶魔弩，迷雾最佳底材",
+      "price": "25.00",
+      "url": "https://www.dd373.com/detail-DB20261121203043-72191.html",
+      "shop_number": "DB20261121203043-72191",
+      "slot": "",
+      "source": [
+        "弩第2页"
+      ]
+    },
+    {
+      "title": "14ED 2AR 5孔巨神弩",
+      "price": "35.00",
+      "url": "https://www.dd373.com/detail-DB20261121155024-36070.html",
+      "shop_number": "DB20261121155024-36070",
+      "slot": "",
+      "source": [
+        "弩第2页"
+      ]
+    },
+    {
+      "title": "巨神弩15ed 5孔 1ar 永恒，迷雾极品底材",
+      "price": "48.00",
+      "url": "https://www.dd373.com/detail-DB20261124234427-13481.html",
+      "shop_number": "DB20261124234427-13481",
+      "slot": "",
+      "source": [
+        "弩第2页"
+      ]
+    },
+    {
+      "title": "15ED 巨神弩 十字弩",
+      "price": "50.00",
+      "url": "https://www.dd373.com/detail-DB20261112181009-60973.html",
+      "shop_number": "DB20261112181009-60973",
+      "slot": "",
+      "source": [
+        "弩第2页"
+      ]
+    },
+    {
+      "title": "15ED 3AR 5孔 巨神弩 全满极品 炮轰技能永恒 用这个伤害最高",
+      "price": "88.00",
+      "url": "https://www.dd373.com/detail-DB20261121011330-14490.html",
+      "shop_number": "DB20261121011330-14490",
+      "slot": "",
+      "source": [
+        "弩第2页"
+      ]
+    },
+    {
+      "title": "巨神弩 15ed 3AR 6孔",
+      "price": "88.00",
+      "url": "https://www.dd373.com/detail-DB20261119041918-75222.html",
+      "shop_number": "DB20261119041918-75222",
+      "slot": "",
+      "source": [
+        "弩第2页"
+      ]
+    },
+    {
+      "title": "+2弓和十字弓 男性弓 9ED 眼光底材 2技能4孔",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-DB20261121213600-30363.html",
+      "shop_number": "DB20261121213600-30363",
+      "slot": "",
+      "source": [
+        "十字弓第1页"
+      ]
+    },
+    {
+      "title": "5孔恶魔十字弓 迷雾最佳底材",
+      "price": "4.00",
+      "url": "https://www.dd373.com/detail-DB20261115083722-37578.html",
+      "shop_number": "DB20261115083722-37578",
+      "slot": "",
+      "source": [
+        "十字弓第1页"
+      ]
+    },
+    {
+      "title": "3弓和十字弓技能+12%增强伤害+1攻击准确率",
+      "price": "10.00",
+      "url": "https://www.dd373.com/detail-DB20261125232256-95079.html",
+      "shop_number": "DB20261125232256-95079",
+      "slot": "",
+      "source": [
+        "十字弓第1页"
+      ]
+    }
+  ]
+}

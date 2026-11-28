@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "source": {
+    "provider": "D2Core + DD373 non-season market",
+    "item_type": "blue magic weapon",
+    "data_version": "3.4.0",
+    "checked_at": "2026-11-27"
+  },
+  "affixes": [
+    {"key":"sockets","label":"孔数","minimum":0,"maximum":6,"aliases":["孔","镶孔","S"]},
+    {"key":"ias","label":"攻击速度","minimum":0,"maximum":40,"aliases":["提升攻击速度","攻击速度","攻速","提速","IAS"]},
+    {"key":"fcr","label":"施法速度","minimum":0,"maximum":20,"aliases":["快速施法","施法速度","FCR","FRC","施法"]},
+    {"key":"enhanced_damage","label":"强化伤害","minimum":0,"maximum":300,"aliases":["强化伤害","增强伤害","增伤","ED"]},
+    {"key":"attack_rating","label":"命中率","minimum":0,"maximum":2000,"aliases":["攻击准确率","准确率","命中","AR"]},
+    {"key":"life","label":"生命","minimum":0,"maximum":60,"aliases":["生命"]},
+    {"key":"mana","label":"法力","minimum":0,"maximum":120,"aliases":["法力","Mana"]},
+    {"key":"strength","label":"力量","minimum":0,"maximum":30,"aliases":["力量","STR"]},
+    {"key":"dexterity","label":"敏捷","minimum":0,"maximum":30,"aliases":["敏捷","DEX"]},
+    {"key":"all_resistance","label":"全抗","minimum":0,"maximum":45,"aliases":["所有抗性","所以抗性","全抗","四抗"]},
+    {"key":"magic_find","label":"MF","minimum":0,"maximum":35,"aliases":["魔法装备","打宝","MF"]},
+    {"key":"gold_find","label":"额外金币","minimum":0,"maximum":80,"aliases":["额外金币","金币","打钱","EG"]},
+    {"key":"requirements_reduction","label":"需求降低","minimum":0,"maximum":30,"aliases":["降低需求","需求降低","减需","需求"]},
+    {"key":"max_damage","label":"最大伤害","minimum":0,"maximum":50,"aliases":["最大伤害","最大","MAX"]},
+    {"key":"min_damage","label":"最小伤害","minimum":0,"maximum":20,"aliases":["最小伤害","最小","MIN"]}
+  ]
+}

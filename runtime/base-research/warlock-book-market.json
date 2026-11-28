@@ -1,0 +1,1040 @@
+{
+  "generated_at": "2026-11-26T00:43:32",
+  "realm": {
+    "season": "新赛季",
+    "mode": "普通",
+    "version": "术士君临",
+    "label": "新赛季·术士君临·普通",
+    "is_default": true
+  },
+  "cookie_loaded": true,
+  "targets": [
+    "魔典",
+    "法典",
+    "典籍",
+    "纲要",
+    "卷册",
+    "召唤污染魔",
+    "邪术冲击",
+    "深渊",
+    "束缚恶魔",
+    "瘴气锁链",
+    "烈焰波",
+    "死亡印记"
+  ],
+  "reports": [
+    {
+      "label": "关键词",
+      "page": 1,
+      "count": 0,
+      "has_more": false,
+      "warning": "really_empty",
+      "from_cache": false,
+      "url": "https://www.dd373.com/s-rj8jp0-jrvkvk-nfkh7v-0-0-0-tk989m-0-0-0-0-1-20-3-1.html?KeyWord=%E9%AD%94%E5%85%B8"
+    },
+    {
+      "label": "关键词",
+      "page": 1,
+      "count": 0,
+      "has_more": false,
+      "warning": "really_empty",
+      "from_cache": false,
+      "url": "https://www.dd373.com/s-rj8jp0-jrvkvk-nfkh7v-0-0-0-tk989m-0-0-0-0-1-20-3-1.html?KeyWord=%E6%B3%95%E5%85%B8"
+    },
+    {
+      "label": "关键词",
+      "page": 1,
+      "count": 0,
+      "has_more": false,
+      "warning": "really_empty",
+      "from_cache": false,
+      "url": "https://www.dd373.com/s-rj8jp0-jrvkvk-nfkh7v-0-0-0-tk989m-0-0-0-0-1-20-3-1.html?KeyWord=%E5%85%B8%E7%B1%8D"
+    },
+    {
+      "label": "关键词",
+      "page": 1,
+      "count": 0,
+      "has_more": false,
+      "warning": "really_empty",
+      "from_cache": false,
+      "url": "https://www.dd373.com/s-rj8jp0-jrvkvk-nfkh7v-0-0-0-tk989m-0-0-0-0-1-20-3-1.html?KeyWord=%E7%BA%B2%E8%A6%81"
+    },
+    {
+      "label": "关键词",
+      "page": 1,
+      "count": 0,
+      "has_more": false,
+      "warning": "really_empty",
+      "from_cache": false,
+      "url": "https://www.dd373.com/s-rj8jp0-jrvkvk-nfkh7v-0-0-0-tk989m-0-0-0-0-1-20-3-1.html?KeyWord=%E5%8D%B7%E5%86%8C"
+    },
+    {
+      "label": "关键词",
+      "page": 1,
+      "count": 2,
+      "has_more": false,
+      "warning": null,
+      "from_cache": false,
+      "url": "https://www.dd373.com/s-rj8jp0-jrvkvk-nfkh7v-0-0-0-tk989m-0-0-0-0-1-20-3-1.html?KeyWord=%E5%8F%AC%E5%94%A4%E6%B1%A1%E6%9F%93%E9%AD%94"
+    },
+    {
+      "label": "关键词",
+      "page": 1,
+      "count": 8,
+      "has_more": false,
+      "warning": null,
+      "from_cache": false,
+      "url": "https://www.dd373.com/s-rj8jp0-jrvkvk-nfkh7v-0-0-0-tk989m-0-0-0-0-1-20-3-1.html?KeyWord=%E9%82%AA%E6%9C%AF%E5%86%B2%E5%87%BB"
+    },
+    {
+      "label": "关键词",
+      "page": 1,
+      "count": 20,
+      "has_more": true,
+      "warning": null,
+      "from_cache": false,
+      "url": "https://www.dd373.com/s-rj8jp0-jrvkvk-nfkh7v-0-0-0-tk989m-0-0-0-0-1-20-3-1.html?KeyWord=%E6%B7%B1%E6%B8%8A"
+    },
+    {
+      "label": "关键词",
+      "page": 2,
+      "count": 20,
+      "has_more": true,
+      "warning": null,
+      "from_cache": false,
+      "url": "https://www.dd373.com/s-rj8jp0-jrvkvk-nfkh7v-0-0-0-tk989m-0-0-0-0-2-20-3-1.html?KeyWord=%E6%B7%B1%E6%B8%8A"
+    },
+    {
+      "label": "关键词",
+      "page": 3,
+      "count": 20,
+      "has_more": true,
+      "warning": null,
+      "from_cache": false,
+      "url": "https://www.dd373.com/s-rj8jp0-jrvkvk-nfkh7v-0-0-0-tk989m-0-0-0-0-3-20-3-1.html?KeyWord=%E6%B7%B1%E6%B8%8A"
+    },
+    {
+      "label": "关键词",
+      "page": 1,
+      "count": 15,
+      "has_more": false,
+      "warning": null,
+      "from_cache": false,
+      "url": "https://www.dd373.com/s-rj8jp0-jrvkvk-nfkh7v-0-0-0-tk989m-0-0-0-0-1-20-3-1.html?KeyWord=%E6%9D%9F%E7%BC%9A%E6%81%B6%E9%AD%94"
+    },
+    {
+      "label": "关键词",
+      "page": 1,
+      "count": 4,
+      "has_more": false,
+      "warning": null,
+      "from_cache": false,
+      "url": "https://www.dd373.com/s-rj8jp0-jrvkvk-nfkh7v-0-0-0-tk989m-0-0-0-0-1-20-3-1.html?KeyWord=%E7%98%B4%E6%B0%94%E9%94%81%E9%93%BE"
+    },
+    {
+      "label": "关键词",
+      "page": 1,
+      "count": 8,
+      "has_more": false,
+      "warning": null,
+      "from_cache": false,
+      "url": "https://www.dd373.com/s-rj8jp0-jrvkvk-nfkh7v-0-0-0-tk989m-0-0-0-0-1-20-3-1.html?KeyWord=%E7%83%88%E7%84%B0%E6%B3%A2"
+    },
+    {
+      "label": "关键词",
+      "page": 1,
+      "count": 0,
+      "has_more": false,
+      "warning": "really_empty",
+      "from_cache": false,
+      "url": "https://www.dd373.com/s-rj8jp0-jrvkvk-nfkh7v-0-0-0-tk989m-0-0-0-0-1-20-3-1.html?KeyWord=%E6%AD%BB%E4%BA%A1%E5%8D%B0%E8%AE%B0"
+    }
+  ],
+  "errors": [],
+  "verification": null,
+  "summary": {
+    "listings": 80,
+    "by_slot": {
+      "": 80
+    },
+    "markers": {
+      "socket": 26,
+      "ethereal": 1,
+      "enhanced": 3,
+      "defense": 0,
+      "skill": 4,
+      "runeword_intent": 33,
+      "bundle": 1,
+      "service": 16
+    },
+    "examples": {
+      "socket": [
+        "⭐术士赛季⭐虚空底材 任务3孔 3深渊 2烈焰波 2邪术冲击",
+        "3孔，低需求，3深渊，1邪术冲击",
+        "3孔，1吸取，2邪术冲击，1束缚恶魔，小剑",
+        "3末日3邪术冲击1束缚恶魔 任务必三孔",
+        "3孔虚空底材，2深渊，1符徽死亡",
+        "2深渊小刀任务3孔",
+        "3深渊任务3孔做虚空",
+        "3孔虚空底材，2深渊，1末日"
+      ],
+      "ethereal": [
+        "瘴气锁链2，吸取1，净化2，无形，小极品深渊术士"
+      ],
+      "enhanced": [
+        "+13%强化伤害(EDmg) +1命中值(AR) +3至束缚恶魔（仅限术士） 任务必出3孔",
+        "天生三孔 3瘴气锁链 3暴食 51敏捷需求 暴食加攻速，锁链流吃攻速加成 增伤技能 虚空虚无底材",
+        "2末日+3烈焰波+1会心守御+13ED"
+      ],
+      "defense": [],
+      "skill": [
+        "333，虚空底材，3个技能都是深渊有用的",
+        "3深渊1吸取1吞食，省技能点的材料",
+        "天生三孔 3瘴气锁链 3暴食 51敏捷需求 暴食加攻速，锁链流吃攻速加成 增伤技能 虚空虚无底材",
+        "2术士技能＋2死亡＋3邪术＋1烈焰波，三级怨恨，底材"
+      ],
+      "runeword_intent": [
+        "⭐术士赛季⭐虚空底材 任务3孔 3深渊 2烈焰波 2邪术冲击",
+        "虚空底材 深渊术士底材 1元1个",
+        "3孔虚空底材，2深渊，1符徽死亡",
+        "虚无底材 3深渊 2烈焰波 1强化之熵",
+        "虚空底材，3深渊，便宜出",
+        "3孔虚空底材，2深渊，1末日",
+        "2深渊2净化3污秽 虚无底材",
+        "3深渊 3会心守御 波刃剑 最低需求的材料 虚空底材"
+      ],
+      "bundle": [
+        "3深渊 3吸取 1烈焰波 虚空底材 送任务3孔"
+      ],
+      "service": [
+        "⭐术士赛季⭐虚空底材 任务3孔 3深渊 2烈焰波 2邪术冲击",
+        "3末日3邪术冲击1束缚恶魔 任务必三孔",
+        "2深渊小刀任务3孔",
+        "3深渊任务3孔做虚空",
+        "3深渊 1末日 2烈焰波 虚空底材 任务3孔",
+        "3深渊 3吸取 1烈焰波 虚空底材 送任务3孔",
+        "3深渊2强化之殤任务3孔，不是退货",
+        "3深渊1吞噬2沸血 波刃剑 任务3孔"
+      ]
+    }
+  },
+  "listings": [
+    {
+      "title": "3召唤污染魔-术士宝典",
+      "price": "2.00",
+      "url": "https://www.dd373.com/detail-DB20261116140115-53144.html",
+      "shop_number": "DB20261116140115-53144",
+      "slot": "",
+      "source": [
+        "召唤污染魔第1页"
+      ]
+    },
+    {
+      "title": "3深渊 1召唤污绥者 2召唤污染魔",
+      "price": "11.00",
+      "url": "https://www.dd373.com/detail-DB20261120220819-15116.html",
+      "shop_number": "DB20261120220819-15116",
+      "slot": "",
+      "source": [
+        "召唤污染魔第1页",
+        "深渊第3页"
+      ]
+    },
+    {
+      "title": "波刃剑 1深渊 3邪术冲击",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-DB20261120142314-81482.html",
+      "shop_number": "DB20261120142314-81482",
+      "slot": "",
+      "source": [
+        "邪术冲击第1页",
+        "深渊第1页"
+      ]
+    },
+    {
+      "title": "⭐术士赛季⭐虚空底材 任务3孔 3深渊 2烈焰波 2邪术冲击",
+      "price": "1.98",
+      "url": "https://www.dd373.com/detail-DB20261123140321-56395.html",
+      "shop_number": "DB20261123140321-56395",
+      "slot": "",
+      "source": [
+        "邪术冲击第1页",
+        "深渊第1页",
+        "烈焰波第1页"
+      ]
+    },
+    {
+      "title": "3深渊 1邪术冲击",
+      "price": "4.00",
+      "url": "https://www.dd373.com/detail-DB20261124175718-84281.html",
+      "shop_number": "DB20261124175718-84281",
+      "slot": "",
+      "source": [
+        "邪术冲击第1页",
+        "深渊第2页"
+      ]
+    },
+    {
+      "title": "3深渊，1邪术冲击，1强化之熵",
+      "price": "5.00",
+      "url": "https://www.dd373.com/detail-DB20261123192219-34564.html",
+      "shop_number": "DB20261123192219-34564",
+      "slot": "",
+      "source": [
+        "邪术冲击第1页",
+        "深渊第2页"
+      ]
+    },
+    {
+      "title": "3孔，低需求，3深渊，1邪术冲击",
+      "price": "9.00",
+      "url": "https://www.dd373.com/detail-DB20261115232955-29451.html",
+      "shop_number": "DB20261115232955-29451",
+      "slot": "",
+      "source": [
+        "邪术冲击第1页",
+        "深渊第2页"
+      ]
+    },
+    {
+      "title": "3孔，1吸取，2邪术冲击，1束缚恶魔，小剑",
+      "price": "15.00",
+      "url": "https://www.dd373.com/detail-DB20261115103403-13564.html",
+      "shop_number": "DB20261115103403-13564",
+      "slot": "",
+      "source": [
+        "邪术冲击第1页",
+        "束缚恶魔第1页"
+      ]
+    },
+    {
+      "title": "3末日2红液沸腾1邪术冲击",
+      "price": "18.00",
+      "url": "https://www.dd373.com/detail-DB20261122224556-18698.html",
+      "shop_number": "DB20261122224556-18698",
+      "slot": "",
+      "source": [
+        "邪术冲击第1页"
+      ]
+    },
+    {
+      "title": "3末日3邪术冲击1束缚恶魔 任务必三孔",
+      "price": "66.00",
+      "url": "https://www.dd373.com/detail-DB20261121225932-98001.html",
+      "shop_number": "DB20261121225932-98001",
+      "slot": "",
+      "source": [
+        "邪术冲击第1页",
+        "束缚恶魔第1页"
+      ]
+    },
+    {
+      "title": "波形刀 3深渊",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-DB20261122225831-83070.html",
+      "shop_number": "DB20261122225831-83070",
+      "slot": "",
+      "source": [
+        "深渊第1页"
+      ]
+    },
+    {
+      "title": "波形刀，2深渊，1符徽死亡",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-DB20261120230153-12214.html",
+      "shop_number": "DB20261120230153-12214",
+      "slot": "",
+      "source": [
+        "深渊第1页"
+      ]
+    },
+    {
+      "title": "虚空底材 深渊术士底材 1元1个",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-DB20261119094448-31553.html",
+      "shop_number": "DB20261119094448-31553",
+      "slot": "",
+      "source": [
+        "深渊第1页"
+      ]
+    },
+    {
+      "title": "3孔虚空底材，2深渊，1符徽死亡",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-DB20261118111756-29149.html",
+      "shop_number": "DB20261118111756-29149",
+      "slot": "",
+      "source": [
+        "深渊第1页"
+      ]
+    },
+    {
+      "title": "2深渊小刀任务3孔",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-DB20261115223703-71289.html",
+      "shop_number": "DB20261115223703-71289",
+      "slot": "",
+      "source": [
+        "深渊第1页"
+      ]
+    },
+    {
+      "title": "虚无底材 3深渊 2烈焰波 1强化之熵",
+      "price": "1.50",
+      "url": "https://www.dd373.com/detail-DB20261125222822-23121.html",
+      "shop_number": "DB20261125222822-23121",
+      "slot": "",
+      "source": [
+        "深渊第1页",
+        "烈焰波第1页"
+      ]
+    },
+    {
+      "title": "虚空底材，3深渊，便宜出",
+      "price": "1.50",
+      "url": "https://www.dd373.com/detail-DB20261117033201-65575.html",
+      "shop_number": "DB20261117033201-65575",
+      "slot": "",
+      "source": [
+        "深渊第1页"
+      ]
+    },
+    {
+      "title": "3深渊2末日",
+      "price": "2.00",
+      "url": "https://www.dd373.com/detail-DB20261122214440-68076.html",
+      "shop_number": "DB20261122214440-68076",
+      "slot": "",
+      "source": [
+        "深渊第1页"
+      ]
+    },
+    {
+      "title": "3深渊任务3孔做虚空",
+      "price": "2.00",
+      "url": "https://www.dd373.com/detail-DB20261122143350-82980.html",
+      "shop_number": "DB20261122143350-82980",
+      "slot": "",
+      "source": [
+        "深渊第1页"
+      ]
+    },
+    {
+      "title": "3深渊1污染魔匕首",
+      "price": "2.00",
+      "url": "https://www.dd373.com/detail-DB20261119152242-72962.html",
+      "shop_number": "DB20261119152242-72962",
+      "slot": "",
+      "source": [
+        "深渊第1页"
+      ]
+    },
+    {
+      "title": "3孔虚空底材，2深渊，1末日",
+      "price": "2.00",
+      "url": "https://www.dd373.com/detail-DB20261117030756-45152.html",
+      "shop_number": "DB20261117030756-45152",
+      "slot": "",
+      "source": [
+        "深渊第1页"
+      ]
+    },
+    {
+      "title": "2深渊2恶魔",
+      "price": "2.00",
+      "url": "https://www.dd373.com/detail-DB20261116032137-54391.html",
+      "shop_number": "DB20261116032137-54391",
+      "slot": "",
+      "source": [
+        "深渊第1页"
+      ]
+    },
+    {
+      "title": "2深渊2净化3污秽 虚无底材",
+      "price": "2.00",
+      "url": "https://www.dd373.com/detail-DB20261115085835-50459.html",
+      "shop_number": "DB20261115085835-50459",
+      "slot": "",
+      "source": [
+        "深渊第1页"
+      ]
+    },
+    {
+      "title": "3深渊 3会心守御 波刃剑 最低需求的材料 虚空底材",
+      "price": "2.50",
+      "url": "https://www.dd373.com/detail-DB20261122160557-38860.html",
+      "shop_number": "DB20261122160557-38860",
+      "slot": "",
+      "source": [
+        "深渊第1页"
+      ]
+    },
+    {
+      "title": "3深渊1吸取，虚空混沌术士用匕首",
+      "price": "2.80",
+      "url": "https://www.dd373.com/detail-JS20261124085900-64192.html",
+      "shop_number": "JS20261124085900-64192",
+      "slot": "",
+      "source": [
+        "深渊第1页"
+      ]
+    },
+    {
+      "title": "3深渊 1末日 2烈焰波 虚空底材 任务3孔",
+      "price": "3.00",
+      "url": "https://www.dd373.com/detail-DB20261124160736-13799.html",
+      "shop_number": "DB20261124160736-13799",
+      "slot": "",
+      "source": [
+        "深渊第1页",
+        "烈焰波第1页"
+      ]
+    },
+    {
+      "title": "3深渊 3吸取 1烈焰波 虚空底材 送任务3孔",
+      "price": "3.00",
+      "url": "https://www.dd373.com/detail-DB20261123181727-57466.html",
+      "shop_number": "DB20261123181727-57466",
+      "slot": "",
+      "source": [
+        "深渊第1页",
+        "烈焰波第1页"
+      ]
+    },
+    {
+      "title": "3深渊2强化之殤任务3孔，不是退货",
+      "price": "3.00",
+      "url": "https://www.dd373.com/detail-DB20261123010534-71210.html",
+      "shop_number": "DB20261123010534-71210",
+      "slot": "",
+      "source": [
+        "深渊第1页"
+      ]
+    },
+    {
+      "title": "3深渊",
+      "price": "3.00",
+      "url": "https://www.dd373.com/detail-DB20261122222216-29898.html",
+      "shop_number": "DB20261122222216-29898",
+      "slot": "",
+      "source": [
+        "深渊第2页"
+      ]
+    },
+    {
+      "title": "3深渊 虚无底材",
+      "price": "3.00",
+      "url": "https://www.dd373.com/detail-DB20261119014426-61888.html",
+      "shop_number": "DB20261119014426-61888",
+      "slot": "",
+      "source": [
+        "深渊第2页"
+      ]
+    },
+    {
+      "title": "虚空底材 2深渊1死亡",
+      "price": "3.00",
+      "url": "https://www.dd373.com/detail-DB20261116211536-93107.html",
+      "shop_number": "DB20261116211536-93107",
+      "slot": "",
+      "source": [
+        "深渊第2页"
+      ]
+    },
+    {
+      "title": "匕首2深渊3红液3召唤污秽者",
+      "price": "3.00",
+      "url": "https://www.dd373.com/detail-DB20261114234631-76947.html",
+      "shop_number": "DB20261114234631-76947",
+      "slot": "",
+      "source": [
+        "深渊第2页"
+      ]
+    },
+    {
+      "title": "3深渊 2强化（增强混乱）1吞食",
+      "price": "4.00",
+      "url": "https://www.dd373.com/detail-DB20261123004854-58536.html",
+      "shop_number": "DB20261123004854-58536",
+      "slot": "",
+      "source": [
+        "深渊第2页"
+      ]
+    },
+    {
+      "title": "3深渊1吞噬2沸血 波刃剑 任务3孔",
+      "price": "4.00",
+      "url": "https://www.dd373.com/detail-DB20261121004517-93851.html",
+      "shop_number": "DB20261121004517-93851",
+      "slot": "",
+      "source": [
+        "深渊第2页"
+      ]
+    },
+    {
+      "title": "+3深渊+2暴食虚空材料，任务必出3孔。",
+      "price": "4.98",
+      "url": "https://www.dd373.com/detail-DB20261125001444-30860.html",
+      "shop_number": "DB20261125001444-30860",
+      "slot": "",
+      "source": [
+        "深渊第2页"
+      ]
+    },
+    {
+      "title": "3深渊刀",
+      "price": "5.00",
+      "url": "https://www.dd373.com/detail-DB20261125213342-77844.html",
+      "shop_number": "DB20261125213342-77844",
+      "slot": "",
+      "source": [
+        "深渊第2页"
+      ]
+    },
+    {
+      "title": "3深渊 1末日 虚空底材",
+      "price": "5.00",
+      "url": "https://www.dd373.com/detail-DB20261123183957-60693.html",
+      "shop_number": "DB20261123183957-60693",
+      "slot": "",
+      "source": [
+        "深渊第2页"
+      ]
+    },
+    {
+      "title": "3孔2深渊3暴食2污秽",
+      "price": "5.00",
+      "url": "https://www.dd373.com/detail-DB20261114230821-60067.html",
+      "shop_number": "DB20261114230821-60067",
+      "slot": "",
+      "source": [
+        "深渊第2页"
+      ]
+    },
+    {
+      "title": "小剑，3深渊，1符徽死亡，1净化，虚空底材",
+      "price": "6.00",
+      "url": "https://www.dd373.com/detail-DB20261125181259-96512.html",
+      "shop_number": "DB20261125181259-96512",
+      "slot": "",
+      "source": [
+        "深渊第2页"
+      ]
+    },
+    {
+      "title": "3深渊2暴食 虚空底材 任务3孔",
+      "price": "6.00",
+      "url": "https://www.dd373.com/detail-DB20261123223628-44961.html",
+      "shop_number": "DB20261123223628-44961",
+      "slot": "",
+      "source": [
+        "深渊第2页"
+      ]
+    },
+    {
+      "title": "3深渊 2强化之熵",
+      "price": "6.00",
+      "url": "https://www.dd373.com/detail-DB20261123195812-10421.html",
+      "shop_number": "DB20261123195812-10421",
+      "slot": "",
+      "source": [
+        "深渊第2页"
+      ]
+    },
+    {
+      "title": "+3深渊 3孔 虚空底材",
+      "price": "8.00",
+      "url": "https://www.dd373.com/detail-DB20261125004403-92374.html",
+      "shop_number": "DB20261125004403-92374",
+      "slot": "",
+      "source": [
+        "深渊第2页"
+      ]
+    },
+    {
+      "title": "+3深渊 +1飞刃传形",
+      "price": "8.00",
+      "url": "https://www.dd373.com/detail-DB20261119220927-15271.html",
+      "shop_number": "DB20261119220927-15271",
+      "slot": "",
+      "source": [
+        "深渊第2页"
+      ]
+    },
+    {
+      "title": "3深渊 2束缚恶魔 虚空底材",
+      "price": "8.00",
+      "url": "https://www.dd373.com/detail-DB20261119165024-86831.html",
+      "shop_number": "DB20261119165024-86831",
+      "slot": "",
+      "source": [
+        "深渊第2页",
+        "束缚恶魔第1页"
+      ]
+    },
+    {
+      "title": "1深渊3锁链1虹吸极品虚空底材",
+      "price": "8.80",
+      "url": "https://www.dd373.com/detail-DB20261124205232-77486.html",
+      "shop_number": "DB20261124205232-77486",
+      "slot": "",
+      "source": [
+        "深渊第2页"
+      ]
+    },
+    {
+      "title": "2深渊 3束缚恶魔 2沸血术 波刃剑，双修术士 虚空 低需求好底材！",
+      "price": "9.99",
+      "url": "https://www.dd373.com/detail-DB20261121145615-76590.html",
+      "shop_number": "DB20261121145615-76590",
+      "slot": "",
+      "source": [
+        "深渊第3页",
+        "束缚恶魔第1页"
+      ]
+    },
+    {
+      "title": "3深渊 1死亡 1暴食 3孔 虚空材料",
+      "price": "10.00",
+      "url": "https://www.dd373.com/detail-DB20261124160615-68670.html",
+      "shop_number": "DB20261124160615-68670",
+      "slot": "",
+      "source": [
+        "深渊第3页"
+      ]
+    },
+    {
+      "title": "波刃剑 虚空底材 2深渊 3吸取 2暴食",
+      "price": "10.00",
+      "url": "https://www.dd373.com/detail-DB20261124140113-83150.html",
+      "shop_number": "DB20261124140113-83150",
+      "slot": "",
+      "source": [
+        "深渊第3页"
+      ]
+    },
+    {
+      "title": "1深渊2锁链3死亡",
+      "price": "10.00",
+      "url": "https://www.dd373.com/detail-DB20261122144306-94075.html",
+      "shop_number": "DB20261122144306-94075",
+      "slot": "",
+      "source": [
+        "深渊第3页"
+      ]
+    },
+    {
+      "title": "3 深渊、3 束缚恶魔",
+      "price": "10.00",
+      "url": "https://www.dd373.com/detail-DB20261121095952-58056.html",
+      "shop_number": "DB20261121095952-58056",
+      "slot": "",
+      "source": [
+        "深渊第3页",
+        "束缚恶魔第1页"
+      ]
+    },
+    {
+      "title": "3深渊3强化之熵极品虚空底材",
+      "price": "10.00",
+      "url": "https://www.dd373.com/detail-DB20261120231043-62205.html",
+      "shop_number": "DB20261120231043-62205",
+      "slot": "",
+      "source": [
+        "深渊第3页"
+      ]
+    },
+    {
+      "title": "3深渊3强化之殇",
+      "price": "10.00",
+      "url": "https://www.dd373.com/detail-DB20261120194616-13895.html",
+      "shop_number": "DB20261120194616-13895",
+      "slot": "",
+      "source": [
+        "深渊第3页"
+      ]
+    },
+    {
+      "title": "333，虚空底材，3个技能都是深渊有用的",
+      "price": "10.00",
+      "url": "https://www.dd373.com/detail-DB20261120124448-30001.html",
+      "shop_number": "DB20261120124448-30001",
+      "slot": "",
+      "source": [
+        "深渊第3页"
+      ]
+    },
+    {
+      "title": "2深渊+2锁链虚空底材",
+      "price": "10.00",
+      "url": "https://www.dd373.com/detail-DB20261119072918-85416.html",
+      "shop_number": "DB20261119072918-85416",
+      "slot": "",
+      "source": [
+        "深渊第3页"
+      ]
+    },
+    {
+      "title": "3深渊匕首 任务3孔",
+      "price": "10.00",
+      "url": "https://www.dd373.com/detail-DB20261116085701-11278.html",
+      "shop_number": "DB20261116085701-11278",
+      "slot": "",
+      "source": [
+        "深渊第3页"
+      ]
+    },
+    {
+      "title": "2深渊2污秽者",
+      "price": "10.00",
+      "url": "https://www.dd373.com/detail-DB20261115155853-14325.html",
+      "shop_number": "DB20261115155853-14325",
+      "slot": "",
+      "source": [
+        "深渊第3页"
+      ]
+    },
+    {
+      "title": "波形刃🧡🧡🧡🧡+3深渊 ＋1强化之殇 +1吞噬 任务3孔，极品深渊底材",
+      "price": "11.00",
+      "url": "https://www.dd373.com/detail-DB20261120115909-81327.html",
+      "shop_number": "DB20261120115909-81327",
+      "slot": "",
+      "source": [
+        "深渊第3页"
+      ]
+    },
+    {
+      "title": "瘴气锁链2，吸取1，净化2，无形，小极品深渊术士",
+      "price": "11.11",
+      "url": "https://www.dd373.com/detail-DB20261123141251-77449.html",
+      "shop_number": "DB20261123141251-77449",
+      "slot": "",
+      "source": [
+        "深渊第3页",
+        "瘴气锁链第1页"
+      ]
+    },
+    {
+      "title": "3深渊1死亡1束缚恶魔",
+      "price": "18.00",
+      "url": "https://www.dd373.com/detail-DB20261123174331-69557.html",
+      "shop_number": "DB20261123174331-69557",
+      "slot": "",
+      "source": [
+        "深渊第3页",
+        "束缚恶魔第1页"
+      ]
+    },
+    {
+      "title": "3深渊 1镜影锋刃 虚空 虚无 白色底材",
+      "price": "18.00",
+      "url": "https://www.dd373.com/detail-DB20261116155248-25911.html",
+      "shop_number": "DB20261116155248-25911",
+      "slot": "",
+      "source": [
+        "深渊第3页"
+      ]
+    },
+    {
+      "title": "3深渊1吸取1吞食，省技能点的材料",
+      "price": "18.66",
+      "url": "https://www.dd373.com/detail-DB20261122125034-54757.html",
+      "shop_number": "DB20261122125034-54757",
+      "slot": "",
+      "source": [
+        "深渊第3页"
+      ]
+    },
+    {
+      "title": "极品虚空底材，3深渊3强化之嫡",
+      "price": "19.90",
+      "url": "https://www.dd373.com/detail-DB20261118190356-16503.html",
+      "shop_number": "DB20261118190356-16503",
+      "slot": "",
+      "source": [
+        "深渊第3页"
+      ]
+    },
+    {
+      "title": "3深渊1死亡",
+      "price": "20.00",
+      "url": "https://www.dd373.com/detail-DB20261123102344-78177.html",
+      "shop_number": "DB20261123102344-78177",
+      "slot": "",
+      "source": [
+        "深渊第3页"
+      ]
+    },
+    {
+      "title": "3深渊 任务三孔",
+      "price": "20.00",
+      "url": "https://www.dd373.com/detail-DB20261115184853-86262.html",
+      "shop_number": "DB20261115184853-86262",
+      "slot": "",
+      "source": [
+        "深渊第3页"
+      ]
+    },
+    {
+      "title": "+3束缚恶魔 武器 +1飞刃 +1吞噬",
+      "price": "2.00",
+      "url": "https://www.dd373.com/detail-DB20261116201226-26585.html",
+      "shop_number": "DB20261116201226-26585",
+      "slot": "",
+      "source": [
+        "束缚恶魔第1页"
+      ]
+    },
+    {
+      "title": "3束缚恶魔，任务必两孔，",
+      "price": "5.00",
+      "url": "https://www.dd373.com/detail-DB20261121000405-91275.html",
+      "shop_number": "DB20261121000405-91275",
+      "slot": "",
+      "source": [
+        "束缚恶魔第1页"
+      ]
+    },
+    {
+      "title": "+13%强化伤害(EDmg) +1命中值(AR) +3至束缚恶魔（仅限术士） 任务必出3孔",
+      "price": "5.88",
+      "url": "https://www.dd373.com/detail-DB20261123004821-75516.html",
+      "shop_number": "DB20261123004821-75516",
+      "slot": "",
+      "source": [
+        "束缚恶魔第1页"
+      ]
+    },
+    {
+      "title": "虚空 底材 +3强化之嫡 +3束缚恶魔 +3吞噬",
+      "price": "10.00",
+      "url": "https://www.dd373.com/detail-DB20261118215818-21133.html",
+      "shop_number": "DB20261118215818-21133",
+      "slot": "",
+      "source": [
+        "束缚恶魔第1页"
+      ]
+    },
+    {
+      "title": "3束缚恶魔，1吞噬，波刃剑，任务必3孔",
+      "price": "10.00",
+      "url": "https://www.dd373.com/detail-DB20261115103215-41414.html",
+      "shop_number": "DB20261115103215-41414",
+      "slot": "",
+      "source": [
+        "束缚恶魔第1页"
+      ]
+    },
+    {
+      "title": "3深渊2束缚恶魔虚空底材低需求",
+      "price": "30.00",
+      "url": "https://www.dd373.com/detail-DB20261118215751-30087.html",
+      "shop_number": "DB20261118215751-30087",
+      "slot": "",
+      "source": [
+        "束缚恶魔第1页"
+      ]
+    },
+    {
+      "title": "3会心守御3束缚恶魔3污秽者术士虚空底材",
+      "price": "33.00",
+      "url": "https://www.dd373.com/detail-DB20261119234704-35866.html",
+      "shop_number": "DB20261119234704-35866",
+      "slot": "",
+      "source": [
+        "束缚恶魔第1页"
+      ]
+    },
+    {
+      "title": "3束缚恶魔3死亡1强化",
+      "price": "50.00",
+      "url": "https://www.dd373.com/detail-DB20261125165155-68718.html",
+      "shop_number": "DB20261125165155-68718",
+      "slot": "",
+      "source": [
+        "束缚恶魔第1页"
+      ]
+    },
+    {
+      "title": "小剑2深渊2吸取2束缚恶魔虚空完美底材关联3深渊",
+      "price": "80.00",
+      "url": "https://www.dd373.com/detail-DB20261124015554-82527.html",
+      "shop_number": "DB20261124015554-82527",
+      "slot": "",
+      "source": [
+        "束缚恶魔第1页"
+      ]
+    },
+    {
+      "title": "3瘴气锁链+2强化之熵",
+      "price": "11.00",
+      "url": "https://www.dd373.com/detail-DB20261114235533-88785.html",
+      "shop_number": "DB20261114235533-88785",
+      "slot": "",
+      "source": [
+        "瘴气锁链第1页"
+      ]
+    },
+    {
+      "title": "3锁链 3瘴气锁链 天然三孔 虚空底材",
+      "price": "20.00",
+      "url": "https://www.dd373.com/detail-DB20261121075108-13845.html",
+      "shop_number": "DB20261121075108-13845",
+      "slot": "",
+      "source": [
+        "瘴气锁链第1页"
+      ]
+    },
+    {
+      "title": "天生三孔 3瘴气锁链 3暴食 51敏捷需求 暴食加攻速，锁链流吃攻速加成 增伤技能 虚空虚无底材",
+      "price": "25.00",
+      "url": "https://www.dd373.com/detail-DB20261123005347-59713.html",
+      "shop_number": "DB20261123005347-59713",
+      "slot": "",
+      "source": [
+        "瘴气锁链第1页"
+      ]
+    },
+    {
+      "title": "【3孔】【波刃剑】【1烈焰波】【3会心守御】【2沸血术】",
+      "price": "1.00",
+      "url": "https://www.dd373.com/detail-JS20261115141248-36056.html",
+      "shop_number": "JS20261115141248-36056",
+      "slot": "",
+      "source": [
+        "烈焰波第1页"
+      ]
+    },
+    {
+      "title": "2术士技能＋2死亡＋3邪术＋1烈焰波，三级怨恨，底材",
+      "price": "5.00",
+      "url": "https://www.dd373.com/detail-DB20261118070552-70089.html",
+      "shop_number": "DB20261118070552-70089",
+      "slot": "",
+      "source": [
+        "烈焰波第1页"
+      ]
+    },
+    {
+      "title": "三孔波刃剑，2死亡2烈焰波",
+      "price": "5.00",
+      "url": "https://www.dd373.com/detail-DB20261115212527-96392.html",
+      "shop_number": "DB20261115212527-96392",
+      "slot": "",
+      "source": [
+        "烈焰波第1页"
+      ]
+    },
+    {
+      "title": "2末日+3烈焰波+1会心守御+13ED",
+      "price": "6.00",
+      "url": "https://www.dd373.com/detail-DB20261122211424-28949.html",
+      "shop_number": "DB20261122211424-28949",
+      "slot": "",
+      "source": [
+        "烈焰波第1页"
+      ]
+    }
+  ]
+}

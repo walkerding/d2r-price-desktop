@@ -1,0 +1,363 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-11-25T16:05:34+00:00",
+  "source": {
+    "provider": "D2Core",
+    "url": "https://cdn.d2core.com/data/d2r/3.4.0/planner.json?env=prod&v=2026110606",
+    "game_version": "3.3.93847",
+    "data_version": "3.4.0",
+    "sha256": "d8d61d9350d8d68d91a0265c15920777727757890effee1c672a4957667a2397"
+  },
+  "rules": {
+    "scope": "精华圣骑士盾",
+    "forms": [
+      "有形",
+      "无形"
+    ],
+    "preferred_sockets": [
+      0,
+      3,
+      4
+    ],
+    "primary_variable": "全抗"
+  },
+  "items": [
+    {
+      "slug": "ashd-pa1",
+      "code": "pa1",
+      "name": "小盾",
+      "name_en": "Targe",
+      "name_tw": "小盾",
+      "legacy_name": "小盾",
+      "aliases": [
+        "小盾",
+        "Targe"
+      ],
+      "slot": "副手（盾牌）",
+      "grade": "普通",
+      "required_level": 3,
+      "required_strength": 16,
+      "defense_min": 8,
+      "defense_max": 12,
+      "max_sockets": 4,
+      "item_level": 4,
+      "class_restriction": "圣骑士"
+    },
+    {
+      "slug": "ashd-pa5",
+      "code": "pa5",
+      "name": "王冠盾",
+      "name_en": "Crown Shield",
+      "name_tw": "冠冕之盾",
+      "legacy_name": "皇冠之盾",
+      "aliases": [
+        "王冠盾",
+        "Crown Shield",
+        "冠冕之盾",
+        "皇冠之盾"
+      ],
+      "slot": "副手（盾牌）",
+      "grade": "普通",
+      "required_level": 18,
+      "required_strength": 65,
+      "defense_min": 30,
+      "defense_max": 40,
+      "max_sockets": 4,
+      "item_level": 24,
+      "class_restriction": "圣骑士"
+    },
+    {
+      "slug": "ashd-pa3",
+      "code": "pa3",
+      "name": "纹章盾",
+      "name_en": "Heraldic Shield",
+      "name_tw": "紋章盾",
+      "legacy_name": "纹章盾",
+      "aliases": [
+        "纹章盾",
+        "Heraldic Shield",
+        "紋章盾"
+      ],
+      "slot": "副手（盾牌）",
+      "grade": "普通",
+      "required_level": 12,
+      "required_strength": 40,
+      "defense_min": 16,
+      "defense_max": 26,
+      "max_sockets": 4,
+      "item_level": 16,
+      "class_restriction": "圣骑士"
+    },
+    {
+      "slug": "ashd-pa4",
+      "code": "pa4",
+      "name": "艾琳盾",
+      "name_en": "Aerin Shield",
+      "name_tw": "艾文之盾",
+      "legacy_name": "艾文之盾",
+      "aliases": [
+        "艾琳盾",
+        "Aerin Shield",
+        "艾文之盾"
+      ],
+      "slot": "副手（盾牌）",
+      "grade": "普通",
+      "required_level": 15,
+      "required_strength": 50,
+      "defense_min": 26,
+      "defense_max": 36,
+      "max_sockets": 4,
+      "item_level": 20,
+      "class_restriction": "圣骑士"
+    },
+    {
+      "slug": "ashd-pa2",
+      "code": "pa2",
+      "name": "轻圆盾",
+      "name_en": "Rondache",
+      "name_tw": "輕圓盾",
+      "legacy_name": "轻圆盾",
+      "aliases": [
+        "轻圆盾",
+        "Rondache",
+        "輕圓盾"
+      ],
+      "slot": "副手（盾牌）",
+      "grade": "普通",
+      "required_level": 6,
+      "required_strength": 26,
+      "defense_min": 10,
+      "defense_max": 18,
+      "max_sockets": 4,
+      "item_level": 8,
+      "class_restriction": "圣骑士"
+    },
+    {
+      "slug": "ashd-pa8",
+      "code": "pa8",
+      "name": "保卫者之盾",
+      "name_en": "Protector Shield",
+      "name_tw": "守護之盾",
+      "legacy_name": "防守者盾牌",
+      "aliases": [
+        "保卫者之盾",
+        "Protector Shield",
+        "守護之盾",
+        "防守者盾牌"
+      ],
+      "slot": "副手（盾牌）",
+      "grade": "扩展",
+      "required_level": 34,
+      "required_strength": 69,
+      "defense_min": 129,
+      "defense_max": 153,
+      "max_sockets": 4,
+      "item_level": 46,
+      "class_restriction": "圣骑士"
+    },
+    {
+      "slug": "ashd-paa",
+      "code": "paa",
+      "name": "皇家盾",
+      "name_en": "Royal Shield",
+      "name_tw": "皇家盾",
+      "legacy_name": "皇家盾牌",
+      "aliases": [
+        "皇家盾",
+        "Royal Shield",
+        "皇家盾牌"
+      ],
+      "slot": "副手（盾牌）",
+      "grade": "扩展",
+      "required_level": 41,
+      "required_strength": 114,
+      "defense_min": 156,
+      "defense_max": 181,
+      "max_sockets": 4,
+      "item_level": 55,
+      "class_restriction": "圣骑士"
+    },
+    {
+      "slug": "ashd-pa9",
+      "code": "pa9",
+      "name": "镀金盾",
+      "name_en": "Gilded Shield",
+      "name_tw": "金紋盾",
+      "legacy_name": "饰金盾牌",
+      "aliases": [
+        "镀金盾",
+        "Gilded Shield",
+        "金紋盾",
+        "饰金盾牌"
+      ],
+      "slot": "副手（盾牌）",
+      "grade": "扩展",
+      "required_level": 38,
+      "required_strength": 89,
+      "defense_min": 144,
+      "defense_max": 168,
+      "max_sockets": 4,
+      "item_level": 51,
+      "class_restriction": "圣骑士"
+    },
+    {
+      "slug": "ashd-pa6",
+      "code": "pa6",
+      "name": "阿卡兰小盾",
+      "name_en": "Akaran Targe",
+      "name_tw": "阿卡拉圓盾",
+      "legacy_name": "亚克南圆盾",
+      "aliases": [
+        "阿卡兰小盾",
+        "Akaran Targe",
+        "阿卡拉圓盾",
+        "亚克南圆盾"
+      ],
+      "slot": "副手（盾牌）",
+      "grade": "扩展",
+      "required_level": 26,
+      "required_strength": 44,
+      "defense_min": 101,
+      "defense_max": 125,
+      "max_sockets": 4,
+      "item_level": 35,
+      "class_restriction": "圣骑士"
+    },
+    {
+      "slug": "ashd-pa7",
+      "code": "pa7",
+      "name": "阿卡兰轻圆盾",
+      "name_en": "Akaran Rondache",
+      "name_tw": "阿卡拉輕圓盾",
+      "legacy_name": "亚克南轻圆盾",
+      "aliases": [
+        "阿卡兰轻圆盾",
+        "Akaran Rondache",
+        "阿卡拉輕圓盾",
+        "亚克南轻圆盾"
+      ],
+      "slot": "副手（盾牌）",
+      "grade": "扩展",
+      "required_level": 30,
+      "required_strength": 59,
+      "defense_min": 113,
+      "defense_max": 137,
+      "max_sockets": 4,
+      "item_level": 40,
+      "class_restriction": "圣骑士"
+    },
+    {
+      "slug": "ashd-pad",
+      "code": "pad",
+      "name": "库拉斯特盾",
+      "name_en": "Kurast Shield",
+      "name_tw": "庫拉斯特盾",
+      "legacy_name": "库拉斯特之盾",
+      "aliases": [
+        "库拉斯特盾",
+        "Kurast Shield",
+        "庫拉斯特盾",
+        "库拉斯特之盾"
+      ],
+      "slot": "副手（盾牌）",
+      "grade": "精华",
+      "required_level": 55,
+      "required_strength": 124,
+      "defense_min": 154,
+      "defense_max": 172,
+      "max_sockets": 4,
+      "item_level": 74,
+      "class_restriction": "圣骑士"
+    },
+    {
+      "slug": "ashd-paf",
+      "code": "paf",
+      "name": "漩涡盾",
+      "name_en": "Vortex Shield",
+      "name_tw": "渦旋盾",
+      "legacy_name": "旋风盾",
+      "aliases": [
+        "漩涡盾",
+        "Vortex Shield",
+        "渦旋盾",
+        "旋风盾"
+      ],
+      "slot": "副手（盾牌）",
+      "grade": "精华",
+      "required_level": 66,
+      "required_strength": 148,
+      "defense_min": 182,
+      "defense_max": 225,
+      "max_sockets": 4,
+      "item_level": 85,
+      "class_restriction": "圣骑士"
+    },
+    {
+      "slug": "ashd-pab",
+      "code": "pab",
+      "name": "神圣小盾",
+      "name_en": "Sacred Targe",
+      "name_tw": "神聖小盾",
+      "legacy_name": "神圣小盾",
+      "aliases": [
+        "神圣小盾",
+        "Sacred Targe",
+        "神聖小盾"
+      ],
+      "slot": "副手（盾牌）",
+      "grade": "精华",
+      "required_level": 47,
+      "required_strength": 86,
+      "defense_min": 126,
+      "defense_max": 158,
+      "max_sockets": 4,
+      "item_level": 63,
+      "class_restriction": "圣骑士"
+    },
+    {
+      "slug": "ashd-pac",
+      "code": "pac",
+      "name": "神圣轻圆盾",
+      "name_en": "Sacred Rondache",
+      "name_tw": "神聖輕圓盾",
+      "legacy_name": "神圣轻圆盾",
+      "aliases": [
+        "神圣轻圆盾",
+        "Sacred Rondache",
+        "神聖輕圓盾"
+      ],
+      "slot": "副手（盾牌）",
+      "grade": "精华",
+      "required_level": 52,
+      "required_strength": 109,
+      "defense_min": 138,
+      "defense_max": 164,
+      "max_sockets": 4,
+      "item_level": 70,
+      "class_restriction": "圣骑士"
+    },
+    {
+      "slug": "ashd-pae",
+      "code": "pae",
+      "name": "萨卡兰姆盾",
+      "name_en": "Zakarum Shield",
+      "name_tw": "撒卡蘭姆盾",
+      "legacy_name": "撒卡兰姆盾牌",
+      "aliases": [
+        "萨卡兰姆盾",
+        "Zakarum Shield",
+        "撒卡蘭姆盾",
+        "撒卡兰姆盾牌"
+      ],
+      "slot": "副手（盾牌）",
+      "grade": "精华",
+      "required_level": 61,
+      "required_strength": 142,
+      "defense_min": 169,
+      "defense_max": 193,
+      "max_sockets": 4,
+      "item_level": 82,
+      "class_restriction": "圣骑士"
+    }
+  ]
+}

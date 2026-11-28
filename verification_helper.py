@@ -10,6 +10,8 @@ import subprocess
 import time
 from pathlib import Path
 
+import psutil
+
 from edge_cookies import read_edge_cookies
 
 EDGE_CANDIDATES = (
@@ -61,6 +63,21 @@ def find_edge() -> Path:
     raise FileNotFoundError("找不到 Microsoft Edge")
 
 
+def close_profile_edge(profile_dir: Path) -> None:
+    """Close only Edge processes that use this application's profile."""
+    profile = str(profile_dir).casefold()
+    for process in psutil.process_iter(["name", "cmdline"]):
+        if (process.info.get("name") or "").casefold() != "msedge.exe":
+            continue
+        command_line = " ".join(process.info.get("cmdline") or ())
+        if profile not in command_line.casefold():
+            continue
+        try:
+            process.kill()
+        except (psutil.NoSuchProcess, psutil.AccessDenied):
+            pass
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--profile-dir", required=True)
@@ -97,10 +114,19 @@ def main() -> int:
         while not marker.exists():
             time.sleep(0.5)
 
+        log(log_file, "completion requested; closing verification Edge")
+        close_profile_edge(profile_dir)
         cookie_count = 0
-        for _attempt in range(10):
+        last_error: Exception | None = None
+        log(
+            log_file,
+            "waiting for Edge to release the cookie database",
+        )
+        for _attempt in range(240):
+            read_succeeded = False
             try:
                 cookie_count = save_cookies(profile_dir, output)
+                read_succeeded = True
                 if cookie_count:
                     break
             except (
@@ -109,10 +135,18 @@ def main() -> int:
                 ValueError,
                 KeyError,
                 json.JSONDecodeError,
-            ):
-                pass
+            ) as exc:
+                last_error = exc
+            if read_succeeded:
+                break
             time.sleep(0.5)
         log(log_file, f"exported cookies={cookie_count}")
+        if not cookie_count and last_error is not None:
+            log(
+                log_file,
+                f"last cookie read error: "
+                f"{type(last_error).__name__}: {last_error}",
+            )
         return 0 if cookie_count else 2
     except Exception as exc:  # noqa: BLE001 - written for diagnostics
         log(log_file, f"failed: {type(exc).__name__}: {exc}")

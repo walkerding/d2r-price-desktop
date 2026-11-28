@@ -9037,7 +9037,7 @@ class MainWindow(QMainWindow):
         marker.write_text("DONE\n", encoding="utf-8")
         self.verify_button.setEnabled(False)
         self.footer_status.setText(
-            "正在读取验证后的浏览器会话，请稍候…"
+            "正在关闭验证窗口并读取浏览器会话，请稍候…"
         )
 
     def _verification_finished(self, exit_code: int, cookie_file: Path) -> None:

@@ -6,6 +6,7 @@ This application is currently built for personal use.
   licensing options.
 - cryptography is available under the Apache License 2.0 or BSD
   licensing options.
+- psutil is available under the BSD 3-Clause license.
 - PyInstaller is used as a build tool and its bootloader has a special
   exception permitting distribution of bundled applications.
 - The vendored `d2rprice` Python package and local item data were copied

@@ -39,6 +39,7 @@ runtime/frozen-smoke.json
 runtime/frozen-user-data/
 runtime/edge-*/
 runtime/verify-smoke*/
+runtime/verify-close-test*/
 runtime/edge-cookies-copy.db
 
 # Temporary files

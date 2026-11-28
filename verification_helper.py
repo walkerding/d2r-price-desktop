@@ -4,12 +4,19 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
+import sqlite3
+import subprocess
 import time
 from pathlib import Path
 
-from playwright.sync_api import sync_playwright
+from edge_cookies import read_edge_cookies
 
-EDGE = Path(r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe")
+EDGE_CANDIDATES = (
+    Path(os.environ.get("PROGRAMFILES(X86)", "")) / "Microsoft/Edge/Application/msedge.exe",
+    Path(os.environ.get("PROGRAMFILES", "")) / "Microsoft/Edge/Application/msedge.exe",
+    Path(os.environ.get("LOCALAPPDATA", "")) / "Microsoft/Edge/Application/msedge.exe",
+)
 
 
 def log(path: Path, message: str) -> None:
@@ -17,25 +24,41 @@ def log(path: Path, message: str) -> None:
         handle.write(message.rstrip() + "\n")
 
 
-def save_cookies(context, output: Path) -> int:
-    cookies = [
-        cookie
-        for cookie in context.cookies()
-        if "dd373.com" in cookie.get("domain", "").lower()
-        and cookie.get("value")
-    ]
+def save_cookies(profile_dir: Path, output: Path) -> int:
+    cookies = read_edge_cookies(profile_dir)
     if not cookies:
         return 0
     header = "; ".join(
-        f"{cookie['name']}={cookie['value']}" for cookie in cookies
+        f"{cookie.name}={cookie.value}" for cookie in cookies
     )
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(header, encoding="utf-8")
     (output.parent / "dd373-session.json").write_text(
-        json.dumps(cookies, ensure_ascii=False, indent=2),
+        json.dumps(
+            [
+                {
+                    "name": cookie.name,
+                    "value": cookie.value,
+                    "domain": cookie.domain,
+                    "path": cookie.path,
+                    "httpOnly": cookie.http_only,
+                    "secure": cookie.secure,
+                }
+                for cookie in cookies
+            ],
+            ensure_ascii=False,
+            indent=2,
+        ),
         encoding="utf-8",
     )
     return len(cookies)
+
+
+def find_edge() -> Path:
+    for candidate in EDGE_CANDIDATES:
+        if candidate.is_file():
+            return candidate
+    raise FileNotFoundError("找不到 Microsoft Edge")
 
 
 def main() -> int:
@@ -49,30 +72,48 @@ def main() -> int:
     output = Path(args.output).resolve()
     profile_dir.mkdir(parents=True, exist_ok=True)
     log_file = output.parent / "verification-helper.log"
-    log(log_file, "starting Edge verification session")
+    log(log_file, "starting regular Edge verification session")
+    marker = output.parent / "verification.done"
 
+    process: subprocess.Popen | None = None
     try:
-        with sync_playwright() as playwright:
-            context = playwright.chromium.launch_persistent_context(
-                user_data_dir=str(profile_dir),
-                executable_path=str(EDGE),
-                headless=False,
-                no_viewport=True,
-                args=["--start-maximized"],
-            )
-            page = context.pages[0] if context.pages else context.new_page()
-            page.goto(args.url, wait_until="domcontentloaded", timeout=60_000)
-            print("READY", flush=True)
+        if marker.exists():
+            marker.unlink()
+        edge = find_edge()
+        process = subprocess.Popen(
+            [
+                str(edge),
+                f"--user-data-dir={profile_dir}",
+                "--no-first-run",
+                "--no-default-browser-check",
+                "--start-maximized",
+                args.url,
+            ],
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+        )
+        print("READY", flush=True)
 
-            cookie_count = 0
-            while context.pages and not all(
-                page.is_closed() for page in context.pages
+        while not marker.exists():
+            time.sleep(0.5)
+
+        cookie_count = 0
+        for _attempt in range(10):
+            try:
+                cookie_count = save_cookies(profile_dir, output)
+                if cookie_count:
+                    break
+            except (
+                OSError,
+                sqlite3.Error,
+                ValueError,
+                KeyError,
+                json.JSONDecodeError,
             ):
-                cookie_count = save_cookies(context, output) or cookie_count
-                time.sleep(1)
-            log(log_file, f"exported cookies={cookie_count}")
-            context.close()
-            return 0 if cookie_count else 2
+                pass
+            time.sleep(0.5)
+        log(log_file, f"exported cookies={cookie_count}")
+        return 0 if cookie_count else 2
     except Exception as exc:  # noqa: BLE001 - written for diagnostics
         log(log_file, f"failed: {type(exc).__name__}: {exc}")
         return 4

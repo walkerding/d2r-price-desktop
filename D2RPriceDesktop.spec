@@ -2,16 +2,13 @@
 from pathlib import Path
 import sys
 
-from PyInstaller.utils.hooks import collect_all, collect_submodules
+from PyInstaller.utils.hooks import collect_submodules
 
 
 project_root = Path(SPECPATH)
 vendor_root = project_root / "vendor"
 sys.path.insert(0, str(vendor_root))
 
-playwright_datas, playwright_binaries, playwright_hidden = collect_all(
-    "playwright"
-)
 d2rprice_hidden = collect_submodules("d2rprice")
 
 datas = [
@@ -22,12 +19,9 @@ datas = [
     (str(project_root / "README-USER.txt"), "."),
     (str(project_root / "THIRD_PARTY_NOTICES.md"), "."),
     (str(project_root / "requirements.txt"), "."),
-] + playwright_datas
-
-hiddenimports = [
-    *playwright_hidden,
-    *d2rprice_hidden,
 ]
+
+hiddenimports = list(d2rprice_hidden)
 
 a = Analysis(
     [str(project_root / "app.py")],
@@ -35,7 +29,7 @@ a = Analysis(
         str(project_root),
         str(vendor_root),
     ],
-    binaries=playwright_binaries,
+    binaries=[],
     datas=datas,
     hiddenimports=hiddenimports,
     hookspath=[],

@@ -24,7 +24,8 @@ from pathlib import Path
 from typing import Callable
 
 DEFAULT_UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
-              "(KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36")
+              "(KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 "
+              "Edg/158.0.0.0")
 DEFAULT_REFERER = "https://www.dd373.com/s-rj8jp0.html"
 
 # 磁盘缓存上限：超了只在日志里标记，不删除（受限进程删不掉文件）
@@ -91,7 +92,18 @@ class Fetcher:
             "User-Agent": DEFAULT_UA,
             "Referer": DEFAULT_REFERER,
             "Accept-Language": "zh-CN,zh;q=0.9",
+            "Accept": (
+                "text/html,application/xhtml+xml,application/xml;q=0.9,"
+                "image/avif,image/webp,image/apng,*/*;q=0.8"
+            ),
             "Accept-Encoding": "gzip",
+            "Cache-Control": "no-cache",
+            "Pragma": "no-cache",
+            "Upgrade-Insecure-Requests": "1",
+            "Sec-Fetch-Dest": "document",
+            "Sec-Fetch-Mode": "navigate",
+            "Sec-Fetch-Site": "same-origin",
+            "Sec-Fetch-User": "?1",
         }
 
     def _wait_for_slot(self) -> None:
@@ -117,7 +129,8 @@ class Fetcher:
                 if status >= 400:
                     raise FetchError("http_error", "HTTP %s" % status, status)
                 html = self._decode(body, response)
-                self._write_disk_cache(url, html)
+                if not self._looks_like_waf(html):
+                    self._write_disk_cache(url, html)
                 return html, status
             except FetchError:
                 raise                    # 4xx/5xx 不重试，直接交给上层
@@ -127,6 +140,15 @@ class Fetcher:
                     break
                 self._sleep(1.0 if attempt == 0 else 3.0)
         raise FetchError("network", str(last_error) or "网络请求失败", None)
+
+    @staticmethod
+    def _looks_like_waf(html: str) -> bool:
+        markers = (
+            "window._waf_is_mobile",
+            "aliyunCaptcha",
+            "请完成以下操作，验证您是真人",
+        )
+        return any(marker in html for marker in markers)
 
     @staticmethod
     def _decode(body: bytes, response) -> str:

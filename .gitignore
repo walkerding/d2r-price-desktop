@@ -37,6 +37,9 @@ runtime/live-coverage.json
 runtime/live-coverage-details.json
 runtime/frozen-smoke.json
 runtime/frozen-user-data/
+runtime/edge-*/
+runtime/verify-smoke*/
+runtime/edge-cookies-copy.db
 
 # Temporary files
 *.tmp

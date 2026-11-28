@@ -291,6 +291,7 @@ class DesktopUiTests(unittest.TestCase):
             button.text().strip() == "测试 DD373"
             for button in self.window.findChildren(ui.QPushButton)
         ))
+        self.assertTrue(self.window.verify_button.isHidden())
         query_buttons = [
             button
             for button in self.window.findChildren(ui.QPushButton)

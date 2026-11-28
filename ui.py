@@ -4503,6 +4503,11 @@ class MainWindow(QMainWindow):
         self.footer_status = QLabel("")
         self.footer_status.setObjectName("meta")
         footer.addWidget(self.footer_status, 1)
+        self.verify_button = QPushButton("完成验证并继续")
+        self.verify_button.setObjectName("utilityButton")
+        self.verify_button.setVisible(False)
+        self.verify_button.clicked.connect(self.complete_verification)
+        footer.addWidget(self.verify_button)
         open_button = QPushButton("打开选中挂单")
         open_button.clicked.connect(self.open_selected_listing)
         footer.addWidget(open_button)
@@ -8972,13 +8977,19 @@ class MainWindow(QMainWindow):
             self.verification_process is not None
             and self.verification_process.state() != QProcess.ProcessState.NotRunning
         ):
-            self.progress_label.setText("DD373 验证窗口已经打开…")
+            self.verify_button.setVisible(True)
+            self.footer_status.setText(
+                "请在 Edge 中完成验证，关闭 Edge 后点击“完成验证并继续”"
+            )
             return
         runtime = core.LOCAL_RUNTIME
         runtime.mkdir(parents=True, exist_ok=True)
         cookie_file = runtime / "dd373-cookies.txt"
+        done_file = runtime / "verification.done"
         if cookie_file.exists():
             cookie_file.unlink()
+        if done_file.exists():
+            done_file.unlink()
         url = (
             (self.current_result or {}).get("verification_url")
             or "https://www.dd373.com/s-rj8jp0.html"
@@ -9003,14 +9014,36 @@ class MainWindow(QMainWindow):
         if not app_paths.IS_FROZEN:
             arguments.insert(0, str(app_paths.PROJECT_ROOT / "app.py"))
         self.verification_process = process
+        self.verify_button.setEnabled(True)
+        self.verify_button.setVisible(True)
         self.progress_label.setText(
-            "已打开 DD373 验证窗口，登录完成后请关闭 Edge 窗口…"
+            "已打开 DD373 验证窗口，验证后请关闭 Edge 并继续…"
+        )
+        self.footer_status.setText(
+            "请在 Edge 中完成验证，关闭 Edge 后点击“完成验证并继续”"
         )
         _verification_log("starting helper process")
         process.start(sys.executable, arguments)
 
+    def complete_verification(self) -> None:
+        if (
+            self.verification_process is None
+            or self.verification_process.state()
+            == QProcess.ProcessState.NotRunning
+        ):
+            return
+        marker = core.LOCAL_RUNTIME / "verification.done"
+        marker.parent.mkdir(parents=True, exist_ok=True)
+        marker.write_text("DONE\n", encoding="utf-8")
+        self.verify_button.setEnabled(False)
+        self.footer_status.setText(
+            "正在读取验证后的浏览器会话，请稍候…"
+        )
+
     def _verification_finished(self, exit_code: int, cookie_file: Path) -> None:
         self.verification_process = None
+        self.verify_button.setEnabled(True)
+        self.verify_button.setVisible(False)
         from_helper = (
             cookie_file.read_text(encoding="utf-8").strip()
             if cookie_file.is_file()
@@ -9018,10 +9051,17 @@ class MainWindow(QMainWindow):
         )
         self._cookie_header = from_helper
         if self._cookie_header:
-            self.progress_label.setText("验证会话已更新，正在重新查价…")
-            QTimer.singleShot(250, self.start_query)
+            self.progress_label.setText(
+                "验证会话已更新，请再次点击“开始查价”"
+            )
+            self.footer_status.setText(
+                "DD373 验证会话已保存，可以重新开始查价"
+            )
         else:
             self.progress_label.setText("验证窗口未完成")
+            self.footer_status.setText(
+                "未能读取 DD373 验证会话，请重新开始查价后再试"
+            )
             _verification_log(
                 f"helper exit={exit_code} "
                 f"cookies={cookie_file.is_file()}"

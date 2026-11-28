@@ -1074,7 +1074,11 @@ class MainWindow(QMainWindow):
             int, tuple[QWidget, QLineEdit, QLineEdit]
         ] = {}
         self.state_combos: dict[str, QComboBox] = {}
-        self._cookie_header = core.load_cookie_header(core.LOCAL_RUNTIME)
+        self._cookie_header = core.load_cookie_header(
+            core.LOCAL_RUNTIME,
+            filename="dd373-cookies-normal.txt",
+            session_filename="dd373-session-normal.json",
+        )
 
         self._build_ui()
         self._populate_realms()
@@ -8984,7 +8988,7 @@ class MainWindow(QMainWindow):
             return
         runtime = core.LOCAL_RUNTIME
         runtime.mkdir(parents=True, exist_ok=True)
-        cookie_file = runtime / "dd373-cookies.txt"
+        cookie_file = runtime / "dd373-cookies-normal.txt"
         done_file = runtime / "verification.done"
         if cookie_file.exists():
             cookie_file.unlink()
@@ -9005,7 +9009,7 @@ class MainWindow(QMainWindow):
         arguments = [
             "--verify-browser",
             "--profile-dir",
-            str(runtime / "dd373-session"),
+            str(runtime / "dd373-session-normal"),
             "--output",
             str(cookie_file),
             "--url",

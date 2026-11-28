@@ -35,7 +35,7 @@ def save_cookies(profile_dir: Path, output: Path) -> int:
     )
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(header, encoding="utf-8")
-    (output.parent / "dd373-session.json").write_text(
+    (output.parent / "dd373-session-normal.json").write_text(
         json.dumps(
             [
                 {

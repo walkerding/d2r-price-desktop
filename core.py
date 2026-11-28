@@ -268,16 +268,21 @@ def _load_database() -> dict:
 DB = _load_database()
 
 
-def load_cookie_header(runtime: Path) -> str:
+def load_cookie_header(
+    runtime: Path,
+    *,
+    filename: str = "dd373-cookies.txt",
+    session_filename: str = "dd373-session.json",
+) -> str:
     """Load the verified DD373 cookie header from text or Playwright JSON."""
     runtime = Path(runtime)
-    text_file = runtime / "dd373-cookies.txt"
+    text_file = runtime / filename
     if text_file.is_file():
         header = text_file.read_text(encoding="utf-8").strip()
         if header:
             return header
 
-    session_file = runtime / "dd373-session.json"
+    session_file = runtime / session_filename
     if not session_file.is_file():
         return ""
     try:

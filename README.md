@@ -1,6 +1,6 @@
-# D2R 暗金物品查价器 · 原生桌面原型
+# D2R 国服查价器
 
-这是 PySide6 原生桌面界面原型。它不使用本地 HTTP 服务、浏览器或 WebView。
+这是 PySide6 原生桌面查价程序。它不使用本地 HTTP 服务或 WebView。
 
 ## 启动
 
@@ -100,19 +100,35 @@ D:\Codex Project\.venv-d2rprice\Scripts\python.exe -B -m unittest `
 
 ## 数据位置
 
-默认读取：
+桌面程序所需的数据已经放在项目内：
 
 ```text
-E:\DSH\d2r-price
+vendor\d2rprice
+vendor\d2rprice_data
 ```
 
-可通过环境变量覆盖：
+开发时仍可通过环境变量覆盖：
 
 ```powershell
-$env:D2R_PRICE_SOURCE='D:\some\other\d2r-price'
+$env:D2R_PRICE_SOURCE='D:\some\other\vendor'
+$env:D2R_PRICE_DATABASE='D:\path\to\final_items_v3.json'
+$env:D2R_PRICE_SAMPLES='D:\path\to\samples'
 ```
 
-程序运行时不修改现有项目数据。实时抓取缓存写入本目录的 `runtime/cache/`。
+源码开发时，实时抓取缓存写入本目录的 `runtime/cache/`。安装后的程序将
+缓存、日志和验证会话写入 `%LOCALAPPDATA%\D2RPriceDesktop`。
+
+## 打包
+
+构建要求见 `requirements-build.txt`。运行：
+
+```powershell
+.\build.ps1
+.\release.ps1 -SkipBuild
+```
+
+构建结果位于 `dist\D2RPriceDesktop`，便携版位于 `dist`。Inno Setup
+安装脚本位于 `installer\D2RPriceDesktop.iss`。
 
 如果窗口没有出现，请双击 `启动查价器(调试).bat`。它会在控制台保留完整错误，
 并同样把启动异常写入 `runtime/startup-error.log`。

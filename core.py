@@ -7,7 +7,6 @@ item database, samples, and DD373 adapters.
 """
 from __future__ import annotations
 
-import os
 import json
 import re
 import statistics
@@ -18,9 +17,17 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Callable
 
-SOURCE_ROOT = Path(
-    os.environ.get("D2R_PRICE_SOURCE", r"E:\DSH\d2r-price")
-).resolve()
+from app_paths import (
+    CATALOG_PATH,
+    DATABASE_PATH,
+    LOCAL_CACHE,
+    LOCAL_RUNTIME,
+    SAMPLE_DIR,
+    SOURCE_ROOT,
+    USER_DATA_ROOT,
+    ensure_user_data_dirs,
+)
+
 if str(SOURCE_ROOT) not in sys.path:
     sys.path.insert(0, str(SOURCE_ROOT))
 
@@ -50,12 +57,7 @@ from unique_skill_pools import (  # noqa: E402
     ormus_skill_group,
 )
 
-DATABASE_PATH = (
-    SOURCE_ROOT / "data" / "dictionaries" / "final_items_v3.json"
-)
-SAMPLE_DIR = SOURCE_ROOT / "data" / "samples"
-LOCAL_RUNTIME = Path(__file__).resolve().parent / "runtime"
-LOCAL_CACHE = LOCAL_RUNTIME / "cache"
+ensure_user_data_dirs()
 
 BLIND_WORDS = (
     "未鉴定", "未辨识", "未辩识", "未鉴识", "未辨认",
@@ -400,7 +402,7 @@ ITEM_IDENTITY_NAMES = tuple(sorted({
 
 def currency_cards() -> list[dict]:
     try:
-        bundle = item_catalog.load_catalog(item_catalog.DEFAULT_CATALOG_PATH)
+        bundle = item_catalog.load_catalog(CATALOG_PATH)
         cards = item_catalog.build_cards(bundle)
     except Exception:
         return []
@@ -2096,7 +2098,7 @@ def _fetch_live(
 
 
 def _load_sample(item: dict) -> list[dict]:
-    return equipment_query.load_samples(item["slug"])
+    return equipment_query.load_samples(item["slug"], SAMPLE_DIR)
 
 
 def run_query(

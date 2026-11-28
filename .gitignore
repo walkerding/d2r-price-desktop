@@ -7,6 +7,9 @@ venv/
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
+build/
+dist/
+.build-tools/
 
 # IDE and operating-system files
 .vscode/
@@ -32,6 +35,8 @@ runtime/**/*.log
 runtime/**/*.png
 runtime/live-coverage.json
 runtime/live-coverage-details.json
+runtime/frozen-smoke.json
+runtime/frozen-user-data/
 
 # Temporary files
 *.tmp

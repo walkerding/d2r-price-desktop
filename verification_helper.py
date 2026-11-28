@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import argparse
 import json
-import sys
+import time
 from pathlib import Path
 
 from playwright.sync_api import sync_playwright
@@ -15,6 +15,27 @@ EDGE = Path(r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe")
 def log(path: Path, message: str) -> None:
     with path.open("a", encoding="utf-8") as handle:
         handle.write(message.rstrip() + "\n")
+
+
+def save_cookies(context, output: Path) -> int:
+    cookies = [
+        cookie
+        for cookie in context.cookies()
+        if "dd373.com" in cookie.get("domain", "").lower()
+        and cookie.get("value")
+    ]
+    if not cookies:
+        return 0
+    header = "; ".join(
+        f"{cookie['name']}={cookie['value']}" for cookie in cookies
+    )
+    output.parent.mkdir(parents=True, exist_ok=True)
+    output.write_text(header, encoding="utf-8")
+    (output.parent / "dd373-session.json").write_text(
+        json.dumps(cookies, ensure_ascii=False, indent=2),
+        encoding="utf-8",
+    )
+    return len(cookies)
 
 
 def main() -> int:
@@ -43,34 +64,15 @@ def main() -> int:
             page.goto(args.url, wait_until="domcontentloaded", timeout=60_000)
             print("READY", flush=True)
 
-            # The user returns to the native app and presses
-            # "验证已完成，继续查价"; QProcess writes DONE on stdin.
-            command = ""
-            while command != "DONE":
-                line = sys.stdin.readline()
-                if not line:
-                    context.close()
-                    return 3
-                command = line.strip().upper()
-
-            cookies = [
-                cookie
-                for cookie in context.cookies()
-                if "dd373.com" in cookie.get("domain", "").lower()
-                and cookie.get("value")
-            ]
-            header = "; ".join(
-                f"{cookie['name']}={cookie['value']}" for cookie in cookies
-            )
-            output.parent.mkdir(parents=True, exist_ok=True)
-            output.write_text(header, encoding="utf-8")
-            (output.parent / "dd373-session.json").write_text(
-                json.dumps(cookies, ensure_ascii=False, indent=2),
-                encoding="utf-8",
-            )
-            log(log_file, f"exported cookies={len(cookies)}")
+            cookie_count = 0
+            while context.pages and not all(
+                page.is_closed() for page in context.pages
+            ):
+                cookie_count = save_cookies(context, output) or cookie_count
+                time.sleep(1)
+            log(log_file, f"exported cookies={cookie_count}")
             context.close()
-            return 0 if cookies else 2
+            return 0 if cookie_count else 2
     except Exception as exc:  # noqa: BLE001 - written for diagnostics
         log(log_file, f"failed: {type(exc).__name__}: {exc}")
         return 4

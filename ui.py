@@ -15,6 +15,7 @@ from PySide6.QtGui import (
     QDesktopServices,
     QFont,
     QFontDatabase,
+    QIcon,
     QIntValidator,
 )
 from PySide6.QtWidgets import (
@@ -44,6 +45,7 @@ from PySide6.QtWidgets import (
 )
 
 import core
+import app_paths
 import barbarian_helm_query
 import blue_accessory_query
 import blue_armor_query
@@ -1019,15 +1021,15 @@ class SkillConditionEditor(QWidget):
 
 
 def _verification_log(message: str) -> None:
-    runtime = Path(__file__).resolve().parent / "runtime"
-    runtime.mkdir(exist_ok=True)
+    runtime = core.LOCAL_RUNTIME
+    runtime.mkdir(parents=True, exist_ok=True)
     with (runtime / "verification.log").open("a", encoding="utf-8") as handle:
         handle.write(message.rstrip() + "\n")
 
 
 def _append_runtime_log(filename: str, message: str) -> Path:
-    runtime = Path(__file__).resolve().parent / "runtime"
-    runtime.mkdir(exist_ok=True)
+    runtime = core.LOCAL_RUNTIME
+    runtime.mkdir(parents=True, exist_ok=True)
     path = runtime / filename
     stamp = datetime.now().isoformat(timespec="seconds")
     with path.open("a", encoding="utf-8") as handle:
@@ -1038,7 +1040,7 @@ def _append_runtime_log(filename: str, message: str) -> Path:
 class MainWindow(QMainWindow):
     def __init__(self) -> None:
         super().__init__()
-        self.setWindowTitle("D2R 国服查价器")
+        self.setWindowTitle(app_paths.APP_DISPLAY_NAME)
         self.resize(1420, 900)
         self.setMinimumSize(1050, 700)
 
@@ -1072,8 +1074,7 @@ class MainWindow(QMainWindow):
             int, tuple[QWidget, QLineEdit, QLineEdit]
         ] = {}
         self.state_combos: dict[str, QComboBox] = {}
-        runtime = Path(__file__).resolve().parent / "runtime"
-        self._cookie_header = core.load_cookie_header(runtime)
+        self._cookie_header = core.load_cookie_header(core.LOCAL_RUNTIME)
 
         self._build_ui()
         self._populate_realms()
@@ -8971,11 +8972,10 @@ class MainWindow(QMainWindow):
             self.verification_process is not None
             and self.verification_process.state() != QProcess.ProcessState.NotRunning
         ):
-            self.verification_process.write(b"DONE\n")
-            self.progress_label.setText("正在保存 DD373 验证会话…")
+            self.progress_label.setText("DD373 验证窗口已经打开…")
             return
-        runtime = Path(__file__).resolve().parent / "runtime"
-        runtime.mkdir(exist_ok=True)
+        runtime = core.LOCAL_RUNTIME
+        runtime.mkdir(parents=True, exist_ok=True)
         cookie_file = runtime / "dd373-cookies.txt"
         if cookie_file.exists():
             cookie_file.unlink()
@@ -8991,9 +8991,8 @@ class MainWindow(QMainWindow):
         process.errorOccurred.connect(
             lambda error: _verification_log(f"process error {error}")
         )
-        script = Path(__file__).resolve().parent / "verification_helper.py"
         arguments = [
-            str(script),
+            "--verify-browser",
             "--profile-dir",
             str(runtime / "dd373-session"),
             "--output",
@@ -9001,8 +9000,12 @@ class MainWindow(QMainWindow):
             "--url",
             url,
         ]
+        if not app_paths.IS_FROZEN:
+            arguments.insert(0, str(app_paths.PROJECT_ROOT / "app.py"))
         self.verification_process = process
-        self.progress_label.setText("已打开 DD373 验证窗口…")
+        self.progress_label.setText(
+            "已打开 DD373 验证窗口，登录完成后请关闭 Edge 窗口…"
+        )
         _verification_log("starting helper process")
         process.start(sys.executable, arguments)
 
@@ -12903,6 +12906,8 @@ def run() -> int:
     if font_path.is_file():
         QFontDatabase.addApplicationFont(str(font_path))
         app.setFont(QFont("Microsoft YaHei UI", 9))
+    if app_paths.APP_ICON.is_file():
+        app.setWindowIcon(QIcon(str(app_paths.APP_ICON)))
     window = MainWindow()
     window.show()
     return app.exec()

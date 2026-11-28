@@ -26,6 +26,7 @@ def main() -> int:
         except IndexError:
             return 3
         os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
+        os.environ["D2R_PRICE_DISABLE_STARTUP_VERIFY"] = "1"
         ensure_user_data_dirs()
         payload = {"ok": False, "stage": "starting"}
 

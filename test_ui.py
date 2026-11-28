@@ -2,8 +2,10 @@ from __future__ import annotations
 
 import os
 import unittest
+from unittest.mock import patch
 
 os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
+os.environ["D2R_PRICE_DISABLE_STARTUP_VERIFY"] = "1"
 
 from PySide6.QtCore import QEvent, QEventLoop, Qt, QTimer  # noqa: E402
 from PySide6.QtWidgets import (  # noqa: E402
@@ -292,6 +294,16 @@ class DesktopUiTests(unittest.TestCase):
             for button in self.window.findChildren(ui.QPushButton)
         ))
         self.assertTrue(self.window.verify_button.isHidden())
+
+    def test_startup_without_session_starts_verification(self):
+        self.window._cookie_header = ""
+        with patch.object(
+            self.window,
+            "open_verification_dialog",
+        ) as verify:
+            self.window._check_startup_session()
+            self.app.processEvents()
+        verify.assert_called_once()
         query_buttons = [
             button
             for button in self.window.findChildren(ui.QPushButton)

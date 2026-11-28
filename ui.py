@@ -4,7 +4,9 @@ from __future__ import annotations
 
 import sys
 import re
+import os
 import traceback
+import urllib.request
 from datetime import datetime
 from pathlib import Path
 
@@ -115,6 +117,38 @@ VALUE_TIER_COLORS = {
     "valuable": "#e4efdc",
     "other": "#e8e5df",
 }
+
+
+class StartupSessionCheckWorker(QThread):
+    completed = Signal(bool)
+
+    def __init__(self, cookie_header: str) -> None:
+        super().__init__()
+        self.cookie_header = cookie_header
+
+    def run(self) -> None:
+        def opener(request, timeout):
+            if self.cookie_header:
+                request.add_unredirected_header("Cookie", self.cookie_header)
+            return urllib.request.urlopen(request, timeout=timeout)
+
+        try:
+            fetcher = core.Fetcher(
+                min_interval=0,
+                timeout=10,
+                retries=0,
+                ttl=0,
+                opener=opener,
+            )
+            result = fetcher.fetch(
+                "https://www.dd373.com/s-rj8jp0.html"
+            )
+            self.completed.emit(
+                not core.Fetcher._looks_like_waf(result.html)
+            )
+        except Exception:
+            # A network outage is not an authentication failure.
+            self.completed.emit(True)
 
 
 class QueryWorker(QThread):
@@ -1067,6 +1101,7 @@ class MainWindow(QMainWindow):
         self.quality_filter = ""
         self.quality_buttons: list[QPushButton] = []
         self.worker: QueryWorker | HelmetQueryWorker | None = None
+        self.startup_check_worker: StartupSessionCheckWorker | None = None
         self.verification_process: QProcess | None = None
         self.variable_inputs: dict[str, tuple[QLineEdit, QLineEdit]] = {}
         self.mutex_combos: list[QComboBox] = []
@@ -1084,6 +1119,8 @@ class MainWindow(QMainWindow):
         self._populate_realms()
         self._populate_tree()
         QTimer.singleShot(0, self.tree.scrollToTop)
+        if os.environ.get("D2R_PRICE_DISABLE_STARTUP_VERIFY") != "1":
+            QTimer.singleShot(300, self._check_startup_session)
 
     # ------------------------------------------------------------------ layout
 
@@ -8975,6 +9012,33 @@ class MainWindow(QMainWindow):
 
     def cookie_header(self) -> str:
         return self._cookie_header
+
+    def _check_startup_session(self) -> None:
+        if (
+            self.startup_check_worker is not None
+            and self.startup_check_worker.isRunning()
+        ):
+            return
+        if not self._cookie_header:
+            self.footer_status.setText("首次使用，正在准备 DD373 验证…")
+            QTimer.singleShot(0, self.open_verification_dialog)
+            return
+        self.footer_status.setText("正在检查 DD373 登录会话…")
+        worker = StartupSessionCheckWorker(self._cookie_header)
+        worker.completed.connect(self._startup_session_checked)
+        self.startup_check_worker = worker
+        worker.start()
+
+    def _startup_session_checked(self, valid: bool) -> None:
+        worker = self.startup_check_worker
+        self.startup_check_worker = None
+        if worker is not None:
+            worker.deleteLater()
+        if valid:
+            self.footer_status.setText("DD373 登录会话有效")
+            return
+        self.footer_status.setText("DD373 会话需要验证，正在打开 Edge…")
+        QTimer.singleShot(0, self.open_verification_dialog)
 
     def open_verification_dialog(self) -> None:
         if (

@@ -10,8 +10,6 @@ import subprocess
 import time
 from pathlib import Path
 
-import psutil
-
 from edge_cookies import read_edge_cookies
 
 EDGE_CANDIDATES = (
@@ -63,21 +61,6 @@ def find_edge() -> Path:
     raise FileNotFoundError("找不到 Microsoft Edge")
 
 
-def close_profile_edge(profile_dir: Path) -> None:
-    """Close only Edge processes that use this application's profile."""
-    profile = str(profile_dir).casefold()
-    for process in psutil.process_iter(["name", "cmdline"]):
-        if (process.info.get("name") or "").casefold() != "msedge.exe":
-            continue
-        command_line = " ".join(process.info.get("cmdline") or ())
-        if profile not in command_line.casefold():
-            continue
-        try:
-            process.kill()
-        except (psutil.NoSuchProcess, psutil.AccessDenied):
-            pass
-
-
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--profile-dir", required=True)
@@ -114,8 +97,6 @@ def main() -> int:
         while not marker.exists():
             time.sleep(0.5)
 
-        log(log_file, "completion requested; closing verification Edge")
-        close_profile_edge(profile_dir)
         cookie_count = 0
         last_error: Exception | None = None
         log(

@@ -8983,7 +8983,7 @@ class MainWindow(QMainWindow):
         ):
             self.verify_button.setVisible(True)
             self.footer_status.setText(
-                "请在 Edge 中完成验证，关闭 Edge 后点击“完成验证并继续”"
+                "请在 Edge 中验证，手动关闭整个 Edge 后再继续"
             )
             return
         runtime = core.LOCAL_RUNTIME
@@ -9024,7 +9024,7 @@ class MainWindow(QMainWindow):
             "已打开 DD373 验证窗口，验证后请关闭 Edge 并继续…"
         )
         self.footer_status.setText(
-            "请在 Edge 中完成验证，关闭 Edge 后点击“完成验证并继续”"
+            "请在 Edge 中验证，手动关闭整个 Edge 后再继续"
         )
         _verification_log("starting helper process")
         process.start(sys.executable, arguments)
@@ -9036,12 +9036,23 @@ class MainWindow(QMainWindow):
             == QProcess.ProcessState.NotRunning
         ):
             return
+        answer = QMessageBox.question(
+            self,
+            "确认已关闭 Edge",
+            "请确认已完成真人验证，并且已经手动关闭整个 Microsoft Edge "
+            "窗口。\n\n只有正常关闭 Edge，验证 Cookie 才会写入磁盘。",
+            QMessageBox.StandardButton.Yes
+            | QMessageBox.StandardButton.No,
+            QMessageBox.StandardButton.No,
+        )
+        if answer != QMessageBox.StandardButton.Yes:
+            return
         marker = core.LOCAL_RUNTIME / "verification.done"
         marker.parent.mkdir(parents=True, exist_ok=True)
         marker.write_text("DONE\n", encoding="utf-8")
         self.verify_button.setEnabled(False)
         self.footer_status.setText(
-            "正在关闭验证窗口并读取浏览器会话，请稍候…"
+            "正在读取已经关闭的 Edge 验证会话，请稍候…"
         )
 
     def _verification_finished(self, exit_code: int, cookie_file: Path) -> None:

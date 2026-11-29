@@ -93,8 +93,54 @@ ASSASSIN_SKILLS = (
     ("影身大师", ("影身大师", "暗影宗师", "影子大师")),
     ("凤凰攻击", ("凤凰攻击", "凤凰击", "凤凰", "凤")),
 )
-SKILL_NAMES = tuple(name for name, _aliases in ASSASSIN_SKILLS)
+SKILL_TREES = (
+    ("武学系", (
+        "猛虎攻击",
+        "龙爪",
+        "烈焰拳",
+        "双龙爪",
+        "眼镜蛇攻击",
+        "雷电爪",
+        "神龙摆尾",
+        "寒冰刃",
+        "飞龙在天",
+        "凤凰攻击",
+    )),
+    ("陷阱系", (
+        "投火弹",
+        "雷电网",
+        "刀刃守卫",
+        "电能守卫",
+        "伏地火",
+        "利刃之怒",
+        "雷光守卫",
+        "狱火尾焰",
+        "死亡守卫",
+        "刀刃之盾",
+    )),
+    ("暗影系", (
+        "利爪精通",
+        "心灵重锤",
+        "速度爆发",
+        "武器格挡",
+        "暗影斗篷",
+        "消隐",
+        "影身战士",
+        "心灵爆震",
+        "涂毒",
+        "影身大师",
+    )),
+)
+SKILL_ALIASES_BY_NAME = dict(ASSASSIN_SKILLS)
+SKILL_NAMES_BY_TREE = dict(SKILL_TREES)
+SKILL_NAMES = tuple(
+    skill for _tree, skills in SKILL_TREES for skill in skills
+)
 SKILL_NAME_SET = frozenset(SKILL_NAMES)
+if frozenset(
+    skill for _tree, skills in SKILL_TREES for skill in skills
+) != SKILL_NAME_SET:
+    raise RuntimeError("刺客技能树配置与完整技能列表不一致")
 SKILL_ALIASES = {
     alias.casefold(): name
     for name, aliases in ASSASSIN_SKILLS

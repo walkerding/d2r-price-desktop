@@ -15,6 +15,21 @@ def listing(title: str, price: str = "10.00") -> dict:
 
 
 class ClawQueryTests(unittest.TestCase):
+    def test_skill_trees_partition_all_assassin_skills(self):
+        groups = dict(claw_query.SKILL_TREES)
+        self.assertEqual(tuple(groups), ("武学系", "陷阱系", "暗影系"))
+        self.assertEqual(
+            set().union(*map(set, groups.values())),
+            set(claw_query.SKILL_NAMES),
+        )
+        self.assertEqual(len(groups["武学系"]), 10)
+        self.assertEqual(len(groups["陷阱系"]), 10)
+        self.assertEqual(len(groups["暗影系"]), 10)
+        self.assertIn("凤凰攻击", groups["武学系"])
+        self.assertIn("雷光守卫", groups["陷阱系"])
+        self.assertIn("死亡守卫", groups["陷阱系"])
+        self.assertIn("心灵爆震", groups["暗影系"])
+
     def test_twelve_three_socket_bases_remain_and_two_are_priority(self):
         self.assertEqual(len(claw_query.ALL_BASES), 21)
         self.assertEqual(len(claw_query.BASES), 12)
@@ -112,6 +127,17 @@ class ClawQueryTests(unittest.TestCase):
         self.assertGreater(len(result["groups"]["matched"]), 0)
         self.assertTrue(all(
             row["skill_levels"]["凤凰攻击"] >= 3
+            for row in result["groups"]["matched"]
+        ))
+
+    def test_saved_nonseason_sample_contains_trap_claws(self):
+        result = claw_query.run_query(claw_query.ClawQuerySettings(
+            source="sample",
+            skill_conditions=(("雷光守卫", 3),),
+        ))
+        self.assertGreater(len(result["groups"]["matched"]), 0)
+        self.assertTrue(all(
+            row["skill_levels"]["雷光守卫"] >= 3
             for row in result["groups"]["matched"]
         ))
 

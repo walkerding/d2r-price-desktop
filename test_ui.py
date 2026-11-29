@@ -1179,13 +1179,21 @@ class DesktopUiTests(unittest.TestCase):
             (self.window.realm_combo.currentData() or {}).get("label"),
             "非赛季·术士君临·普通",
         )
-        self.assertEqual(
-            self.window.claw_skill_editor.combo.count(),
-            31,
+        editor = self.window.claw_skill_editor
+        self.assertEqual(editor.group_combo.count(), 4)
+        self.assertEqual(editor.combo.count(), 1)
+        self.assertFalse(editor.combo.isEnabled())
+        editor.group_combo.setCurrentIndex(
+            editor.group_combo.findData("陷阱系")
         )
+        self.app.processEvents()
+        self.assertTrue(editor.combo.isEnabled())
+        self.assertEqual(editor.combo.count(), 11)
+        self.assertGreaterEqual(editor.combo.findData("雷光守卫"), 0)
+        self.assertGreaterEqual(editor.combo.findData("死亡守卫"), 0)
+        self.assertEqual(editor.combo.findData("凤凰攻击"), -1)
         self.assertFalse(self.window.claw_query_button.isEnabled())
 
-        editor = self.window.claw_skill_editor
         self.assertTrue(editor.add_skill("凤凰攻击"))
         self.assertTrue(editor.add_skill("雷光守卫"))
         self.assertTrue(editor.add_skill("心灵爆震"))
@@ -1620,9 +1628,27 @@ class DesktopUiTests(unittest.TestCase):
                 self.window
             )
         )
-        self.assertGreater(
+        self.assertEqual(
+            self.window.weapon_runeword_claw_tree_combo.count(),
+            4,
+        )
+        self.assertEqual(
             self.window.weapon_runeword_claw_skill_combo.count(),
             1,
+        )
+        self.window.weapon_runeword_claw_tree_combo.setCurrentIndex(
+            self.window.weapon_runeword_claw_tree_combo.findData("陷阱系")
+        )
+        self.app.processEvents()
+        self.assertEqual(
+            self.window.weapon_runeword_claw_skill_combo.count(),
+            11,
+        )
+        self.assertGreaterEqual(
+            self.window.weapon_runeword_claw_skill_combo.findData(
+                "雷光守卫"
+            ),
+            0,
         )
 
         self.window.show_weapon_runeword("grief")
@@ -2908,6 +2934,19 @@ class DesktopUiTests(unittest.TestCase):
         self.window.blue_weapon_category_combo.setCurrentIndex(
             self.window.blue_weapon_category_combo.findData("底材技能")
         )
+        self.assertTrue(
+            self.window.blue_weapon_claw_tree_container.isVisibleTo(
+                self.window
+            )
+        )
+        self.assertEqual(
+            self.window.blue_weapon_affix_combo.count(),
+            1,
+        )
+        self.window.blue_weapon_claw_tree_combo.setCurrentIndex(
+            self.window.blue_weapon_claw_tree_combo.findData("陷阱系")
+        )
+        self.app.processEvents()
         self.assertGreaterEqual(
             self.window.blue_weapon_affix_combo.findData("claw:雷光守卫"),
             0,
@@ -2985,9 +3024,107 @@ class DesktopUiTests(unittest.TestCase):
         self.window.show_crafted("weapon")
         self.app.processEvents()
         self.assertTrue(self.window.yellow_accessory_recipe_area.isVisible())
+        self.window.show_yellow_accessory("weapon", "爪子")
+        self.window.yellow_accessory_category_combo.setCurrentIndex(
+            self.window.yellow_accessory_category_combo.findData("底材技能")
+        )
+        self.app.processEvents()
+        self.assertTrue(
+            self.window.yellow_accessory_claw_tree_container.isVisibleTo(
+                self.window
+            )
+        )
+        self.assertEqual(
+            self.window.yellow_accessory_affix_combo.count(),
+            1,
+        )
+        self.window.yellow_accessory_claw_tree_combo.setCurrentIndex(
+            self.window.yellow_accessory_claw_tree_combo.findData("陷阱系")
+        )
+        self.app.processEvents()
+        self.assertGreaterEqual(
+            self.window.yellow_accessory_affix_combo.findData(
+                "claw:雷光守卫"
+            ),
+            0,
+        )
         self.window.show_yellow_accessory("weapon", "斧")
         self.app.processEvents()
         self.assertTrue(self.window.yellow_accessory_recipe_area.isHidden())
+
+    def test_yellow_background_batch_confirmation_keeps_or_applies_result(self):
+        settings = yellow_accessory_query.YellowAccessorySettings(
+            slot="ring",
+            source="sample",
+        )
+        partial = yellow_accessory_query.evaluate_rows(
+            [
+                {
+                    "title": "10施法40生命10全抗",
+                    "price": "1",
+                    "url": "",
+                    "shop_number": "partial",
+                }
+            ],
+            settings,
+        )
+        partial["fetch_batch"] = {
+            "initial_pages": 8,
+            "total_pages": 10,
+            "analyzed_pages": 8,
+            "remaining_pages": 2,
+            "complete": False,
+            "background_pending": True,
+        }
+        complete = yellow_accessory_query.evaluate_rows(
+            [
+                {
+                    "title": "10施法40生命10全抗",
+                    "price": "1",
+                    "url": "",
+                    "shop_number": "partial",
+                },
+                {
+                    "title": "10施法35生命9全抗",
+                    "price": "2",
+                    "url": "",
+                    "shop_number": "background",
+                },
+            ],
+            settings,
+        )
+        complete["fetch_batch"] = {
+            "initial_pages": 8,
+            "total_pages": 10,
+            "analyzed_pages": 10,
+            "remaining_pages": 0,
+            "complete": True,
+            "background_pending": True,
+        }
+
+        self.window._yellow_background_pending = True
+        self.window._yellow_partial_result = partial
+        self.window.current_result = partial
+        self.window._render_result(partial)
+        with patch.object(
+            ui.QMessageBox,
+            "question",
+            return_value=ui.QMessageBox.StandardButton.No,
+        ):
+            self.window._yellow_accessory_query_finished(complete)
+        self.assertIs(self.window.current_result, partial)
+        self.assertEqual(self.window.current_result["pool_size"], 1)
+
+        self.window._yellow_background_pending = True
+        self.window._yellow_partial_result = partial
+        with patch.object(
+            ui.QMessageBox,
+            "question",
+            return_value=ui.QMessageBox.StandardButton.Yes,
+        ):
+            self.window._yellow_accessory_query_finished(complete)
+        self.assertIs(self.window.current_result, complete)
+        self.assertEqual(self.window.current_result["pool_size"], 2)
 
     def test_crafted_all_parts_and_recipe_conditions(self):
         nodes={}; weapon_nodes=0

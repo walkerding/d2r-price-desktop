@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import math
 import re
 import urllib.request
 from dataclasses import dataclass
@@ -42,6 +43,15 @@ GROUPS = {
 }
 BUNDLE = re.compile(r"送|赠|打包|任选|自选|拍\s*1\s*发\s*[2-9]|拍\s*[2-9]")
 BLIND = re.compile(r"未鉴定|未辨识|盲盒|随机发")
+SEARCH_ALIAS_OVERRIDES = {
+    "life_steal": "吸血",
+    "mana_steal": "吸蓝",
+}
+INITIAL_RESULT_PAGES = 8
+BACKGROUND_FETCH_INTERVAL = 1.5
+PAGE_SIZE = 20
+
+
 def _dedupe_bases(*groups):
     result={}
     for group in groups:
@@ -260,9 +270,55 @@ def search_terms(settings:YellowAccessorySettings)->tuple[str|None,...]:
             return (settings.weapon_category,)
         return (None,)
     d=affix_definition(settings.conditions[0].key,settings.slot)
-    if d["kind"]=="skill_tab":return tuple([d["label"]])
+    if d["kind"]=="skill_tab":return (d["label"],)
     if d["kind"]=="class_skill":return (d["aliases"][0],)
-    return tuple(d.get("aliases") or (d["label"],))[:2]
+    aliases=tuple(d.get("aliases") or (d["label"],))
+    override=SEARCH_ALIAS_OVERRIDES.get(d["key"])
+    if override and override in aliases:
+        aliases=(override,)+tuple(alias for alias in aliases if alias!=override)
+    return aliases
+
+
+def _live_channel(settings:YellowAccessorySettings):
+    def opener(req, timeout):
+        if settings.cookie_header:
+            req.add_unredirected_header("Cookie", settings.cookie_header)
+        return urllib.request.urlopen(req, timeout=timeout)
+
+    return core.Dd373Channel(core.Fetcher(
+        min_interval=BACKGROUND_FETCH_INTERVAL,
+        timeout=30,
+        ttl=300,
+        cache_dir=core.LOCAL_CACHE,
+        opener=opener,
+    ))
+
+
+def _page_count(result) -> int:
+    total = max(0, int(getattr(result, "total_count", 0) or 0))
+    if total:
+        return math.ceil(total / PAGE_SIZE)
+    if getattr(result, "has_more", False):
+        return 2
+    return 1 if getattr(result, "listings", ()) else 0
+
+
+def _batch_metadata(
+    *,
+    initial_pages: int,
+    total_pages: int,
+    analyzed_pages: int,
+    complete: bool,
+) -> dict:
+    analyzed_pages = min(analyzed_pages, total_pages)
+    return {
+        "initial_pages": initial_pages,
+        "total_pages": total_pages,
+        "analyzed_pages": analyzed_pages,
+        "remaining_pages": max(0, total_pages - analyzed_pages),
+        "complete": complete,
+        "background_pending": total_pages > initial_pages,
+    }
 
 
 def fetch_pool(settings:YellowAccessorySettings,progress=None,cancelled=None):
@@ -272,13 +328,9 @@ def fetch_pool(settings:YellowAccessorySettings,progress=None,cancelled=None):
         labels={"weapon":"武器","helmet":"头盔","offhand":"副手","body":"衣服","belt":"腰带","gloves":"手套","boots":"鞋子","ring":"戒指","amulet":"项链"}
         return data[labels[settings.slot]],[],False,""
     realm=core.realm_for("非赛季",settings.version or "术士君临",settings.mode or "普通")
-    def opener(req, timeout):
-        if settings.cookie_header:
-            req.add_unredirected_header("Cookie", settings.cookie_header)
-        return urllib.request.urlopen(req, timeout=timeout)
-    channel=core.Dd373Channel(core.Fetcher(min_interval=.8,timeout=30,ttl=300,cache_dir=core.LOCAL_CACHE,opener=opener))
+    channel=_live_channel(settings)
     rows={};errors=[];terms=list(search_terms(settings))
-    for index,term in enumerate(terms):
+    for term in terms:
         page=1
         while settings.max_pages is None or page<=settings.max_pages:
             if cancelled and cancelled():break
@@ -295,8 +347,154 @@ def fetch_pool(settings:YellowAccessorySettings,progress=None,cancelled=None):
                 rows.setdefault(item.shop_number or item.title,{"title":item.title,"price":str(item.price_cny),"url":item.url,"shop_number":item.shop_number})
             if not result.has_more:break
             page+=1
-        if index==len(terms)-1 and not rows:terms.append(None)
     return list(rows.values()),errors,False,""
+
+
+def run_query_batched(
+    settings:YellowAccessorySettings,
+    progress=None,
+    cancelled=None,
+    partial_callback=None,
+    notice_callback=None,
+    initial_pages:int=INITIAL_RESULT_PAGES,
+):
+    """Fetch a quick first batch, then finish the remaining pages in place."""
+    if settings.source=="sample":
+        result=run_query(settings,progress,cancelled)
+        result["fetch_batch"]=_batch_metadata(
+            initial_pages=initial_pages,
+            total_pages=1,
+            analyzed_pages=1,
+            complete=True,
+        )
+        return result
+
+    realm=core.realm_for("非赛季",settings.version or "术士君临",settings.mode or "普通")
+    channel=_live_channel(settings)
+    rows={};errors=[];plans=[]
+    total_pages=0;analyzed_pages=0
+    verification_required=False;verification_url=""
+    failed_pages=0;was_cancelled=False
+
+    def collect(result) -> None:
+        for item in result.listings:
+            rows.setdefault(item.shop_number or item.title,{
+                "title":item.title,
+                "price":str(item.price_cny),
+                "url":item.url,
+                "shop_number":item.shop_number,
+            })
+
+    def fetch_page(term:str|None,page:int,stage:str):
+        nonlocal analyzed_pages,failed_pages,was_cancelled
+        nonlocal verification_required,verification_url
+        if cancelled and cancelled():
+            was_cancelled=True
+            return None
+        if progress:
+            if stage=="后台分析" and total_pages:
+                next_page=min(total_pages,analyzed_pages+1)
+                stage_text=(
+                    f"后台分析 {next_page}/{total_pages} 页"
+                    f" · 剩余 {max(0,total_pages-analyzed_pages)} 页"
+                )
+            else:
+                next_page=min(initial_pages,analyzed_pages+1)
+                stage_text=f"首批抓取 {next_page}/{initial_pages} 页"
+            progress(
+                f"{stage_text} · {LABELS[settings.slot]} · "
+                f"{term or '完整分类'} 第 {page} 页…"
+            )
+        try:
+            result=channel.query(Query(
+                kind="keyword" if term else "category",
+                type_id=TYPE_ID,
+                sub_type_id=SUB_TYPES[settings.slot],
+                realm=realm,
+                keyword=term,
+                page=page,
+                order="price",
+            ))
+        except Exception as exc:
+            errors.append(f"{term or '完整分类'} 第 {page} 页：{exc}")
+            failed_pages+=1
+            return None
+        analyzed_pages+=1
+        if result.warning==core.WARNING_RATE_LIMITED:
+            errors.append(f"{term or '完整分类'} 第 {page} 页：DD373 返回验证页")
+            verification_required=True
+            verification_url=result.request_url
+            return None
+        if result.warning==core.WARNING_PARSE_BROKEN:
+            errors.append(f"{term or '完整分类'} 第 {page} 页：页面结构无法识别")
+            failed_pages+=1
+            return None
+        collect(result)
+        return result
+
+    def build_result(complete:bool) -> dict:
+        result=evaluate_rows(list(rows.values()),settings)
+        result["fetch_errors"]=errors
+        result["verification_required"]=verification_required
+        result["verification_url"]=verification_url
+        result["cancelled"]=was_cancelled
+        result["fetch_batch"]=_batch_metadata(
+            initial_pages=initial_pages,
+            total_pages=total_pages,
+            analyzed_pages=analyzed_pages,
+            complete=complete,
+        )
+        return result
+
+    terms=list(search_terms(settings))
+    for term in terms:
+        result=fetch_page(term,1,"首批抓取")
+        if verification_required or was_cancelled:
+            return build_result(False)
+        if result is None:
+            continue
+        pages=_page_count(result)
+        if settings.max_pages is not None:
+            pages=min(pages,max(0,settings.max_pages))
+        plans.append((term,pages))
+        total_pages+=pages
+
+    if total_pages>initial_pages and notice_callback:
+        notice_callback({
+            "initial_pages":initial_pages,
+            "total_pages":total_pages,
+            "slot":settings.slot,
+        })
+
+    max_planned_pages=max((pages for _,pages in plans),default=1)
+    remaining_tasks=[
+        (term,page)
+        for page in range(2,max_planned_pages+1)
+        for term,pages in plans
+        if page<=pages
+    ]
+    first_batch_budget=max(0,initial_pages-analyzed_pages)
+    for term,page in remaining_tasks[:first_batch_budget]:
+        fetch_page(term,page,"首批抓取")
+        if verification_required or was_cancelled:
+            break
+
+    if total_pages>initial_pages and partial_callback and not verification_required:
+        partial_callback(build_result(False))
+
+    if not verification_required and not was_cancelled:
+        for term,page in remaining_tasks[first_batch_budget:]:
+            fetch_page(term,page,"后台分析")
+            if verification_required or was_cancelled:
+                break
+
+    complete=(
+        not verification_required
+        and not was_cancelled
+        and failed_pages==0
+        and analyzed_pages>=total_pages
+    )
+    return build_result(complete)
 
 
 def run_query(settings:YellowAccessorySettings,progress=None,cancelled=None):

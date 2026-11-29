@@ -134,11 +134,11 @@ ORB_ALIAS_PATTERN = "|".join(
 CLAW_STAFF_DEFS = tuple({
     "key": f"claw:{name}",
     "label": name,
-    "aliases": aliases,
+    "aliases": claw_query.SKILL_ALIASES_BY_NAME[name],
     "kind": "staff_skill",
     "minimum": 0,
     "maximum": 3,
-} for name, aliases in claw_query.ASSASSIN_SKILLS)
+} for name in claw_query.SKILL_NAMES)
 CLAW_STAFF_BY_KEY = {row["key"]: row for row in CLAW_STAFF_DEFS}
 CLAW_ALIAS_PATTERN = "|".join(
     re.escape(alias)

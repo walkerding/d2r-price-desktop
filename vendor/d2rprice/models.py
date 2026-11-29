@@ -84,6 +84,7 @@ class QueryResult:
     elapsed_ms: int
     from_cache: bool
     warning: str | None = None    # 见 domain 的 WARNING_* 常量
+    total_count: int = 0          # 站点显示的“为您找到 N 条记录”
 
 
 @dataclass(frozen=True)

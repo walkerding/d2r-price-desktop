@@ -68,6 +68,7 @@ class Dd373Channel:
             elapsed_ms=int((time.monotonic() - started) * 1000),
             from_cache=from_cache,
             warning=warning,
+            total_count=parser.parse_total_count(html),
         )
 
     def harvest(self, query: Query, max_pages: int = 5) -> HarvestResult:

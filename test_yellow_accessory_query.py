@@ -2,6 +2,8 @@
 import json
 import unittest
 from pathlib import Path
+from types import SimpleNamespace
+from unittest.mock import patch
 
 import yellow_accessory_query as query
 
@@ -11,6 +13,137 @@ def listing(title):
 
 
 class YellowAccessoryTests(unittest.TestCase):
+    def test_dual_leech_uses_all_aliases_with_market_keyword_first(self):
+        life_first = query.YellowAccessorySettings(
+            slot="ring",
+            conditions=(
+                query.YellowAccessoryCondition("life_steal", 1, 8),
+                query.YellowAccessoryCondition("mana_steal", 1, 8),
+            ),
+        )
+        mana_first = query.YellowAccessorySettings(
+            slot="ring",
+            conditions=(
+                query.YellowAccessoryCondition("mana_steal", 1, 8),
+                query.YellowAccessoryCondition("life_steal", 1, 8),
+            ),
+        )
+
+        self.assertEqual(
+            query.search_terms(life_first),
+            ("吸血", "生命偷取", "LL"),
+        )
+        self.assertEqual(
+            query.search_terms(mana_first),
+            ("吸蓝", "法力偷取", "LM"),
+        )
+
+    def test_non_leech_affix_uses_all_aliases(self):
+        settings = query.YellowAccessorySettings(
+            slot="ring",
+            conditions=(query.YellowAccessoryCondition("fcr", 10, 10),),
+        )
+
+        terms = query.search_terms(settings)
+
+        self.assertGreater(len(terms), 1)
+        self.assertNotIn(None, terms)
+
+    def test_fetch_pool_does_not_fall_back_to_full_category(self):
+        settings = query.YellowAccessorySettings(
+            slot="ring",
+            conditions=(
+                query.YellowAccessoryCondition("life_steal", 1, 8),
+                query.YellowAccessoryCondition("mana_steal", 1, 8),
+            ),
+        )
+        calls = []
+
+        class RecordingChannel:
+            def __init__(self, _fetcher):
+                pass
+
+            def query(self, request):
+                calls.append(request)
+                return SimpleNamespace(
+                    warning="",
+                    listings=[],
+                    has_more=False,
+                    request_url="",
+                )
+
+        with patch.object(query.core, "Dd373Channel", RecordingChannel):
+            rows, errors, verification, _url = query.fetch_pool(settings)
+
+        self.assertEqual(rows, [])
+        self.assertEqual(errors, [])
+        self.assertFalse(verification)
+        self.assertEqual(len(calls), 3)
+        self.assertTrue(all(call.kind == "keyword" for call in calls))
+        self.assertEqual(
+            {call.keyword for call in calls},
+            {"吸血", "生命偷取", "LL"},
+        )
+        self.assertNotIn(None, {call.keyword for call in calls})
+
+    def test_batched_query_shows_initial_batch_then_completes_all_pages(self):
+        settings = query.YellowAccessorySettings(
+            slot="ring",
+            conditions=(
+                query.YellowAccessoryCondition("life_steal", 1, 8),
+                query.YellowAccessoryCondition("mana_steal", 1, 8),
+            ),
+        )
+        calls = []
+        notices = []
+        partial_results = []
+        totals = {"吸血": 45, "生命偷取": 5, "LL": 22}
+
+        class RecordingChannel:
+            def __init__(self, _fetcher):
+                pass
+
+            def query(self, request):
+                calls.append((request.keyword, request.page))
+                total = totals[request.keyword]
+                pages = (total + query.PAGE_SIZE - 1) // query.PAGE_SIZE
+                item = SimpleNamespace(
+                    shop_number=f"{request.keyword}-{request.page}",
+                    title=f"{request.keyword} {request.page}",
+                    price_cny="1",
+                    url="",
+                )
+                return SimpleNamespace(
+                    warning="",
+                    listings=[item],
+                    has_more=request.page < pages,
+                    request_url="",
+                    total_count=total,
+                )
+
+        with patch.object(query.core, "Dd373Channel", RecordingChannel):
+            result = query.run_query_batched(
+                settings,
+                partial_callback=partial_results.append,
+                notice_callback=notices.append,
+                initial_pages=4,
+            )
+
+        self.assertEqual(
+            notices,
+            [{"initial_pages": 4, "total_pages": 6, "slot": "ring"}],
+        )
+        self.assertEqual(len(partial_results), 1)
+        self.assertEqual(partial_results[0]["pool_size"], 4)
+        self.assertEqual(
+            partial_results[0]["fetch_batch"]["remaining_pages"],
+            2,
+        )
+        self.assertFalse(partial_results[0]["fetch_batch"]["complete"])
+        self.assertEqual(result["pool_size"], 6)
+        self.assertTrue(result["fetch_batch"]["complete"])
+        self.assertEqual(len(calls), 6)
+
     def test_ring_values_and_conditions(self):
         row = query.standardize_listing(
             listing("10施法71准确40生命10全抗7火抗"),

@@ -875,6 +875,8 @@ class BlueWeaponQueryWorker(QThread):
 
 class YellowAccessoryQueryWorker(QThread):
     completed = Signal(object)
+    partial = Signal(object)
+    notice = Signal(object)
     failed = Signal(str)
     progress = Signal(str)
 
@@ -884,10 +886,12 @@ class YellowAccessoryQueryWorker(QThread):
 
     def run(self) -> None:
         try:
-            result = yellow_accessory_query.run_query(
+            result = yellow_accessory_query.run_query_batched(
                 self.settings,
                 progress=self.progress.emit,
                 cancelled=self.isInterruptionRequested,
+                partial_callback=self.partial.emit,
+                notice_callback=self.notice.emit,
             )
         except Exception:
             self.failed.emit(traceback.format_exc())
@@ -939,10 +943,23 @@ class SkillConditionEditor(QWidget):
         skills: tuple[str, ...],
         *,
         limit: int = 3,
+        skill_groups: tuple[tuple[str, tuple[str, ...]], ...] = (),
         parent: QWidget | None = None,
     ) -> None:
         super().__init__(parent)
         self.skills = tuple(skills)
+        self.skill_groups = tuple(skill_groups)
+        self._group_skills = {
+            group: tuple(group_skills)
+            for group, group_skills in self.skill_groups
+        }
+        grouped_skills = {
+            skill
+            for group_skills in self._group_skills.values()
+            for skill in group_skills
+        }
+        if self.skill_groups and grouped_skills != set(self.skills):
+            raise ValueError("技能分组必须覆盖完整技能列表")
         self.limit = limit
         self.rows: list[dict] = []
 
@@ -950,8 +967,28 @@ class SkillConditionEditor(QWidget):
         layout.setContentsMargins(0, 0, 0, 0)
         layout.setSpacing(6)
 
+        selectors = QHBoxLayout()
+        selectors.setContentsMargins(0, 0, 0, 0)
+        selectors.setSpacing(8)
+        self.group_combo: QComboBox | None = None
+        if self.skill_groups:
+            group_box = QVBoxLayout()
+            group_box.setContentsMargins(0, 0, 0, 0)
+            group_box.addWidget(QLabel("技能系"))
+            self.group_combo = QComboBox()
+            self.group_combo.addItem("选择技能系…", "")
+            for group, _group_skills in self.skill_groups:
+                self.group_combo.addItem(group, group)
+            group_box.addWidget(self.group_combo)
+            selectors.addLayout(group_box, 1)
+
+        skill_box = QVBoxLayout()
+        skill_box.setContentsMargins(0, 0, 0, 0)
+        skill_box.addWidget(QLabel("具体技能"))
         self.combo = QComboBox()
-        layout.addWidget(self.combo)
+        skill_box.addWidget(self.combo)
+        selectors.addLayout(skill_box, 2)
+        layout.addLayout(selectors)
 
         self.rows_layout = QVBoxLayout()
         self.rows_layout.setContentsMargins(0, 0, 0, 0)
@@ -959,9 +996,19 @@ class SkillConditionEditor(QWidget):
         layout.addLayout(self.rows_layout)
 
         self._refresh_combo()
+        if self.group_combo is not None:
+            self.group_combo.currentIndexChanged.connect(
+                self._refresh_skill_combo
+            )
         self.combo.activated.connect(self._add_from_combo)
 
     def _refresh_combo(self) -> None:
+        full = len(self.rows) >= self.limit
+        if self.group_combo is not None:
+            self.group_combo.setEnabled(not full)
+        self._refresh_skill_combo()
+
+    def _refresh_skill_combo(self, _index: int = -1) -> None:
         selected = {row["skill"] for row in self.rows}
         self.combo.blockSignals(True)
         self.combo.clear()
@@ -969,8 +1016,23 @@ class SkillConditionEditor(QWidget):
             self.combo.addItem(f"已达到 {self.limit} 条上限")
             self.combo.setEnabled(False)
         else:
-            self.combo.addItem("选择技能词条…", "")
-            for skill in self.skills:
+            group = (
+                self.group_combo.currentData()
+                if self.group_combo is not None
+                else ""
+            )
+            if self.group_combo is not None and not group:
+                self.combo.addItem("请先选择技能系…", "")
+                self.combo.setEnabled(False)
+                self.combo.blockSignals(False)
+                return
+            available = (
+                self._group_skills.get(group, ())
+                if self.group_combo is not None
+                else self.skills
+            )
+            self.combo.addItem("选择具体技能…", "")
+            for skill in available:
                 if skill not in selected:
                     self.combo.addItem(skill, skill)
             self.combo.setCurrentIndex(0)
@@ -1097,6 +1159,8 @@ class MainWindow(QMainWindow):
         self.current_yellow_accessory_slot = "ring"
         self.current_yellow_weapon_category = ""
         self.current_crafted_mode = False
+        self._yellow_background_pending = False
+        self._yellow_partial_result: dict | None = None
         self.current_small_charm = False
         self.quality_filter = ""
         self.quality_buttons: list[QPushButton] = []
@@ -2835,7 +2899,7 @@ class MainWindow(QMainWindow):
 
         claw_form, claw_form_layout = self._new_block("variableBlock")
         claw_intro = QLabel(
-            "选择 1–3 条刺客技能词条，并为每条填写最低等级。"
+            "先选择刺客技能系，再选择具体技能，添加 1–3 条词条并填写最低等级。"
             "挂单必须同时写明并满足这些技能等级。"
         )
         claw_intro.setWordWrap(True)
@@ -2868,6 +2932,7 @@ class MainWindow(QMainWindow):
         self.claw_skill_editor = SkillConditionEditor(
             claw_query.SKILL_NAMES,
             limit=3,
+            skill_groups=claw_query.SKILL_TREES,
             parent=self.claw_page,
         )
         claw_form_layout.addWidget(self.claw_skill_editor)
@@ -3598,6 +3663,10 @@ class MainWindow(QMainWindow):
         )
         weapon_rw_claw_row.setContentsMargins(0, 0, 0, 0)
         weapon_rw_claw_row.addWidget(QLabel("底材 +3 技能"))
+        self.weapon_runeword_claw_tree_combo = QComboBox()
+        weapon_rw_claw_row.addWidget(
+            self.weapon_runeword_claw_tree_combo, 1
+        )
         self.weapon_runeword_claw_skill_combo = QComboBox()
         weapon_rw_claw_row.addWidget(
             self.weapon_runeword_claw_skill_combo, 2
@@ -3657,6 +3726,9 @@ class MainWindow(QMainWindow):
         self.content_stack.addWidget(self.weapon_runeword_page)
         self.weapon_runeword_kind_combo.currentIndexChanged.connect(
             self._refresh_weapon_runeword_bases
+        )
+        self.weapon_runeword_claw_tree_combo.currentIndexChanged.connect(
+            self._refresh_weapon_runeword_claw_skills
         )
 
         self.currency_page = QWidget()
@@ -4415,6 +4487,23 @@ class MainWindow(QMainWindow):
             self.blue_weapon_category_combo.addItem(category, category)
         blue_weapon_category_row.addWidget(self.blue_weapon_category_combo, 1)
         blue_weapon_form_layout.addLayout(blue_weapon_category_row)
+        self.blue_weapon_claw_tree_container = QWidget()
+        blue_weapon_claw_tree_row = QHBoxLayout(
+            self.blue_weapon_claw_tree_container
+        )
+        blue_weapon_claw_tree_row.setContentsMargins(0, 0, 0, 0)
+        blue_weapon_claw_tree_row.addWidget(QLabel("爪类技能系"))
+        self.blue_weapon_claw_tree_combo = QComboBox()
+        self.blue_weapon_claw_tree_combo.addItem("选择技能系…", "")
+        for tree, _skills in claw_query.SKILL_TREES:
+            self.blue_weapon_claw_tree_combo.addItem(tree, tree)
+        blue_weapon_claw_tree_row.addWidget(
+            self.blue_weapon_claw_tree_combo, 1
+        )
+        blue_weapon_form_layout.addWidget(
+            self.blue_weapon_claw_tree_container
+        )
+        self.blue_weapon_claw_tree_container.setVisible(False)
         blue_weapon_affix_row = QHBoxLayout()
         blue_weapon_affix_row.addWidget(QLabel("具体词条"))
         self.blue_weapon_affix_combo = QComboBox()
@@ -4447,6 +4536,9 @@ class MainWindow(QMainWindow):
         blue_weapon_layout.addLayout(actions)
         self.content_stack.addWidget(self.blue_weapon_page)
         self.blue_weapon_category_combo.currentIndexChanged.connect(self._refresh_blue_weapon_options)
+        self.blue_weapon_claw_tree_combo.currentIndexChanged.connect(
+            self._refresh_blue_weapon_options
+        )
         self.blue_weapon_affix_combo.currentIndexChanged.connect(self._refresh_blue_weapon_add_button)
 
         self.yellow_accessory_page = QWidget()
@@ -4478,6 +4570,23 @@ class MainWindow(QMainWindow):
         row = QHBoxLayout(); row.addWidget(QLabel("词条分类"))
         self.yellow_accessory_category_combo = QComboBox()
         row.addWidget(self.yellow_accessory_category_combo, 1); yellow_form_layout.addLayout(row)
+        self.yellow_accessory_claw_tree_container = QWidget()
+        yellow_claw_tree_row = QHBoxLayout(
+            self.yellow_accessory_claw_tree_container
+        )
+        yellow_claw_tree_row.setContentsMargins(0, 0, 0, 0)
+        yellow_claw_tree_row.addWidget(QLabel("爪类技能系"))
+        self.yellow_accessory_claw_tree_combo = QComboBox()
+        self.yellow_accessory_claw_tree_combo.addItem("选择技能系…", "")
+        for tree, _skills in claw_query.SKILL_TREES:
+            self.yellow_accessory_claw_tree_combo.addItem(tree, tree)
+        yellow_claw_tree_row.addWidget(
+            self.yellow_accessory_claw_tree_combo, 1
+        )
+        yellow_form_layout.addWidget(
+            self.yellow_accessory_claw_tree_container
+        )
+        self.yellow_accessory_claw_tree_container.setVisible(False)
         row = QHBoxLayout(); row.addWidget(QLabel("具体词条"))
         self.yellow_accessory_affix_combo = QComboBox(); row.addWidget(self.yellow_accessory_affix_combo, 2)
         self.yellow_accessory_add_button = QPushButton("确认添加")
@@ -4497,6 +4606,9 @@ class MainWindow(QMainWindow):
         self.yellow_accessory_progress_label = QLabel(""); actions.addWidget(self.yellow_accessory_progress_label, 1)
         yellow_layout.addLayout(actions); self.content_stack.addWidget(self.yellow_accessory_page)
         self.yellow_accessory_category_combo.currentIndexChanged.connect(self._refresh_yellow_accessory_options)
+        self.yellow_accessory_claw_tree_combo.currentIndexChanged.connect(
+            self._refresh_yellow_accessory_options
+        )
         self.yellow_accessory_affix_combo.currentIndexChanged.connect(self._refresh_yellow_accessory_add_button)
 
         self.result_page = QWidget()
@@ -7140,10 +7252,33 @@ class MainWindow(QMainWindow):
     def _refresh_blue_weapon_options(self, *_args) -> None:
         category = self.blue_weapon_category_combo.currentData() or ""
         self.blue_weapon_affix_combo.clear()
-        for affix in blue_weapon_query.affixes_for_category(
+        claw_staff = (
+            category == "底材技能"
+            and self.current_blue_weapon_category == "爪子"
+        )
+        self.blue_weapon_claw_tree_container.setVisible(claw_staff)
+        affixes = blue_weapon_query.affixes_for_category(
             category,
             self.current_blue_weapon_category,
-        ):
+        )
+        if claw_staff:
+            tree = self.blue_weapon_claw_tree_combo.currentData() or ""
+            if not tree:
+                self.blue_weapon_affix_combo.addItem(
+                    "请先选择技能系…",
+                    "",
+                )
+                self._refresh_blue_weapon_add_button()
+                return
+            allowed = {
+                f"claw:{skill}"
+                for skill in claw_query.SKILL_NAMES_BY_TREE.get(tree, ())
+            }
+            affixes = tuple(
+                affix for affix in affixes
+                if affix["key"] in allowed
+            )
+        for affix in affixes:
             self.blue_weapon_affix_combo.addItem(affix["label"], affix["key"])
         self._refresh_blue_weapon_add_button()
 
@@ -7247,6 +7382,9 @@ class MainWindow(QMainWindow):
             )
         self.blue_weapon_category_combo.setCurrentIndex(0)
         self.blue_weapon_category_combo.blockSignals(False)
+        self.blue_weapon_claw_tree_combo.blockSignals(True)
+        self.blue_weapon_claw_tree_combo.setCurrentIndex(0)
+        self.blue_weapon_claw_tree_combo.blockSignals(False)
         self._refresh_blue_weapon_options()
         self.blue_weapon_query_button.setEnabled(not (self.worker and self.worker.isRunning()))
         self.blue_weapon_progress_label.setText("")
@@ -7256,10 +7394,33 @@ class MainWindow(QMainWindow):
     def _refresh_yellow_accessory_options(self, *_args) -> None:
         category = self.yellow_accessory_category_combo.currentData() or ""
         self.yellow_accessory_affix_combo.clear()
+        claw_staff = (
+            category == "底材技能"
+            and self.current_yellow_accessory_slot == "weapon"
+            and self.current_yellow_weapon_category == "爪子"
+        )
+        self.yellow_accessory_claw_tree_container.setVisible(claw_staff)
         if self.current_crafted_mode:
             affixes=crafted_query.affixes_for_category(category,self.current_yellow_accessory_slot,self.current_yellow_weapon_category)
         else:
             affixes=yellow_accessory_query.affixes_for_category(category,self.current_yellow_accessory_slot,self.current_yellow_weapon_category)
+        if claw_staff:
+            tree = self.yellow_accessory_claw_tree_combo.currentData() or ""
+            if not tree:
+                self.yellow_accessory_affix_combo.addItem(
+                    "请先选择技能系…",
+                    "",
+                )
+                self._refresh_yellow_accessory_add_button()
+                return
+            allowed = {
+                f"claw:{skill}"
+                for skill in claw_query.SKILL_NAMES_BY_TREE.get(tree, ())
+            }
+            affixes = tuple(
+                affix for affix in affixes
+                if affix["key"] in allowed
+            )
         for affix in affixes:
             self.yellow_accessory_affix_combo.addItem(affix["label"], affix["key"])
         self._refresh_yellow_accessory_add_button()
@@ -7321,6 +7482,9 @@ class MainWindow(QMainWindow):
             if category=="底材技能" and not yellow_accessory_query.affixes_for_category(category,slot,weapon_category):
                 continue
             self.yellow_accessory_category_combo.addItem(category,category)
+        self.yellow_accessory_claw_tree_combo.blockSignals(True)
+        self.yellow_accessory_claw_tree_combo.setCurrentIndex(0)
+        self.yellow_accessory_claw_tree_combo.blockSignals(False)
         self._refresh_yellow_accessory_options()
         self.yellow_accessory_query_button.setEnabled(not(self.worker and self.worker.isRunning()))
         self.yellow_accessory_progress_label.setText(""); self.content_stack.setCurrentWidget(self.yellow_accessory_page)
@@ -8685,6 +8849,16 @@ class MainWindow(QMainWindow):
             )
         self.weapon_runeword_base_combo.blockSignals(False)
 
+    def _refresh_weapon_runeword_claw_skills(self, *_args) -> None:
+        self.weapon_runeword_claw_skill_combo.blockSignals(True)
+        self.weapon_runeword_claw_skill_combo.clear()
+        self.weapon_runeword_claw_skill_combo.addItem("不限", "不限")
+        tree = self.weapon_runeword_claw_tree_combo.currentData() or ""
+        for skill in claw_query.SKILL_NAMES_BY_TREE.get(tree, ()):
+            self.weapon_runeword_claw_skill_combo.addItem(skill, skill)
+        self.weapon_runeword_claw_skill_combo.setCurrentIndex(0)
+        self.weapon_runeword_claw_skill_combo.blockSignals(False)
+
     def _clear_weapon_runeword_variables(self) -> None:
         while self.weapon_runeword_variable_layout.count():
             item = self.weapon_runeword_variable_layout.takeAt(0)
@@ -8773,13 +8947,17 @@ class MainWindow(QMainWindow):
         self.weapon_runeword_base_skill_container.setVisible(
             runeword.get("base_skill") == "amazon_bow"
         )
-        self.weapon_runeword_claw_skill_combo.clear()
-        self.weapon_runeword_claw_skill_combo.addItem("不限", "不限")
+        self.weapon_runeword_claw_tree_combo.blockSignals(True)
+        self.weapon_runeword_claw_tree_combo.clear()
+        self.weapon_runeword_claw_tree_combo.addItem(
+            "先选技能系（可不限）", ""
+        )
         if runeword.get("base_skill") == "claw":
-            for skill in claw_query.SKILL_NAMES:
-                self.weapon_runeword_claw_skill_combo.addItem(
-                    skill, skill
-                )
+            for tree, _skills in claw_query.SKILL_TREES:
+                self.weapon_runeword_claw_tree_combo.addItem(tree, tree)
+        self.weapon_runeword_claw_tree_combo.setCurrentIndex(0)
+        self.weapon_runeword_claw_tree_combo.blockSignals(False)
+        self._refresh_weapon_runeword_claw_skills()
         self.weapon_runeword_claw_skill_container.setVisible(
             runeword.get("base_skill") == "claw"
         )
@@ -11326,10 +11504,27 @@ class MainWindow(QMainWindow):
             settings=yellow_accessory_query.YellowAccessorySettings(slot=self.current_yellow_accessory_slot,weapon_category=self.current_yellow_weapon_category,base_code=self.yellow_accessory_base_combo.currentData() or "",form=self.yellow_accessory_form_combo.currentData() or "",sockets=self.yellow_accessory_socket_combo.currentData(),source=self.source_mode,conditions=tuple(conditions),season="非赛季",mode=realm.get("mode",""),version=realm.get("version",""),cookie_header=self.cookie_header())
             title=yellow_accessory_query.LABELS[settings.slot]
         self.current_mode="crafted" if self.current_crafted_mode else "yellow_accessory"; self.current_result=None
+        self._yellow_background_pending=False; self._yellow_partial_result=None
         self.yellow_accessory_query_button.setEnabled(False); self.yellow_accessory_cancel_button.setEnabled(True); self.yellow_accessory_progress_label.setText(f"准备扫描{title}…")
         self.content_stack.setCurrentWidget(self.result_page); self.result_heading.setText(f"{title} · 挂单结果"); self.result_meta.setText("正在抓取并整理挂单，请稍候…")
         for table in self.result_tables.values(): table.setRowCount(0)
-        self.worker=(CraftedQueryWorker(settings) if self.current_crafted_mode else YellowAccessoryQueryWorker(settings)); self.worker.progress.connect(self.yellow_accessory_progress_label.setText); self.worker.completed.connect(self._yellow_accessory_query_finished if not self.current_crafted_mode else self._crafted_query_finished); self.worker.failed.connect(self._query_failed); self.worker.finished.connect(self._worker_stopped); self.worker.start()
+        self.worker = (
+            CraftedQueryWorker(settings)
+            if self.current_crafted_mode
+            else YellowAccessoryQueryWorker(settings)
+        )
+        self.worker.progress.connect(self.yellow_accessory_progress_label.setText)
+        self.worker.completed.connect(
+            self._crafted_query_finished
+            if self.current_crafted_mode
+            else self._yellow_accessory_query_finished
+        )
+        self.worker.failed.connect(self._query_failed)
+        self.worker.finished.connect(self._worker_stopped)
+        if not self.current_crafted_mode:
+            self.worker.partial.connect(self._yellow_accessory_query_partial)
+            self.worker.notice.connect(self._yellow_accessory_fetch_notice)
+        self.worker.start()
 
     def cancel_query(self) -> None:
         if self.worker and self.worker.isRunning():
@@ -11855,10 +12050,90 @@ class MainWindow(QMainWindow):
         if result.get("verification_required"):
             QTimer.singleShot(0, self.open_verification_dialog)
 
-    def _yellow_accessory_query_finished(self, result: dict) -> None:
-        self.current_result=result; self.yellow_accessory_progress_label.setText("联机抓取受限" if result.get("fetch_errors") else f"候选 {result['pool_size']} 条")
+    def _yellow_accessory_fetch_notice(self, info: dict) -> None:
+        self._yellow_background_pending = True
+        initial_pages = int(info.get("initial_pages") or 0)
+        total_pages = int(info.get("total_pages") or 0)
+        QMessageBox.information(
+            self,
+            "挂单数量较多",
+            (
+                f"当前条件约需分析 {total_pages} 页挂单，数量较多。\n\n"
+                f"程序会先分析前 {initial_pages} 页并立即展示，"
+                "其余页面将在后台逐步处理。你可以先查看首批结果。"
+            ),
+        )
+
+    def _yellow_accessory_query_partial(self, result: dict) -> None:
+        self._yellow_partial_result = result
+        self.current_result = result
         self._render_result(result)
-        if result.get("verification_required"): QTimer.singleShot(0,self.open_verification_dialog)
+        batch = result.get("fetch_batch") or {}
+        analyzed = int(batch.get("analyzed_pages") or 0)
+        total = int(batch.get("total_pages") or 0)
+        remaining = int(batch.get("remaining_pages") or 0)
+        if remaining:
+            self.yellow_accessory_progress_label.setText(
+                f"首批 {analyzed}/{total} 页已展示 · "
+                f"剩余 {remaining} 页后台分析中"
+            )
+        else:
+            self.yellow_accessory_progress_label.setText(
+                f"已完成 {analyzed}/{total} 页"
+            )
+
+    def _yellow_accessory_query_finished(self, result: dict) -> None:
+        batch = result.get("fetch_batch") or {}
+        if self._yellow_background_pending:
+            partial = self._yellow_partial_result
+            if batch.get("complete"):
+                answer = QMessageBox.question(
+                    self,
+                    "后台分析完成",
+                    (
+                        f"数据已处理完成，一共 {result.get('pool_size', 0)} 条挂单。\n\n"
+                        "是否现在更新为完整结果？"
+                    ),
+                    QMessageBox.StandardButton.Yes
+                    | QMessageBox.StandardButton.No,
+                    QMessageBox.StandardButton.Yes,
+                )
+                if answer == QMessageBox.StandardButton.Yes:
+                    self.current_result = result
+                    self._render_result(result)
+                    self.yellow_accessory_progress_label.setText(
+                        f"候选 {result.get('pool_size', 0)} 条 · 后台分析完成"
+                    )
+                else:
+                    if partial is not None:
+                        self.current_result = partial
+                        self._render_result(partial)
+                    analyzed = int(batch.get("analyzed_pages") or 0)
+                    total = int(batch.get("total_pages") or 0)
+                    self.yellow_accessory_progress_label.setText(
+                        f"保留首批结果 · 完整结果未应用（{analyzed}/{total} 页）"
+                    )
+            else:
+                if partial is not None:
+                    self.current_result = partial
+                    self._render_result(partial)
+                else:
+                    self.current_result = result
+                    self._render_result(result)
+                self.yellow_accessory_progress_label.setText(
+                    "后台分析未完成 · 已保留当前结果"
+                )
+            self._yellow_background_pending = False
+        else:
+            self.current_result = result
+            self.yellow_accessory_progress_label.setText(
+                "联机抓取受限"
+                if result.get("fetch_errors")
+                else f"候选 {result.get('pool_size', 0)} 条"
+            )
+            self._render_result(result)
+        if result.get("verification_required"):
+            QTimer.singleShot(0, self.open_verification_dialog)
 
     def _crafted_query_finished(self, result: dict) -> None:
         self.current_result=result

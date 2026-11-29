@@ -2203,6 +2203,11 @@ def run_query(
         state_conflict = False
         for key, wanted in state_filters.items():
             actual = row["derived"].get(key)
+            if key == "形态" and wanted == "有型" and actual is None:
+                # Unique listings normally call out ethereal items explicitly.
+                # A missing form marker therefore means ordinary/non-ethereal.
+                actual = "有型"
+                row["derived"][key] = actual
             if wanted == "已打孔" and actual and actual.endswith("孔"):
                 passed = actual != "未打孔"
             else:

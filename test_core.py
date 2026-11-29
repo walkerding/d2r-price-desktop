@@ -946,6 +946,26 @@ class DesktopCoreTests(unittest.TestCase):
         self.assertEqual(row["derived"]["成品防御"], 133)
         self.assertEqual(row["confidence"], "trusted")
 
+    def test_unique_form_filter_infers_non_ethereal_when_omitted(self):
+        result = core.run_query(
+            "harlequin-crest",
+            core.QuerySettings(
+                source="sample",
+                states={"形态": "有型"},
+            ),
+        )
+
+        self.assertGreater(len(result["groups"]["matched"]), 10)
+        self.assertEqual(result["groups"]["unknown"], [])
+        self.assertTrue(all(
+            row["derived"]["形态"] == "有型"
+            for row in result["groups"]["matched"]
+        ))
+        self.assertTrue(any(
+            "无形" in row["title"]
+            for row in result["groups"]["outside"]
+        ))
+
         wraithstep = core._standardize_listing(
             "wraithstep",
             {"title": "107怨灵步", "price": "1"},

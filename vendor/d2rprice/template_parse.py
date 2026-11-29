@@ -25,10 +25,22 @@ from d2rprice.affix_parse import parse_jewel
 
 UNKNOWN = None
 
-# 无形：写「无形」或「ETH」
-_UN_ETHEREAL = re.compile(r"无形|非有形|ETH(?!\w)", re.I)
-# 明确说「有型」的
-_FORMED = re.compile(r"有型|有形(?!态)|非无形")
+# 否定写法必须先于普通关键词判断，否则「非无形」会被当成「无形」。
+_NEGATED_ETHEREAL = re.compile(
+    r"(?:非|不是|并非)\s*(?:无形|ETH(?![A-Za-z0-9]))",
+    re.I,
+)
+_NEGATED_FORMED = re.compile(
+    r"(?:非|不是|并非)\s*(?:有型|有形)",
+    re.I,
+)
+_ETHEREAL = re.compile(r"无形|ETH(?![A-Za-z0-9])", re.I)
+_FORMED = re.compile(r"有型|有形(?!态)")
+
+
+def has_form_mention(title: str) -> bool:
+    return bool(_ETHEREAL.search(title) or _FORMED.search(title))
+
 
 # 打孔：3孔 / 已打孔 / 打孔 / 开孔 / 1孔未镶嵌
 _SOCKET = re.compile(r"(\d)\s*孔|打孔|开孔|已孔|未打孔|已打孔|孔未镶|孔已镶")
@@ -66,9 +78,17 @@ class TemplateRow:
 
 def detect_ethereal(title: str) -> str | None:
     """有型 / 无形。判断不出返回 None（unknown）。"""
-    if _UN_ETHEREAL.search(title):
+    if _NEGATED_ETHEREAL.search(title):
+        return "有型"
+    if _NEGATED_FORMED.search(title):
         return "无形"
-    if _FORMED.search(title):
+    ethereal = _ETHEREAL.search(title)
+    formed = _FORMED.search(title)
+    if ethereal and formed:
+        return None
+    if ethereal:
+        return "无形"
+    if formed:
         return "有型"
     return None
 

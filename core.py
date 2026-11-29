@@ -445,6 +445,31 @@ def _known_names_for_item(item: dict) -> set[str]:
     }
 
 
+FORM_INCAPABLE_SLOTS = frozenset({
+    "戒指", "项链", "护身符", "珠宝", "咒符",
+    "超大护身符", "大型护身符", "小型护身符",
+})
+NO_ETHEREAL_BASES = frozenset({"相位之刃"})
+
+
+def _natural_item_form(item: dict) -> str | None:
+    """Return a form fixed by the unique item definition, if any."""
+    for entry in item.get("affixes") or []:
+        text = entry.get("text") or entry.get("t") or ""
+        if "无形的" in text:
+            return "无形"
+    if (item.get("base") or {}).get("cn") in NO_ETHEREAL_BASES:
+        return "有型"
+    return None
+
+
+def _supports_form_state(item: dict) -> bool:
+    return (
+        item.get("slot") not in FORM_INCAPABLE_SLOTS
+        and _natural_item_form(item) is None
+    )
+
+
 def _mask_item_names(item: dict, title: str) -> str:
     """Blank known item names before short aliases are matched.
 
@@ -790,6 +815,10 @@ def item_detail(slug: str) -> dict:
         else 0
     )
     socket_locked = socket_capacity > 1
+    states = [
+        state for state in item.get("states") or []
+        if state.get("key") != "形态" or _supports_form_state(item)
+    ]
     return {
         "slug": slug,
         "name": item.get("display_name") or names.get("cn") or slug,
@@ -812,7 +841,7 @@ def item_detail(slug: str) -> dict:
         "fixed": fixed,
         "variable": variable,
         "groups": groups,
-        "states": item.get("states") or [],
+        "states": states,
         "fetch": fetch,
         "has_samples": (SAMPLE_DIR / f"{slug}.json").is_file(),
         "socket_capacity": socket_capacity,
@@ -1782,8 +1811,16 @@ def _standardize_listing(
         for entry in matched_mutex
     }
     jewel = jewel_info.as_dict() if jewel_info is not None else None
+    natural_form = _natural_item_form(item)
+    masked_title = _mask_item_names(item, title)
+    detected_form = template_parse.detect_ethereal(masked_title)
+    form = (
+        None
+        if not _supports_form_state(item) and natural_form is None
+        else natural_form or detected_form
+    )
     derived = {
-        "形态": template_parse.detect_ethereal(title),
+        "形态": form,
         "打孔": template_parse.detect_socket(title),
         "镶嵌": template_parse.detect_inlaid(title),
         "镶嵌物": template_parse.jewel_text(title) if jewel_info else None,
@@ -2203,16 +2240,19 @@ def run_query(
         state_conflict = False
         for key, wanted in state_filters.items():
             actual = row["derived"].get(key)
+            inferred = False
             if key == "形态" and wanted == "有型" and actual is None:
-                # Unique listings normally call out ethereal items explicitly.
-                # A missing form marker therefore means ordinary/non-ethereal.
-                actual = "有型"
-                row["derived"][key] = actual
-            if wanted == "已打孔" and actual and actual.endswith("孔"):
+                masked_title = _mask_item_names(item, row["title"])
+                if not template_parse.has_form_mention(masked_title):
+                    passed = True
+                    inferred = True
+                else:
+                    passed = False
+            elif wanted == "已打孔" and actual and actual.endswith("孔"):
                 passed = actual != "未打孔"
             else:
                 passed = actual == wanted
-            if actual is None:
+            if actual is None and not inferred:
                 state_unknown = True
             elif not passed:
                 state_conflict = True
@@ -2266,7 +2306,6 @@ def run_query(
         has_tradeable_fields = bool(
             config.counted_keys()
             or detail["groups"]
-            or (state_filters and detail["states"])
         )
         has_observation = bool(
             row["values"]

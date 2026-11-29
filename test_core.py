@@ -958,13 +958,69 @@ class DesktopCoreTests(unittest.TestCase):
         self.assertGreater(len(result["groups"]["matched"]), 10)
         self.assertEqual(result["groups"]["unknown"], [])
         self.assertTrue(all(
-            row["derived"]["形态"] == "有型"
+            row["derived"].get("形态") != "无形"
             for row in result["groups"]["matched"]
         ))
         self.assertTrue(any(
             "无形" in row["title"]
             for row in result["groups"]["outside"]
         ))
+
+    def test_unique_form_state_and_natural_form_rules(self):
+        def state_keys(slug):
+            return {
+                state["key"]
+                for state in core.item_detail(slug)["states"]
+            }
+
+        self.assertNotIn("形态", state_keys("the-stone-of-jordan"))
+        self.assertNotIn("形态", state_keys("maras-kaleidoscope"))
+        self.assertNotIn("形态", state_keys("azurewrath"))
+        self.assertNotIn("形态", state_keys("wraith-flight"))
+        self.assertIn("形态", state_keys("harlequin-crest"))
+
+        self.assertIsNone(
+            core._standardize_listing(
+                "harlequin-crest",
+                {"title": "谐角之冠 军帽", "price": "1"},
+            )["derived"]["形态"]
+        )
+        self.assertEqual(
+            core._standardize_listing(
+                "harlequin-crest",
+                {"title": "非无形 谐角之冠 军帽", "price": "1"},
+            )["derived"]["形态"],
+            "有型",
+        )
+        self.assertEqual(
+            core._standardize_listing(
+                "azurewrath",
+                {"title": "碧蓝怒火", "price": "1"},
+            )["derived"]["形态"],
+            "有型",
+        )
+        self.assertEqual(
+            core._standardize_listing(
+                "wraith-flight",
+                {"title": "死灵夜翔", "price": "1"},
+            )["derived"]["形态"],
+            "无形",
+        )
+        self.assertIsNone(
+            core._standardize_listing(
+                "the-stone-of-jordan",
+                {"title": "乔丹之石", "price": "1"},
+            )["derived"]["形态"]
+        )
+
+    def test_form_text_parser_handles_negated_wording(self):
+        detect = core.template_parse.detect_ethereal
+        self.assertEqual(detect("非无形军帽"), "有型")
+        self.assertEqual(detect("不是无形"), "有型")
+        self.assertEqual(detect("非ETH军帽"), "有型")
+        self.assertEqual(detect("非有形"), "无形")
+        self.assertEqual(detect("不是有形"), "无形")
+        self.assertIsNone(detect("有形/无形 可选"))
 
         wraithstep = core._standardize_listing(
             "wraithstep",

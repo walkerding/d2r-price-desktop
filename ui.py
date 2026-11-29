@@ -7288,9 +7288,15 @@ class MainWindow(QMainWindow):
         container = QFrame(); container.setObjectName("variableBlock")
         row = QHBoxLayout(container); remove = QPushButton("×"); remove.setFixedWidth(30)
         remove.clicked.connect(lambda _c=False,k=key:self._remove_yellow_accessory_condition(k))
-        row.addWidget(remove); row.addWidget(QLabel(affix["label"]))
+        row.addWidget(remove)
+        label = QLabel(affix["label"])
+        label.setMinimumWidth(230)
+        row.addWidget(label)
         low,high=QLineEdit(),QLineEdit(); low.setValidator(QIntValidator(affix["minimum"],affix["maximum"],low)); high.setValidator(QIntValidator(affix["minimum"],affix["maximum"],high))
-        row.addWidget(low,1); row.addWidget(QLabel("–")); row.addWidget(high,1)
+        row.addWidget(low)
+        row.addWidget(QLabel("–"))
+        row.addWidget(high)
+        row.addStretch(1)
         self._set_defense_placeholders(low,high,affix["minimum"],affix["maximum"])
         self._normalize_line_edits(container)
         self.yellow_accessory_condition_layout.addWidget(container)
@@ -7300,6 +7306,7 @@ class MainWindow(QMainWindow):
     def show_yellow_accessory(self, slot: str, weapon_category: str = "") -> None:
         self.current_crafted_mode = False
         self.current_yellow_accessory_slot=slot; self.current_yellow_weapon_category=weapon_category; self.current_mode="yellow_accessory"
+        self.yellow_accessory_recipe_area.setVisible(False)
         title=yellow_accessory_query.LABELS[slot] + (f" · {weapon_category}" if weapon_category else "")
         self.detail_title.setText(title); self.detail_meta.setText("黄色亮金装备 · 最多6条稀有词缀")
         self.yellow_accessory_title.setText(title); self._clear_yellow_accessory_conditions()

@@ -1,5 +1,5 @@
 #define MyAppName "D2R 国服查价器"
-#define MyAppVersion "0.1.4"
+#define MyAppVersion "0.1.5"
 #define MyAppPublisher "D2R Price Desktop"
 #define MyAppExeName "D2RPriceDesktop.exe"
 
@@ -23,7 +23,7 @@ SolidCompression=yes
 WizardStyle=modern
 CloseApplications=yes
 RestartApplications=no
-VersionInfoVersion=0.1.4.0
+VersionInfoVersion=0.1.5.0
 VersionInfoDescription={#MyAppName} 安装程序
 VersionInfoProductName={#MyAppName}
 VersionInfoProductVersion={#MyAppVersion}

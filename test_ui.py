@@ -2958,12 +2958,20 @@ class DesktopUiTests(unittest.TestCase):
         self.assertEqual(self.window.current_mode,"yellow_accessory")
         self.assertEqual(self.window.yellow_accessory_category_combo.count(),4)
         self.assertFalse(self.window.yellow_accessory_base_area.isVisible())
+        self.assertTrue(self.window.yellow_accessory_recipe_area.isHidden())
         for cat,key in (("核心词条","fcr"),("核心词条","life"),("抗性与其他","all_resistance")):
             self.window.yellow_accessory_category_combo.setCurrentIndex(self.window.yellow_accessory_category_combo.findData(cat))
             self.window.yellow_accessory_affix_combo.setCurrentIndex(self.window.yellow_accessory_affix_combo.findData(key))
             self.window.yellow_accessory_add_button.click()
         self.app.processEvents()
         self.assertEqual(set(self.window.yellow_accessory_condition_widgets),{"fcr","life","all_resistance"})
+        _container, low, high, _affix = (
+            self.window.yellow_accessory_condition_widgets["fcr"]
+        )
+        self.assertTrue(all(
+            edit.maximumWidth() <= 180
+            for edit in (low, high)
+        ))
         result=yellow_accessory_query.evaluate_rows([{"title":"10施法40生命10全抗","price":"1","url":"","shop_number":"1"}],yellow_accessory_query.YellowAccessorySettings(slot="ring",source="sample",conditions=(yellow_accessory_query.YellowAccessoryCondition("fcr",10,10),yellow_accessory_query.YellowAccessoryCondition("life",35,40),yellow_accessory_query.YellowAccessoryCondition("all_resistance",10,15))))
         self.window._render_result(result)
         text=self.window.result_tables["matched"].item(0,1).text()
@@ -2974,6 +2982,12 @@ class DesktopUiTests(unittest.TestCase):
         self.assertGreater(self.window.yellow_accessory_base_combo.count(),1)
         self.window.tree.setCurrentItem(nodes["belt"]); self.app.processEvents()
         self.assertEqual(self.window.yellow_accessory_base_combo.count(),1)
+        self.window.show_crafted("weapon")
+        self.app.processEvents()
+        self.assertTrue(self.window.yellow_accessory_recipe_area.isVisible())
+        self.window.show_yellow_accessory("weapon", "斧")
+        self.app.processEvents()
+        self.assertTrue(self.window.yellow_accessory_recipe_area.isHidden())
 
     def test_crafted_all_parts_and_recipe_conditions(self):
         nodes={}; weapon_nodes=0

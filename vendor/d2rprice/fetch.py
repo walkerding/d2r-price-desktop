@@ -147,6 +147,7 @@ class Fetcher:
             "window._waf_is_mobile",
             "aliyunCaptcha",
             "请完成以下操作，验证您是真人",
+            "您访问页面频次过快",
         )
         return any(marker in html for marker in markers)
 

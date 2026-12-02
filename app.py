@@ -57,9 +57,6 @@ def main() -> int:
                 ok=True,
                 frozen=bool(getattr(sys, "frozen", False)),
                 items=len(core.ITEMS),
-                samples=sum(
-                    1 for item in core.ITEMS if item["has_samples"]
-                ),
                 currency_cards=len(core.currency_cards()),
                 window_title=window.windowTitle(),
                 resource_root=str(app_paths.RESOURCE_ROOT),

@@ -396,6 +396,17 @@ class DesktopUiTests(unittest.TestCase):
         settings = self.window._collect_settings()
         self.assertEqual(settings.ranges["-敌人的闪电抗性"], (18.0, 20.0))
 
+    def test_item_ui_does_not_mention_local_samples(self):
+        self.window.show_item("griffons-eye")
+        self.app.processEvents()
+        self.assertNotIn("本地样本", self.window.detail_meta.text())
+        labels = []
+        iterator = QTreeWidgetItemIterator(self.window.tree)
+        while iterator.value():
+            labels.append(iterator.value().text(0))
+            iterator += 1
+        self.assertFalse(any("样本" in label for label in labels))
+
     def test_ormus_random_sorceress_skill_selector(self):
         self.window.show_item("ormus-robes")
         self.app.processEvents()

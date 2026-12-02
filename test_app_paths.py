@@ -1,6 +1,8 @@
 from __future__ import annotations
 
 import unittest
+from pathlib import Path
+from unittest.mock import patch
 
 import app_paths
 import core
@@ -26,6 +28,10 @@ class AppPathTests(unittest.TestCase):
                 str(app_paths.PROJECT_ROOT)
             )
         )
+
+    def test_historical_samples_are_not_required_for_startup(self):
+        with patch.object(app_paths, "SAMPLE_DIR", Path("missing-samples")):
+            self.assertEqual(app_paths.validation_error(), "")
 
 
 if __name__ == "__main__":

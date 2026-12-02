@@ -8,7 +8,7 @@ from pathlib import Path
 
 APP_NAME = "D2RPriceDesktop"
 APP_DISPLAY_NAME = "D2R 国服查价器"
-APP_VERSION = "0.1.10"
+APP_VERSION = "0.1.11"
 
 PROJECT_ROOT = Path(__file__).resolve().parent
 IS_FROZEN = bool(getattr(sys, "frozen", False))
@@ -74,7 +74,6 @@ def validation_error() -> str:
         for path in (
             DATABASE_PATH,
             CATALOG_PATH,
-            SAMPLE_DIR,
             PRICING_PACKAGE_ROOT,
         )
         if not path.exists()

@@ -6155,8 +6155,7 @@ class MainWindow(QMainWindow):
                     parent_node.addChild(separator)
                     section_nodes[section_key] = separator
             child = QTreeWidgetItem([
-                row["name"]
-                + ("" if row["has_samples"] else "  ·无样本"),
+                row["name"],
                 row["base"],
             ])
             child.setData(0, Qt.ItemDataRole.UserRole, {
@@ -9120,10 +9119,9 @@ class MainWindow(QMainWindow):
 
         self.detail_title.setText(detail["name"])
         fetch_note = "特殊渠道配置" if detail["fetch"] else "按物品检索词"
-        sample_note = "有本地样本" if detail["has_samples"] else "无本地样本"
         self.detail_meta.setText(
             f"{detail['name_en']} · {detail['base']}（{detail['grade']}）"
-            f" · 部位：{detail['slot']} · {sample_note} · {fetch_note}"
+            f" · 部位：{detail['slot']} · {fetch_note}"
             + (
                 f" · 原名：{detail['canonical_name']}"
                 if detail["canonical_name"] != detail["name"]
@@ -10941,13 +10939,6 @@ class MainWindow(QMainWindow):
     def start_currency_query(self) -> None:
         if self.worker and self.worker.isRunning():
             return
-        if self.source_mode == "sample":
-            QMessageBox.information(
-                self,
-                "通货使用实时数据",
-                "通货模块暂未保存本地样本，将自动切换为实时抓取。",
-            )
-            self.source_mode = "live"
         item = currency_query.item_for(self.current_currency_key)
         realm = self.realm_combo.currentData() or {}
         settings = currency_query.CurrencyQuerySettings(

@@ -25,9 +25,30 @@ try {
         throw "PyInstaller build failed."
     }
 
+    # Test fixtures stay in source control, but production packages are
+    # live-only and must not ship the historical sample directory.
+    $appRoot = Join-Path $root "dist\D2RPriceDesktop"
+    $sampleDirs = @(
+        (Join-Path $appRoot "_internal\vendor\d2rprice_data\samples"),
+        (Join-Path $appRoot "vendor\d2rprice_data\samples")
+    )
+    foreach ($sampleDir in $sampleDirs) {
+        if (-not (Test-Path -LiteralPath $sampleDir)) {
+            continue
+        }
+        $resolved = (Resolve-Path -LiteralPath $sampleDir).Path
+        if (-not $resolved.StartsWith(
+            (Resolve-Path -LiteralPath $appRoot).Path,
+            [StringComparison]::OrdinalIgnoreCase
+        )) {
+            throw "Refusing to remove unexpected sample path: $resolved"
+        }
+        Remove-Item -LiteralPath $resolved -Recurse -Force
+    }
+
     $buildInfo = @(
         "Product: D2R 国服查价器",
-        "Version: 0.1.10",
+        "Version: 0.1.11",
         "Built: $((Get-Date).ToString('yyyy-MM-dd HH:mm:ss K'))",
         "Python: $(& $python -c 'import platform; print(platform.python_version())')",
         "Target: Windows x64"

@@ -1,7 +1,7 @@
 VSVersionInfo(
   ffi=FixedFileInfo(
-    filevers=(0, 1, 9, 0),
-    prodvers=(0, 1, 9, 0),
+    filevers=(0, 1, 10, 0),
+    prodvers=(0, 1, 10, 0),
     mask=0x3f,
     flags=0x0,
     OS=0x40004,
@@ -16,11 +16,11 @@ VSVersionInfo(
         [
           StringStruct(u'CompanyName', u'D2R Price Desktop'),
           StringStruct(u'FileDescription', u'D2R 国服查价器'),
-          StringStruct(u'FileVersion', u'0.1.9'),
+          StringStruct(u'FileVersion', u'0.1.10'),
           StringStruct(u'InternalName', u'D2RPriceDesktop'),
           StringStruct(u'OriginalFilename', u'D2RPriceDesktop.exe'),
           StringStruct(u'ProductName', u'D2R 国服查价器'),
-          StringStruct(u'ProductVersion', u'0.1.9')
+          StringStruct(u'ProductVersion', u'0.1.10')
         ]
       )
     ]),

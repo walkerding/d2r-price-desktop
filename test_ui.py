@@ -341,9 +341,14 @@ class DesktopUiTests(unittest.TestCase):
             "-敌人的闪电抗性"
         ]
         self.assertTrue(all(
-            edit.maximumWidth() <= 180
+            edit.maximumWidth() == 118
             for edit in numeric_edits
         ))
+        self.assertLessEqual(
+            numeric_edits[1].geometry().left()
+            - (numeric_edits[0].geometry().right() + 1),
+            30,
+        )
 
     def test_variable_and_mutex_inputs_produce_query_ranges(self):
         self.window.show_item("renewed-bone-break")
@@ -447,6 +452,14 @@ class DesktopUiTests(unittest.TestCase):
         )
         self.assertIn("75", self.window.helmet_bounds_label.text())
         self.assertIn("286", self.window.helmet_bounds_label.text())
+        self.assertEqual(
+            self.window.helmet_ed_min_edit.placeholderText(),
+            "0",
+        )
+        self.assertEqual(
+            self.window.helmet_ed_max_edit.placeholderText(),
+            "15",
+        )
 
         self.window.helmet_base_combo.setCurrentIndex(
             self.window.helmet_base_combo.findData("usk")
@@ -493,6 +506,25 @@ class DesktopUiTests(unittest.TestCase):
         self.assertEqual(
             self.window.character_body_defense_max_edit.placeholderText(),
             "301",
+        )
+
+        self.assertEqual(self.window.body_ed_min_edit.placeholderText(), "0")
+        self.assertEqual(self.window.body_ed_max_edit.placeholderText(), "15")
+        self.assertEqual(
+            self.window.monarch_ed_min_edit.placeholderText(),
+            "0",
+        )
+        self.assertEqual(
+            self.window.monarch_ed_max_edit.placeholderText(),
+            "15",
+        )
+        self.assertEqual(
+            self.window.paladin_ed_min_edit.placeholderText(),
+            "0",
+        )
+        self.assertEqual(
+            self.window.paladin_ed_max_edit.placeholderText(),
+            "15",
         )
 
     def test_single_defense_bound_uses_gray_default(self):
@@ -591,6 +623,8 @@ class DesktopUiTests(unittest.TestCase):
             self.window.barbarian_form_combo.currentData(),
             "不限",
         )
+        self.assertEqual(self.window.barbarian_ed_min_edit.placeholderText(), "0")
+        self.assertEqual(self.window.barbarian_ed_max_edit.placeholderText(), "15")
 
         self.window.source_mode = "sample"
         self.window.start_barbarian_helmet_query()
@@ -628,6 +662,8 @@ class DesktopUiTests(unittest.TestCase):
             self.window.druid_skill_combo.currentData(),
             "不限",
         )
+        self.assertEqual(self.window.druid_ed_min_edit.placeholderText(), "0")
+        self.assertEqual(self.window.druid_ed_max_edit.placeholderText(), "15")
         self.window.source_mode = "sample"
         self.window.start_druid_helmet_query()
         loop = QEventLoop()

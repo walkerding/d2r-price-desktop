@@ -288,6 +288,7 @@ class BodyArmorQuerySettings:
     strength_mode: str = "不超过200"
     sockets: tuple[int, ...] = (0, 4)
     defense: tuple[int, int] | None = None
+    enhanced_defense: tuple[int, int] | None = None
     base_code: str = ""
     season: str = ""
     mode: str = ""
@@ -326,6 +327,10 @@ def evaluate_rows(
             raise ValueError(
                 f"防御范围超出可能值：允许 {minimum}–{maximum}。"
             )
+    if settings.enhanced_defense:
+        low, high = settings.enhanced_defense
+        if low > high or low < 0 or high > 15:
+            raise ValueError("底材 ED 范围必须在0–15之间且低值不大于高值。")
 
     groups = {
         "matched": [],
@@ -374,6 +379,24 @@ def evaluate_rows(
             }
             else row["sockets"]
         )
+        if (
+            settings.enhanced_defense
+            and settings.enhanced_defense != (0, 15)
+        ):
+            if row["enhanced_defense"] is None:
+                row["group"] = "unknown"
+                row["reason"] = "没有写出底材 ED"
+                groups["unknown"].append(row)
+                continue
+            low, high = settings.enhanced_defense
+            if not low <= row["enhanced_defense"] <= high:
+                row["group"] = "outside"
+                row["reason"] = (
+                    f"底材 ED {row['enhanced_defense']}% "
+                    f"不在 {low}–{high}%"
+                )
+                groups["outside"].append(row)
+                continue
         if row["defense"] is None:
             row["group"] = "unknown"
             row["reason"] = (

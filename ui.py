@@ -1355,7 +1355,7 @@ class MainWindow(QMainWindow):
 
         helmet_form, helmet_form_layout = self._new_block("variableBlock")
         helmet_intro = QLabel(
-            "查询精华通用头盔底材。防御分别填写最小值和最大值，"
+            "查询精华通用头盔底材。防御和底材 ED 分别填写最小值和最大值，"
             "定值查询时两框填写相同数字；底材可以指定，也可以跨底材查询。"
         )
         helmet_intro.setWordWrap(True)
@@ -1380,6 +1380,28 @@ class MainWindow(QMainWindow):
         self.helmet_bounds_label.setObjectName("meta")
         defense_row.addWidget(self.helmet_bounds_label, 1)
         helmet_form_layout.addLayout(defense_row)
+
+        helmet_ed_row = QHBoxLayout()
+        helmet_ed_row.addWidget(QLabel("底材 ED"))
+        self.helmet_ed_min_edit = QLineEdit()
+        self.helmet_ed_min_edit.setValidator(
+            QIntValidator(0, 15, self.helmet_ed_min_edit)
+        )
+        helmet_ed_row.addWidget(self.helmet_ed_min_edit, 1)
+        helmet_ed_row.addWidget(QLabel("–"))
+        self.helmet_ed_max_edit = QLineEdit()
+        self.helmet_ed_max_edit.setValidator(
+            QIntValidator(0, 15, self.helmet_ed_max_edit)
+        )
+        helmet_ed_row.addWidget(self.helmet_ed_max_edit, 1)
+        self._set_defense_placeholders(
+            self.helmet_ed_min_edit,
+            self.helmet_ed_max_edit,
+            0,
+            15,
+        )
+        helmet_ed_row.addStretch(2)
+        helmet_form_layout.addLayout(helmet_ed_row)
 
         base_row = QHBoxLayout()
         base_row.addWidget(QLabel("底材"))
@@ -1443,7 +1465,8 @@ class MainWindow(QMainWindow):
         barbarian_form, barbarian_form_layout = self._new_block("mutexBlock")
         barbarian_intro = QLabel(
             "查询用于制作 5BO 头的野蛮人专属头盔底材。"
-            "只接受基础技能达到 3BO，并且当前为无孔或天然3孔的底材。"
+            "只接受基础技能达到 3BO，并且当前为无孔或天然3孔的底材；"
+            "支持底材 ED 区间筛选。"
         )
         barbarian_intro.setWordWrap(True)
         barbarian_form_layout.addWidget(barbarian_intro)
@@ -1477,6 +1500,28 @@ class MainWindow(QMainWindow):
         bonus_row.addWidget(self.barbarian_form_combo)
         bonus_row.addStretch(1)
         barbarian_form_layout.addLayout(bonus_row)
+
+        barbarian_ed_row = QHBoxLayout()
+        barbarian_ed_row.addWidget(QLabel("底材 ED"))
+        self.barbarian_ed_min_edit = QLineEdit()
+        self.barbarian_ed_min_edit.setValidator(
+            QIntValidator(0, 15, self.barbarian_ed_min_edit)
+        )
+        barbarian_ed_row.addWidget(self.barbarian_ed_min_edit, 1)
+        barbarian_ed_row.addWidget(QLabel("–"))
+        self.barbarian_ed_max_edit = QLineEdit()
+        self.barbarian_ed_max_edit.setValidator(
+            QIntValidator(0, 15, self.barbarian_ed_max_edit)
+        )
+        barbarian_ed_row.addWidget(self.barbarian_ed_max_edit, 1)
+        self._set_defense_placeholders(
+            self.barbarian_ed_min_edit,
+            self.barbarian_ed_max_edit,
+            0,
+            15,
+        )
+        barbarian_ed_row.addStretch(2)
+        barbarian_form_layout.addLayout(barbarian_ed_row)
         barbarian_layout.addWidget(barbarian_form)
 
         barbarian_note, barbarian_note_layout = self._new_block("stateBlock")
@@ -1514,7 +1559,8 @@ class MainWindow(QMainWindow):
         druid_form, druid_form_layout = self._new_block("variableBlock")
         druid_intro = QLabel(
             "查询德鲁伊专属头盔底材。当前主技能候选来自真实 DD373 挂单，"
-            "只覆盖已经观察到的 11 个 +3 技能，不是完整 staffmod 表。"
+            "只覆盖已经观察到的 11 个 +3 技能，不是完整 staffmod 表；"
+            "支持底材 ED 区间筛选。"
         )
         druid_intro.setWordWrap(True)
         druid_form_layout.addWidget(druid_intro)
@@ -1548,6 +1594,28 @@ class MainWindow(QMainWindow):
         self.druid_form_combo.addItem("无形", "无形")
         druid_options.addWidget(self.druid_form_combo, 1)
         druid_form_layout.addLayout(druid_options)
+
+        druid_ed_row = QHBoxLayout()
+        druid_ed_row.addWidget(QLabel("底材 ED"))
+        self.druid_ed_min_edit = QLineEdit()
+        self.druid_ed_min_edit.setValidator(
+            QIntValidator(0, 15, self.druid_ed_min_edit)
+        )
+        druid_ed_row.addWidget(self.druid_ed_min_edit, 1)
+        druid_ed_row.addWidget(QLabel("–"))
+        self.druid_ed_max_edit = QLineEdit()
+        self.druid_ed_max_edit.setValidator(
+            QIntValidator(0, 15, self.druid_ed_max_edit)
+        )
+        druid_ed_row.addWidget(self.druid_ed_max_edit, 1)
+        self._set_defense_placeholders(
+            self.druid_ed_min_edit,
+            self.druid_ed_max_edit,
+            0,
+            15,
+        )
+        druid_ed_row.addStretch(2)
+        druid_form_layout.addLayout(druid_ed_row)
         druid_layout.addWidget(druid_form)
 
         druid_note, druid_note_layout = self._new_block("stateBlock")
@@ -1582,7 +1650,7 @@ class MainWindow(QMainWindow):
 
         body_form, body_form_layout = self._new_block("fixedBlock")
         body_intro = QLabel(
-            "查询佣兵使用的无形精华胸甲。防御可填写最小值与最大值；"
+            "查询佣兵使用的无形精华胸甲。防御和底材 ED 可填写最小值与最大值；"
             "底材可以指定，也可以跨全部精华胸甲查询。"
         )
         body_intro.setWordWrap(True)
@@ -1626,6 +1694,28 @@ class MainWindow(QMainWindow):
         )
         bodydefense_row.addWidget(self.body_defense_max_edit, 1)
         body_form_layout.addLayout(bodydefense_row)
+
+        body_ed_row = QHBoxLayout()
+        body_ed_row.addWidget(QLabel("底材 ED"))
+        self.body_ed_min_edit = QLineEdit()
+        self.body_ed_min_edit.setValidator(
+            QIntValidator(0, 15, self.body_ed_min_edit)
+        )
+        body_ed_row.addWidget(self.body_ed_min_edit, 1)
+        body_ed_row.addWidget(QLabel("–"))
+        self.body_ed_max_edit = QLineEdit()
+        self.body_ed_max_edit.setValidator(
+            QIntValidator(0, 15, self.body_ed_max_edit)
+        )
+        body_ed_row.addWidget(self.body_ed_max_edit, 1)
+        self._set_defense_placeholders(
+            self.body_ed_min_edit,
+            self.body_ed_max_edit,
+            0,
+            15,
+        )
+        body_ed_row.addStretch(2)
+        body_form_layout.addLayout(body_ed_row)
 
         bodybase_row = QHBoxLayout()
         bodybase_row.addWidget(QLabel("底材"))
@@ -1820,7 +1910,7 @@ class MainWindow(QMainWindow):
         monarch_form, monarch_form_layout = self._new_block("variableBlock")
         monarch_intro = QLabel(
             "查询通用盾牌中唯一保留的精华底材“统治者大盾”。"
-            "支持君主盾、统盾、白统盾等市场称呼；防御与孔状态均可筛选。"
+            "支持君主盾、统盾、白统盾等市场称呼；防御、底材 ED 与孔状态均可筛选。"
         )
         monarch_intro.setWordWrap(True)
         monarch_form_layout.addWidget(monarch_intro)
@@ -1859,6 +1949,28 @@ class MainWindow(QMainWindow):
         self.monarch_bounds_label.setObjectName("meta")
         monarch_defense_row.addWidget(self.monarch_bounds_label, 1)
         monarch_form_layout.addLayout(monarch_defense_row)
+
+        monarch_ed_row = QHBoxLayout()
+        monarch_ed_row.addWidget(QLabel("底材 ED"))
+        self.monarch_ed_min_edit = QLineEdit()
+        self.monarch_ed_min_edit.setValidator(
+            QIntValidator(0, 15, self.monarch_ed_min_edit)
+        )
+        monarch_ed_row.addWidget(self.monarch_ed_min_edit, 1)
+        monarch_ed_row.addWidget(QLabel("–"))
+        self.monarch_ed_max_edit = QLineEdit()
+        self.monarch_ed_max_edit.setValidator(
+            QIntValidator(0, 15, self.monarch_ed_max_edit)
+        )
+        monarch_ed_row.addWidget(self.monarch_ed_max_edit, 1)
+        self._set_defense_placeholders(
+            self.monarch_ed_min_edit,
+            self.monarch_ed_max_edit,
+            0,
+            15,
+        )
+        monarch_ed_row.addStretch(2)
+        monarch_form_layout.addLayout(monarch_ed_row)
 
         monarch_options = QHBoxLayout()
         monarch_options.addWidget(QLabel("形态"))
@@ -1911,7 +2023,7 @@ class MainWindow(QMainWindow):
         paladin_form, paladin_form_layout = self._new_block("fixedBlock")
         paladin_intro = QLabel(
             "查询5种精华圣骑士盾。主要变量为全抗；支持有形、无形，"
-            "以及0孔、3孔、4孔筛选。"
+            "底材 ED，以及0孔、3孔、4孔筛选。"
         )
         paladin_intro.setWordWrap(True)
         paladin_form_layout.addWidget(paladin_intro)
@@ -1930,6 +2042,28 @@ class MainWindow(QMainWindow):
             )
         paladin_base_row.addWidget(self.paladin_shield_base_combo, 2)
         paladin_form_layout.addLayout(paladin_base_row)
+
+        paladin_ed_row = QHBoxLayout()
+        paladin_ed_row.addWidget(QLabel("底材 ED"))
+        self.paladin_ed_min_edit = QLineEdit()
+        self.paladin_ed_min_edit.setValidator(
+            QIntValidator(0, 15, self.paladin_ed_min_edit)
+        )
+        paladin_ed_row.addWidget(self.paladin_ed_min_edit, 1)
+        paladin_ed_row.addWidget(QLabel("–"))
+        self.paladin_ed_max_edit = QLineEdit()
+        self.paladin_ed_max_edit.setValidator(
+            QIntValidator(0, 15, self.paladin_ed_max_edit)
+        )
+        paladin_ed_row.addWidget(self.paladin_ed_max_edit, 1)
+        self._set_defense_placeholders(
+            self.paladin_ed_min_edit,
+            self.paladin_ed_max_edit,
+            0,
+            15,
+        )
+        paladin_ed_row.addStretch(2)
+        paladin_form_layout.addLayout(paladin_ed_row)
 
         paladin_resistance_row = QHBoxLayout()
         paladin_resistance_row.addWidget(QLabel("全抗"))
@@ -4971,7 +5105,8 @@ class MainWindow(QMainWindow):
         for edit in widget.findChildren(QLineEdit):
             if isinstance(edit.validator(), QIntValidator):
                 edit.setMinimumWidth(64)
-                edit.setMaximumWidth(180)
+                if edit.maximumWidth() > 180:
+                    edit.setMaximumWidth(180)
 
     def _build_result_table(self) -> QTableWidget:
         table = QTableWidget(0, 5)
@@ -9009,28 +9144,27 @@ class MainWindow(QMainWindow):
         variable_box.setObjectName("variableBlock")
         variable_outer = QVBoxLayout(variable_box)
         variable_outer.setContentsMargins(12, 9, 12, 9)
-        variable_layout = QGridLayout()
+        variable_layout = QVBoxLayout()
         variable_outer.addLayout(variable_layout)
         variable_layout.setContentsMargins(12, 9, 12, 9)
-        variable_layout.setHorizontalSpacing(8)
-        variable_layout.setVerticalSpacing(5)
+        variable_layout.setSpacing(5)
         counted_variables = [row for row in detail["variable"] if row["counted"]]
-        row_offset = 0
         if not detail["variable"]:
-            variable_layout.addWidget(QLabel("无可变词条"), 0, 0, 1, 3)
-        else:
-            variable_layout.addWidget(QLabel(""), 0, 0)
-            for column, text in enumerate(("min", "max"), start=1):
-                header = QLabel(text)
-                header.setObjectName("meta")
-                variable_layout.addWidget(header, 0, column)
-            row_offset = 1
-        for variable_index, variable in enumerate(detail["variable"]):
-            row_index = variable_index + row_offset
+            variable_layout.addWidget(QLabel("无可变词条"))
+        for variable in detail["variable"]:
+            range_row = QWidget()
+            range_layout = QHBoxLayout(range_row)
+            range_layout.setContentsMargins(0, 0, 0, 0)
+            range_layout.setSpacing(6)
             display = variable["text"].replace("{v1}", "X").replace("{v}", "X")
-            variable_layout.addWidget(QLabel(display), row_index, 0)
+            name_label = QLabel(display)
+            name_label.setMinimumWidth(220)
+            range_layout.addWidget(name_label)
+            range_layout.addWidget(QLabel("min"))
             low = QLineEdit()
             high = QLineEdit()
+            low.setMaximumWidth(118)
+            high.setMaximumWidth(118)
             low.setValidator(QIntValidator(-999, 9999, low))
             high.setValidator(QIntValidator(-999, 9999, high))
             if variable["counted"]:
@@ -9043,8 +9177,12 @@ class MainWindow(QMainWindow):
                 high.setEnabled(False)
                 low.setPlaceholderText("暂不参与筛选")
                 high.setPlaceholderText("暂不参与筛选")
-            variable_layout.addWidget(low, row_index, 1)
-            variable_layout.addWidget(high, row_index, 2)
+            range_layout.addWidget(low)
+            range_layout.addWidget(QLabel("–"))
+            range_layout.addWidget(high)
+            range_layout.addWidget(QLabel("max"))
+            range_layout.addStretch(1)
+            variable_layout.addWidget(range_row)
             self.variable_inputs[variable["key"]] = (low, high)
 
         if not counted_variables:
@@ -9056,17 +9194,7 @@ class MainWindow(QMainWindow):
                 "查价将按物品身份和当前样本进行比较。"
             )
             hint.setWordWrap(True)
-            variable_layout.addWidget(
-                hint,
-                len(detail["variable"]) + row_offset,
-                0,
-                1,
-                3,
-            )
-        variable_layout.setColumnStretch(0, 5)
-        variable_layout.setColumnStretch(1, 0)
-        variable_layout.setColumnStretch(2, 0)
-        variable_layout.setColumnStretch(3, 1)
+            variable_layout.addWidget(hint)
         self.detail_layout.addWidget(variable_box)
 
         if detail["groups"]:
@@ -9428,6 +9556,11 @@ class MainWindow(QMainWindow):
                 self.helmet_defense_min_edit,
                 self.helmet_defense_max_edit,
             )
+            enhanced_defense = self._parse_optional_defense(
+                self.helmet_ed_min_edit,
+                self.helmet_ed_max_edit,
+                "底材 ED",
+            )
         except (TypeError, ValueError) as exc:
             QMessageBox.warning(self, "防御范围有误", str(exc))
             return
@@ -9451,6 +9584,7 @@ class MainWindow(QMainWindow):
             form=form,
             base_code=base_code,
             defense=defense,
+            enhanced_defense=enhanced_defense,
             season=realm.get("season", ""),
             mode=realm.get("mode", ""),
             version=realm.get("version", ""),
@@ -9477,6 +9611,15 @@ class MainWindow(QMainWindow):
     def start_barbarian_helmet_query(self) -> None:
         if self.worker and self.worker.isRunning():
             return
+        try:
+            enhanced_defense = self._parse_optional_defense(
+                self.barbarian_ed_min_edit,
+                self.barbarian_ed_max_edit,
+                "底材 ED",
+            )
+        except (TypeError, ValueError) as exc:
+            QMessageBox.warning(self, "底材 ED 范围有误", str(exc))
+            return
         realm = self.realm_combo.currentData() or {}
         settings = barbarian_helm_query.BarbarianHelmetQuerySettings(
             source=self.source_mode,
@@ -9484,6 +9627,7 @@ class MainWindow(QMainWindow):
             socket_mode=self.barbarian_socket_combo.currentData() or "不限",
             require_bc=self.barbarian_bc_check.isChecked(),
             require_fi=self.barbarian_fi_check.isChecked(),
+            enhanced_defense=enhanced_defense,
             season=realm.get("season", ""),
             mode=realm.get("mode", ""),
             version=realm.get("version", ""),
@@ -9510,12 +9654,22 @@ class MainWindow(QMainWindow):
     def start_druid_helmet_query(self) -> None:
         if self.worker and self.worker.isRunning():
             return
+        try:
+            enhanced_defense = self._parse_optional_defense(
+                self.druid_ed_min_edit,
+                self.druid_ed_max_edit,
+                "底材 ED",
+            )
+        except (TypeError, ValueError) as exc:
+            QMessageBox.warning(self, "底材 ED 范围有误", str(exc))
+            return
         realm = self.realm_combo.currentData() or {}
         settings = druid_helm_query.DruidHelmetQuerySettings(
             source=self.source_mode,
             primary_skill=self.druid_skill_combo.currentData() or "不限",
             socket_mode=self.druid_socket_combo.currentData() or "不限",
             form=self.druid_form_combo.currentData() or "不限",
+            enhanced_defense=enhanced_defense,
             season=realm.get("season", ""),
             mode=realm.get("mode", ""),
             version=realm.get("version", ""),
@@ -9546,6 +9700,11 @@ class MainWindow(QMainWindow):
             defense = self._parse_optional_defense(
                 self.body_defense_min_edit,
                 self.body_defense_max_edit,
+            )
+            enhanced_defense = self._parse_optional_defense(
+                self.body_ed_min_edit,
+                self.body_ed_max_edit,
+                "底材 ED",
             )
         except (TypeError, ValueError) as exc:
             QMessageBox.warning(self, "防御范围有误", str(exc))
@@ -9582,6 +9741,7 @@ class MainWindow(QMainWindow):
             strength_mode=self.body_strength_combo.currentData() or "不超过200",
             sockets=tuple(sockets),
             defense=defense,
+            enhanced_defense=enhanced_defense,
             base_code=base_code,
             season=realm.get("season", ""),
             mode=realm.get("mode", ""),
@@ -9692,6 +9852,11 @@ class MainWindow(QMainWindow):
                 self.monarch_defense_min_edit,
                 self.monarch_defense_max_edit,
             )
+            enhanced_defense = self._parse_optional_defense(
+                self.monarch_ed_min_edit,
+                self.monarch_ed_max_edit,
+                "底材 ED",
+            )
         except (TypeError, ValueError) as exc:
             QMessageBox.warning(self, "防御范围有误", str(exc))
             return
@@ -9725,6 +9890,7 @@ class MainWindow(QMainWindow):
             form=form,
             sockets=tuple(sockets),
             defense=defense,
+            enhanced_defense=enhanced_defense,
             season=realm.get("season", ""),
             mode=realm.get("mode", ""),
             version=realm.get("version", ""),
@@ -9757,6 +9923,11 @@ class MainWindow(QMainWindow):
                 self.paladin_resistance_max_edit,
                 "全抗",
             )
+            enhanced_defense = self._parse_optional_defense(
+                self.paladin_ed_min_edit,
+                self.paladin_ed_max_edit,
+                "底材 ED",
+            )
         except (TypeError, ValueError) as exc:
             QMessageBox.warning(self, "全抗范围有误", str(exc))
             return
@@ -9785,6 +9956,7 @@ class MainWindow(QMainWindow):
             form=self.paladin_shield_form_combo.currentData() or "不限",
             sockets=tuple(sockets),
             resistance=resistance,
+            enhanced_defense=enhanced_defense,
             base_code=self.paladin_shield_base_combo.currentData() or "",
             season=realm.get("season", ""),
             mode=realm.get("mode", ""),
@@ -12426,6 +12598,8 @@ class MainWindow(QMainWindow):
                 bits.append(f"全抗：{row['all_resistance']}")
             elif row.get("all_resistance_source") == "mention_without_value":
                 bits.append("全抗：提到但无数值")
+            if row.get("enhanced_defense") is not None:
+                bits.append(f"强化防御：{row['enhanced_defense']}%")
             if row.get("socket_state") == "natural4":
                 bits.append("天然4孔")
             elif row.get("socket_state") == "natural3":
@@ -12889,6 +13063,8 @@ class MainWindow(QMainWindow):
             bits.append(f"底材：{row['base']}")
             if row.get("base_grade"):
                 bits.append(row["base_grade"])
+            if row.get("enhanced_defense") is not None:
+                bits.append(f"强化防御：{row['enhanced_defense']}%")
             if row.get("primary_candidates"):
                 bits.append(
                     "+3技能：" + " / ".join(row["primary_candidates"])
@@ -12916,6 +13092,8 @@ class MainWindow(QMainWindow):
             bits.append(f"底材：{row['base']}")
             if row.get("base_grade"):
                 bits.append(row["base_grade"])
+            if row.get("enhanced_defense") is not None:
+                bits.append(f"强化防御：{row['enhanced_defense']}%")
             bo_label = f"{row.get('bo')}BO" if row.get("bo") else "BO未知"
             if row.get("bo_source") == "5BO简称":
                 bo_label += "（由5BO底材推定3BO）"

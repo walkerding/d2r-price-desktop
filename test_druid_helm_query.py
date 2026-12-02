@@ -76,6 +76,26 @@ class DruidHelmetQueryTests(unittest.TestCase):
         self.assertEqual(row["category"], "unrecognised")
         self.assertIn("其他通用或野蛮人底材", row["reason"])
 
+    def test_enhanced_defense_range_is_filtered(self):
+        raw = [
+            {"title": "3龙卷风 天然3孔 15ED", "price": "15"},
+            {"title": "3龙卷风 天然3孔 5ED", "price": "5"},
+        ]
+        result = query.evaluate_rows(
+            raw,
+            query.DruidHelmetQuerySettings(
+                enhanced_defense=(15, 15),
+            ),
+        )
+        self.assertEqual(
+            [row["price"] for row in result["groups"]["matched"]],
+            ["15"],
+        )
+        self.assertEqual(
+            {row["price"] for row in result["groups"]["outside"]},
+            {"5"},
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

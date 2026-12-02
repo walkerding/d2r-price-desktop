@@ -132,6 +132,11 @@ def standardize_listing(raw: dict) -> dict:
     fi = _skill_level(FI_PATTERN, title)
     socket_state, sockets = _socket_state(title)
     ethereal = bool(ETHEREAL.search(title))
+    enhanced = [
+        value
+        for value in helmet_query._numbers(helmet_query.ENHANCED, title)
+        if 1 <= value <= helmet_query.helmet_base_logic.MAX_ENHANCED_DEFENSE
+    ]
     category = "candidate"
     reason = ""
     if _completed_runeword(title):
@@ -162,6 +167,7 @@ def standardize_listing(raw: dict) -> dict:
         "other_skills": sorted(set(OTHER_SKILLS.findall(title))),
         "socket_state": socket_state,
         "sockets": sockets,
+        "enhanced_defense": enhanced[0] if len(enhanced) == 1 else None,
         "ethereal": ethereal,
     }
 
@@ -173,6 +179,7 @@ class BarbarianHelmetQuerySettings:
     socket_mode: str = "不限"
     require_bc: bool = False
     require_fi: bool = False
+    enhanced_defense: tuple[int, int] | None = None
     season: str = ""
     mode: str = ""
     version: str = ""
@@ -188,6 +195,10 @@ def evaluate_rows(
         raise ValueError("未知形态。")
     if settings.socket_mode not in {"不限", "天然3孔", "无孔/任务3孔"}:
         raise ValueError("未知孔状态。")
+    if settings.enhanced_defense:
+        low, high = settings.enhanced_defense
+        if low > high or low < 0 or high > 15:
+            raise ValueError("底材 ED 范围必须在0–15之间且低值不大于高值。")
     groups = {
         "matched": [],
         "outside": [],
@@ -251,6 +262,24 @@ def evaluate_rows(
             row["reason"] = "没有明确提供FI"
             groups["unknown"].append(row)
             continue
+        if (
+            settings.enhanced_defense
+            and settings.enhanced_defense != (0, 15)
+        ):
+            if row["enhanced_defense"] is None:
+                row["group"] = "unknown"
+                row["reason"] = "没有写出底材 ED"
+                groups["unknown"].append(row)
+                continue
+            low, high = settings.enhanced_defense
+            if not low <= row["enhanced_defense"] <= high:
+                row["group"] = "outside"
+                row["reason"] = (
+                    f"底材 ED {row['enhanced_defense']}% "
+                    f"不在 {low}–{high}%"
+                )
+                groups["outside"].append(row)
+                continue
         row["group"] = "matched"
         groups["matched"].append(row)
 

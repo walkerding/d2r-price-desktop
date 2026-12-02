@@ -119,6 +119,26 @@ class BarbarianHelmetQueryTests(unittest.TestCase):
             ["20"],
         )
 
+    def test_enhanced_defense_range_is_filtered(self):
+        raw = [
+            {"title": "3战斗命令 天然3孔 15ED", "price": "15"},
+            {"title": "3战斗命令 天然3孔 5ED", "price": "5"},
+        ]
+        result = barbarian_helm_query.evaluate_rows(
+            raw,
+            barbarian_helm_query.BarbarianHelmetQuerySettings(
+                enhanced_defense=(15, 15),
+            ),
+        )
+        self.assertEqual(
+            [row["price"] for row in result["groups"]["matched"]],
+            ["15"],
+        )
+        self.assertEqual(
+            {row["price"] for row in result["groups"]["outside"]},
+            {"5"},
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

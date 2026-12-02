@@ -102,6 +102,27 @@ class HelmetQueryTests(unittest.TestCase):
         self.assertEqual(row["defense"], 168)
         self.assertEqual(row["defense_source"], "derived")
 
+    def test_enhanced_defense_range_is_filtered(self):
+        raw = [
+            {"title": "恶魔头骨 15ED 168防", "price": "15"},
+            {"title": "恶魔头骨 5ED 160防", "price": "5"},
+        ]
+        result = helmet_query.evaluate_rows(
+            raw,
+            helmet_query.HelmetQuerySettings(
+                form="有形",
+                enhanced_defense=(15, 15),
+            ),
+        )
+        self.assertEqual(
+            [row["price"] for row in result["groups"]["matched"]],
+            ["15"],
+        )
+        self.assertEqual(
+            {row["price"] for row in result["groups"]["outside"]},
+            {"5"},
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

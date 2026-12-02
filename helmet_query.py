@@ -212,6 +212,7 @@ class HelmetQuerySettings:
     form: str = "无形"
     base_code: str = ""
     defense: tuple[int, int] | None = None
+    enhanced_defense: tuple[int, int] | None = None
     season: str = ""
     mode: str = ""
     version: str = ""
@@ -235,6 +236,10 @@ def evaluate_rows(
             settings.form,
             codes,
         )
+    if settings.enhanced_defense:
+        low, high = settings.enhanced_defense
+        if low > high or low < 0 or high > 15:
+            raise ValueError("底材 ED 范围必须在0–15之间且低值不大于高值。")
 
     groups = {
         "matched": [],
@@ -287,6 +292,24 @@ def evaluate_rows(
             )
             row["defense_source"] = "derived"
             row["defense"] = defense
+        if (
+            settings.enhanced_defense
+            and settings.enhanced_defense != (0, 15)
+        ):
+            if row["enhanced_defense"] is None:
+                row["group"] = "unknown"
+                row["reason"] = "没有写出底材 ED"
+                groups["unknown"].append(row)
+                continue
+            low, high = settings.enhanced_defense
+            if not low <= row["enhanced_defense"] <= high:
+                row["group"] = "outside"
+                row["reason"] = (
+                    f"底材 ED {row['enhanced_defense']}% "
+                    f"不在 {low}–{high}%"
+                )
+                groups["outside"].append(row)
+                continue
         if settings.defense:
             if defense is None:
                 row["group"] = "unknown"

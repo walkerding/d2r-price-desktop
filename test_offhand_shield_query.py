@@ -158,6 +158,47 @@ class OffhandShieldQueryTests(unittest.TestCase):
         self.assertEqual(query.monarch_defense_bounds("无形"), (199, 256))
         self.assertEqual(query.monarch_defense_bounds("不限"), (133, 256))
 
+    def test_shield_enhanced_defense_ranges_are_filtered(self):
+        monarch_rows = [
+            {"title": "白统盾 15ED 147防 任务4孔", "price": "15"},
+            {"title": "白统盾 5ED 140防 任务4孔", "price": "5"},
+        ]
+        monarch = query.evaluate_monarch_rows(
+            monarch_rows,
+            query.MonarchShieldQuerySettings(
+                sockets=(0,),
+                enhanced_defense=(15, 15),
+            ),
+        )
+        self.assertEqual(
+            [row["price"] for row in monarch["groups"]["matched"]],
+            ["15"],
+        )
+        self.assertEqual(
+            {row["price"] for row in monarch["groups"]["outside"]},
+            {"5"},
+        )
+
+        paladin_rows = [
+            {"title": "4孔 42全抗 15ED 神圣轻圆盾", "price": "15"},
+            {"title": "4孔 42全抗 5ED 神圣轻圆盾", "price": "5"},
+        ]
+        paladin = query.evaluate_paladin_rows(
+            paladin_rows,
+            query.PaladinShieldQuerySettings(
+                sockets=(4,),
+                enhanced_defense=(15, 15),
+            ),
+        )
+        self.assertEqual(
+            [row["price"] for row in paladin["groups"]["matched"]],
+            ["15"],
+        )
+        self.assertEqual(
+            {row["price"] for row in paladin["groups"]["outside"]},
+            {"5"},
+        )
+
     def test_combined_sample_pool_is_scoped_to_the_active_shield_module(self):
         rows = query._sample_rows()
         monarch = query.evaluate_monarch_rows(

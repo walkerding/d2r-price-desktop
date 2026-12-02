@@ -287,6 +287,7 @@ def _standardized_common(
         "socket_state": socket_state,
         "sockets": sockets,
         "task_sockets": task_sockets,
+        "enhanced_defense": _enhanced_defense(title),
         "all_resistance": resistance,
         "all_resistance_source": resistance_source,
         "required_strength": base.get("required_strength"),
@@ -373,6 +374,7 @@ class MonarchShieldQuerySettings:
     form: str = "不限"
     sockets: tuple[int, ...] = (0, 3, 4)
     defense: tuple[int, int] | None = None
+    enhanced_defense: tuple[int, int] | None = None
     season: str = ""
     mode: str = ""
     version: str = ""
@@ -386,6 +388,7 @@ class PaladinShieldQuerySettings:
     form: str = "不限"
     sockets: tuple[int, ...] = (0, 3, 4)
     resistance: tuple[int, int] | None = None
+    enhanced_defense: tuple[int, int] | None = None
     base_code: str = ""
     season: str = ""
     mode: str = ""
@@ -473,6 +476,10 @@ def evaluate_monarch_rows(
             raise ValueError(
                 f"防御范围超出可能值：允许 {minimum}–{maximum}。"
             )
+    if settings.enhanced_defense:
+        low, high = settings.enhanced_defense
+        if low > high or low < 0 or high > 15:
+            raise ValueError("底材 ED 范围必须在0–15之间且低值不大于高值。")
 
     groups = _empty_groups()
     considered = []
@@ -511,6 +518,24 @@ def evaluate_monarch_rows(
             row["reason"] = f"当前孔状态不在筛选范围：{socket_group}孔"
             groups["outside"].append(row)
             continue
+        if (
+            settings.enhanced_defense
+            and settings.enhanced_defense != (0, 15)
+        ):
+            if row["enhanced_defense"] is None:
+                row["group"] = "unknown"
+                row["reason"] = "没有写出底材 ED"
+                groups["unknown"].append(row)
+                continue
+            low, high = settings.enhanced_defense
+            if not low <= row["enhanced_defense"] <= high:
+                row["group"] = "outside"
+                row["reason"] = (
+                    f"底材 ED {row['enhanced_defense']}% "
+                    f"不在 {low}–{high}%"
+                )
+                groups["outside"].append(row)
+                continue
         if settings.defense:
             if row["defense"] is None:
                 row["group"] = "unknown"
@@ -549,6 +574,10 @@ def evaluate_paladin_rows(
             raise ValueError("全抗范围的低值不能大于高值。")
         if settings.resistance[0] < 0 or settings.resistance[1] > 45:
             raise ValueError("圣骑士盾全抗范围应在0–45之间。")
+    if settings.enhanced_defense:
+        low, high = settings.enhanced_defense
+        if low > high or low < 0 or high > 15:
+            raise ValueError("底材 ED 范围必须在0–15之间且低值不大于高值。")
 
     selected_rows = []
     for raw in raw_rows:
@@ -591,6 +620,24 @@ def evaluate_paladin_rows(
             row["reason"] = f"当前孔状态不在筛选范围：{socket_group}孔"
             groups["outside"].append(row)
             continue
+        if (
+            settings.enhanced_defense
+            and settings.enhanced_defense != (0, 15)
+        ):
+            if row["enhanced_defense"] is None:
+                row["group"] = "unknown"
+                row["reason"] = "没有写出底材 ED"
+                groups["unknown"].append(row)
+                continue
+            low, high = settings.enhanced_defense
+            if not low <= row["enhanced_defense"] <= high:
+                row["group"] = "outside"
+                row["reason"] = (
+                    f"底材 ED {row['enhanced_defense']}% "
+                    f"不在 {low}–{high}%"
+                )
+                groups["outside"].append(row)
+                continue
         if settings.resistance:
             if row["all_resistance"] is None:
                 row["group"] = "unknown"

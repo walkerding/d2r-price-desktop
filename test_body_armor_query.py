@@ -48,6 +48,27 @@ class BodyArmorQueryTests(unittest.TestCase):
         self.assertEqual(row["defense_source"], "derived")
         self.assertEqual(row["defense"], 818)
 
+    def test_enhanced_defense_range_is_filtered(self):
+        raw = [
+            {"title": "无形灰幕寿衣 15ED 700防御 4孔", "price": "15"},
+            {"title": "无形灰幕寿衣 5ED 650防御 4孔", "price": "5"},
+        ]
+        result = query.evaluate_rows(
+            raw,
+            query.BodyArmorQuerySettings(
+                sockets=(4,),
+                enhanced_defense=(15, 15),
+            ),
+        )
+        self.assertEqual(
+            [row["price"] for row in result["groups"]["matched"]],
+            ["15"],
+        )
+        self.assertEqual(
+            {row["price"] for row in result["groups"]["outside"]},
+            {"5"},
+        )
+
     def test_large_value_marked_as_ed_is_treated_as_suspected_defense(self):
         row = query.standardize_listing({
             "title": "无形暗影板甲 810ed 刚毅底材",

@@ -507,6 +507,42 @@ def _identity_conflict_from_longer_name(slug: str, title: str) -> str:
     return ""
 
 
+REFERENCE_MARKER = re.compile(
+    r"(?:完美|廉价|平民|低配|下位|上位)?(?:平替|替代|代餐)"
+)
+
+
+def _identity_conflict_from_reference_context(slug: str, title: str) -> str:
+    """Reject titles where the requested item is only a comparison target."""
+    current_names = _known_names_for_item(DB[slug])
+    for current_name in current_names:
+        if current_name not in title:
+            continue
+        for other_name, other_slug in ITEM_DISPLAY_NAMES:
+            if (
+                other_slug == slug
+                or other_name not in title
+                or other_name in current_names
+            ):
+                continue
+            current_then_marker = re.search(
+                rf"{re.escape(current_name)}.*?"
+                rf"{REFERENCE_MARKER.pattern}.*?"
+                rf"{re.escape(other_name)}",
+                title,
+            )
+            other_then_current = re.search(
+                rf"{re.escape(other_name)}.*?"
+                rf"(?:是|作为|用作|算)?.*?"
+                rf"{re.escape(current_name)}.*?"
+                rf"{REFERENCE_MARKER.pattern}",
+                title,
+            )
+            if current_then_marker or other_then_current:
+                return other_name
+    return ""
+
+
 def _identity_conflict_from_gift_context(slug: str, title: str) -> str:
     """Detect titles where the requested item is only a giveaway.
 
@@ -1332,6 +1368,31 @@ def _hellfire_torch_fields(title: str) -> tuple[str, dict[str, int]]:
     return class_name, values
 
 
+def _preferred_search_terms(slug: str, mutex: tuple[str, ...]) -> tuple[str, ...] | None:
+    if slug != "hellfire-torch":
+        return None
+    class_option = next(
+        (
+            value for value in mutex
+            if value.endswith("技能等级")
+            and value.removesuffix("技能等级")
+            in {
+                canonical.removesuffix("技能等级")
+                for _alias, canonical in TORCH_CLASS_ALIASES
+            }
+        ),
+        "",
+    )
+    if not class_option:
+        return ("火炬", "ULC")
+    class_name = class_option.removesuffix("技能等级")
+    return (
+        f"{class_name}火炬",
+        f"{class_name}地狱火炬",
+        "ULC",
+    )
+
+
 def _annihilus_fields(title: str) -> dict[str, int]:
     found = re.search(
         r"(?<!\d)(\d{1,2})\s*/\s*(\d{1,2})\s*/\s*(\d{1,2})(?!\d)",
@@ -1623,6 +1684,19 @@ def _standardize_listing(
             identity_confident=False,
             confidence="empty",
             notes=[f"标题中的名称属于更长的物品名：{longer_item_name}"],
+        ).as_row()
+
+    reference_item = _identity_conflict_from_reference_context(slug, title)
+    if reference_item:
+        return StandardizedListing(
+            slug=slug,
+            title=title,
+            price=price,
+            url=url,
+            shop_number=shop_number,
+            identity_confident=False,
+            confidence="empty",
+            notes=[f"标题中的当前物品只是平替参照，实际主商品是：{reference_item}"],
         ).as_row()
 
     if slug == "rainbow-facet":
@@ -2039,8 +2113,11 @@ def _fetch_live(
     cancelled: Callable[[], bool] | None,
     cookie_header: str = "",
     keyword_limit: int | None = None,
+    preferred_terms: tuple[str, ...] | None = None,
 ) -> tuple[list[dict], list[str], bool, str]:
     type_id, sub_type_id, keywords = _route_for(item)
+    if preferred_terms:
+        keywords = list(preferred_terms)
     if not keywords:
         raise ValueError("这件物品没有配置检索词")
     if cancelled and cancelled():
@@ -2177,6 +2254,7 @@ def run_query(
             cancelled,
             settings.cookie_header,
             settings.keyword_limit,
+            _preferred_search_terms(slug, settings.mutex),
         )
         type_id, _sub_type_id, _keywords = _route_for(item)
         route = f"DD373 · {type_id}"

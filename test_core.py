@@ -850,6 +850,35 @@ class DesktopCoreTests(unittest.TestCase):
         )
         self.assertTrue(standalone["identity_confident"])
 
+    def test_reference_replacement_title_does_not_price_reference_item(self):
+        mang = core._standardize_listing(
+            "mang-songs-lesson",
+            {
+                "title": "曼宋的教诲的平替——温达的智慧",
+                "price": "1",
+            },
+        )
+        self.assertFalse(mang["identity_confident"])
+        self.assertIn("温达的智慧", mang["notes"][0])
+
+        ondal = core._standardize_listing(
+            "ondals-wisdom",
+            {
+                "title": "曼宋的教诲的平替——温达的智慧",
+                "price": "1",
+            },
+        )
+        self.assertTrue(ondal["identity_confident"])
+
+        mang_reverse = core._standardize_listing(
+            "mang-songs-lesson",
+            {
+                "title": "温达的智慧是曼宋的教诲的平替",
+                "price": "1",
+            },
+        )
+        self.assertFalse(mang_reverse["identity_confident"])
+
     def test_gift_listing_does_not_price_the_gift_item(self):
         cases = (
             ("infernostride", "矮人之星送地狱阔步和木槌，蛮子3件套"),
@@ -1064,6 +1093,20 @@ class DesktopCoreTests(unittest.TestCase):
         )
         self.assertEqual(row["sale_scope"], "bundle")
         self.assertIn("多个职业火炬", row["bundle_reason"])
+
+    def test_hellfire_torch_uses_class_specific_search_terms(self):
+        self.assertEqual(
+            core._preferred_search_terms(
+                "hellfire-torch",
+                ("刺客技能等级",),
+            ),
+            ("刺客火炬", "刺客地狱火炬", "ULC"),
+        )
+        self.assertEqual(
+            core._preferred_search_terms("hellfire-torch", ()),
+            ("火炬", "ULC"),
+        )
+        self.assertIsNone(core._preferred_search_terms("ondals-wisdom", ()))
 
     def test_annihilus_compact_values_are_parsed(self):
         row = core._standardize_listing(

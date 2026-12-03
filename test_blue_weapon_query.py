@@ -11,6 +11,15 @@ def listing(title: str, price: str = "10") -> dict:
 
 
 class BlueWeaponQueryTests(unittest.TestCase):
+    def test_sorceress_skill_labels_do_not_use_amazon_names(self):
+        labels = {label for label, _aliases in query.ORB_SKILLS}
+        self.assertIn("火焰弹", labels)
+        self.assertIn("电荷弹", labels)
+        self.assertIn("冰球爆", labels)
+        self.assertNotIn("火焰箭", labels)
+        self.assertNotIn("闪电球", labels)
+        self.assertNotIn("冰爆", labels)
+
     def test_orb_tree_fcr_sockets_and_base(self):
         row = query.standardize_listing(
             listing("次元碎片 3冰系法术20施法3暴风雪2孔"),

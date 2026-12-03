@@ -801,6 +801,7 @@ def item_detail(slug: str) -> dict:
                             .replace("{v}", "X")
                         ),
                         "name": equipment_query._clean(option.get("t") or ""),
+                        "group": option.get("group") or "",
                         "minimum": option.get("lo"),
                         "maximum": option.get("hi"),
                         "default": bool(option.get("default")),
@@ -1768,7 +1769,7 @@ def _standardize_listing(
                     if facet.system else "敌人抗性降低"
                 ),
             },
-            mutex=[value for value in (facet.system, facet.trigger) if value],
+            mutex=[facet.system] if facet.system else [],
             derived={},
             final_values=overflow,
             overflow=overflow,

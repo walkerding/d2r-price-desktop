@@ -9216,11 +9216,17 @@ class MainWindow(QMainWindow):
                     None,
                 )
                 selected_index = 0
+                current_group = ""
                 for option in group["options"]:
                     option_name = option.get("name") or option.get("text") or ""
                     display = option.get("display") or option_name
                     if option_name == "任意":
                         continue
+                    option_group = option.get("group") or ""
+                    if option_group and option_group != current_group:
+                        combo.addItem(f"── {option_group} ──", None)
+                        combo.model().item(combo.count() - 1).setEnabled(False)
+                        current_group = option_group
                     minimum = option.get("minimum")
                     maximum = option.get("maximum")
                     if isinstance(minimum, int) and isinstance(maximum, int):

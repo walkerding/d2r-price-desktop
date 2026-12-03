@@ -27,22 +27,16 @@ class RainbowFacetTests(unittest.TestCase):
         self.assertEqual(result.skill_damage, 5)
         self.assertEqual(result.enemy_resistance, 5)
 
-    def test_trigger_then_compact_value_and_colour(self):
+    def test_trigger_words_do_not_create_a_filter_field(self):
         result = parse_title("电珠活55祖母绿")
         self.assertEqual(result.system, "闪电")
-        self.assertEqual(result.trigger, "升级时触发")
         self.assertEqual(result.skill_damage, 5)
         self.assertEqual(result.enemy_resistance, 5)
+        self.assertFalse(hasattr(result, "trigger"))
 
     def test_new_unique_jewel_with_bad_range_is_rejected(self):
         result = parse_title("新电珠 -7+5 蓝色")
         self.assertFalse(result.is_facet)
-
-    def test_trigger(self):
-        death = parse_title("-5+4死冰珠")
-        level = parse_title("5/5升冰珠")
-        self.assertEqual(death.trigger, "死亡时触发")
-        self.assertEqual(level.trigger, "升级时触发")
 
     def test_compact_after_jewel(self):
         result = parse_title("冰珠子-44")
@@ -60,16 +54,16 @@ class RainbowFacetTests(unittest.TestCase):
 
     def test_compact_marketplace_shorthand_is_normalized(self):
         cases = {
-            "55毒 白色 死": ("毒素", 5, 5, "死亡时触发"),
-            "54毒 +5-4": ("毒素", 5, 4, None),
-            "毒株 5 4": ("毒素", 5, 4, None),
-            "45毒": ("毒素", 4, 5, None),
-            "54死冰": ("冰霜", 5, 4, "死亡时触发"),
-            "34冰 死珠": ("冰霜", 3, 4, "死亡时触发"),
-            "43冰 升珠": ("冰霜", 4, 3, "升级时触发"),
-            "+3-4 火 人在秒发": ("火焰", 3, 4, None),
-            "34火 死珠": ("火焰", 3, 4, "死亡时触发"),
-            "43火 升珠": ("火焰", 4, 3, "升级时触发"),
+            "55毒 白色 死": ("毒素", 5, 5),
+            "54毒 +5-4": ("毒素", 5, 4),
+            "毒株 5 4": ("毒素", 5, 4),
+            "45毒": ("毒素", 4, 5),
+            "54死冰": ("冰霜", 5, 4),
+            "34冰 死珠": ("冰霜", 3, 4),
+            "43冰 升珠": ("冰霜", 4, 3),
+            "+3-4 火 人在秒发": ("火焰", 3, 4),
+            "34火 死珠": ("火焰", 3, 4),
+            "43火 升珠": ("火焰", 4, 3),
         }
         for title, expected in cases.items():
             row = core._standardize_listing(
@@ -80,8 +74,15 @@ class RainbowFacetTests(unittest.TestCase):
             self.assertEqual(row["values"]["技能伤害"], expected[1], title)
             self.assertEqual(row["values"]["-敌人抗性"], expected[2], title)
             self.assertEqual(row["mutex"][0], expected[0], title)
-            if expected[3]:
-                self.assertIn(expected[3], row["mutex"], title)
+            self.assertEqual(len(row["mutex"]), 1, title)
+
+    def test_trigger_group_and_death_search_term_are_removed(self):
+        detail = core.item_detail("rainbow-facet")
+        self.assertEqual(
+            [group["title"] for group in detail["groups"]],
+            ["伤害体系"],
+        )
+        self.assertNotIn("死珠", detail["search"])
 
     def test_normalized_listing_groups(self):
         rows = [

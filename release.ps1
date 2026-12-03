@@ -6,7 +6,7 @@ $ErrorActionPreference = "Stop"
 $root = Split-Path -Parent $MyInvocation.MyCommand.Path
 $python = Join-Path (Split-Path -Parent $root) ".venv-d2rprice\Scripts\python.exe"
 $appDir = Join-Path $root "dist\D2RPriceDesktop"
-$portable = Join-Path $root "dist\D2RPriceDesktop-0.1.13-portable-x64.zip"
+$portable = Join-Path $root "dist\D2RPriceDesktop-0.1.14-portable-x64.zip"
 $checksum = "$portable.sha256"
 
 Push-Location $root

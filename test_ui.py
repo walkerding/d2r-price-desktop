@@ -412,8 +412,20 @@ class DesktopUiTests(unittest.TestCase):
         self.app.processEvents()
         self.assertEqual(len(self.window.mutex_combos), 1)
         combo = self.window.mutex_combos[0]
-        self.assertEqual(combo.count(), 26)
+        self.assertEqual(combo.count(), 29)
         self.assertIn("25 个可选技能", combo.itemText(0))
+        texts = [
+            combo.itemText(index)
+            for index in range(combo.count())
+        ]
+        self.assertIn("── 冰系 ──", texts)
+        self.assertIn("── 火系 ──", texts)
+        self.assertIn("── 电系 ──", texts)
+        self.assertLess(texts.index("── 冰系 ──"), texts.index("── 火系 ──"))
+        self.assertLess(texts.index("── 火系 ──"), texts.index("── 电系 ──"))
+        self.assertFalse(
+            combo.model().item(texts.index("── 冰系 ──")).isEnabled()
+        )
         option_names = {
             (combo.itemData(index) or {}).get("name")
             for index in range(1, combo.count())

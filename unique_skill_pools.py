@@ -41,9 +41,48 @@ ORMUS_EXCLUDED_SKILLS = (
     "多头蛇",
     "冰封球",
 )
+ORMUS_SKILL_GROUPS = {
+    "冰系": (
+        "冰弹",
+        "冰封装甲",
+        "冰霜新星",
+        "冰爆",
+        "碎冰甲",
+        "冰尖柱",
+        "暴风雪",
+        "冰棱甲",
+    ),
+    "火系": (
+        "火焰箭",
+        "温暖",
+        "地狱火",
+        "烈焰之径",
+        "火球",
+        "火墙",
+        "附魔",
+        "陨石",
+    ),
+    "电系": (
+        "闪电球",
+        "静电力场",
+        "心灵传动",
+        "新星",
+        "闪电",
+        "连锁闪电",
+        "传送",
+        "雷云风暴",
+        "能量护盾",
+    ),
+}
+ORMUS_GROUP_BY_SKILL = {
+    skill: group
+    for group, skills in ORMUS_SKILL_GROUPS.items()
+    for skill in skills
+}
 
 
 def ormus_skill_group() -> dict:
+    by_name = dict(ORMUS_SKILLS)
     return {
         "title": "随机法师技能（+3）",
         "options": [
@@ -51,11 +90,14 @@ def ormus_skill_group() -> dict:
                 "text": name,
                 "display": f"+3 {name}",
                 "name": name,
+                "group": group,
                 "minimum": 3,
                 "maximum": 3,
                 "default": False,
             }
-            for name, _aliases in ORMUS_SKILLS
+            for group, skills in ORMUS_SKILL_GROUPS.items()
+            for name in skills
+            if name in by_name
         ],
     }
 

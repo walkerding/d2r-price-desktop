@@ -6,17 +6,10 @@ import re
 from dataclasses import dataclass, field
 
 ELEMENTS = {"毒": "毒素", "冰": "冰霜", "电": "闪电", "火": "火焰"}
-TRIGGERS = {
-    "death": "死亡时触发",
-    "level": "升级时触发",
-}
-
-
 @dataclass(frozen=True)
 class RainbowFacetResult:
     is_facet: bool
     system: str | None = None
-    trigger: str | None = None
     skill_damage: int | None = None
     enemy_resistance: int | None = None
     conflicts: dict[str, tuple] = field(default_factory=dict)
@@ -62,16 +55,6 @@ def parse_title(title: str) -> RainbowFacetResult:
     system = elements[0] if len(elements) == 1 else None
     if len(elements) > 1:
         conflicts["伤害体系"] = elements
-
-    death = bool(re.search(r"(?<![未不])死", text))
-    level = bool(re.search(r"升|生|活", text))
-    trigger = None
-    if death and not level:
-        trigger = TRIGGERS["death"]
-    elif level and not death:
-        trigger = TRIGGERS["level"]
-    elif death and level and not ("死亡" in text or "死" not in text):
-        conflicts["触发方式"] = ("升级时触发", "死亡时触发")
 
     damage_values: list[int] = []
     resistance_values: list[int] = []
@@ -190,7 +173,6 @@ def parse_title(title: str) -> RainbowFacetResult:
     return RainbowFacetResult(
         is_facet=True,
         system=system,
-        trigger=trigger,
         skill_damage=damage,
         enemy_resistance=resistance,
         conflicts=conflicts,

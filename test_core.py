@@ -32,6 +32,10 @@ class DesktopCoreTests(unittest.TestCase):
             option["name"]
             for option in detail["groups"][0]["options"]
         }
+        self.assertEqual(
+            [option["group"] for option in detail["groups"][0]["options"]],
+            ["冰系"] * 8 + ["火系"] * 8 + ["电系"] * 9,
+        )
         self.assertIn("暴风雪", option_names)
         self.assertNotIn("冰封球", option_names)
         self.assertNotIn("火焰精通", option_names)

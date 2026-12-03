@@ -71,6 +71,23 @@ class Dd373Channel:
             total_count=parser.parse_total_count(html),
         )
 
+    def attached_filter_options(
+        self,
+        query: Query,
+        title: str,
+    ) -> dict[str, str]:
+        """Read a filter group's group/option IDs from its category page."""
+        base_query = replace(
+            query,
+            kind="category",
+            keyword=None,
+            attach_property=None,
+            page=1,
+        )
+        html, _from_cache = self._fetch(build_list_url(base_query))
+        options, _group_id = parser.parse_attached_filter_options(html, title)
+        return options
+
     def harvest(self, query: Query, max_pages: int = 5) -> HarvestResult:
         """翻多页凑「候选池」，按商品号去重；单页失败不整体失败。
 

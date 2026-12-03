@@ -213,7 +213,7 @@ def build_list_url(query: Query) -> str:
     dealType, column, attachProperty, page, pageSize, order, issearch
     """
     realm = query.realm or default_realm()
-    slots = (
+    common = (
         realm.qu_id,
         realm.fu_id,
         "0",                                    # zyId
@@ -223,12 +223,24 @@ def build_list_url(query: Query) -> str:
         query.sub_type_id or "0",
         "0",                                    # dealType
         "0",                                    # column
-        "0",                                    # attachProperty
-        str(query.page),
-        str(PAGE_SIZE),
-        ORDER_CODES.get(query.order, DEFAULT_ORDER),
-        "1",                                    # issearch
     )
+    if query.attach_property:
+        slots = common + (
+            urllib.parse.quote(query.attach_property, safe=""),
+            "0",                                # multi-select property list
+            str(query.page),
+            str(PAGE_SIZE),
+            ORDER_CODES.get(query.order, DEFAULT_ORDER),
+            "0",
+        )
+    else:
+        slots = common + (
+            "0",                                # attachProperty
+            str(query.page),
+            str(PAGE_SIZE),
+            ORDER_CODES.get(query.order, DEFAULT_ORDER),
+            "1",                                # issearch
+        )
     url = "%s/s-%s-%s.html" % (BASE, GAME_ID, "-".join(slots))
     keyword = (query.keyword or "").strip()
     if keyword:

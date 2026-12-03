@@ -9,6 +9,9 @@ from types import SimpleNamespace
 from unittest.mock import patch
 
 import core
+from d2rprice.channels.dd373 import parser as dd373_parser
+from d2rprice.channels.dd373.urls import build_list_url
+from d2rprice.models import Query
 from unique_skill_pools import ormus_random_skill
 
 
@@ -1107,6 +1110,43 @@ class DesktopCoreTests(unittest.TestCase):
             ("火炬", "ULC"),
         )
         self.assertIsNone(core._preferred_search_terms("ondals-wisdom", ()))
+
+    def test_hellfire_torch_profession_filter_parsing_and_url(self):
+        html = """
+        <div class="goods-select-item">
+          <div class="goods-select-title"><span>职业：</span></div>
+          <div class="goods-select-value attrinfo" id="pskndg">
+            <a id="s3q9jf">通用</a>
+            <a id="nv075f">刺客</a>
+            <a id="m26ubh">术士</a>
+          </div>
+        </div>
+        """
+        options, group_id = dd373_parser.parse_attached_filter_options(
+            html,
+            "职业：",
+        )
+        self.assertEqual(group_id, "pskndg")
+        self.assertEqual(options["刺客"], "pskndg$nv075f")
+        self.assertEqual(
+            core._torch_profession_label(("刺客技能等级",)),
+            "刺客",
+        )
+
+        realm = core.realm_for("新赛季", "术士君临", "普通")
+        url = build_list_url(Query(
+            kind="category",
+            type_id="9gg8qa",
+            sub_type_id="1jhmkp",
+            attach_property=options["刺客"],
+            realm=realm,
+            page=1,
+            order="price",
+        ))
+        self.assertIn(
+            "9gg8qa-1jhmkp-0-0-pskndg%24nv075f-0-1-20-3-0",
+            url,
+        )
 
     def test_annihilus_compact_values_are_parsed(self):
         row = core._standardize_listing(

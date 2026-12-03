@@ -69,6 +69,7 @@ class Query:
     kind: str                     # "category" | "keyword"
     type_id: str
     sub_type_id: str | None = None
+    attach_property: str | None = None
     realm: Realm | None = None    # None 时用默认组合，见 urls.default_realm()
     keyword: str | None = None
     order: str = "price"          # price | newest | ship_fastest | composite | ratio

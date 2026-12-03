@@ -44,6 +44,11 @@ _RE_TOTAL = re.compile(r"为您找到(?:\s|<[^>]+>)*?(\d+)(?:\s|<[^>]+>)*?条记
 _FILTER_BLOCK = '<div class="goods-select-item">'
 _RE_FILTER_TITLE = re.compile(r"goods-select-title[^>]*>(.*?)</div>", re.S)
 _RE_FILTER_ANCHOR = re.compile(r'<a[^>]*href="([^"]+)"[^>]*>(.*?)</a>', re.S)
+_RE_FILTER_ID_ANCHOR = re.compile(r'<a[^>]*id="([^"]+)"[^>]*>(.*?)</a>', re.S)
+_RE_FILTER_GROUP_ID = re.compile(
+    r'<div[^>]*class="goods-select-value[^"]*"[^>]*id="([^"]+)"',
+    re.S,
+)
 # 到了商品列表区就收手，免得把商品链接当成筛选项
 _FILTER_STOP_MARKERS = ('<div class="sell-goods-nav"', '<div class="good-list-box"')
 
@@ -220,6 +225,32 @@ def _block_options(block: str) -> list[tuple[str, str]]:
         if label:
             options.append((label, match.group(1)))
     return options
+
+
+def parse_attached_filter_options(
+    html: str,
+    title: str,
+) -> tuple[dict[str, str], str]:
+    """Parse a server-side filter group such as ``职业：``.
+
+    Returns ``({label: "group_id$option_id"}, group_id)``. DD373 stores these
+    two IDs together in the path's attachProperty slot.
+    """
+    for block in _filter_blocks(html):
+        if _block_title(block) != title:
+            continue
+        group_match = _RE_FILTER_GROUP_ID.search(block)
+        if group_match is None:
+            return {}, ""
+        group_id = group_match.group(1)
+        options = {}
+        for match in _RE_FILTER_ID_ANCHOR.finditer(block):
+            option_id = match.group(1)
+            label = _clean(match.group(2))
+            if option_id and label:
+                options[label] = f"{group_id}${option_id}"
+        return options, group_id
+    return {}, ""
 
 
 def parse_filter_href(href: str) -> dict[str, str | None]:

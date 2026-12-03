@@ -1368,9 +1368,7 @@ def _hellfire_torch_fields(title: str) -> tuple[str, dict[str, int]]:
     return class_name, values
 
 
-def _preferred_search_terms(slug: str, mutex: tuple[str, ...]) -> tuple[str, ...] | None:
-    if slug != "hellfire-torch":
-        return None
+def _torch_profession_label(mutex: tuple[str, ...]) -> str:
     class_option = next(
         (
             value for value in mutex
@@ -1383,9 +1381,15 @@ def _preferred_search_terms(slug: str, mutex: tuple[str, ...]) -> tuple[str, ...
         ),
         "",
     )
-    if not class_option:
+    return class_option.removesuffix("技能等级")
+
+
+def _preferred_search_terms(slug: str, mutex: tuple[str, ...]) -> tuple[str, ...] | None:
+    if slug != "hellfire-torch":
+        return None
+    class_name = _torch_profession_label(mutex)
+    if not class_name:
         return ("火炬", "ULC")
-    class_name = class_option.removesuffix("技能等级")
     return (
         f"{class_name}火炬",
         f"{class_name}地狱火炬",
@@ -2114,8 +2118,12 @@ def _fetch_live(
     cookie_header: str = "",
     keyword_limit: int | None = None,
     preferred_terms: tuple[str, ...] | None = None,
+    profession_label: str = "",
 ) -> tuple[list[dict], list[str], bool, str]:
     type_id, sub_type_id, keywords = _route_for(item)
+    if item.get("slug") == "hellfire-torch":
+        type_id = "9gg8qa"
+        sub_type_id = "1jhmkp"
     if preferred_terms:
         keywords = list(preferred_terms)
     if not keywords:
@@ -2140,6 +2148,20 @@ def _fetch_live(
         cache_dir=LOCAL_CACHE,
         opener=cookie_opener,
     ))
+    attach_property = ""
+    if item.get("slug") == "hellfire-torch" and profession_label:
+        options = channel.attached_filter_options(
+            Query(
+                kind="category",
+                type_id=type_id,
+                sub_type_id=sub_type_id,
+                realm=realm_value,
+            ),
+            "职业：",
+        )
+        attach_property = options.get(profession_label, "")
+        if attach_property:
+            keywords = [None]
     seen: dict[str, dict] = {}
     errors: list[str] = []
     verification_required = False
@@ -2162,7 +2184,10 @@ def _fetch_live(
         if cancelled and cancelled():
             break
         if progress:
-            progress(f"实时抓取 {index}/{keyword_cap} · {keyword}")
+            label = keyword or (
+                "职业筛选" if attach_property else "完整分类"
+            )
+            progress(f"实时抓取 {index}/{keyword_cap} · {label}")
         blocked = False
         page = 1
         while pages is None or page <= max(1, pages):
@@ -2173,6 +2198,7 @@ def _fetch_live(
                 kind="keyword",
                 type_id=type_id,
                 sub_type_id=sub_type_id,
+                attach_property=attach_property,
                 realm=realm_value,
                 keyword=keyword,
                 page=page,
@@ -2255,6 +2281,9 @@ def run_query(
             settings.cookie_header,
             settings.keyword_limit,
             _preferred_search_terms(slug, settings.mutex),
+            _torch_profession_label(settings.mutex)
+            if slug == "hellfire-torch"
+            else "",
         )
         type_id, _sub_type_id, _keywords = _route_for(item)
         route = f"DD373 · {type_id}"

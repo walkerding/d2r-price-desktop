@@ -1118,6 +1118,12 @@ class DesktopCoreTests(unittest.TestCase):
           <div class="goods-select-value attrinfo" id="pskndg">
             <a id="s3q9jf">通用</a>
             <a id="nv075f">刺客</a>
+            <a id="e98253">法师</a>
+            <a id="nv99pn">德鲁伊</a>
+            <a id="jhfmwk">野蛮人</a>
+            <a id="tew42m">亚马逊</a>
+            <a id="155f29">圣骑士</a>
+            <a id="5akd5j">死灵法师</a>
             <a id="m26ubh">术士</a>
           </div>
         </div>
@@ -1128,10 +1134,15 @@ class DesktopCoreTests(unittest.TestCase):
         )
         self.assertEqual(group_id, "pskndg")
         self.assertEqual(options["刺客"], "pskndg$nv075f")
-        self.assertEqual(
-            core._torch_profession_label(("刺客技能等级",)),
-            "刺客",
-        )
+        for class_name in (
+            "亚马逊", "刺客", "死灵法师", "野蛮人",
+            "圣骑士", "德鲁伊", "法师", "术士",
+        ):
+            self.assertIn(class_name, options)
+            self.assertEqual(
+                core._torch_profession_label((f"{class_name}技能等级",)),
+                class_name,
+            )
 
         realm = core.realm_for("新赛季", "术士君临", "普通")
         url = build_list_url(Query(

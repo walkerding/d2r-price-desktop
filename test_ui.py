@@ -7,7 +7,8 @@ from unittest.mock import patch
 os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 os.environ["D2R_PRICE_DISABLE_STARTUP_VERIFY"] = "1"
 
-from PySide6.QtCore import QEvent, QEventLoop, Qt, QTimer  # noqa: E402
+from PySide6.QtCore import QEvent, QEventLoop, QPoint, Qt, QTimer  # noqa: E402
+from PySide6.QtTest import QTest  # noqa: E402
 from PySide6.QtWidgets import (  # noqa: E402
     QApplication,
     QTreeWidgetItemIterator,
@@ -58,6 +59,48 @@ class DesktopUiTests(unittest.TestCase):
                 slugs.append(payload["slug"])
             iterator += 1
         return slugs
+
+    def test_tree_row_click_toggles_expansion(self):
+        branch = self.window.tree.topLevelItem(0)
+        self.assertGreater(branch.childCount(), 0)
+        branch.setExpanded(False)
+        self.window.tree.scrollToItem(branch)
+        self.app.processEvents()
+        position = self.window.tree.visualItemRect(branch).center()
+        self.assertNotEqual(position, QPoint())
+
+        QTest.mouseClick(
+            self.window.tree.viewport(),
+            Qt.MouseButton.LeftButton,
+            Qt.KeyboardModifier.NoModifier,
+            position,
+        )
+        self.app.processEvents()
+        self.assertTrue(branch.isExpanded())
+
+        QTest.mouseClick(
+            self.window.tree.viewport(),
+            Qt.MouseButton.LeftButton,
+            Qt.KeyboardModifier.NoModifier,
+            position,
+        )
+        self.app.processEvents()
+        self.assertFalse(branch.isExpanded())
+
+    def test_condition_remove_button_uses_unified_cross_style(self):
+        editor = ui.SkillConditionEditor(("测试技能",))
+        self.assertTrue(editor.add_skill("测试技能"))
+        button = editor.rows[0]["remove_button"]
+        self.assertEqual(button.objectName(), "conditionRemoveButton")
+        self.assertEqual(button.text(), "×")
+        self.assertEqual(button.size().width(), 28)
+        self.assertEqual(button.size().height(), 28)
+        self.assertEqual(button.toolTip(), "删除此词条")
+
+        button.click()
+        self.app.processEvents()
+        self.assertEqual(editor.rows, [])
+        editor.deleteLater()
 
     def test_colloquial_search_finds_both_sunder_versions(self):
         self.window.search_edit.setText("破火")

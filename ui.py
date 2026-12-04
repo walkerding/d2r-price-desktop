@@ -119,6 +119,16 @@ VALUE_TIER_COLORS = {
 }
 
 
+def _condition_remove_button() -> QPushButton:
+    button = QPushButton("×")
+    button.setObjectName("conditionRemoveButton")
+    button.setFixedSize(28, 28)
+    button.setCursor(Qt.CursorShape.PointingHandCursor)
+    button.setToolTip("删除此词条")
+    button.setAccessibleName("删除此词条")
+    return button
+
+
 class StartupSessionCheckWorker(QThread):
     completed = Signal(bool)
 
@@ -1057,9 +1067,7 @@ class SkillConditionEditor(QWidget):
         row_layout.setContentsMargins(0, 0, 0, 0)
         row_layout.setSpacing(6)
 
-        remove_button = QPushButton("×")
-        remove_button.setObjectName("skillRemoveButton")
-        remove_button.setFixedWidth(28)
+        remove_button = _condition_remove_button()
         row_layout.addWidget(remove_button)
 
         level_edit = QLineEdit(str(level))
@@ -1290,6 +1298,7 @@ class MainWindow(QMainWindow):
         self.tree.header().setStretchLastSection(False)
         self.tree.setColumnWidth(1, 86)
         self.tree.itemSelectionChanged.connect(self._on_tree_selection)
+        self.tree.itemClicked.connect(self._on_tree_item_clicked)
         left_layout.addWidget(self.tree, 1)
         splitter.addWidget(left)
 
@@ -4919,10 +4928,26 @@ class MainWindow(QMainWindow):
             QPushButton#secondaryButton:hover {
                 background: #eee5d8;
             }
-            QPushButton#skillRemoveButton {
-                padding: 2px;
-                color: #8a3224;
-                font-weight: 700;
+            QPushButton#conditionRemoveButton {
+                background: transparent;
+                border: none;
+                border-radius: 14px;
+                color: #2f6f95;
+                font-size: 18px;
+                font-weight: 600;
+                min-width: 28px;
+                max-width: 28px;
+                min-height: 28px;
+                max-height: 28px;
+                padding: 0;
+            }
+            QPushButton#conditionRemoveButton:hover {
+                background: #e3eef5;
+                color: #1f5878;
+            }
+            QPushButton#conditionRemoveButton:pressed {
+                background: #cadde8;
+                color: #173f56;
             }
             QLabel#skillConditionName { font-weight: 600; }
             QFrame#fixedBlock {
@@ -6339,6 +6364,14 @@ class MainWindow(QMainWindow):
             iterator += 1
         return False
 
+    def _on_tree_item_clicked(
+        self,
+        item: QTreeWidgetItem,
+        _column: int,
+    ) -> None:
+        if item.childCount():
+            item.setExpanded(not item.isExpanded())
+
     def _on_tree_selection(self) -> None:
         selected = self.tree.selectedItems()
         if not selected:
@@ -6621,8 +6654,7 @@ class MainWindow(QMainWindow):
         container_layout = QVBoxLayout(container)
         container_layout.setContentsMargins(8, 5, 8, 5)
         container_layout.setSpacing(4)
-        remove = QPushButton("×")
-        remove.setFixedWidth(30)
+        remove = _condition_remove_button()
         remove.clicked.connect(
             lambda _checked=False, item_key=key: (
                 self._remove_grand_charm_condition(item_key)
@@ -6771,8 +6803,7 @@ class MainWindow(QMainWindow):
         container_layout = QVBoxLayout(container)
         container_layout.setContentsMargins(8, 5, 8, 5)
         container_layout.setSpacing(4)
-        remove = QPushButton("×")
-        remove.setFixedWidth(30)
+        remove = _condition_remove_button()
         remove.clicked.connect(
             lambda _checked=False, item_key=key: (
                 self._remove_small_charm_condition(item_key)
@@ -6934,8 +6965,7 @@ class MainWindow(QMainWindow):
         container_layout = QVBoxLayout(container)
         container_layout.setContentsMargins(8, 5, 8, 5)
         container_layout.setSpacing(4)
-        remove = QPushButton("×")
-        remove.setFixedWidth(30)
+        remove = _condition_remove_button()
         remove.clicked.connect(
             lambda _checked=False, item_key=key: (
                 self._remove_blue_jewel_condition(item_key)
@@ -7093,8 +7123,7 @@ class MainWindow(QMainWindow):
         container_layout = QHBoxLayout(container)
         container_layout.setContentsMargins(8, 5, 8, 5)
         container_layout.setSpacing(4)
-        remove = QPushButton("×")
-        remove.setFixedWidth(30)
+        remove = _condition_remove_button()
         remove.clicked.connect(
             lambda _checked=False, item_key=key: (
                 self._remove_blue_accessory_condition(item_key)
@@ -7213,8 +7242,7 @@ class MainWindow(QMainWindow):
         container.setObjectName("variableBlock")
         layout = QHBoxLayout(container)
         layout.setContentsMargins(8, 5, 8, 5)
-        remove = QPushButton("×")
-        remove.setFixedWidth(30)
+        remove = _condition_remove_button()
         remove.clicked.connect(
             lambda _checked=False, item_key=key: (
                 self._remove_blue_armor_condition(item_key)
@@ -7335,8 +7363,7 @@ class MainWindow(QMainWindow):
         container.setObjectName("variableBlock")
         layout = QHBoxLayout(container)
         layout.setContentsMargins(8, 5, 8, 5)
-        remove = QPushButton("×")
-        remove.setFixedWidth(30)
+        remove = _condition_remove_button()
         remove.clicked.connect(
             lambda _checked=False, item_key=key: (
                 self._remove_blue_helmet_condition(item_key)
@@ -7481,8 +7508,7 @@ class MainWindow(QMainWindow):
         container = QFrame()
         container.setObjectName("variableBlock")
         row = QHBoxLayout(container)
-        remove = QPushButton("×")
-        remove.setFixedWidth(30)
+        remove = _condition_remove_button()
         remove.clicked.connect(lambda _checked=False, item_key=key: self._remove_blue_weapon_condition(item_key))
         row.addWidget(remove)
         label = QLabel(affix["label"])
@@ -7598,7 +7624,7 @@ class MainWindow(QMainWindow):
             return
         affix = (crafted_query.affix_definition(key,self.current_yellow_accessory_slot) if self.current_crafted_mode else yellow_accessory_query.affix_definition(key,self.current_yellow_accessory_slot))
         container = QFrame(); container.setObjectName("variableBlock")
-        row = QHBoxLayout(container); remove = QPushButton("×"); remove.setFixedWidth(30)
+        row = QHBoxLayout(container); remove = _condition_remove_button()
         remove.clicked.connect(lambda _c=False,k=key:self._remove_yellow_accessory_condition(k))
         row.addWidget(remove)
         label = QLabel(affix["label"])
@@ -7715,8 +7741,7 @@ class MainWindow(QMainWindow):
         container_layout = QVBoxLayout(container)
         container_layout.setContentsMargins(8, 5, 8, 5)
         container_layout.setSpacing(4)
-        remove = QPushButton("×")
-        remove.setFixedWidth(30)
+        remove = _condition_remove_button()
         remove.clicked.connect(
             lambda _checked=False, item_key=key: (
                 self._remove_rare_jewel_condition(item_key)

@@ -1679,8 +1679,6 @@ class MainWindow(QMainWindow):
         self.body_socket_0_check = QCheckBox("0孔/任务4孔")
         self.body_socket_4_check = QCheckBox("4孔")
         self.body_socket_3_check = QCheckBox("3孔（少见）")
-        self.body_socket_0_check.setChecked(True)
-        self.body_socket_4_check.setChecked(True)
         bodysocket_row.addWidget(self.body_socket_0_check)
         bodysocket_row.addWidget(self.body_socket_4_check)
         bodysocket_row.addWidget(self.body_socket_3_check)
@@ -1793,7 +1791,6 @@ class MainWindow(QMainWindow):
             self.character_body_socket_3_check,
             self.character_body_socket_4_check,
         ):
-            checkbox.setChecked(True)
             character_socket_row.addWidget(checkbox)
         character_socket_row.addStretch(1)
         character_body_form_layout.addLayout(character_socket_row)
@@ -1934,7 +1931,6 @@ class MainWindow(QMainWindow):
             self.monarch_socket_3_check,
             self.monarch_socket_4_check,
         ):
-            checkbox.setChecked(True)
             monarch_socket_row.addWidget(checkbox)
         monarch_socket_row.addStretch(1)
         monarch_form_layout.addLayout(monarch_socket_row)
@@ -2113,7 +2109,6 @@ class MainWindow(QMainWindow):
             self.paladin_socket_3_check,
             self.paladin_socket_4_check,
         ):
-            checkbox.setChecked(True)
             paladin_options.addWidget(checkbox)
         paladin_options.addWidget(QLabel("形态"))
         self.paladin_shield_form_combo = QComboBox()
@@ -2380,7 +2375,6 @@ class MainWindow(QMainWindow):
         self.bow_socket_checks: list[QCheckBox] = []
         for value in range(7):
             checkbox = QCheckBox(f"{value}孔")
-            checkbox.setChecked(True)
             bow_socket_row.addWidget(checkbox)
             self.bow_socket_checks.append(checkbox)
         bow_socket_row.addStretch(1)
@@ -2624,7 +2618,6 @@ class MainWindow(QMainWindow):
         self.selected_socket_checks: list[QCheckBox] = []
         for value in range(7):
             checkbox = QCheckBox(f"{value}孔")
-            checkbox.setChecked(True)
             selected_socket_row.addWidget(checkbox)
             self.selected_socket_checks.append(checkbox)
         selected_socket_row.addStretch(1)
@@ -2715,8 +2708,6 @@ class MainWindow(QMainWindow):
         wand_socket_row.addWidget(QLabel("孔数"))
         self.wand_socket_0_check = QCheckBox("0孔/任务2孔")
         self.wand_socket_2_check = QCheckBox("2孔")
-        self.wand_socket_0_check.setChecked(True)
-        self.wand_socket_2_check.setChecked(True)
         wand_socket_row.addWidget(self.wand_socket_0_check)
         wand_socket_row.addWidget(self.wand_socket_2_check)
         wand_socket_row.addStretch(1)
@@ -2806,8 +2797,6 @@ class MainWindow(QMainWindow):
         self.scepter_socket_0_check = QCheckBox("0孔/任务打孔")
         self.scepter_socket_4_check = QCheckBox("4孔")
         self.scepter_socket_5_check = QCheckBox("5孔")
-        self.scepter_socket_0_check.setChecked(True)
-        self.scepter_socket_4_check.setChecked(True)
         self.scepter_socket_5_check.setVisible(False)
         scepter_socket_row.addWidget(self.scepter_socket_0_check)
         scepter_socket_row.addWidget(self.scepter_socket_4_check)
@@ -2884,7 +2873,6 @@ class MainWindow(QMainWindow):
         self.small_scepter_socket_checks: list[QCheckBox] = []
         for value in range(4):
             checkbox = QCheckBox(f"{value}孔")
-            checkbox.setChecked(True)
             low_socket_row.addWidget(checkbox)
             self.small_scepter_socket_checks.append(checkbox)
         low_socket_row.addWidget(QLabel("形态"))
@@ -2996,8 +2984,6 @@ class MainWindow(QMainWindow):
         dagger_socket_row.addWidget(QLabel("孔数"))
         self.dagger_socket_0_check = QCheckBox("0孔/任务3孔")
         self.dagger_socket_3_check = QCheckBox("3孔")
-        self.dagger_socket_0_check.setChecked(True)
-        self.dagger_socket_3_check.setChecked(True)
         dagger_socket_row.addWidget(self.dagger_socket_0_check)
         dagger_socket_row.addWidget(self.dagger_socket_3_check)
         dagger_socket_row.addWidget(QLabel("形态"))
@@ -3051,6 +3037,10 @@ class MainWindow(QMainWindow):
         claw_base_row.addWidget(QLabel("底材"))
         self.claw_base_combo = QComboBox()
         self.claw_base_combo.addItem("不限", "")
+        self.claw_base_combo.addItem(
+            "巨鹰爪/符文爪",
+            claw_query.FAST_BASE_CODE,
+        )
         priority_labels = {
             "9tw": "巨鹰爪（大型刃爪）",
             "7tw": "符文爪（符文刃爪）",
@@ -3083,8 +3073,6 @@ class MainWindow(QMainWindow):
         claw_socket_row.addWidget(QLabel("孔数"))
         self.claw_socket_0_check = QCheckBox("0孔/任务3孔")
         self.claw_socket_3_check = QCheckBox("3孔")
-        self.claw_socket_0_check.setChecked(True)
-        self.claw_socket_3_check.setChecked(True)
         claw_socket_row.addWidget(self.claw_socket_0_check)
         claw_socket_row.addWidget(self.claw_socket_3_check)
         claw_socket_row.addWidget(QLabel("形态"))
@@ -8194,6 +8182,8 @@ class MainWindow(QMainWindow):
     def _refresh_wand_route(self, *_args) -> None:
         if not hasattr(self, "wand_skill_1_edit"):
             return
+        self.wand_socket_0_check.setChecked(False)
+        self.wand_socket_2_check.setChecked(False)
         route = self.wand_skill_combo.currentData() or "骨矛"
         if route == "骨矛":
             self.wand_skill_1_label.setText("骨矛")
@@ -8213,25 +8203,22 @@ class MainWindow(QMainWindow):
     def _refresh_scepter_route(self, *_args) -> None:
         if not hasattr(self, "scepter_route_combo"):
             return
+        self.scepter_socket_0_check.setChecked(False)
+        self.scepter_socket_4_check.setChecked(False)
+        self.scepter_socket_5_check.setChecked(False)
         route = self.scepter_route_combo.currentData() or "祝福之锤"
         if route == "祝福之锤":
             self.scepter_skill_1_label.setText("祝福之锤")
             self.scepter_skill_2_label.setText("专注")
             self.scepter_skill_1_edit.setText("3")
             self.scepter_skill_2_edit.setText("0")
-            self.scepter_socket_5_check.setChecked(False)
             self.scepter_socket_5_check.setVisible(False)
-            self.scepter_socket_0_check.setChecked(True)
-            self.scepter_socket_4_check.setChecked(True)
         else:
             self.scepter_skill_1_label.setText("天堂之拳")
             self.scepter_skill_2_label.setText("圣光弹")
             self.scepter_skill_1_edit.setText("3")
             self.scepter_skill_2_edit.setText("0")
             self.scepter_socket_5_check.setVisible(True)
-            self.scepter_socket_0_check.setChecked(True)
-            self.scepter_socket_4_check.setChecked(True)
-            self.scepter_socket_5_check.setChecked(True)
 
     def show_helmet_search(self) -> None:
         self.current_detail = None
@@ -8276,6 +8263,12 @@ class MainWindow(QMainWindow):
             "白色底材 · 精华胸甲 · 固定筛选明确无形的挂单"
         )
         self.footer_status.setText("白色底材 · 佣兵无形胸甲查询")
+        for checkbox in (
+            self.body_socket_0_check,
+            self.body_socket_3_check,
+            self.body_socket_4_check,
+        ):
+            checkbox.setChecked(False)
         self.content_stack.setCurrentWidget(self.body_armor_page)
 
     def show_character_body_search(self) -> None:
@@ -8287,6 +8280,12 @@ class MainWindow(QMainWindow):
             "白色底材 · 15种精华胸甲 + 扩展级法师之铠"
         )
         self.footer_status.setText("白色底材 · 角色有形胸甲查询")
+        for checkbox in (
+            self.character_body_socket_0_check,
+            self.character_body_socket_3_check,
+            self.character_body_socket_4_check,
+        ):
+            checkbox.setChecked(False)
         self.content_stack.setCurrentWidget(self.character_body_page)
 
     def show_monarch_shield_search(self) -> None:
@@ -8298,6 +8297,12 @@ class MainWindow(QMainWindow):
             "白色底材 · 君主盾 / 统盾 / 白统盾 · 防御、孔数与形态可筛选"
         )
         self.footer_status.setText("白色底材 · 统治者大盾查询")
+        for checkbox in (
+            self.monarch_socket_0_check,
+            self.monarch_socket_3_check,
+            self.monarch_socket_4_check,
+        ):
+            checkbox.setChecked(False)
         self.content_stack.setCurrentWidget(self.monarch_shield_page)
         self._refresh_monarch_bounds()
 
@@ -8310,6 +8315,12 @@ class MainWindow(QMainWindow):
             "白色底材 · 5种精华圣骑士盾 · 全抗、孔数、形态与底材可筛选"
         )
         self.footer_status.setText("白色底材 · 精华圣骑士盾查询")
+        for checkbox in (
+            self.paladin_socket_0_check,
+            self.paladin_socket_3_check,
+            self.paladin_socket_4_check,
+        ):
+            checkbox.setChecked(False)
         self.content_stack.setCurrentWidget(self.paladin_shield_page)
 
     def show_warlock_book_search(self) -> None:
@@ -8349,6 +8360,8 @@ class MainWindow(QMainWindow):
                 self.bow_base_combo.setCurrentIndex(index)
         else:
             self.bow_base_combo.setCurrentIndex(0)
+        for checkbox in self.bow_socket_checks:
+            checkbox.setChecked(False)
         self.content_stack.setCurrentWidget(self.bow_page)
 
     def show_polearm_search(self, base_code: str = "") -> None:
@@ -8366,6 +8379,8 @@ class MainWindow(QMainWindow):
                 self.polearm_base_combo.setCurrentIndex(index)
         else:
             self.polearm_base_combo.setCurrentIndex(0)
+        for checkbox in self.polearm_socket_checks:
+            checkbox.setChecked(False)
         self.content_stack.setCurrentWidget(self.polearm_page)
 
     def show_selected_weapon_search(
@@ -8410,6 +8425,8 @@ class MainWindow(QMainWindow):
         self.selected_form_combo.setCurrentIndex(
             self.selected_form_combo.findData("不限")
         )
+        for checkbox in self.selected_socket_checks:
+            checkbox.setChecked(False)
         self._refresh_selected_weapon_inputs()
         self.content_stack.setCurrentWidget(self.selected_weapon_page)
 
@@ -8456,6 +8473,8 @@ class MainWindow(QMainWindow):
         self.footer_status.setText("白色武器 · 最大3孔权杖查询")
         self.small_scepter_base_combo.setCurrentIndex(0)
         self.small_scepter_form_combo.setCurrentIndex(0)
+        for checkbox in self.small_scepter_socket_checks:
+            checkbox.setChecked(False)
         self.content_stack.setCurrentWidget(self.small_scepter_page)
 
     def show_dagger_search(self) -> None:
@@ -8471,6 +8490,8 @@ class MainWindow(QMainWindow):
         self.dagger_abyss_edit.setText("3")
         self.dagger_chain_edit.setText("0")
         self.dagger_form_combo.setCurrentIndex(0)
+        self.dagger_socket_0_check.setChecked(False)
+        self.dagger_socket_3_check.setChecked(False)
         self.content_stack.setCurrentWidget(self.dagger_page)
 
     def show_claw_search(self, base_code: str = "") -> None:
@@ -8494,8 +8515,8 @@ class MainWindow(QMainWindow):
         index = self.claw_base_combo.findData(base_code)
         self.claw_base_combo.setCurrentIndex(index if index >= 0 else 0)
         self.claw_form_combo.setCurrentIndex(0)
-        self.claw_socket_0_check.setChecked(True)
-        self.claw_socket_3_check.setChecked(True)
+        self.claw_socket_0_check.setChecked(False)
+        self.claw_socket_3_check.setChecked(False)
         self.claw_progress_label.setText("")
         self.content_stack.setCurrentWidget(self.claw_page)
         self._refresh_claw_query_button()

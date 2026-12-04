@@ -101,6 +101,35 @@ class ClawQueryTests(unittest.TestCase):
         self.assertEqual(len(result["groups"]["outside"]), 1)
         self.assertEqual(len(result["groups"]["unknown"]), 1)
 
+    def test_fast_pair_combines_giant_eagle_and_rune_claws(self):
+        rows = [
+            listing("3凤凰击 3孔 巨鹰爪"),
+            listing("3凤凰击 3孔 符文爪"),
+            listing("3凤凰击 3孔 近身刃"),
+        ]
+        result = claw_query.evaluate_rows(
+            rows,
+            claw_query.ClawQuerySettings(
+                source="sample",
+                base_code=claw_query.FAST_BASE_CODE,
+                skill_conditions=(("凤凰攻击", 3),),
+                sockets=(3,),
+            ),
+        )
+        self.assertEqual(
+            {
+                row["base_code"]
+                for row in result["groups"]["matched"]
+            },
+            {"9tw", "7tw"},
+        )
+        self.assertEqual(len(result["groups"]["matched"]), 2)
+        self.assertEqual(len(result["groups"]["outside"]), 1)
+        self.assertEqual(
+            result["groups"]["outside"][0]["reason"],
+            "不是巨鹰爪或符文爪",
+        )
+
     def test_duplicate_or_empty_conditions_are_rejected(self):
         with self.assertRaisesRegex(ValueError, "1–3"):
             claw_query.evaluate_rows(

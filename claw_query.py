@@ -33,6 +33,7 @@ EXCLUDED_CODES = tuple(
 BASES = tuple(BASE_BY_CODE.values())
 PRIORITY_CODES = ("9tw", "7tw")
 PRIORITY_BASES = tuple(BASE_BY_CODE[code] for code in PRIORITY_CODES)
+FAST_BASE_CODE = "fast_pair"
 OTHER_BASES = tuple(
     base for code, base in BASE_BY_CODE.items()
     if code not in PRIORITY_CODES
@@ -374,7 +375,18 @@ def _validate_conditions(
 
 def evaluate_rows(raw_rows: list[dict], settings: ClawQuerySettings) -> dict:
     conditions = _validate_conditions(settings.skill_conditions)
-    if settings.base_code and settings.base_code not in BASE_BY_CODE:
+    selected_base_codes = (
+        PRIORITY_CODES
+        if settings.base_code == FAST_BASE_CODE
+        else (settings.base_code,)
+        if settings.base_code
+        else ()
+    )
+    if (
+        settings.base_code
+        and settings.base_code != FAST_BASE_CODE
+        and settings.base_code not in BASE_BY_CODE
+    ):
         raise ValueError("未知的爪子底材。")
     if not settings.sockets:
         raise ValueError("至少选择一个孔数。")
@@ -418,14 +430,18 @@ def evaluate_rows(raw_rows: list[dict], settings: ClawQuerySettings) -> dict:
             row["group"] = row["category"]
             groups[row["category"]].append(row)
             continue
-        if settings.base_code and not row["base_code"]:
+        if selected_base_codes and not row["base_code"]:
             row["group"] = "unknown"
             row["reason"] = "没有写具体底材，无法确认指定底材"
             groups["unknown"].append(row)
             continue
-        if settings.base_code and row["base_code"] != settings.base_code:
+        if selected_base_codes and row["base_code"] not in selected_base_codes:
             row["group"] = "outside"
-            row["reason"] = "不是当前指定的爪子底材"
+            row["reason"] = (
+                "不是巨鹰爪或符文爪"
+                if settings.base_code == FAST_BASE_CODE
+                else "不是当前指定的爪子底材"
+            )
             groups["outside"].append(row)
             continue
         if settings.form == "有形" and row["form"] == "无形":
@@ -546,14 +562,19 @@ def fetch_pool(
     channel = core.Dd373Channel(fetcher)
     rows: dict[str, dict] = {}
     errors: list[str] = []
-    terms = (
-        LIVE_BASE_TERMS.get(
+    if settings.base_code == FAST_BASE_CODE:
+        terms = tuple(dict.fromkeys(
+            term
+            for code in PRIORITY_CODES
+            for term in LIVE_BASE_TERMS[code]
+        ))
+    elif settings.base_code:
+        terms = LIVE_BASE_TERMS.get(
             settings.base_code,
             (BASE_BY_CODE[settings.base_code]["name"],),
         )
-        if settings.base_code
-        else SEARCH_TERMS
-    )
+    else:
+        terms = SEARCH_TERMS
     for term in terms:
         page = 1
         while settings.max_pages is None or page <= settings.max_pages:

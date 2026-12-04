@@ -19,6 +19,7 @@ import blue_accessory_query  # noqa: E402
 import blue_armor_query  # noqa: E402
 import blue_helmet_query  # noqa: E402
 import blue_weapon_query  # noqa: E402
+import claw_query  # noqa: E402
 import yellow_accessory_query  # noqa: E402
 import blue_jewel_query  # noqa: E402
 import currency_query  # noqa: E402
@@ -101,6 +102,44 @@ class DesktopUiTests(unittest.TestCase):
         self.app.processEvents()
         self.assertEqual(editor.rows, [])
         editor.deleteLater()
+
+    def test_all_white_base_socket_filters_start_unchecked(self):
+        single_checks = (
+            self.window.body_socket_0_check,
+            self.window.body_socket_3_check,
+            self.window.body_socket_4_check,
+            self.window.character_body_socket_0_check,
+            self.window.character_body_socket_3_check,
+            self.window.character_body_socket_4_check,
+            self.window.monarch_socket_0_check,
+            self.window.monarch_socket_3_check,
+            self.window.monarch_socket_4_check,
+            self.window.paladin_socket_0_check,
+            self.window.paladin_socket_3_check,
+            self.window.paladin_socket_4_check,
+            self.window.wand_socket_0_check,
+            self.window.wand_socket_2_check,
+            self.window.scepter_socket_0_check,
+            self.window.scepter_socket_4_check,
+            self.window.scepter_socket_5_check,
+            self.window.dagger_socket_0_check,
+            self.window.dagger_socket_3_check,
+            self.window.claw_socket_0_check,
+            self.window.claw_socket_3_check,
+        )
+        checkbox_groups = (
+            self.window.bow_socket_checks,
+            self.window.polearm_socket_checks,
+            self.window.selected_socket_checks,
+            self.window.small_scepter_socket_checks,
+        )
+        for checkbox in (*single_checks, *(
+            checkbox
+            for group in checkbox_groups
+            for checkbox in group
+        )):
+            with self.subTest(checkbox=checkbox.text()):
+                self.assertFalse(checkbox.isChecked())
 
     def test_colloquial_search_finds_both_sunder_versions(self):
         self.window.search_edit.setText("破火")
@@ -770,11 +809,13 @@ class DesktopUiTests(unittest.TestCase):
             self.window.body_strength_combo.currentData(),
             "不超过200",
         )
-        self.assertTrue(self.window.body_socket_0_check.isChecked())
-        self.assertTrue(self.window.body_socket_4_check.isChecked())
+        self.assertFalse(self.window.body_socket_0_check.isChecked())
+        self.assertFalse(self.window.body_socket_4_check.isChecked())
         self.assertFalse(self.window.body_socket_3_check.isChecked())
         self.assertEqual(self.window.body_base_combo.count(), 16)
 
+        self.window.body_socket_0_check.setChecked(True)
+        self.window.body_socket_4_check.setChecked(True)
         self.window.source_mode = "sample"
         self.window.start_body_armor_query()
         loop = QEventLoop()
@@ -988,7 +1029,7 @@ class DesktopUiTests(unittest.TestCase):
         self.assertEqual(self.window.bow_ar_min_edit.placeholderText(), "0")
         self.assertEqual(self.window.bow_ar_max_edit.placeholderText(), "3")
         self.assertEqual(len(self.window.bow_socket_checks), 7)
-        self.assertTrue(all(
+        self.assertFalse(any(
             checkbox.isChecked()
             for checkbox in self.window.bow_socket_checks
         ))
@@ -1004,6 +1045,8 @@ class DesktopUiTests(unittest.TestCase):
         self.app.processEvents()
         self.assertFalse(self.window.bow_amazon_skill_check.isEnabled())
         self.assertFalse(self.window.bow_amazon_skill_check.isChecked())
+        for checkbox in self.window.bow_socket_checks:
+            checkbox.setChecked(True)
         self.window.source_mode = "sample"
         self.window.start_bow_query()
         loop = QEventLoop()
@@ -1109,8 +1152,8 @@ class DesktopUiTests(unittest.TestCase):
         self.assertEqual(self.window.wand_skill_1_edit.text(), "3")
         self.assertEqual(self.window.wand_skill_2_edit.text(), "3")
         self.assertTrue(self.window.wand_skill_2_edit.isVisible())
-        self.assertTrue(self.window.wand_socket_0_check.isChecked())
-        self.assertTrue(self.window.wand_socket_2_check.isChecked())
+        self.assertFalse(self.window.wand_socket_0_check.isChecked())
+        self.assertFalse(self.window.wand_socket_2_check.isChecked())
 
         self.window.wand_skill_combo.setCurrentIndex(1)
         self.app.processEvents()
@@ -1119,6 +1162,10 @@ class DesktopUiTests(unittest.TestCase):
             "剧毒新星",
         )
         self.assertFalse(self.window.wand_skill_2_edit.isVisible())
+        self.assertFalse(self.window.wand_socket_0_check.isChecked())
+        self.assertFalse(self.window.wand_socket_2_check.isChecked())
+        self.window.wand_socket_0_check.setChecked(True)
+        self.window.wand_socket_2_check.setChecked(True)
 
         self.window.source_mode = "sample"
         self.window.start_wand_query()
@@ -1158,8 +1205,8 @@ class DesktopUiTests(unittest.TestCase):
         self.assertEqual(self.window.scepter_skill_2_label.text(), "专注")
         self.assertEqual(self.window.scepter_skill_1_edit.text(), "3")
         self.assertEqual(self.window.scepter_skill_2_edit.text(), "0")
-        self.assertTrue(self.window.scepter_socket_0_check.isChecked())
-        self.assertTrue(self.window.scepter_socket_4_check.isChecked())
+        self.assertFalse(self.window.scepter_socket_0_check.isChecked())
+        self.assertFalse(self.window.scepter_socket_4_check.isChecked())
         self.assertFalse(self.window.scepter_socket_5_check.isVisible())
         self.assertEqual(self.window.scepter_form_combo.count(), 3)
 
@@ -1169,9 +1216,15 @@ class DesktopUiTests(unittest.TestCase):
         self.assertEqual(self.window.scepter_skill_2_label.text(), "圣光弹")
         self.assertEqual(self.window.scepter_skill_1_edit.text(), "3")
         self.assertTrue(self.window.scepter_socket_5_check.isVisible())
-        self.assertTrue(self.window.scepter_socket_5_check.isChecked())
+        self.assertFalse(self.window.scepter_socket_0_check.isChecked())
+        self.assertFalse(self.window.scepter_socket_4_check.isChecked())
+        self.assertFalse(self.window.scepter_socket_5_check.isChecked())
 
         self.window.scepter_route_combo.setCurrentIndex(0)
+        self.assertFalse(self.window.scepter_socket_0_check.isChecked())
+        self.assertFalse(self.window.scepter_socket_4_check.isChecked())
+        self.window.scepter_socket_0_check.setChecked(True)
+        self.window.scepter_socket_4_check.setChecked(True)
         self.window.source_mode = "sample"
         self.window.start_scepter_query()
         loop = QEventLoop()
@@ -1217,6 +1270,12 @@ class DesktopUiTests(unittest.TestCase):
             self.window.small_scepter_durability_max_edit.placeholderText(),
             "15",
         )
+        self.assertFalse(any(
+            checkbox.isChecked()
+            for checkbox in self.window.small_scepter_socket_checks
+        ))
+        for checkbox in self.window.small_scepter_socket_checks:
+            checkbox.setChecked(True)
         self.window.source_mode = "sample"
         self.window.start_small_scepter_query()
         loop = QEventLoop()
@@ -1252,8 +1311,10 @@ class DesktopUiTests(unittest.TestCase):
         self.assertEqual(self.window.dagger_base_combo.count(), 7)
         self.assertEqual(self.window.dagger_abyss_edit.text(), "3")
         self.assertEqual(self.window.dagger_chain_edit.text(), "0")
-        self.assertTrue(self.window.dagger_socket_0_check.isChecked())
-        self.assertTrue(self.window.dagger_socket_3_check.isChecked())
+        self.assertFalse(self.window.dagger_socket_0_check.isChecked())
+        self.assertFalse(self.window.dagger_socket_3_check.isChecked())
+        self.window.dagger_socket_0_check.setChecked(True)
+        self.window.dagger_socket_3_check.setChecked(True)
         self.window.source_mode = "sample"
         self.window.start_dagger_query()
         loop = QEventLoop()
@@ -1286,14 +1347,25 @@ class DesktopUiTests(unittest.TestCase):
         self.app.processEvents()
 
         self.assertEqual(self.window.current_mode, "claw_skill")
-        self.assertEqual(self.window.claw_base_combo.count(), 13)
+        self.assertEqual(self.window.claw_base_combo.count(), 14)
         self.assertEqual(
             [
                 self.window.claw_base_combo.itemText(index)
-                for index in range(3)
+                for index in range(4)
             ],
-            ["不限", "巨鹰爪（大型刃爪）", "符文爪（符文刃爪）"],
+            [
+                "不限",
+                "巨鹰爪/符文爪",
+                "巨鹰爪（大型刃爪）",
+                "符文爪（符文刃爪）",
+            ],
         )
+        self.assertEqual(
+            self.window.claw_base_combo.itemData(1),
+            claw_query.FAST_BASE_CODE,
+        )
+        self.assertFalse(self.window.claw_socket_0_check.isChecked())
+        self.assertFalse(self.window.claw_socket_3_check.isChecked())
         self.assertEqual(
             (self.window.realm_combo.currentData() or {}).get("label"),
             "非赛季·术士君临·普通",
@@ -1331,6 +1403,8 @@ class DesktopUiTests(unittest.TestCase):
         )
         self.assertEqual(len(editor.rows), 2)
 
+        self.window.claw_socket_0_check.setChecked(True)
+        self.window.claw_socket_3_check.setChecked(True)
         self.window.source_mode = "sample"
         self.window.start_claw_query()
         loop = QEventLoop()
@@ -1876,6 +1950,12 @@ class DesktopUiTests(unittest.TestCase):
 
         self.window.tree.setCurrentItem(nodes["斧"])
         self.app.processEvents()
+        self.assertFalse(any(
+            checkbox.isChecked()
+            for checkbox in self.window.selected_socket_checks
+        ))
+        for checkbox in self.window.selected_socket_checks:
+            checkbox.setChecked(True)
         self.window.source_mode = "sample"
         self.window.start_selected_weapon_query()
         loop = QEventLoop()
@@ -1979,6 +2059,20 @@ class DesktopUiTests(unittest.TestCase):
             self.window.paladin_shield_base_combo.count(),
             6,
         )
+        self.assertFalse(any(
+            checkbox.isChecked()
+            for checkbox in (
+                self.window.monarch_socket_0_check,
+                self.window.monarch_socket_3_check,
+                self.window.monarch_socket_4_check,
+            )
+        ))
+        for checkbox in (
+            self.window.monarch_socket_0_check,
+            self.window.monarch_socket_3_check,
+            self.window.monarch_socket_4_check,
+        ):
+            checkbox.setChecked(True)
 
         self.window.source_mode = "sample"
         self.window.start_monarch_shield_query()
@@ -2000,6 +2094,20 @@ class DesktopUiTests(unittest.TestCase):
         self.window.tree.setCurrentItem(paladin)
         self.app.processEvents()
         self.assertEqual(self.window.current_mode, "paladin_shield")
+        self.assertFalse(any(
+            checkbox.isChecked()
+            for checkbox in (
+                self.window.paladin_socket_0_check,
+                self.window.paladin_socket_3_check,
+                self.window.paladin_socket_4_check,
+            )
+        ))
+        for checkbox in (
+            self.window.paladin_socket_0_check,
+            self.window.paladin_socket_3_check,
+            self.window.paladin_socket_4_check,
+        ):
+            checkbox.setChecked(True)
         self.window.start_paladin_shield_query()
         loop = QEventLoop()
         self.window.worker.finished.connect(loop.quit)
@@ -2066,10 +2174,13 @@ class DesktopUiTests(unittest.TestCase):
             self.window.character_body_durability_max_edit.text(),
             "15",
         )
-        self.assertTrue(self.window.character_body_socket_0_check.isChecked())
-        self.assertTrue(self.window.character_body_socket_3_check.isChecked())
-        self.assertTrue(self.window.character_body_socket_4_check.isChecked())
+        self.assertFalse(self.window.character_body_socket_0_check.isChecked())
+        self.assertFalse(self.window.character_body_socket_3_check.isChecked())
+        self.assertFalse(self.window.character_body_socket_4_check.isChecked())
 
+        self.window.character_body_socket_0_check.setChecked(True)
+        self.window.character_body_socket_3_check.setChecked(True)
+        self.window.character_body_socket_4_check.setChecked(True)
         self.window.source_mode = "sample"
         self.window.start_character_body_query()
         loop = QEventLoop()

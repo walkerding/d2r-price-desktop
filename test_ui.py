@@ -996,12 +996,28 @@ class DesktopUiTests(unittest.TestCase):
                 break
             iterator += 1
         self.assertIsNotNone(target)
+        self.assertGreaterEqual(target.childCount(), 8)
+        self.assertEqual(
+            target.child(0).text(0),
+            "不限（全部有效底材）",
+        )
+        self.window.tree.setCurrentItem(target.child(0))
+        self.app.processEvents()
+        self.assertEqual(self.window.current_mode, "polearm_elite")
+        self.assertEqual(
+            self.window.polearm_base_combo.currentData(),
+            "",
+        )
         self.window.tree.setCurrentItem(target)
         self.app.processEvents()
         self.assertEqual(self.window.current_mode, "polearm_elite")
         self.assertEqual(self.window.polearm_base_combo.count(), 8)
         self.assertEqual(self.window.polearm_form_combo.count(), 3)
         self.assertEqual(len(self.window.polearm_socket_checks), 7)
+        self.assertFalse(any(
+            checkbox.isChecked()
+            for checkbox in self.window.polearm_socket_checks
+        ))
         self.assertEqual(
             self.window.polearm_ed_max_edit.placeholderText(),
             "15",
@@ -1011,6 +1027,7 @@ class DesktopUiTests(unittest.TestCase):
             "3",
         )
         self.window.source_mode = "sample"
+        self.window.polearm_socket_checks[4].setChecked(True)
         self.window.start_polearm_query()
         loop = QEventLoop()
         self.window.worker.finished.connect(loop.quit)
@@ -1019,7 +1036,7 @@ class DesktopUiTests(unittest.TestCase):
         self.app.processEvents()
         self.assertEqual(
             self.window.result_tables["matched"].rowCount(),
-            152,
+            91,
         )
         self.assertEqual(
             self.window.result_tables["unknown"].rowCount(),

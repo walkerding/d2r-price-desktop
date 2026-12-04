@@ -2497,7 +2497,6 @@ class MainWindow(QMainWindow):
         self.polearm_socket_checks: list[QCheckBox] = []
         for value in range(7):
             checkbox = QCheckBox(f"{value}孔")
-            checkbox.setChecked(True)
             polearm_socket_row.addWidget(checkbox)
             self.polearm_socket_checks.append(checkbox)
         polearm_socket_row.addStretch(1)
@@ -5597,6 +5596,24 @@ class MainWindow(QMainWindow):
                 if is_wand
                 else ""
             )
+            if is_polearm:
+                unlimited = QTreeWidgetItem([
+                    "不限（全部有效底材）",
+                    "全部有效底材",
+                ])
+                unlimited.setData(
+                    0,
+                    Qt.ItemDataRole.UserRole,
+                    {
+                        "kind": "polearm_elite",
+                        "base_code": "",
+                    },
+                )
+                unlimited.setToolTip(
+                    0,
+                    "在全部有效长柄武器底材中查询",
+                )
+                kind_node.addChild(unlimited)
             for base in detail_bases:
                 if needle and not any(
                     needle in alias.casefold()

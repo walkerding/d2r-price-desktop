@@ -31,6 +31,8 @@ class OCRTextLine:
     confidence: float
     box: tuple[tuple[float, float], ...]
     recovered: bool = False
+    color_name: str = "unknown"
+    color_rgb: tuple[int, int, int] | None = None
 
 
 @dataclass(frozen=True)
@@ -150,6 +152,51 @@ def _box_bounds(
     return min(xs), min(ys), max(xs), max(ys)
 
 
+def _line_color(
+    image: Image.Image,
+    box: tuple[tuple[float, float], ...],
+) -> tuple[str, tuple[int, int, int] | None]:
+    try:
+        import cv2
+        import numpy as np
+    except ImportError:
+        return "unknown", None
+    left, top, right, bottom = _box_bounds(box)
+    crop = image.crop((
+        max(0, int(left)),
+        max(0, int(top)),
+        min(image.width, int(right) + 1),
+        min(image.height, int(bottom) + 1),
+    ))
+    if crop.width < 2 or crop.height < 2:
+        return "unknown", None
+    rgb = np.asarray(crop)
+    hsv = cv2.cvtColor(rgb, cv2.COLOR_RGB2HSV)
+    saturation = hsv[:, :, 1].astype(np.float32) / 255
+    value = hsv[:, :, 2].astype(np.float32) / 255
+    mask = (saturation >= 0.28) & (value >= 0.28)
+    if not np.any(mask):
+        return "neutral", None
+    hue = hsv[:, :, 0][mask].astype(np.int32)
+    weights = (saturation[mask] * value[mask]) ** 2
+    histogram = np.bincount(hue // 5, weights=weights, minlength=36)
+    peak = int(np.argmax(histogram)) * 5 + 2
+    representative = tuple(
+        int(value) for value in np.median(rgb[mask], axis=0)
+    )
+    if 90 <= peak <= 140:
+        return "blue", representative
+    if 35 <= peak <= 89:
+        return "green", representative
+    if 18 <= peak < 35:
+        return "yellow", representative
+    if 5 <= peak < 18:
+        return "orange", representative
+    if peak < 5 or peak > 165:
+        return "red", representative
+    return "other", representative
+
+
 def _line_candidates(image: Image.Image) -> list[tuple[int, int, int, int]]:
     """Find likely text bands missed by the full-image detector."""
     try:
@@ -249,17 +296,21 @@ def _recover_missed_lines(
                 for existing in lines
             ):
                 continue
+            recovered_box = (
+                (float(x), float(y)),
+                (float(x + width), float(y)),
+                (float(x + width), float(y + height)),
+                (float(x), float(y + height)),
+            )
+            color_name, color_rgb = _line_color(image, recovered_box)
             lines.append(OCRTextLine(
                 text=normalized,
                 raw_text=str(raw_text),
                 confidence=float(score),
-                box=(
-                    (float(x), float(y)),
-                    (float(x + width), float(y)),
-                    (float(x + width), float(y + height)),
-                    (float(x), float(y + height)),
-                ),
+                box=recovered_box,
                 recovered=True,
+                color_name=color_name,
+                color_rgb=color_rgb,
             ))
             break
 
@@ -287,11 +338,14 @@ def recognize_image(
             )
             for x, y in raw_box
         )
+        color_name, color_rgb = _line_color(image, mapped_box)
         lines.append(OCRTextLine(
             text=normalized,
             raw_text=str(raw_text),
             confidence=float(score),
             box=mapped_box,
+            color_name=color_name,
+            color_rgb=color_rgb,
         ))
     _recover_missed_lines(image, engine, lines)
     lines.sort(key=lambda line: (

@@ -27,6 +27,7 @@ from PySide6.QtWidgets import (
 )
 
 import ocr_text
+import item_affixes
 import item_identity
 import item_variables
 
@@ -122,6 +123,7 @@ class OCRTesterWindow(QMainWindow):
         self._result: ocr_text.OCRResult | None = None
         self._identity: item_identity.IdentityResult | None = None
         self._variable_extraction: item_variables.VariableExtraction | None = None
+        self._affix_extraction: item_affixes.AffixExtraction | None = None
         self._worker: OCRWorker | None = None
         self._build_ui()
 
@@ -137,7 +139,7 @@ class OCRTesterWindow(QMainWindow):
         layout.addWidget(heading)
         note = QLabel(
             "本地离线识别，不上传截图。当前版本会识别文字并判断"
-            "道具/装备身份，但不会发起查价。"
+            "道具/装备身份、蓝黄词条和固定变量，但不会发起查价。"
         )
         note.setObjectName("muted")
         note.setWordWrap(True)
@@ -204,9 +206,9 @@ class OCRTesterWindow(QMainWindow):
         variable_layout = QVBoxLayout(self.variable_frame)
         variable_layout.setContentsMargins(10, 8, 10, 8)
         variable_layout.setSpacing(4)
-        variable_title = QLabel("变量识别")
-        variable_title.setObjectName("section")
-        variable_layout.addWidget(variable_title)
+        self.variable_title = QLabel("变量识别")
+        self.variable_title.setObjectName("section")
+        variable_layout.addWidget(self.variable_title)
         self.variable_table = QTableWidget(0, 4)
         self.variable_table.setHorizontalHeaderLabels([
             "变量",
@@ -236,8 +238,13 @@ class OCRTesterWindow(QMainWindow):
         self.variable_frame.setVisible(False)
         result_layout.addWidget(self.variable_frame)
 
-        self.table = QTableWidget(0, 3)
-        self.table.setHorizontalHeaderLabels(["行", "置信度", "识别文字"])
+        self.table = QTableWidget(0, 4)
+        self.table.setHorizontalHeaderLabels([
+            "行",
+            "颜色",
+            "置信度",
+            "识别文字",
+        ])
         self.table.setEditTriggers(
             QAbstractItemView.EditTrigger.NoEditTriggers
         )
@@ -257,6 +264,10 @@ class OCRTesterWindow(QMainWindow):
         )
         self.table.horizontalHeader().setSectionResizeMode(
             2,
+            QHeaderView.ResizeMode.ResizeToContents,
+        )
+        self.table.horizontalHeader().setSectionResizeMode(
+            3,
             QHeaderView.ResizeMode.Stretch,
         )
         result_layout.addWidget(self.table, 1)
@@ -367,6 +378,7 @@ class OCRTesterWindow(QMainWindow):
         self._result = None
         self._identity = None
         self._variable_extraction = None
+        self._affix_extraction = None
         self.preview.set_image(self._image)
         self.table.setRowCount(0)
         self.copy_button.setEnabled(False)
@@ -427,6 +439,7 @@ class OCRTesterWindow(QMainWindow):
         self._result = None
         self._identity = None
         self._variable_extraction = None
+        self._affix_extraction = None
         self.preview.clear_image()
         self.table.setRowCount(0)
         self.run_button.setEnabled(False)
@@ -459,9 +472,10 @@ class OCRTesterWindow(QMainWindow):
 
     def _finished(self, result: ocr_text.OCRResult) -> None:
         self._result = result
-        self._identity = item_identity.identify_lines([
-            line.text for line in result.lines
-        ])
+        self._identity = item_identity.identify_lines(
+            [line.text for line in result.lines],
+            colors=[line.color_name for line in result.lines],
+        )
         self.table.setRowCount(len(result.lines))
         for row, line in enumerate(result.lines):
             self.table.setItem(
@@ -469,6 +483,24 @@ class OCRTesterWindow(QMainWindow):
                 0,
                 QTableWidgetItem(str(row + 1)),
             )
+            color_labels = {
+                "blue": "蓝色",
+                "yellow": "黄色",
+                "orange": "橙色",
+                "green": "绿色",
+                "red": "红色",
+                "neutral": "灰白",
+            }
+            color_item = QTableWidgetItem(
+                color_labels.get(line.color_name, "未知")
+            )
+            color_item.setTextAlignment(Qt.AlignmentFlag.AlignCenter)
+            if line.color_rgb is not None:
+                color_item.setForeground(QBrush(QColor(*line.color_rgb)))
+                color_item.setToolTip(f"RGB: {line.color_rgb}")
+            else:
+                color_item.setToolTip(f"识别类别：{line.color_name}")
+            self.table.setItem(row, 1, color_item)
             confidence = QTableWidgetItem(f"{line.confidence:.1%}")
             confidence.setTextAlignment(Qt.AlignmentFlag.AlignCenter)
             color = (
@@ -479,12 +511,12 @@ class OCRTesterWindow(QMainWindow):
                 else "#a23428"
             )
             confidence.setForeground(QBrush(QColor(color)))
-            self.table.setItem(row, 1, confidence)
+            self.table.setItem(row, 2, confidence)
             text_item = QTableWidgetItem(line.text)
             text_item.setToolTip(
                 f"原始识别：{line.raw_text}\n坐标：{line.box}"
             )
-            self.table.setItem(row, 2, text_item)
+            self.table.setItem(row, 3, text_item)
         self.copy_button.setEnabled(bool(result.lines))
         self.meta.setText(
             f"识别到 {len(result.lines)} 行文字，"
@@ -515,6 +547,10 @@ class OCRTesterWindow(QMainWindow):
             lines.append(
                 f"分类：{escape(identity.category)}"
             )
+        if identity.quality:
+            lines.append(
+                f"品质：{escape(identity.quality)}"
+            )
         if identity.base_name:
             line_text = (
                 f"（第 {identity.base_line + 1} 行）"
@@ -543,9 +579,20 @@ class OCRTesterWindow(QMainWindow):
         result: ocr_text.OCRResult,
     ) -> None:
         self._variable_extraction = None
+        self._affix_extraction = None
         self.variable_table.setRowCount(0)
         self.variable_frame.setVisible(False)
         lines = tuple(line.text for line in result.lines)
+        if identity.quality in {"蓝装", "黄装", "手工装"} and identity.base_name:
+            extraction = item_affixes.extract_affixes(
+                identity.base_name,
+                lines,
+                quality=identity.quality,
+                base_line=identity.base_line,
+            )
+            if extraction.matches or extraction.unmatched_lines:
+                self._render_affix_extraction(extraction)
+                return
         if identity.candidates:
             candidate = identity.candidates[0]
             category = (
@@ -581,6 +628,13 @@ class OCRTesterWindow(QMainWindow):
         if not extraction.definitions:
             return
         self._variable_extraction = extraction
+        self.variable_title.setText("变量识别")
+        self.variable_table.setHorizontalHeaderLabels([
+            "变量",
+            "合法范围",
+            "识别值",
+            "状态",
+        ])
         self.variable_frame.setVisible(True)
         self.variable_table.setRowCount(len(extraction.matches))
         status_labels = {
@@ -632,6 +686,77 @@ class OCRTesterWindow(QMainWindow):
                 colors.get(match.status, "#6d675c")
             )))
             self.variable_table.setItem(row, 3, status_item)
+
+    def _render_affix_extraction(
+        self,
+        extraction: item_affixes.AffixExtraction,
+    ) -> None:
+        self._affix_extraction = extraction
+        self.variable_title.setText(
+            f"{item_affixes.QUALITY_LABELS.get(extraction.quality, extraction.quality)}"
+            f"词条识别 · 已识别 {len(extraction.matches)} 条"
+        )
+        self.variable_table.setHorizontalHeaderLabels([
+            "词条",
+            "部位范围",
+            "OCR数值",
+            "状态",
+        ])
+        rows = len(extraction.matches) + len(extraction.unmatched_lines)
+        self.variable_table.setRowCount(rows)
+        status_labels = {
+            "matched": "已匹配",
+            "outside": "超出该部位范围",
+            "value_missing": "有词条但缺数值",
+        }
+        status_colors = {
+            "matched": "#23633d",
+            "outside": "#a23428",
+            "value_missing": "#9a5c12",
+        }
+        row = 0
+        for match in extraction.matches:
+            definition = match.definition
+            label_item = QTableWidgetItem(definition.label)
+            label_item.setToolTip(
+                f"类别：{definition.category}；"
+                f"关键词：{match.matched_text}"
+            )
+            self.variable_table.setItem(row, 0, label_item)
+            self.variable_table.setItem(
+                row,
+                1,
+                QTableWidgetItem(
+                    f"{definition.minimum}–{definition.maximum}"
+                ),
+            )
+            value_item = QTableWidgetItem(match.value_text)
+            if match.line_index is not None:
+                value_item.setToolTip(
+                    f"第 {match.line_index + 1} 行：{match.line}"
+                )
+            self.variable_table.setItem(row, 2, value_item)
+            status_item = QTableWidgetItem(
+                status_labels.get(match.status, match.status)
+            )
+            status_item.setForeground(QBrush(QColor(
+                status_colors.get(match.status, "#6d675c")
+            )))
+            self.variable_table.setItem(row, 3, status_item)
+            row += 1
+        for line in extraction.unmatched_lines:
+            label_item = QTableWidgetItem("未匹配 OCR 行")
+            label_item.setForeground(QBrush(QColor("#8a8175")))
+            self.variable_table.setItem(row, 0, label_item)
+            self.variable_table.setItem(row, 1, QTableWidgetItem(""))
+            self.variable_table.setItem(row, 2, QTableWidgetItem(line))
+            status_item = QTableWidgetItem("需人工确认")
+            status_item.setForeground(QBrush(QColor("#8a8175")))
+            self.variable_table.setItem(row, 3, status_item)
+            row += 1
+        self.variable_frame.setVisible(True)
+        if extraction.note:
+            self.status.setText(extraction.note)
 
     def _failed(self, details: str) -> None:
         QMessageBox.critical(

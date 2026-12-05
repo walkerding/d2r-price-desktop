@@ -87,6 +87,28 @@ class ItemIdentityTests(unittest.TestCase):
         self.assertEqual(result.category, "蓝装/黄装/手工候选")
         self.assertTrue(result.unresolved)
 
+    def test_title_color_resolves_blue_yellow_and_crafted_quality(self):
+        blue = item_identity.identify_lines(
+            ["珠宝匠之稳定的权冠", "权冠", "+20% 快速施法"],
+            colors=["blue", "neutral", "neutral"],
+        )
+        self.assertEqual(blue.category, "蓝装")
+        self.assertFalse(blue.unresolved)
+
+        yellow = item_identity.identify_lines(
+            ["痛苦之环", "戒指", "+10% 快速施法"],
+            colors=["yellow", "neutral", "neutral"],
+        )
+        self.assertEqual(yellow.category, "黄装")
+        self.assertFalse(yellow.unresolved)
+
+        crafted = item_identity.identify_lines(
+            ["血术之戒", "戒指", "+10% 快速施法"],
+            colors=["orange", "neutral", "neutral"],
+        )
+        self.assertEqual(crafted.category, "手工装")
+        self.assertFalse(crafted.unresolved)
+
     def test_alternate_base_translations_and_colored_layout(self):
         javelin = item_identity.identify_lines([
             "女杰标枪",

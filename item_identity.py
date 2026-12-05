@@ -82,6 +82,7 @@ class IdentityResult:
     candidates: tuple[IdentityCandidate, ...]
     evidence: tuple[str, ...]
     unresolved: bool
+    quality_color: str = ""
 
 
 @dataclass(frozen=True)
@@ -378,6 +379,18 @@ def _find_base(
     return base, index, score, alias
 
 
+def _title_quality_color(
+    lines: tuple[str, ...],
+    colors: tuple[str, ...],
+    base_index: int,
+) -> str:
+    quality_colors = {"blue", "yellow", "orange"}
+    for index in range(min(base_index, len(lines) - 1), -1, -1):
+        if index < len(colors) and colors[index] in quality_colors:
+            return colors[index]
+    return ""
+
+
 def _identify_special_item(
     lines: tuple[str, ...],
 ) -> IdentityResult | None:
@@ -517,12 +530,17 @@ def _match_from_entities(
     return best_entity, best_score
 
 
-def identify_lines(lines: tuple[str, ...] | list[str]) -> IdentityResult:
+def identify_lines(
+    lines: tuple[str, ...] | list[str],
+    *,
+    colors: tuple[str, ...] | list[str] | None = None,
+) -> IdentityResult:
     clean_lines = tuple(
         line.strip()
         for line in lines
         if isinstance(line, str) and line.strip()
     )
+    clean_colors = tuple(colors or ())
     special = _identify_special_item(clean_lines)
     if special is not None:
         return special
@@ -544,6 +562,11 @@ def identify_lines(lines: tuple[str, ...] | list[str]) -> IdentityResult:
         )
 
     base_key = _compact(base.name)
+    title_color = _title_quality_color(
+        clean_lines,
+        clean_colors,
+        base_index,
+    )
     base_evidence = (
         f"底材：{base.name}（截图写作：{matched_base_alias}）"
         if _compact(matched_base_alias) != base_key
@@ -707,21 +730,41 @@ def identify_lines(lines: tuple[str, ...] | list[str]) -> IdentityResult:
     is_white = (
         base_index == 0
         and not _has_generic_type_line(clean_lines, base_index)
+        and not title_color
     )
+    quality_by_color = {
+        "blue": "蓝装",
+        "yellow": "黄装",
+        "orange": "手工装",
+    }
+    colored_quality = quality_by_color.get(title_color, "")
     evidence = (
         base_evidence,
         "底材位于提示框顶部，优先判断为白色底材"
         if is_white
-        else "没有匹配到暗金、套装或符文之语名称",
+        else (
+            f"名称行颜色判断：{colored_quality}"
+            if colored_quality
+            else "没有匹配到暗金、套装或符文之语名称"
+        ),
     )
     return IdentityResult(
         subject="装备",
-        category="白装底材" if is_white else "蓝装/黄装/手工候选",
-        quality="白装" if is_white else "品质待确认",
+        category=(
+            "白装底材"
+            if is_white
+            else colored_quality or "蓝装/黄装/手工候选"
+        ),
+        quality=(
+            "白装"
+            if is_white
+            else colored_quality or "品质待确认"
+        ),
         base_name=base.name,
         base_line=base_index,
         confidence=max(0.7, base_score),
         candidates=(),
         evidence=evidence,
-        unresolved=not is_white,
+        unresolved=not is_white and not bool(colored_quality),
+        quality_color=title_color,
     )

@@ -7,6 +7,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
 import ocr_text
+import item_affixes
 import item_identity
 
 
@@ -50,6 +51,39 @@ def d2r_tooltip_image() -> Image.Image:
     return image
 
 
+def d2r_blue_circlet_image() -> Image.Image:
+    image = Image.new("RGB", (1000, 520), (8, 8, 8))
+    draw = ImageDraw.Draw(image)
+    draw.rectangle(
+        (26, 24, 974, 496),
+        fill=(18, 16, 13),
+        outline=(126, 105, 62),
+        width=3,
+    )
+    title_font = ImageFont.truetype(str(FONT_PATH), 44)
+    body_font = ImageFont.truetype(str(FONT_PATH), 34)
+    draw.text(
+        (60, 54),
+        "珠宝匠之稳定的权冠",
+        font=title_font,
+        fill=(70, 110, 255),
+    )
+    for index, text in enumerate((
+        "权冠",
+        "防御：80",
+        "+20% 快速施法",
+        "3孔",
+        "需要等级：64",
+    )):
+        draw.text(
+            (62, 132 + index * 62),
+            text,
+            font=body_font,
+            fill=(225, 220, 205),
+        )
+    return image
+
+
 class OCRTextTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls) -> None:
@@ -84,6 +118,51 @@ class OCRTextTests(unittest.TestCase):
             ocr_text.normalize_recognized_text("＋１５％  冰霜伤害"),
             "+15% 冰霜伤害",
         )
+
+    def test_text_color_classifies_blue_yellow_and_orange_titles(self):
+        colors = {
+            "blue": (70, 110, 255),
+            "yellow": (245, 220, 40),
+            "orange": (220, 130, 30),
+        }
+        font = ImageFont.truetype(str(FONT_PATH), 48)
+        box = ((20, 25), (760, 25), (760, 100), (20, 100))
+        for expected, rgb in colors.items():
+            image = Image.new("RGB", (800, 180), (18, 16, 13))
+            ImageDraw.Draw(image).text(
+                (25, 35),
+                "品质测试标题",
+                font=font,
+                fill=rgb,
+            )
+            color_name, _color_rgb = ocr_text._line_color(image, box)
+            self.assertEqual(color_name, expected)
+
+    def test_blue_tooltip_end_to_end_uses_color_and_slot_affixes(self):
+        result = ocr_text.recognize_image(d2r_blue_circlet_image())
+        title = next(
+            line for line in result.lines
+            if "珠宝匠" in line.text
+        )
+        self.assertEqual(title.color_name, "blue")
+        identity = item_identity.identify_lines(
+            [line.text for line in result.lines],
+            colors=[line.color_name for line in result.lines],
+        )
+        self.assertEqual(identity.category, "蓝装")
+        self.assertEqual(identity.base_name, "权冠")
+        extraction = item_affixes.extract_affixes(
+            identity.base_name,
+            [line.text for line in result.lines],
+            quality=identity.quality,
+            base_line=identity.base_line,
+        )
+        values = {
+            match.definition.key: match.value
+            for match in extraction.matches
+        }
+        self.assertEqual(values["fcr"], 20)
+        self.assertEqual(values["sockets"], 3)
 
     def test_real_mystery_tooltip_recovers_the_missed_title_line(self):
         path = (

@@ -87,6 +87,61 @@ class ItemIdentityTests(unittest.TestCase):
         self.assertEqual(result.category, "蓝装/黄装/手工候选")
         self.assertTrue(result.unresolved)
 
+    def test_alternate_base_translations_and_colored_layout(self):
+        javelin = item_identity.identify_lines([
+            "女杰标枪",
+            "标枪",
+            "+3 标枪和长矛技能",
+        ])
+        self.assertEqual(javelin.base_name, "女族长标枪")
+        self.assertEqual(
+            javelin.category,
+            "蓝装/黄装/手工候选",
+        )
+
+        boots = item_identity.identify_lines([
+            "腐行之轻铠靴",
+            "轻铠靴",
+            "防御：40",
+        ])
+        self.assertEqual(boots.base_name, "轻板甲靴")
+        self.assertEqual(
+            boots.category,
+            "蓝装/黄装/手工候选",
+        )
+
+        necro_head = item_identity.identify_lines([
+            "施法者之僵尸头颅",
+            "僵尸头颅",
+            "+3 骨矛",
+        ])
+        self.assertEqual(necro_head.base_name, "邪身头骨")
+        self.assertEqual(
+            necro_head.category,
+            "蓝装/黄装/手工候选",
+        )
+
+    def test_upgraded_unique_base_still_matches_unique_name(self):
+        result = item_identity.identify_lines([
+            "黄金裹腰",
+            "巨战腰带",
+            "防御：80",
+        ])
+        self.assertEqual(result.category, "暗金")
+        self.assertEqual(result.base_name, "巨战腰带")
+        self.assertEqual(result.candidates[0].name, "黄金裹腰")
+        self.assertFalse(result.unresolved)
+
+    def test_chance_guards_common_alias_matches(self):
+        result = item_identity.identify_lines([
+            "运气手",
+            "链甲手套",
+            "防御：30",
+        ])
+        self.assertEqual(result.category, "暗金")
+        self.assertEqual(result.base_name, "链甲手套")
+        self.assertEqual(result.candidates[0].name, "运气守护")
+
 
 if __name__ == "__main__":
     unittest.main()

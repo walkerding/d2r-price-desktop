@@ -21,12 +21,23 @@ CURRENCY_TERMS = (
 )
 CHARM_BASES = ("小型护身符", "大型护身符", "超大护身符", "护身符")
 JEWEL_BASES = ("珠宝",)
+GENERIC_TYPE_LINES = frozenset({
+    "标枪", "长矛", "弓", "十字弓", "斧", "剑", "匕首", "爪子",
+    "法杖", "权杖", "手杖", "法球", "盾牌", "死灵法师首级",
+    "死灵首级", "首级", "术士法书", "宝典", "头盔", "胸甲",
+    "衣服", "手套", "腰带", "鞋子", "靴子", "戒指", "项链",
+})
 OCR_TRANSLATION = str.maketrans({
     "馬": "马",
     "瑪": "玛",
     "廝": "厮",
     "鎧": "铠",
     "凱": "凯",
+    "傑": "杰",
+    "殭": "僵",
+    "屍": "尸",
+    "輕": "轻",
+    "鏈": "链",
     "盜": "盗",
     "帳": "帐",
     "環": "环",
@@ -35,6 +46,18 @@ OCR_TRANSLATION = str.maketrans({
     "斧": "斧",
     "袍": "袍",
 })
+BASE_ALIAS_OVERRIDES = {
+    "女族长标枪": ("女杰标枪", "女傑標槍", "女士标枪"),
+    "轻板甲靴": ("轻铠靴", "輕鎧靴", "轻型铠靴"),
+    "邪身头骨": ("僵尸头颅", "殭屍頭顱", "僵尸头骨"),
+    "链甲手套": ("锁链手套", "鎖鏈手套", "锁子甲手套"),
+    "重腰带": ("重扣带", "重腰帶"),
+    "巨战腰带": ("巨战腰带", "戰爭腰帶", "战争腰带"),
+}
+ENTITY_ALIAS_OVERRIDES = {
+    "运气守护": ("运气手", "运气手套", "運氣守護"),
+    "黄金裹腰": ("金织带", "金色包袱", "Goldwrap"),
+}
 
 
 @dataclass(frozen=True)
@@ -97,6 +120,7 @@ def _item_names(row: dict) -> tuple[str, ...]:
     return _unique((
         row.get("display_name"),
         names.get("cn"),
+        names.get("en"),
         names.get("orig"),
         names.get("tw"),
         *((row.get("search") or "").split(",")),
@@ -127,6 +151,7 @@ def _base_names() -> tuple[_Base, ...]:
                 continue
             aliases = _unique((
                 name,
+                row.get("name_en"),
                 row.get("name_tw"),
                 row.get("legacy_name"),
                 *(row.get("aliases") or ()),
@@ -147,6 +172,11 @@ def _load_catalog():
     for row in payload.get("items") or ():
         base_name = (row.get("base") or {}).get("cn") or ""
         names = _item_names(row)
+        canonical = (row.get("names") or {}).get("cn") or ""
+        names = _unique((
+            *names,
+            *ENTITY_ALIAS_OVERRIDES.get(canonical, ()),
+        ))
         if not names:
             continue
         uniques.append(_Entity(
@@ -218,6 +248,16 @@ for entity in (*UNIQUES, *SETS):
             aliases=(base_name,),
         )
         _base_records[_compact(base_name)] = base
+for canonical, aliases in BASE_ALIAS_OVERRIDES.items():
+    key = _compact(canonical)
+    base = _base_records.get(key)
+    if base is None:
+        base = _Base(canonical, "", (canonical,))
+    _base_records[key] = _Base(
+        name=base.name,
+        slot=base.slot,
+        aliases=_unique((*base.aliases, *aliases)),
+    )
 BASES = tuple(_base_records.values())
 UNIQUES_BY_BASE: dict[str, list[_Entity]] = {}
 SETS_BY_BASE: dict[str, list[_Entity]] = {}
@@ -373,6 +413,18 @@ def _identify_special_item(
     return None
 
 
+def _has_generic_type_line(
+    lines: tuple[str, ...],
+    base_index: int,
+) -> bool:
+    for line in lines[base_index + 1:base_index + 3]:
+        if _compact(line) in {
+            _compact(value) for value in GENERIC_TYPE_LINES
+        }:
+            return True
+    return False
+
+
 def _match_from_entities(
     lines: tuple[str, ...],
     entities: tuple[_Entity, ...] | list[_Entity],
@@ -468,6 +520,46 @@ def identify_lines(lines: tuple[str, ...] | list[str]) -> IdentityResult:
             unresolved=confidence < 0.72,
         )
 
+    global_name_candidates = []
+    for entity in (*UNIQUES, *SETS):
+        best_score = 0.0
+        matched_alias = ""
+        for line in clean_lines[:base_index]:
+            score, alias = _best_text_match(line, entity.aliases)
+            if score > best_score:
+                best_score = score
+                matched_alias = alias
+        if best_score >= 0.88:
+            global_name_candidates.append(IdentityCandidate(
+                entity.name,
+                entity.category,
+                min(0.97, best_score * 0.9 + base_score * 0.1),
+                (
+                    f"名称行匹配：{matched_alias}",
+                    f"底材与原库不一致，可能使用了升级底材：{base.name}",
+                ),
+            ))
+    if global_name_candidates:
+        global_name_candidates.sort(
+            key=lambda item: item.score,
+            reverse=True,
+        )
+        top = global_name_candidates[0]
+        return IdentityResult(
+            subject="装备",
+            category=top.category,
+            quality=top.category,
+            base_name=base.name,
+            base_line=base_index,
+            confidence=top.score,
+            candidates=tuple(global_name_candidates[:4]),
+            evidence=(
+                f"底材：{base.name}",
+                *top.evidence,
+            ),
+            unresolved=top.score < 0.82,
+        )
+
     runeword_candidates = []
     for entity in RUNEWORDS:
         best_score = 0.0
@@ -505,7 +597,10 @@ def identify_lines(lines: tuple[str, ...] | list[str]) -> IdentityResult:
             unresolved=top.score < 0.72,
         )
 
-    is_white = base_index == 0
+    is_white = (
+        base_index == 0
+        and not _has_generic_type_line(clean_lines, base_index)
+    )
     evidence = (
         f"底材：{base.name}",
         "底材位于提示框顶部，优先判断为白色底材"

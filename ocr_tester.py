@@ -28,6 +28,7 @@ from PySide6.QtWidgets import (
 
 import ocr_text
 import item_identity
+import item_variables
 
 
 class ImagePreview(QLabel):
@@ -120,6 +121,7 @@ class OCRTesterWindow(QMainWindow):
         self._image = QImage()
         self._result: ocr_text.OCRResult | None = None
         self._identity: item_identity.IdentityResult | None = None
+        self._variable_extraction: item_variables.VariableExtraction | None = None
         self._worker: OCRWorker | None = None
         self._build_ui()
 
@@ -196,6 +198,43 @@ class OCRTesterWindow(QMainWindow):
         self.identity_label.setTextFormat(Qt.TextFormat.RichText)
         identity_layout.addWidget(self.identity_label)
         result_layout.addWidget(identity_frame)
+
+        self.variable_frame = QFrame()
+        self.variable_frame.setObjectName("variablePanel")
+        variable_layout = QVBoxLayout(self.variable_frame)
+        variable_layout.setContentsMargins(10, 8, 10, 8)
+        variable_layout.setSpacing(4)
+        variable_title = QLabel("变量识别")
+        variable_title.setObjectName("section")
+        variable_layout.addWidget(variable_title)
+        self.variable_table = QTableWidget(0, 4)
+        self.variable_table.setHorizontalHeaderLabels([
+            "变量",
+            "合法范围",
+            "识别值",
+            "状态",
+        ])
+        self.variable_table.setEditTriggers(
+            QAbstractItemView.EditTrigger.NoEditTriggers
+        )
+        self.variable_table.setSelectionBehavior(
+            QAbstractItemView.SelectionBehavior.SelectRows
+        )
+        self.variable_table.setAlternatingRowColors(True)
+        self.variable_table.verticalHeader().setVisible(False)
+        self.variable_table.horizontalHeader().setSectionResizeMode(
+            0,
+            QHeaderView.ResizeMode.Stretch,
+        )
+        for column in (1, 2, 3):
+            self.variable_table.horizontalHeader().setSectionResizeMode(
+                column,
+                QHeaderView.ResizeMode.ResizeToContents,
+            )
+        self.variable_table.setMinimumHeight(150)
+        variable_layout.addWidget(self.variable_table)
+        self.variable_frame.setVisible(False)
+        result_layout.addWidget(self.variable_frame)
 
         self.table = QTableWidget(0, 3)
         self.table.setHorizontalHeaderLabels(["行", "置信度", "识别文字"])
@@ -276,6 +315,11 @@ class OCRTesterWindow(QMainWindow):
                 border: 1px solid #ddcfba;
                 border-radius: 7px;
             }
+            QFrame#variablePanel {
+                background: #f2f6ef;
+                border: 1px solid #cfddc8;
+                border-radius: 7px;
+            }
             QLabel#identityText {
                 color: #3d3831;
             }
@@ -322,6 +366,7 @@ class OCRTesterWindow(QMainWindow):
         self._image = QImage(image)
         self._result = None
         self._identity = None
+        self._variable_extraction = None
         self.preview.set_image(self._image)
         self.table.setRowCount(0)
         self.copy_button.setEnabled(False)
@@ -330,6 +375,8 @@ class OCRTesterWindow(QMainWindow):
         self.identity_label.setText(
             "完成文字识别后，这里会显示装备判断结果。"
         )
+        self.variable_frame.setVisible(False)
+        self.variable_table.setRowCount(0)
         self.meta.setText(
             f"图片尺寸：{image.width()} × {image.height()}。"
             "点击“识别文字”开始本地识别。"
@@ -379,6 +426,7 @@ class OCRTesterWindow(QMainWindow):
         self._image = QImage()
         self._result = None
         self._identity = None
+        self._variable_extraction = None
         self.preview.clear_image()
         self.table.setRowCount(0)
         self.run_button.setEnabled(False)
@@ -387,6 +435,8 @@ class OCRTesterWindow(QMainWindow):
         self.identity_label.setText(
             "完成文字识别后，这里会显示装备判断结果。"
         )
+        self.variable_frame.setVisible(False)
+        self.variable_table.setRowCount(0)
         self.meta.setText("识别后会按从上到下的顺序列出每一行文字。")
 
     def start_ocr(self) -> None:
@@ -445,6 +495,7 @@ class OCRTesterWindow(QMainWindow):
             f"识别完成，OCR 推理 {result.elapsed_ms} ms。"
         )
         self._render_identity(self._identity)
+        self._render_variables(self._identity, result)
 
     def _render_identity(
         self,
@@ -485,6 +536,85 @@ class OCRTesterWindow(QMainWindow):
                 "依据：" + escape("；".join(identity.evidence[:3]))
             )
         self.identity_label.setText("<br>".join(lines))
+
+    def _render_variables(
+        self,
+        identity: item_identity.IdentityResult,
+        result: ocr_text.OCRResult,
+    ) -> None:
+        self._variable_extraction = None
+        self.variable_table.setRowCount(0)
+        self.variable_frame.setVisible(False)
+        if not identity.candidates:
+            return
+        candidate = identity.candidates[0]
+        category = (
+            "暗金"
+            if candidate.category.startswith("暗金")
+            else candidate.category
+        )
+        extraction = item_variables.extract_variables(
+            candidate.key,
+            candidate.name,
+            category,
+            tuple(line.text for line in result.lines),
+            start_line=(identity.base_line + 1
+                        if identity.base_line is not None else 0),
+        )
+        if not extraction.definitions:
+            return
+        self._variable_extraction = extraction
+        self.variable_frame.setVisible(True)
+        self.variable_table.setRowCount(len(extraction.matches))
+        status_labels = {
+            "matched": "已识别",
+            "missing": "未找到",
+            "value_missing": "有词条但缺数值",
+            "ambiguous": "数值有歧义",
+        }
+        for row, match in enumerate(extraction.matches):
+            definition = match.definition
+            self.variable_table.setItem(
+                row,
+                0,
+                QTableWidgetItem(definition.label),
+            )
+            self.variable_table.setItem(
+                row,
+                1,
+                QTableWidgetItem(
+                    f"{definition.minimum}–{definition.maximum}"
+                ),
+            )
+            value_text = ""
+            if match.status == "matched":
+                value_text = (
+                    f"{match.value} · {match.matched_text}"
+                    if match.matched_text
+                    and match.matched_text != definition.label
+                    else str(match.value)
+                )
+            value_item = QTableWidgetItem(value_text)
+            if match.line:
+                value_item.setToolTip(
+                    f"第 {match.line_index + 1} 行：{match.line}"
+                    if match.line_index is not None
+                    else match.line
+                )
+            self.variable_table.setItem(row, 2, value_item)
+            status_item = QTableWidgetItem(
+                status_labels.get(match.status, match.status)
+            )
+            colors = {
+                "matched": "#23633d",
+                "missing": "#8a8175",
+                "value_missing": "#9a5c12",
+                "ambiguous": "#a23428",
+            }
+            status_item.setForeground(QBrush(QColor(
+                colors.get(match.status, "#6d675c")
+            )))
+            self.variable_table.setItem(row, 3, status_item)
 
     def _failed(self, details: str) -> None:
         QMessageBox.critical(

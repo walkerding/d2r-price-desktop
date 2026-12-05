@@ -9,6 +9,8 @@ from dataclasses import dataclass
 from difflib import SequenceMatcher
 from pathlib import Path
 
+import item_variables
+
 
 ROOT = Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parent))
 DATA_ROOT = ROOT / "data"
@@ -66,6 +68,7 @@ class IdentityCandidate:
     category: str
     score: float
     evidence: tuple[str, ...]
+    key: str = ""
 
 
 @dataclass(frozen=True)
@@ -88,6 +91,7 @@ class _Entity:
     base_name: str
     aliases: tuple[str, ...]
     slot: str = ""
+    key: str = ""
 
 
 @dataclass(frozen=True)
@@ -207,6 +211,7 @@ def _load_catalog():
             base_name=base_name,
             aliases=names,
             slot=row.get("slot") or "",
+            key=row.get("slug") or "",
         ))
 
     set_payload = _load_json(DATA_ROOT / "set_items_v1.json")
@@ -231,6 +236,7 @@ def _load_catalog():
                 *(item.get("search_terms") or ()),
             )),
             slot=item.get("slot") or "",
+            key=item.get("key") or "",
         )
         for item in set_rows
         if item.get("kind") == "item"
@@ -254,6 +260,7 @@ def _load_catalog():
                     *(item.get("aliases") or ()),
                     *(item.get("search_terms") or ()),
                 )),
+                key=item.get("key") or "",
             ))
     return tuple(uniques), tuple(sets), tuple(runewords)
 
@@ -318,6 +325,40 @@ def _best_text_match(
     return best_score, best_alias
 
 
+def _variable_evidence(
+    entity: _Entity,
+    lines: tuple[str, ...],
+    start_line: int,
+) -> tuple[float, tuple[str, ...]]:
+    extraction = item_variables.extract_variables(
+        entity.key,
+        entity.name,
+        entity.category,
+        lines,
+        start_line=start_line,
+    )
+    if not extraction.definitions:
+        return 0.0, ()
+    matched = [
+        match for match in extraction.matches
+        if match.status == "matched"
+    ]
+    evidence = (
+        f"变量命中：{len(matched)}/{len(extraction.definitions)}"
+        + (
+            "（"
+            + "、".join(
+                f"{match.definition.label}={match.value}"
+                for match in matched[:4]
+            )
+            + "）"
+            if matched
+            else ""
+        ),
+    )
+    return min(0.08, extraction.completeness * 0.08), evidence
+
+
 def _find_base(
     lines: tuple[str, ...],
 ) -> tuple[_Base | None, int | None, float, str]:
@@ -350,7 +391,7 @@ def _identify_special_item(
             "",
         )
         if charm_term:
-            name, score = _match_from_entities(
+            entity, score = _match_from_entities(
                 lines,
                 tuple(
                     entity for entity in UNIQUES
@@ -364,28 +405,28 @@ def _identify_special_item(
                 upper_index=index,
             )
             candidates = (
-                IdentityCandidate(name, "暗金护身符", score, (
+                IdentityCandidate(entity.name, "暗金护身符", score, (
                     "护身符类型行",
                     "上方暗金名称",
-                )),
-            ) if name else ()
+                ), key=entity.key),
+            ) if entity else ()
             return IdentityResult(
                 subject="道具",
                 category="护身符",
-                quality="暗金护身符" if name else "蓝色护身符/其他护身符",
+                quality="暗金护身符" if entity else "蓝色护身符/其他护身符",
                 base_name=next(
                     (term for term in CHARM_BASES if term == charm_term),
                     charm_term,
                 ),
                 base_line=index,
-                confidence=score if name else 0.78,
+                confidence=score if entity else 0.78,
                 candidates=candidates,
                 evidence=(
                     f"识别到护身符类型行：{line}",
-                    "在上方文字中匹配暗金护身符名称" if name else
+                    "在上方文字中匹配暗金护身符名称" if entity else
                     "未匹配固定暗金名称",
                 ),
-                unresolved=not bool(name),
+                unresolved=not bool(entity),
             )
         jewel_term = next(
             (
@@ -395,7 +436,7 @@ def _identify_special_item(
             "",
         )
         if jewel_term:
-            name, score = _match_from_entities(
+            entity, score = _match_from_entities(
                 lines,
                 tuple(
                     entity for entity in UNIQUES
@@ -408,15 +449,21 @@ def _identify_special_item(
             return IdentityResult(
                 subject="道具",
                 category="珠宝",
-                quality="暗金珠宝" if name else "蓝色/黄色珠宝",
+                quality="暗金珠宝" if entity else "蓝色/黄色珠宝",
                 base_name=jewel_term,
                 base_line=index,
-                confidence=score if name else 0.8,
+                confidence=score if entity else 0.8,
                 candidates=(
-                    IdentityCandidate(name, "暗金珠宝", score, ("珠宝类型行",)),
-                ) if name else (),
+                    IdentityCandidate(
+                        entity.name,
+                        "暗金珠宝",
+                        score,
+                        ("珠宝类型行",),
+                        key=entity.key,
+                    ),
+                ) if entity else (),
                 evidence=(f"识别到珠宝类型行：{line}",),
-                unresolved=not bool(name),
+                unresolved=not bool(entity),
             )
 
     item_terms = [term for term in CURRENCY_TERMS if term in folded]
@@ -452,11 +499,11 @@ def _match_from_entities(
     entities: tuple[_Entity, ...] | list[_Entity],
     *,
     upper_index: int | None = None,
-) -> tuple[str, float]:
+) -> tuple[_Entity | None, float]:
     selected = entities
     if upper_index is not None:
         selected = entities
-    best_name = ""
+    best_entity = None
     best_score = 0.0
     stop = upper_index if upper_index is not None else len(lines)
     search_lines = lines[:stop]
@@ -465,8 +512,8 @@ def _match_from_entities(
             score, _alias = _best_text_match(line, entity.aliases)
             if score > best_score:
                 best_score = score
-                best_name = entity.name
-    return best_name, best_score
+                best_entity = entity
+    return best_entity, best_score
 
 
 def identify_lines(lines: tuple[str, ...] | list[str]) -> IdentityResult:
@@ -511,16 +558,26 @@ def identify_lines(lines: tuple[str, ...] | list[str]) -> IdentityResult:
                 name_score = score
                 matched_name = alias
         if name_score >= 0.62:
-            confidence = min(0.99, base_score * 0.42 + name_score * 0.58)
+            variable_bonus, variable_notes = _variable_evidence(
+                entity,
+                clean_lines,
+                base_index + 1,
+            )
+            confidence = min(
+                0.99,
+                base_score * 0.42 + name_score * 0.58 + variable_bonus,
+            )
             evidence = [
                 f"底材行匹配：{matched_base_alias}",
                 f"上方名称行匹配：{matched_name}",
+                *variable_notes,
             ]
             name_candidates.append(IdentityCandidate(
                 entity.name,
                 entity.category,
                 confidence,
                 tuple(evidence),
+                key=entity.key,
             ))
 
     if name_candidates:
@@ -557,14 +614,24 @@ def identify_lines(lines: tuple[str, ...] | list[str]) -> IdentityResult:
                 best_score = score
                 matched_alias = alias
         if best_score >= 0.88:
+            variable_bonus, variable_notes = _variable_evidence(
+                entity,
+                clean_lines,
+                base_index + 1,
+            )
             global_name_candidates.append(IdentityCandidate(
                 entity.name,
                 entity.category,
-                min(0.97, best_score * 0.9 + base_score * 0.1),
+                min(
+                    0.97,
+                    best_score * 0.9 + base_score * 0.1 + variable_bonus,
+                ),
                 (
                     f"名称行匹配：{matched_alias}",
                     f"底材与原库不一致，可能使用了升级底材：{base.name}",
+                    *variable_notes,
                 ),
+                key=entity.key,
             ))
     if global_name_candidates:
         global_name_candidates.sort(
@@ -605,6 +672,7 @@ def identify_lines(lines: tuple[str, ...] | list[str]) -> IdentityResult:
                     f"上方名称行匹配：{matched_alias}",
                     f"合法装备底材：{base.name}",
                 ),
+                key=entity.key,
             ))
     if runeword_candidates:
         runeword_candidates.sort(key=lambda item: item.score, reverse=True)

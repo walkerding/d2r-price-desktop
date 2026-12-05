@@ -1,0 +1,432 @@
+"""Standalone local OCR tester for D2R item screenshots."""
+from __future__ import annotations
+
+import sys
+import traceback
+from pathlib import Path
+
+from PySide6.QtCore import QBuffer, QIODevice, QThread, Qt, Signal
+from PySide6.QtGui import QBrush, QColor, QFont, QImage, QPixmap
+from PySide6.QtWidgets import (
+    QAbstractItemView,
+    QApplication,
+    QFileDialog,
+    QFrame,
+    QHBoxLayout,
+    QHeaderView,
+    QLabel,
+    QMainWindow,
+    QMessageBox,
+    QPushButton,
+    QSplitter,
+    QTableWidget,
+    QTableWidgetItem,
+    QVBoxLayout,
+    QWidget,
+)
+
+import ocr_text
+
+
+class ImagePreview(QLabel):
+    imageDropped = Signal(QImage)
+
+    def __init__(self) -> None:
+        super().__init__()
+        self._image = QImage()
+        self.setAcceptDrops(True)
+        self.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        self.setMinimumSize(320, 360)
+        self.setWordWrap(True)
+        self.setText(
+            "将装备截图拖到这里\n"
+            "也可以点击“从剪贴板粘贴”或“选择图片”"
+        )
+
+    def set_image(self, image: QImage) -> None:
+        self._image = QImage(image)
+        pixmap = QPixmap.fromImage(self._image)
+        self.setPixmap(pixmap.scaled(
+            self.size(),
+            Qt.AspectRatioMode.KeepAspectRatio,
+            Qt.TransformationMode.SmoothTransformation,
+        ))
+
+    def clear_image(self) -> None:
+        self._image = QImage()
+        self.setPixmap(QPixmap())
+        self.setText("尚未选择装备截图")
+
+    def resizeEvent(self, event) -> None:
+        super().resizeEvent(event)
+        if not self._image.isNull():
+            self.set_image(self._image)
+
+    def dragEnterEvent(self, event) -> None:
+        mime = event.mimeData()
+        if mime.hasImage():
+            event.acceptProposedAction()
+            return
+        if mime.hasUrls() and any(
+            url.isLocalFile()
+            and Path(url.toLocalFile()).suffix.lower()
+            in ocr_text.SUPPORTED_SUFFIXES
+            for url in mime.urls()
+        ):
+            event.acceptProposedAction()
+            return
+        event.ignore()
+
+    def dropEvent(self, event) -> None:
+        mime = event.mimeData()
+        for url in mime.urls():
+            path = Path(url.toLocalFile())
+            if (
+                url.isLocalFile()
+                and path.suffix.lower() in ocr_text.SUPPORTED_SUFFIXES
+            ):
+                image = QImage(str(path))
+                if not image.isNull():
+                    self.imageDropped.emit(image)
+                    event.acceptProposedAction()
+                    return
+        event.ignore()
+
+
+class OCRWorker(QThread):
+    completed = Signal(object)
+    failed = Signal(str)
+
+    def __init__(self, image_bytes: bytes) -> None:
+        super().__init__()
+        self.image_bytes = image_bytes
+
+    def run(self) -> None:
+        try:
+            result = ocr_text.recognize_image(self.image_bytes)
+        except Exception:
+            self.failed.emit(traceback.format_exc())
+            return
+        self.completed.emit(result)
+
+
+class OCRTesterWindow(QMainWindow):
+    def __init__(self) -> None:
+        super().__init__()
+        self.setWindowTitle("D2R 装备截图 OCR 测试器")
+        self.resize(1280, 800)
+        self._image = QImage()
+        self._result: ocr_text.OCRResult | None = None
+        self._worker: OCRWorker | None = None
+        self._build_ui()
+
+    def _build_ui(self) -> None:
+        root = QWidget()
+        self.setCentralWidget(root)
+        layout = QVBoxLayout(root)
+        layout.setContentsMargins(18, 16, 18, 16)
+        layout.setSpacing(10)
+
+        heading = QLabel("D2R 装备截图 OCR 测试器")
+        heading.setObjectName("heading")
+        layout.addWidget(heading)
+        note = QLabel(
+            "本地离线识别，不上传截图。当前版本只输出文字，"
+            "不做装备匹配和查价。"
+        )
+        note.setObjectName("muted")
+        note.setWordWrap(True)
+        layout.addWidget(note)
+
+        toolbar = QHBoxLayout()
+        paste = QPushButton("从剪贴板粘贴")
+        paste.clicked.connect(self.paste_image)
+        toolbar.addWidget(paste)
+        choose = QPushButton("选择图片")
+        choose.clicked.connect(self.choose_image)
+        toolbar.addWidget(choose)
+        clear = QPushButton("清除")
+        clear.clicked.connect(self.clear_image)
+        toolbar.addWidget(clear)
+        toolbar.addStretch(1)
+        self.run_button = QPushButton("识别文字")
+        self.run_button.setObjectName("primary")
+        self.run_button.setEnabled(False)
+        self.run_button.clicked.connect(self.start_ocr)
+        toolbar.addWidget(self.run_button)
+        layout.addLayout(toolbar)
+
+        splitter = QSplitter(Qt.Orientation.Horizontal)
+        splitter.setChildrenCollapsible(False)
+        self.preview = ImagePreview()
+        self.preview.imageDropped.connect(self.set_image)
+        splitter.addWidget(self.preview)
+
+        result_panel = QFrame()
+        result_panel.setObjectName("panel")
+        result_layout = QVBoxLayout(result_panel)
+        result_layout.setContentsMargins(12, 10, 12, 10)
+        result_title = QLabel("识别结果")
+        result_title.setObjectName("section")
+        result_layout.addWidget(result_title)
+        self.meta = QLabel("识别后会按从上到下的顺序列出每一行文字。")
+        self.meta.setObjectName("muted")
+        self.meta.setWordWrap(True)
+        result_layout.addWidget(self.meta)
+
+        self.table = QTableWidget(0, 3)
+        self.table.setHorizontalHeaderLabels(["行", "置信度", "识别文字"])
+        self.table.setEditTriggers(
+            QAbstractItemView.EditTrigger.NoEditTriggers
+        )
+        self.table.setSelectionBehavior(
+            QAbstractItemView.SelectionBehavior.SelectRows
+        )
+        self.table.setAlternatingRowColors(True)
+        self.table.setWordWrap(True)
+        self.table.verticalHeader().setVisible(False)
+        self.table.horizontalHeader().setSectionResizeMode(
+            0,
+            QHeaderView.ResizeMode.ResizeToContents,
+        )
+        self.table.horizontalHeader().setSectionResizeMode(
+            1,
+            QHeaderView.ResizeMode.ResizeToContents,
+        )
+        self.table.horizontalHeader().setSectionResizeMode(
+            2,
+            QHeaderView.ResizeMode.Stretch,
+        )
+        result_layout.addWidget(self.table, 1)
+
+        action_row = QHBoxLayout()
+        self.copy_button = QPushButton("复制全部文字")
+        self.copy_button.setEnabled(False)
+        self.copy_button.clicked.connect(self.copy_text)
+        action_row.addWidget(self.copy_button)
+        self.status = QLabel("")
+        self.status.setObjectName("muted")
+        self.status.setWordWrap(True)
+        action_row.addWidget(self.status, 1)
+        result_layout.addLayout(action_row)
+        splitter.addWidget(result_panel)
+        splitter.setStretchFactor(0, 1)
+        splitter.setStretchFactor(1, 1)
+        splitter.setSizes([580, 650])
+        layout.addWidget(splitter, 1)
+
+        self.setStyleSheet("""
+            QMainWindow, QWidget {
+                background: #ebe7dd;
+                color: #24231f;
+                font-family: "Microsoft YaHei UI";
+                font-size: 9pt;
+            }
+            QLabel#heading {
+                font-size: 21px;
+                font-weight: 700;
+                color: #7b2f20;
+            }
+            QLabel#section {
+                font-size: 13px;
+                font-weight: 700;
+                color: #5f2a20;
+            }
+            QLabel#muted { color: #6d675c; }
+            QLabel {
+                background: transparent;
+            }
+            QLabel[drag="true"] {
+                background: #1d1d1b;
+                border: 1px dashed #91836e;
+                border-radius: 8px;
+                color: #ded6c8;
+                padding: 12px;
+            }
+            QFrame#panel {
+                background: #fffdf8;
+                border: 1px solid #d8d0c2;
+                border-radius: 8px;
+            }
+            QPushButton {
+                background: #f4eee5;
+                border: 1px solid #c8bdaa;
+                border-radius: 6px;
+                min-height: 28px;
+                padding: 4px 14px;
+            }
+            QPushButton:hover { background: #eee5d8; }
+            QPushButton:disabled { color: #a49c90; }
+            QPushButton#primary {
+                background: #7b2f20;
+                color: white;
+                border: none;
+                font-weight: 700;
+                min-width: 108px;
+            }
+            QPushButton#primary:hover { background: #8c3a29; }
+            QTableWidget {
+                background: #fffdf8;
+                alternate-background-color: #f8f5ee;
+                border: 1px solid #d8d0c2;
+                border-radius: 6px;
+            }
+            QHeaderView::section {
+                background: #eee8dc;
+                border: none;
+                border-bottom: 1px solid #d8d0c2;
+                padding: 6px;
+                font-weight: 600;
+            }
+        """)
+        self.preview.setProperty("drag", True)
+        self.preview.setStyleSheet(
+            "background: #1d1d1b; border: 1px dashed #91836e; "
+            "border-radius: 8px; color: #ded6c8; padding: 12px;"
+        )
+
+    def set_image(self, image: QImage) -> None:
+        if image.isNull():
+            return
+        self._image = QImage(image)
+        self._result = None
+        self.preview.set_image(self._image)
+        self.table.setRowCount(0)
+        self.copy_button.setEnabled(False)
+        self.run_button.setEnabled(True)
+        self.status.setText("")
+        self.meta.setText(
+            f"图片尺寸：{image.width()} × {image.height()}。"
+            "点击“识别文字”开始本地识别。"
+        )
+
+    def paste_image(self) -> None:
+        clipboard = QApplication.clipboard()
+        mime = clipboard.mimeData()
+        if mime.hasImage():
+            image = clipboard.image()
+            if not image.isNull():
+                self.set_image(image)
+                return
+        for url in mime.urls():
+            path = Path(url.toLocalFile())
+            if (
+                url.isLocalFile()
+                and path.suffix.lower() in ocr_text.SUPPORTED_SUFFIXES
+            ):
+                image = QImage(str(path))
+                if not image.isNull():
+                    self.set_image(image)
+                    return
+        QMessageBox.information(
+            self,
+            "剪贴板中没有图片",
+            "请先截图，或复制一个图片文件。",
+        )
+
+    def choose_image(self) -> None:
+        filename, _selected_filter = QFileDialog.getOpenFileName(
+            self,
+            "选择装备截图",
+            "",
+            "图片 (*.png *.jpg *.jpeg *.webp *.bmp *.tif *.tiff)",
+        )
+        if filename:
+            image = QImage(filename)
+            if image.isNull():
+                QMessageBox.warning(self, "图片无法打开", filename)
+            else:
+                self.set_image(image)
+
+    def clear_image(self) -> None:
+        if self._worker is not None and self._worker.isRunning():
+            return
+        self._image = QImage()
+        self._result = None
+        self.preview.clear_image()
+        self.table.setRowCount(0)
+        self.run_button.setEnabled(False)
+        self.copy_button.setEnabled(False)
+        self.status.setText("")
+        self.meta.setText("识别后会按从上到下的顺序列出每一行文字。")
+
+    def start_ocr(self) -> None:
+        if self._worker is not None and self._worker.isRunning():
+            return
+        if self._image.isNull():
+            return
+        buffer = QBuffer()
+        buffer.open(QIODevice.OpenModeFlag.WriteOnly)
+        if not self._image.save(buffer, "PNG"):
+            return
+        self.run_button.setEnabled(False)
+        self.table.setRowCount(0)
+        self.status.setText("正在加载本地 OCR 并识别文字…")
+        self._worker = OCRWorker(bytes(buffer.data()))
+        self._worker.completed.connect(self._finished)
+        self._worker.failed.connect(self._failed)
+        self._worker.finished.connect(self._stopped)
+        self._worker.start()
+
+    def _finished(self, result: ocr_text.OCRResult) -> None:
+        self._result = result
+        self.table.setRowCount(len(result.lines))
+        for row, line in enumerate(result.lines):
+            self.table.setItem(
+                row,
+                0,
+                QTableWidgetItem(str(row + 1)),
+            )
+            confidence = QTableWidgetItem(f"{line.confidence:.1%}")
+            confidence.setTextAlignment(Qt.AlignmentFlag.AlignCenter)
+            color = (
+                "#23633d"
+                if line.confidence >= 0.9
+                else "#8a5b12"
+                if line.confidence >= 0.75
+                else "#a23428"
+            )
+            confidence.setForeground(QBrush(QColor(color)))
+            self.table.setItem(row, 1, confidence)
+            text_item = QTableWidgetItem(line.text)
+            text_item.setToolTip(
+                f"原始识别：{line.raw_text}\n坐标：{line.box}"
+            )
+            self.table.setItem(row, 2, text_item)
+        self.copy_button.setEnabled(bool(result.lines))
+        self.meta.setText(
+            f"识别到 {len(result.lines)} 行文字，"
+            f"图片 {result.width} × {result.height}，"
+            f"预处理放大 {result.scale:.2f} 倍。"
+        )
+        self.status.setText(
+            f"识别完成，OCR 推理 {result.elapsed_ms} ms。"
+        )
+
+    def _failed(self, details: str) -> None:
+        QMessageBox.critical(
+            self,
+            "OCR 识别失败",
+            details.splitlines()[-1],
+        )
+        self.status.setText("识别失败，请重试或更换截图。")
+
+    def _stopped(self) -> None:
+        self.run_button.setEnabled(not self._image.isNull())
+
+    def copy_text(self) -> None:
+        if self._result is not None:
+            QApplication.clipboard().setText(self._result.text)
+            self.status.setText("全部识别文字已复制。")
+
+
+def main() -> int:
+    app = QApplication(sys.argv)
+    app.setFont(QFont("Microsoft YaHei UI", 9))
+    window = OCRTesterWindow()
+    window.show()
+    return app.exec()
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

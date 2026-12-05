@@ -545,22 +545,39 @@ class OCRTesterWindow(QMainWindow):
         self._variable_extraction = None
         self.variable_table.setRowCount(0)
         self.variable_frame.setVisible(False)
-        if not identity.candidates:
+        lines = tuple(line.text for line in result.lines)
+        if identity.candidates:
+            candidate = identity.candidates[0]
+            category = (
+                "暗金"
+                if candidate.category.startswith("暗金")
+                else candidate.category
+            )
+            extraction = item_variables.extract_variables(
+                candidate.key,
+                candidate.name,
+                category,
+                lines,
+                start_line=(
+                    1
+                    if category == "符文之语"
+                    else identity.base_line + 1
+                    if identity.base_line is not None
+                    else 0
+                ),
+            )
+        elif identity.base_name:
+            extraction = item_variables.extract_base_variables(
+                identity.base_name,
+                lines,
+                start_line=(
+                    identity.base_line + 1
+                    if identity.base_line is not None
+                    else 0
+                ),
+            )
+        else:
             return
-        candidate = identity.candidates[0]
-        category = (
-            "暗金"
-            if candidate.category.startswith("暗金")
-            else candidate.category
-        )
-        extraction = item_variables.extract_variables(
-            candidate.key,
-            candidate.name,
-            category,
-            tuple(line.text for line in result.lines),
-            start_line=(identity.base_line + 1
-                        if identity.base_line is not None else 0),
-        )
         if not extraction.definitions:
             return
         self._variable_extraction = extraction

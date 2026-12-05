@@ -250,6 +250,7 @@ def _load_catalog():
         "shield_runewords_v1.json",
     ):
         payload = _load_json(DATA_ROOT / filename)
+        group = filename.removesuffix("_runewords_v1.json")
         for item in payload.get("items", ()):
             runewords.append(_Entity(
                 name=item.get("name") or "",
@@ -260,7 +261,7 @@ def _load_catalog():
                     *(item.get("aliases") or ()),
                     *(item.get("search_terms") or ()),
                 )),
-                key=item.get("key") or "",
+                key=f"runeword:{group}:{item.get('key') or ''}",
             ))
     return tuple(uniques), tuple(sets), tuple(runewords)
 
@@ -664,13 +665,24 @@ def identify_lines(lines: tuple[str, ...] | list[str]) -> IdentityResult:
                 best_score = score
                 matched_alias = alias
         if best_score >= 0.78:
+            variable_bonus, variable_notes = _variable_evidence(
+                entity,
+                clean_lines,
+                1,
+            )
             runeword_candidates.append(IdentityCandidate(
                 entity.name,
                 "符文之语",
-                min(0.98, best_score * 0.7 + base_score * 0.3),
+                min(
+                    0.99,
+                    best_score * 0.7
+                    + base_score * 0.3
+                    + variable_bonus,
+                ),
                 (
                     f"上方名称行匹配：{matched_alias}",
                     f"合法装备底材：{base.name}",
+                    *variable_notes,
                 ),
                 key=entity.key,
             ))

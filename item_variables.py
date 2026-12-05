@@ -6,7 +6,7 @@ import math
 import re
 import sys
 import unicodedata
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 
 from unique_skill_pools import ORMUS_SKILLS
@@ -15,6 +15,13 @@ from unique_skill_pools import ORMUS_SKILLS
 ROOT = Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parent))
 DATABASE_PATH = ROOT / "vendor" / "d2rprice_data" / "final_items_v3.json"
 SETS_PATH = ROOT / "data" / "set_items_v1.json"
+BASE_INDEX_PATH = ROOT / "data" / "d2core_base_names_v1.json"
+RUNEWORD_PATHS = (
+    ("helmet", "helmet_runewords_v1.json"),
+    ("body_armor", "body_armor_runewords_v1.json"),
+    ("weapon", "weapon_runewords_v1.json"),
+    ("shield", "shield_runewords_v1.json"),
+)
 
 VAR_TOKEN = re.compile(r"\{v\d*\}")
 NUMBERS = re.compile(r"[-+]?\d+(?:\.\d+)?")
@@ -71,6 +78,7 @@ class VariableDefinition:
     maximum: int
     aliases: tuple[str, ...]
     choices: tuple[VariableChoice, ...] = ()
+    number_mode: str = "unique"
 
 
 @dataclass(frozen=True)
@@ -231,6 +239,89 @@ def _set_definitions(item: dict) -> tuple[VariableDefinition, ...]:
     )
 
 
+def _runeword_definitions(item: dict) -> tuple[VariableDefinition, ...]:
+    definitions = []
+    for index, variable in enumerate(item.get("variables") or ()):
+        label = variable.get("label") or ""
+        aliases = _unique((
+            label,
+            *(variable.get("aliases") or ()),
+            *VARIABLE_ALIASES.get(label, ()),
+            *(("DEF", "MAXDEF") if label == "符文防御" else ()),
+        ))
+        definitions.append(VariableDefinition(
+            key=variable.get("key") or f"runeword_variable_{index}",
+            label=label,
+            minimum=variable["minimum"],
+            maximum=variable["maximum"],
+            aliases=aliases,
+        ))
+    return tuple(definitions)
+
+
+def _base_definitions(base_name: str) -> tuple[VariableDefinition, ...]:
+    key = _normalize(base_name)
+    row = BASE_PROFILE_BY_NAME.get(key)
+    if row is None:
+        return ()
+    definitions = []
+
+    maximum_defense = row.get("maximum_defense") or 0
+    minimum_defense = row.get("minimum_defense") or 0
+    if maximum_defense:
+        definitions.append(VariableDefinition(
+            key="defense",
+            label="防御",
+            minimum=minimum_defense,
+            maximum=math.ceil(maximum_defense * 1.5 * 1.15),
+            aliases=("防御", "DEF", "Defense"),
+        ))
+
+    maximum_damage = row.get("maximum_damage") or 0
+    minimum_damage = row.get("minimum_damage") or 0
+    if maximum_damage:
+        definitions.append(VariableDefinition(
+            key="damage",
+            label="基础伤害",
+            minimum=minimum_damage,
+            maximum=math.ceil(maximum_damage * 1.15),
+            aliases=("伤害", "基础伤害", "Damage"),
+        ))
+
+    maximum_throw = row.get("maximum_throw_damage") or 0
+    minimum_throw = row.get("minimum_throw_damage") or 0
+    if maximum_throw:
+        definitions.append(VariableDefinition(
+            key="throw_damage",
+            label="投掷伤害",
+            minimum=minimum_throw,
+            maximum=math.ceil(maximum_throw * 1.15),
+            aliases=("投掷伤害", "投掷", "Throw"),
+        ))
+
+    durability = row.get("durability") or 0
+    if durability:
+        definitions.append(VariableDefinition(
+            key="durability",
+            label="耐久度",
+            minimum=1,
+            maximum=math.ceil(durability * 1.15),
+            aliases=("耐久度", "耐久", "DUR"),
+            number_mode="last",
+        ))
+
+    sockets = row.get("max_sockets") or 0
+    if sockets:
+        definitions.append(VariableDefinition(
+            key="sockets",
+            label="孔数",
+            minimum=0,
+            maximum=sockets,
+            aliases=("镶孔", "孔数", "Sockets"),
+        ))
+    return tuple(definitions)
+
+
 def _profiles() -> dict[tuple[str, str], dict]:
     profiles = {}
     unique_payload = _load_json(DATABASE_PATH)
@@ -253,10 +344,19 @@ def _profiles() -> dict[tuple[str, str], dict]:
         key = item.get("key") or ""
         if key:
             profiles[(key, "套装")] = item
+    for group, filename in RUNEWORD_PATHS:
+        payload = _load_json(ROOT / "data" / filename)
+        for item in payload.get("items", ()):
+            key = f"runeword:{group}:{item.get('key') or ''}"
+            profiles[(key, "符文之语")] = item
     return profiles
 
 
 PROFILES = _profiles()
+BASE_PROFILE_BY_NAME = {
+    _normalize(item.get("name") or ""): item
+    for item in _load_json(BASE_INDEX_PATH).get("items", ())
+}
 
 
 def definitions_for(
@@ -270,7 +370,17 @@ def definitions_for(
         return _unique_definitions(item)
     if category == "套装":
         return _set_definitions(item)
+    if category == "符文之语":
+        return _runeword_definitions(item)
+    if category == "白装底材":
+        return _base_definitions(item.get("name") or "")
     return ()
+
+
+def definitions_for_base(
+    base_name: str,
+) -> tuple[VariableDefinition, ...]:
+    return _base_definitions(base_name)
 
 
 def _number_candidates(line: str) -> list[float]:
@@ -347,11 +457,23 @@ def _match_definition(
             value for value in _number_candidates(line)
             if definition.minimum <= value <= definition.maximum
         ]
-        if len(values) == 1:
+        selected_value = None
+        if values:
+            if definition.number_mode == "first":
+                selected_value = values[0]
+            elif definition.number_mode == "last":
+                selected_value = values[-1]
+            elif len(values) == 1:
+                selected_value = values[0]
+        if selected_value is not None:
             used_lines.add(line_index)
             return VariableMatch(
                 definition,
-                int(values[0]) if values[0].is_integer() else values[0],
+                (
+                    int(selected_value)
+                    if selected_value.is_integer()
+                    else selected_value
+                ),
                 line_index,
                 line,
                 matched_alias,
@@ -397,16 +519,44 @@ def extract_variables(
     start_line: int = 0,
 ) -> VariableExtraction:
     definitions = definitions_for(item_key, category)
-    searchable = tuple(lines[max(0, start_line):])
+    offset = max(0, start_line)
+    searchable = tuple(lines[offset:])
     used_lines: set[int] = set()
-    matches = tuple(
-        _match_definition(definition, searchable, used_lines)
-        for definition in definitions
-    )
+    matches = []
+    for definition in definitions:
+        match = _match_definition(definition, searchable, used_lines)
+        if match.line_index is not None:
+            match = replace(match, line_index=match.line_index + offset)
+        matches.append(match)
     return VariableExtraction(
         item_key=item_key,
         item_name=item_name,
         category=category,
         definitions=definitions,
-        matches=matches,
+        matches=tuple(matches),
+    )
+
+
+def extract_base_variables(
+    base_name: str,
+    lines: tuple[str, ...] | list[str],
+    *,
+    start_line: int = 0,
+) -> VariableExtraction:
+    definitions = definitions_for_base(base_name)
+    offset = max(0, start_line)
+    searchable = tuple(lines[offset:])
+    used_lines: set[int] = set()
+    matches = []
+    for definition in definitions:
+        match = _match_definition(definition, searchable, used_lines)
+        if match.line_index is not None:
+            match = replace(match, line_index=match.line_index + offset)
+        matches.append(match)
+    return VariableExtraction(
+        item_key=_normalize(base_name),
+        item_name=base_name,
+        category="白装底材",
+        definitions=definitions,
+        matches=tuple(matches),
     )

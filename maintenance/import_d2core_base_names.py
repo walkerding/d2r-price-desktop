@@ -69,6 +69,16 @@ def build_index(payload: dict, source_url: str) -> dict:
                 "required_level": row.get("levelreq"),
                 "required_strength": row.get("reqstr"),
                 "required_dexterity": row.get("reqdex"),
+                "minimum_defense": row.get("minac"),
+                "maximum_defense": row.get("maxac"),
+                "minimum_damage": row.get("mindam"),
+                "maximum_damage": row.get("maxdam"),
+                "minimum_two_hand_damage": row.get("2handmindam"),
+                "maximum_two_hand_damage": row.get("2handmaxdam"),
+                "minimum_throw_damage": row.get("minmisdam"),
+                "maximum_throw_damage": row.get("maxmisdam"),
+                "durability": row.get("durability"),
+                "speed": row.get("speed"),
                 "max_sockets": row.get("gemsockets"),
             })
     return {

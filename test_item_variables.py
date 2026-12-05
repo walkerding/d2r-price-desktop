@@ -105,6 +105,48 @@ class ItemVariableTests(unittest.TestCase):
             for evidence in result.candidates[0].evidence
         ))
 
+    def test_runeword_variable_uses_max_defense_marker(self):
+        extraction = item_variables.extract_variables(
+            "runeword:body_armor:enigma",
+            "谜团",
+            "符文之语",
+            (
+                "谜团",
+                "[MAX:775DEF]",
+                "法师铠甲|扩轻[底3:261]",
+                "防御:1042",
+                "耐久度(DUR):60/60",
+                "+11%强化防御(EDef)",
+                "镶孔 (3)",
+            ),
+            start_line=1,
+        )
+        self.assertEqual(extraction.matched_count, 1)
+        match = extraction.matches[0]
+        self.assertEqual(match.definition.label, "符文防御")
+        self.assertEqual(match.value, 775)
+        self.assertEqual(match.line_index, 1)
+
+    def test_white_base_variables_match_defense_durability_and_sockets(self):
+        extraction = item_variables.extract_base_variables(
+            "灰幕寿衣",
+            (
+                "灰幕寿衣",
+                "防御:500",
+                "耐久度(DUR):20/20",
+                "需要力量:77",
+                "镶孔 (4)",
+            ),
+            start_line=1,
+        )
+        values = {
+            match.definition.label: (match.value, match.status)
+            for match in extraction.matches
+        }
+        self.assertEqual(values["防御"], (500, "matched"))
+        self.assertEqual(values["耐久度"], (20, "matched"))
+        self.assertEqual(values["孔数"], (4, "matched"))
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -19,6 +19,7 @@ from PySide6.QtGui import (
     QFontDatabase,
     QIcon,
     QIntValidator,
+    QPalette,
 )
 from PySide6.QtWidgets import (
     QAbstractItemView,
@@ -1819,7 +1820,8 @@ class MainWindow(QMainWindow):
         self.character_body_ed_min_edit.setValidator(
             QIntValidator(0, 15, self.character_body_ed_min_edit)
         )
-        self.character_body_ed_min_edit.setText("0")
+        self.character_body_ed_min_edit.setPlaceholderText("0")
+        self.character_body_ed_min_edit.setProperty("default_value", "0")
         character_ed_row.addWidget(self.character_body_ed_min_edit, 1)
         character_ed_row.addWidget(QLabel("–"))
         self.character_body_ed_max_edit = QLineEdit()
@@ -1827,7 +1829,8 @@ class MainWindow(QMainWindow):
         self.character_body_ed_max_edit.setValidator(
             QIntValidator(0, 15, self.character_body_ed_max_edit)
         )
-        self.character_body_ed_max_edit.setText("15")
+        self.character_body_ed_max_edit.setPlaceholderText("15")
+        self.character_body_ed_max_edit.setProperty("default_value", "15")
         character_ed_row.addWidget(self.character_body_ed_max_edit, 1)
         character_body_form_layout.addLayout(character_ed_row)
 
@@ -1842,7 +1845,11 @@ class MainWindow(QMainWindow):
                 self.character_body_durability_min_edit,
             )
         )
-        self.character_body_durability_min_edit.setText("0")
+        self.character_body_durability_min_edit.setPlaceholderText("0")
+        self.character_body_durability_min_edit.setProperty(
+            "default_value",
+            "0",
+        )
         character_durability_row.addWidget(
             self.character_body_durability_min_edit,
             1,
@@ -1857,7 +1864,11 @@ class MainWindow(QMainWindow):
                 self.character_body_durability_max_edit,
             )
         )
-        self.character_body_durability_max_edit.setText("15")
+        self.character_body_durability_max_edit.setPlaceholderText("15")
+        self.character_body_durability_max_edit.setProperty(
+            "default_value",
+            "15",
+        )
         character_durability_row.addWidget(
             self.character_body_durability_max_edit,
             1,
@@ -4845,6 +4856,7 @@ class MainWindow(QMainWindow):
                 padding: 3px 8px;
                 selection-background-color: #7b2f20;
             }
+            QLineEdit { placeholder-text-color: #948c81; }
             QLineEdit:focus, QComboBox:focus {
                 border: 1px solid #9b5a45;
                 background: #ffffff;
@@ -4938,6 +4950,10 @@ class MainWindow(QMainWindow):
                 color: #173f56;
             }
             QLabel#skillConditionName { font-weight: 600; }
+            QLabel#rangeSeparator {
+                color: #746c61;
+                padding: 0 2px;
+            }
             QFrame#fixedBlock {
                 background: #f8efe5;
                 border: 1px solid #ead9c6;
@@ -5114,11 +5130,97 @@ class MainWindow(QMainWindow):
 
     @staticmethod
     def _normalize_line_edits(widget: QWidget) -> None:
+        placeholder_color = QColor("#948c81")
         for edit in widget.findChildren(QLineEdit):
+            palette = edit.palette()
+            palette.setColor(
+                QPalette.ColorRole.PlaceholderText,
+                placeholder_color,
+            )
+            edit.setPalette(palette)
             if isinstance(edit.validator(), QIntValidator):
                 edit.setMinimumWidth(64)
                 if edit.maximumWidth() > 180:
                     edit.setMaximumWidth(180)
+
+        layouts = [widget.layout()]
+        layouts.extend(widget.findChildren(QHBoxLayout))
+        seen_layouts = set()
+        for layout in layouts:
+            if layout is None or id(layout) in seen_layouts:
+                continue
+            seen_layouts.add(id(layout))
+            for index in range(1, layout.count() - 1):
+                separator_item = layout.itemAt(index)
+                separator = (
+                    separator_item.widget()
+                    if separator_item is not None
+                    else None
+                )
+                if (
+                    not isinstance(separator, QLabel)
+                    or separator.text() != "–"
+                ):
+                    continue
+                before_item = layout.itemAt(index - 1)
+                after_item = layout.itemAt(index + 1)
+                before = (
+                    before_item.widget()
+                    if before_item is not None
+                    else None
+                )
+                after = (
+                    after_item.widget()
+                    if after_item is not None
+                    else None
+                )
+                if not (
+                    isinstance(before, QLineEdit)
+                    and isinstance(after, QLineEdit)
+                ):
+                    continue
+                for edit in (before, after):
+                    edit.setProperty("range_value", True)
+                    edit.setFixedWidth(88)
+                separator.setObjectName("rangeSeparator")
+                separator.setAlignment(Qt.AlignmentFlag.AlignCenter)
+                separator.setFixedWidth(16)
+                layout.setStretch(index - 1, 0)
+                layout.setStretch(index, 0)
+                layout.setStretch(index + 1, 0)
+                if index >= 2:
+                    label_item = layout.itemAt(index - 2)
+                    label = (
+                        label_item.widget()
+                        if label_item is not None
+                        else None
+                    )
+                    if isinstance(label, QLabel):
+                        label.setMinimumWidth(86)
+                has_flexible_control = any(
+                    isinstance(
+                        layout.itemAt(item_index).widget(),
+                        (QComboBox, QCheckBox),
+                    )
+                    for item_index in range(layout.count())
+                    if layout.itemAt(item_index) is not None
+                )
+                if not has_flexible_control:
+                    has_horizontal_spacer = any(
+                        (
+                            layout.itemAt(item_index).spacerItem()
+                            .expandingDirections()
+                            & Qt.Orientation.Horizontal
+                        )
+                        for item_index in range(layout.count())
+                        if (
+                            layout.itemAt(item_index) is not None
+                            and layout.itemAt(item_index).spacerItem()
+                            is not None
+                        )
+                    )
+                    if not has_horizontal_spacer:
+                        layout.addStretch(1)
 
     def _build_result_table(self) -> QTableWidget:
         table = QTableWidget(0, 5)
@@ -8737,6 +8839,7 @@ class MainWindow(QMainWindow):
         self.detail_meta.setText(
             "符文之语 · 副手 · 底材、形态和符文变量联合筛选"
         )
+        self.footer_status.setText(f"符文之语 · 副手 · {runeword['name']}")
         self.runeword_title.setText(
             f"{runeword['name']} · {runeword['sockets']}孔盾"
         )
@@ -8872,6 +8975,7 @@ class MainWindow(QMainWindow):
         self.detail_meta.setText(
             "符文之语 · 头盔 · 底材、形态和符文变量联合筛选"
         )
+        self.footer_status.setText(f"符文之语 · 头盔 · {runeword['name']}")
         self.helmet_runeword_title.setText(
             f"{runeword['name']} · {runeword['sockets']}孔头盔"
         )
@@ -8965,6 +9069,7 @@ class MainWindow(QMainWindow):
         self.detail_meta.setText(
             "符文之语 · 衣服 · 底材、形态、防御和变量联合筛选"
         )
+        self.footer_status.setText(f"符文之语 · 衣服 · {runeword['name']}")
         self.body_runeword_title.setText(
             f"{runeword['name']} · {runeword['sockets']}孔胸甲"
         )
@@ -9079,6 +9184,7 @@ class MainWindow(QMainWindow):
         self.detail_meta.setText(
             "符文之语 · 武器 · 底材、形态、ED、AR、耐久和变量联合筛选"
         )
+        self.footer_status.setText(f"符文之语 · 武器 · {runeword['name']}")
         self.weapon_runeword_title.setText(
             f"{runeword['name']} · {runeword['sockets']}孔武器"
         )

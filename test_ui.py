@@ -11,6 +11,8 @@ from PySide6.QtCore import QEvent, QEventLoop, QPoint, Qt, QTimer  # noqa: E402
 from PySide6.QtTest import QTest  # noqa: E402
 from PySide6.QtWidgets import (  # noqa: E402
     QApplication,
+    QLabel,
+    QLineEdit,
     QTreeWidgetItemIterator,
 )
 
@@ -140,6 +142,64 @@ class DesktopUiTests(unittest.TestCase):
         )):
             with self.subTest(checkbox=checkbox.text()):
                 self.assertFalse(checkbox.isChecked())
+
+    def test_all_numeric_range_inputs_share_compact_gray_layout(self):
+        self.window.resize(1500, 900)
+        self.window.show_character_body_search()
+        self.app.processEvents()
+        range_edits = [
+            edit
+            for edit in self.window.findChildren(QLineEdit)
+            if edit.property("range_value")
+        ]
+        self.assertGreater(len(range_edits), 20)
+        for edit in range_edits:
+            with self.subTest(edit=edit.objectName() or edit.placeholderText()):
+                self.assertEqual(edit.width(), 88)
+                self.assertEqual(
+                    edit.palette().color(
+                        edit.palette().ColorRole.PlaceholderText
+                    ).name(),
+                    "#948c81",
+                )
+
+        separators = [
+            label
+            for label in self.window.findChildren(QLabel)
+            if label.text() == "–"
+        ]
+        self.assertGreater(len(separators), 20)
+        self.assertTrue(all(
+            label.objectName() == "rangeSeparator"
+            and label.width() == 16
+            for label in separators
+        ))
+        minimum = self.window.character_body_ed_min_edit
+        maximum = self.window.character_body_ed_max_edit
+        self.assertLess(
+            maximum.mapTo(
+                self.window,
+                maximum.rect().topLeft(),
+            ).x()
+            - minimum.mapTo(
+                self.window,
+                minimum.rect().topLeft(),
+            ).x(),
+            130,
+        )
+
+    def test_runeword_pages_refresh_footer_status(self):
+        cases = (
+            ("spirit", self.window.show_shield_runeword, "符文之语 · 副手 · 精神"),
+            ("delirium", self.window.show_helmet_runeword, "符文之语 · 头盔 · 迷狂"),
+            ("enigma", self.window.show_body_runeword, "符文之语 · 衣服 · 谜团"),
+            ("grief", self.window.show_weapon_runeword, "符文之语 · 武器 · 悔恨"),
+        )
+        for key, show, expected in cases:
+            with self.subTest(key=key):
+                show(key)
+                self.app.processEvents()
+                self.assertEqual(self.window.footer_status.text(), expected)
 
     def test_colloquial_search_finds_both_sunder_versions(self):
         self.window.search_edit.setText("破火")
@@ -423,7 +483,7 @@ class DesktopUiTests(unittest.TestCase):
             "-敌人的闪电抗性"
         ]
         self.assertTrue(all(
-            edit.maximumWidth() == 118
+            edit.maximumWidth() == 88
             for edit in numeric_edits
         ))
         self.assertLessEqual(
@@ -2144,35 +2204,35 @@ class DesktopUiTests(unittest.TestCase):
         self.assertEqual(self.window.character_body_base_combo.count(), 17)
         self.assertEqual(
             self.window.character_body_ed_min_edit.placeholderText(),
-            "最小值",
+            "0",
         )
         self.assertEqual(
             self.window.character_body_ed_min_edit.text(),
-            "0",
+            "",
         )
         self.assertEqual(
             self.window.character_body_ed_max_edit.placeholderText(),
-            "最大值",
+            "15",
         )
         self.assertEqual(
             self.window.character_body_ed_max_edit.text(),
-            "15",
+            "",
         )
         self.assertEqual(
             self.window.character_body_durability_min_edit.placeholderText(),
-            "最小值",
-        )
-        self.assertEqual(
-            self.window.character_body_durability_min_edit.text(),
             "0",
         )
         self.assertEqual(
+            self.window.character_body_durability_min_edit.text(),
+            "",
+        )
+        self.assertEqual(
             self.window.character_body_durability_max_edit.placeholderText(),
-            "最大值",
+            "15",
         )
         self.assertEqual(
             self.window.character_body_durability_max_edit.text(),
-            "15",
+            "",
         )
         self.assertFalse(self.window.character_body_socket_0_check.isChecked())
         self.assertFalse(self.window.character_body_socket_3_check.isChecked())

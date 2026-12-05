@@ -30,6 +30,7 @@ class OCRTextLine:
     raw_text: str
     confidence: float
     box: tuple[tuple[float, float], ...]
+    recovered: bool = False
 
 
 @dataclass(frozen=True)
@@ -141,6 +142,128 @@ def _box_top_left(box: tuple[tuple[float, float], ...]) -> tuple[float, float]:
     )
 
 
+def _box_bounds(
+    box: tuple[tuple[float, float], ...],
+) -> tuple[float, float, float, float]:
+    xs = [point[0] for point in box]
+    ys = [point[1] for point in box]
+    return min(xs), min(ys), max(xs), max(ys)
+
+
+def _line_candidates(image: Image.Image) -> list[tuple[int, int, int, int]]:
+    """Find likely text bands missed by the full-image detector."""
+    try:
+        import cv2
+        import numpy as np
+    except ImportError:
+        return []
+    rgb = np.asarray(image)
+    gray = cv2.cvtColor(rgb, cv2.COLOR_RGB2GRAY)
+    binary = cv2.adaptiveThreshold(
+        gray,
+        255,
+        cv2.ADAPTIVE_THRESH_GAUSSIAN_C,
+        cv2.THRESH_BINARY,
+        31,
+        -10,
+    )
+    kernel = cv2.getStructuringElement(cv2.MORPH_RECT, (25, 3))
+    merged = cv2.morphologyEx(binary, cv2.MORPH_CLOSE, kernel)
+    contours, _hierarchy = cv2.findContours(
+        merged,
+        cv2.RETR_EXTERNAL,
+        cv2.CHAIN_APPROX_SIMPLE,
+    )
+    candidates = []
+    for contour in contours:
+        x, y, width, height = cv2.boundingRect(contour)
+        if (
+            30 <= width <= image.width * 0.95
+            and 11 <= height <= 60
+            and width / max(1, height) >= 1.5
+        ):
+            candidates.append((x, y, width, height))
+    return sorted(candidates, key=lambda item: (item[1], item[0]))
+
+
+def _overlaps_existing_line(
+    candidate: tuple[int, int, int, int],
+    lines: list[OCRTextLine],
+) -> bool:
+    x, y, width, height = candidate
+    for line in lines:
+        left, top, right, bottom = _box_bounds(line.box)
+        overlap_y = max(
+            0.0,
+            min(y + height, bottom) - max(y, top),
+        )
+        overlap_x = max(
+            0.0,
+            min(x + width, right) - max(x, left),
+        )
+        if (
+            overlap_y >= min(height, bottom - top) * 0.45
+            and overlap_x >= min(width, right - left) * 0.2
+        ):
+            return True
+    return False
+
+
+def _recover_missed_lines(
+    image: Image.Image,
+    engine,
+    lines: list[OCRTextLine],
+) -> None:
+    for x, y, width, height in _line_candidates(image):
+        if _overlaps_existing_line((x, y, width, height), lines):
+            continue
+        # Keep this crop tight. Adding background around a short outlined
+        # game-font title makes the recognizer treat it as decoration.
+        crop = image.crop((
+            x,
+            y,
+            min(image.width, x + width),
+            min(image.height, y + height),
+        ))
+        enhanced = ImageOps.autocontrast(
+            ImageOps.grayscale(crop),
+            cutoff=1,
+        ).convert("RGB")
+        scale = max(1.0, min(4.0, 56 / max(1, enhanced.height)))
+        enhanced = enhanced.resize(
+            (
+                max(1, round(enhanced.width * scale)),
+                max(1, round(enhanced.height * scale)),
+            ),
+            Image.Resampling.LANCZOS,
+        )
+        output = engine(np.asarray(enhanced), use_det=False)
+        recovered_texts = output.txts or ()
+        recovered_scores = output.scores or ()
+        for raw_text, score in zip(recovered_texts, recovered_scores):
+            normalized = normalize_recognized_text(str(raw_text))
+            if len(normalized) < 2 or float(score) < 0.58:
+                continue
+            if any(
+                normalized == existing.text
+                for existing in lines
+            ):
+                continue
+            lines.append(OCRTextLine(
+                text=normalized,
+                raw_text=str(raw_text),
+                confidence=float(score),
+                box=(
+                    (float(x), float(y)),
+                    (float(x + width), float(y)),
+                    (float(x + width), float(y + height)),
+                    (float(x), float(y + height)),
+                ),
+                recovered=True,
+            ))
+            break
+
+
 def recognize_image(
     source: bytes | bytearray | str | Path | BinaryIO | Image.Image,
 ) -> OCRResult:
@@ -148,7 +271,7 @@ def recognize_image(
     original_width, original_height = image.size
     prepared, scale, padding = prepare_image(image)
     engine = _get_engine()
-    output = engine(np.asarray(prepared))
+    output = engine(np.asarray(prepared), use_det=True)
     lines: list[OCRTextLine] = []
     boxes = output.boxes if output.boxes is not None else ()
     texts = output.txts or ()
@@ -170,6 +293,7 @@ def recognize_image(
             confidence=float(score),
             box=mapped_box,
         ))
+    _recover_missed_lines(image, engine, lines)
     lines.sort(key=lambda line: (
         round(_box_top_left(line.box)[1] / 8),
         _box_top_left(line.box)[0],

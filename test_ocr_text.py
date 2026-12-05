@@ -7,6 +7,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
 import ocr_text
+import item_identity
 
 
 FONT_PATH = Path(r"C:\Windows\Fonts\msyh.ttc")
@@ -83,6 +84,29 @@ class OCRTextTests(unittest.TestCase):
             ocr_text.normalize_recognized_text("＋１５％  冰霜伤害"),
             "+15% 冰霜伤害",
         )
+
+    def test_real_mystery_tooltip_recovers_the_missed_title_line(self):
+        path = (
+            Path(__file__).resolve().parent
+            / "tests"
+            / "fixtures"
+            / "mystery-runeword.png"
+        )
+        result = ocr_text.recognize_image(path)
+        title = next(
+            line for line in result.lines
+            if line.text == "谜团"
+        )
+        self.assertTrue(title.recovered)
+        self.assertGreater(title.confidence, 0.9)
+
+        identity = item_identity.identify_lines([
+            line.text for line in result.lines
+        ])
+        self.assertEqual(identity.category, "符文之语")
+        self.assertEqual(identity.base_name, "法师铠")
+        self.assertEqual(identity.candidates[0].name, "谜团")
+        self.assertFalse(identity.unresolved)
 
 
 if __name__ == "__main__":

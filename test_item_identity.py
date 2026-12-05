@@ -128,8 +128,12 @@ class ItemIdentityTests(unittest.TestCase):
             "防御：80",
         ])
         self.assertEqual(result.category, "暗金")
-        self.assertEqual(result.base_name, "巨战腰带")
+        self.assertEqual(result.base_name, "战争腰带")
         self.assertEqual(result.candidates[0].name, "黄金裹腰")
+        self.assertIn(
+            "巨战腰带",
+            result.evidence[0],
+        )
         self.assertFalse(result.unresolved)
 
     def test_chance_guards_common_alias_matches(self):
@@ -141,6 +145,22 @@ class ItemIdentityTests(unittest.TestCase):
         self.assertEqual(result.category, "暗金")
         self.assertEqual(result.base_name, "链甲手套")
         self.assertEqual(result.candidates[0].name, "运气守护")
+
+    def test_d2core_base_index_contains_full_multilingual_catalog(self):
+        self.assertGreaterEqual(len(item_identity.BASES), 690)
+        expected_aliases = {
+            "女族长标枪": ("女傑標槍", "Matriarchal Javelin"),
+            "轻板甲靴": ("輕鎧靴", "Light Plated Boots"),
+            "邪身头骨": ("殭屍頭顱", "Zombie Head"),
+        }
+        by_name = {
+            base.name: base
+            for base in item_identity.BASES
+        }
+        for name, aliases in expected_aliases.items():
+            self.assertIn(name, by_name)
+            for alias in aliases:
+                self.assertIn(alias, by_name[name].aliases)
 
 
 if __name__ == "__main__":

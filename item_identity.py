@@ -130,6 +130,28 @@ def _item_names(row: dict) -> tuple[str, ...]:
 
 def _base_names() -> tuple[_Base, ...]:
     entries: dict[str, _Base] = {}
+
+    def add_base(name: str, slot: str, aliases) -> None:
+        if not name:
+            return
+        key = _compact(name)
+        existing = entries.get(key)
+        merged_aliases = _unique((
+            *(existing.aliases if existing else ()),
+            name,
+            *aliases,
+        ))
+        entries[key] = _Base(name, slot, merged_aliases)
+
+    d2core_path = DATA_ROOT / "d2core_base_names_v1.json"
+    d2core_payload = _load_json(d2core_path)
+    for row in d2core_payload.get("items", ()):
+        add_base(
+            row.get("name") or "",
+            row.get("item_type") or "",
+            row.get("names") or (),
+        )
+
     files = (
         "helmet_elite_bases_v1.json",
         "barbarian_helm_bases_v1.json",
@@ -162,7 +184,7 @@ def _base_names() -> tuple[_Base, ...]:
                 or row.get("slot")
                 or ""
             )
-            entries[_compact(name)] = _Base(name, slot, aliases)
+            add_base(name, slot, aliases)
     return tuple(entries.values())
 
 
@@ -474,6 +496,11 @@ def identify_lines(lines: tuple[str, ...] | list[str]) -> IdentityResult:
         )
 
     base_key = _compact(base.name)
+    base_evidence = (
+        f"底材：{base.name}（截图写作：{matched_base_alias}）"
+        if _compact(matched_base_alias) != base_key
+        else f"底材：{base.name}"
+    )
     name_candidates: list[IdentityCandidate] = []
     for entity in (*UNIQUES_BY_BASE.get(base_key, ()), *SETS_BY_BASE.get(base_key, ())):
         name_score = 0.0
@@ -514,7 +541,7 @@ def identify_lines(lines: tuple[str, ...] | list[str]) -> IdentityResult:
             confidence=confidence,
             candidates=tuple(name_candidates[:4]),
             evidence=(
-                f"底材：{base.name}",
+                base_evidence,
                 *top.evidence,
             ),
             unresolved=confidence < 0.72,
@@ -554,7 +581,7 @@ def identify_lines(lines: tuple[str, ...] | list[str]) -> IdentityResult:
             confidence=top.score,
             candidates=tuple(global_name_candidates[:4]),
             evidence=(
-                f"底材：{base.name}",
+                base_evidence,
                 *top.evidence,
             ),
             unresolved=top.score < 0.82,
@@ -591,7 +618,7 @@ def identify_lines(lines: tuple[str, ...] | list[str]) -> IdentityResult:
             confidence=top.score,
             candidates=tuple(runeword_candidates[:4]),
             evidence=(
-                f"底材：{base.name}",
+                base_evidence,
                 *top.evidence,
             ),
             unresolved=top.score < 0.72,
@@ -602,7 +629,7 @@ def identify_lines(lines: tuple[str, ...] | list[str]) -> IdentityResult:
         and not _has_generic_type_line(clean_lines, base_index)
     )
     evidence = (
-        f"底材：{base.name}",
+        base_evidence,
         "底材位于提示框顶部，优先判断为白色底材"
         if is_white
         else "没有匹配到暗金、套装或符文之语名称",

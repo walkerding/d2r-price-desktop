@@ -6,7 +6,7 @@ $ErrorActionPreference = "Stop"
 $root = Split-Path -Parent $MyInvocation.MyCommand.Path
 $python = Join-Path (Split-Path -Parent $root) ".venv-d2rprice\Scripts\python.exe"
 $output = Join-Path $root "dist\D2R-OCR-Tester"
-$portable = Join-Path $root "dist\D2R-OCR-Tester-0.2.1-portable-x64.zip"
+$portable = Join-Path $root "dist\D2R-OCR-Tester-0.2.2-portable-x64.zip"
 
 if (-not (Test-Path -LiteralPath $python)) {
     throw "Python environment not found: $python"
@@ -30,7 +30,7 @@ try {
     }
     $buildInfo = @(
         "Product: D2R 装备截图 OCR 测试器",
-        "Version: 0.2.1",
+        "Version: 0.2.2",
         "Built: $((Get-Date).ToString('yyyy-MM-dd HH:mm:ss K'))",
         "Engine: RapidOCR / ONNX Runtime",
         "Target: Windows x64"

@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import sys
 import traceback
+from html import escape
 from pathlib import Path
 
 from PySide6.QtCore import QBuffer, QIODevice, QThread, Qt, Signal
@@ -26,6 +27,7 @@ from PySide6.QtWidgets import (
 )
 
 import ocr_text
+import item_identity
 
 
 class ImagePreview(QLabel):
@@ -117,6 +119,7 @@ class OCRTesterWindow(QMainWindow):
         self.resize(1280, 800)
         self._image = QImage()
         self._result: ocr_text.OCRResult | None = None
+        self._identity: item_identity.IdentityResult | None = None
         self._worker: OCRWorker | None = None
         self._build_ui()
 
@@ -131,8 +134,8 @@ class OCRTesterWindow(QMainWindow):
         heading.setObjectName("heading")
         layout.addWidget(heading)
         note = QLabel(
-            "本地离线识别，不上传截图。当前版本只输出文字，"
-            "不做装备匹配和查价。"
+            "本地离线识别，不上传截图。当前版本会识别文字并判断"
+            "道具/装备身份，但不会发起查价。"
         )
         note.setObjectName("muted")
         note.setWordWrap(True)
@@ -173,6 +176,26 @@ class OCRTesterWindow(QMainWindow):
         self.meta.setObjectName("muted")
         self.meta.setWordWrap(True)
         result_layout.addWidget(self.meta)
+
+        identity_frame = QFrame()
+        identity_frame.setObjectName("identityPanel")
+        identity_frame.setMinimumHeight(112)
+        identity_layout = QVBoxLayout(identity_frame)
+        identity_layout.setContentsMargins(10, 8, 10, 8)
+        identity_layout.setSpacing(4)
+        identity_title = QLabel("装备判断")
+        identity_title.setObjectName("section")
+        identity_layout.addWidget(identity_title)
+        self.identity_label = QLabel(
+            "完成文字识别后，这里会显示道具/装备分类、底材、"
+            "装备候选和判断依据。"
+        )
+        self.identity_label.setObjectName("identityText")
+        self.identity_label.setWordWrap(True)
+        self.identity_label.setMinimumHeight(82)
+        self.identity_label.setTextFormat(Qt.TextFormat.RichText)
+        identity_layout.addWidget(self.identity_label)
+        result_layout.addWidget(identity_frame)
 
         self.table = QTableWidget(0, 3)
         self.table.setHorizontalHeaderLabels(["行", "置信度", "识别文字"])
@@ -248,6 +271,14 @@ class OCRTesterWindow(QMainWindow):
                 border: 1px solid #d8d0c2;
                 border-radius: 8px;
             }
+            QFrame#identityPanel {
+                background: #f5f0e7;
+                border: 1px solid #ddcfba;
+                border-radius: 7px;
+            }
+            QLabel#identityText {
+                color: #3d3831;
+            }
             QPushButton {
                 background: #f4eee5;
                 border: 1px solid #c8bdaa;
@@ -290,11 +321,15 @@ class OCRTesterWindow(QMainWindow):
             return
         self._image = QImage(image)
         self._result = None
+        self._identity = None
         self.preview.set_image(self._image)
         self.table.setRowCount(0)
         self.copy_button.setEnabled(False)
         self.run_button.setEnabled(True)
         self.status.setText("")
+        self.identity_label.setText(
+            "完成文字识别后，这里会显示装备判断结果。"
+        )
         self.meta.setText(
             f"图片尺寸：{image.width()} × {image.height()}。"
             "点击“识别文字”开始本地识别。"
@@ -343,11 +378,15 @@ class OCRTesterWindow(QMainWindow):
             return
         self._image = QImage()
         self._result = None
+        self._identity = None
         self.preview.clear_image()
         self.table.setRowCount(0)
         self.run_button.setEnabled(False)
         self.copy_button.setEnabled(False)
         self.status.setText("")
+        self.identity_label.setText(
+            "完成文字识别后，这里会显示装备判断结果。"
+        )
         self.meta.setText("识别后会按从上到下的顺序列出每一行文字。")
 
     def start_ocr(self) -> None:
@@ -370,6 +409,9 @@ class OCRTesterWindow(QMainWindow):
 
     def _finished(self, result: ocr_text.OCRResult) -> None:
         self._result = result
+        self._identity = item_identity.identify_lines([
+            line.text for line in result.lines
+        ])
         self.table.setRowCount(len(result.lines))
         for row, line in enumerate(result.lines):
             self.table.setItem(
@@ -402,6 +444,47 @@ class OCRTesterWindow(QMainWindow):
         self.status.setText(
             f"识别完成，OCR 推理 {result.elapsed_ms} ms。"
         )
+        self._render_identity(self._identity)
+
+    def _render_identity(
+        self,
+        identity: item_identity.IdentityResult,
+    ) -> None:
+        if identity.unresolved:
+            status = "需人工确认"
+            color = "#9a5c12"
+        else:
+            status = "已识别"
+            color = "#23633d"
+        lines = [
+            f"<b style='color:{color}'>{escape(status)}</b> · "
+            f"{escape(identity.subject)}"
+        ]
+        if identity.category:
+            lines.append(
+                f"分类：{escape(identity.category)}"
+            )
+        if identity.base_name:
+            line_text = (
+                f"（第 {identity.base_line + 1} 行）"
+                if identity.base_line is not None
+                else ""
+            )
+            lines.append(
+                f"底材：<b>{escape(identity.base_name)}</b>{line_text}"
+            )
+        if identity.candidates:
+            candidate_text = "；".join(
+                f"{escape(candidate.name)} {candidate.score:.0%}"
+                for candidate in identity.candidates[:3]
+            )
+            lines.append(f"候选：{candidate_text}")
+        lines.append(f"置信度：{identity.confidence:.0%}")
+        if identity.evidence:
+            lines.append(
+                "依据：" + escape("；".join(identity.evidence[:3]))
+            )
+        self.identity_label.setText("<br>".join(lines))
 
     def _failed(self, details: str) -> None:
         QMessageBox.critical(

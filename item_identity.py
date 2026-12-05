@@ -1,0 +1,525 @@
+"""Identify D2R items from structured OCR text lines."""
+from __future__ import annotations
+
+import json
+import re
+import sys
+import unicodedata
+from dataclasses import dataclass
+from difflib import SequenceMatcher
+from pathlib import Path
+
+
+ROOT = Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parent))
+DATA_ROOT = ROOT / "data"
+DATABASE_PATH = ROOT / "vendor" / "d2rprice_data" / "final_items_v3.json"
+
+SPACE_AND_PUNCT = re.compile(r"[\s·・,，。:：;；()（）\[\]【】<>《》'\"`]+")
+CURRENCY_TERMS = (
+    "符文", "宝石", "骷髅", "完美宝石", "恐惧之钥", "憎恨之钥",
+    "毁灭之钥", "赦免徽章", "洗点", "精华", "代币", "钥匙",
+)
+CHARM_BASES = ("小型护身符", "大型护身符", "超大护身符", "护身符")
+JEWEL_BASES = ("珠宝",)
+OCR_TRANSLATION = str.maketrans({
+    "馬": "马",
+    "瑪": "玛",
+    "廝": "厮",
+    "鎧": "铠",
+    "凱": "凯",
+    "盜": "盗",
+    "帳": "帐",
+    "環": "环",
+    "鏈": "链",
+    "劍": "剑",
+    "斧": "斧",
+    "袍": "袍",
+})
+
+
+@dataclass(frozen=True)
+class IdentityCandidate:
+    name: str
+    category: str
+    score: float
+    evidence: tuple[str, ...]
+
+
+@dataclass(frozen=True)
+class IdentityResult:
+    subject: str
+    category: str
+    quality: str
+    base_name: str
+    base_line: int | None
+    confidence: float
+    candidates: tuple[IdentityCandidate, ...]
+    evidence: tuple[str, ...]
+    unresolved: bool
+
+
+@dataclass(frozen=True)
+class _Entity:
+    name: str
+    category: str
+    base_name: str
+    aliases: tuple[str, ...]
+    slot: str = ""
+
+
+@dataclass(frozen=True)
+class _Base:
+    name: str
+    slot: str
+    aliases: tuple[str, ...]
+
+
+def _load_json(path: Path):
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def _compact(text: str) -> str:
+    value = unicodedata.normalize("NFKC", text or "")
+    value = value.translate(OCR_TRANSLATION).casefold()
+    return SPACE_AND_PUNCT.sub("", value)
+
+
+def _unique(values) -> tuple[str, ...]:
+    return tuple(dict.fromkeys(
+        value.strip()
+        for value in values
+        if isinstance(value, str) and value.strip()
+    ))
+
+
+def _item_names(row: dict) -> tuple[str, ...]:
+    names = row.get("names") or {}
+    return _unique((
+        row.get("display_name"),
+        names.get("cn"),
+        names.get("orig"),
+        names.get("tw"),
+        *((row.get("search") or "").split(",")),
+        *((row.get("aliases") or "").split(",")),
+    ))
+
+
+def _base_names() -> tuple[_Base, ...]:
+    entries: dict[str, _Base] = {}
+    files = (
+        "helmet_elite_bases_v1.json",
+        "barbarian_helm_bases_v1.json",
+        "druid_helm_bases_v1.json",
+        "body_armor_elite_bases_v1.json",
+        "character_body_armor_bases_v1.json",
+        "white_weapon_bases_v1.json",
+        "general_shields_v1.json",
+        "paladin_shields_v1.json",
+        "necro_heads_v1.json",
+        "warlock_books_v1.json",
+    )
+    for filename in files:
+        payload = _load_json(DATA_ROOT / filename)
+        rows = payload.get("items", payload) if isinstance(payload, dict) else payload
+        for row in rows:
+            name = row.get("name") or ""
+            if not name:
+                continue
+            aliases = _unique((
+                name,
+                row.get("name_tw"),
+                row.get("legacy_name"),
+                *(row.get("aliases") or ()),
+            ))
+            slot = (
+                row.get("weapon_kind")
+                or row.get("family")
+                or row.get("slot")
+                or ""
+            )
+            entries[_compact(name)] = _Base(name, slot, aliases)
+    return tuple(entries.values())
+
+
+def _load_catalog():
+    payload = _load_json(DATABASE_PATH)
+    uniques = []
+    for row in payload.get("items") or ():
+        base_name = (row.get("base") or {}).get("cn") or ""
+        names = _item_names(row)
+        if not names:
+            continue
+        uniques.append(_Entity(
+            name=(row.get("names") or {}).get("cn") or names[0],
+            category="暗金",
+            base_name=base_name,
+            aliases=names,
+            slot=row.get("slot") or "",
+        ))
+
+    set_payload = _load_json(DATA_ROOT / "set_items_v1.json")
+    set_rows = (
+        *set_payload.get("standalone", ()),
+        *(
+            item
+            for group in set_payload.get("sets", ())
+            for item in group.get("items", ())
+            if item.get("kind") == "item"
+        ),
+    )
+    sets = [
+        _Entity(
+            name=item.get("canonical_name") or item.get("name") or "",
+            category="套装",
+            base_name=item.get("base") or "",
+            aliases=_unique((
+                item.get("name"),
+                item.get("canonical_name"),
+                *(item.get("aliases") or ()),
+                *(item.get("search_terms") or ()),
+            )),
+            slot=item.get("slot") or "",
+        )
+        for item in set_rows
+        if item.get("kind") == "item"
+    ]
+
+    runewords = []
+    for filename in (
+        "helmet_runewords_v1.json",
+        "body_armor_runewords_v1.json",
+        "weapon_runewords_v1.json",
+        "shield_runewords_v1.json",
+    ):
+        payload = _load_json(DATA_ROOT / filename)
+        for item in payload.get("items", ()):
+            runewords.append(_Entity(
+                name=item.get("name") or "",
+                category="符文之语",
+                base_name="",
+                aliases=_unique((
+                    item.get("name"),
+                    *(item.get("aliases") or ()),
+                    *(item.get("search_terms") or ()),
+                )),
+            ))
+    return tuple(uniques), tuple(sets), tuple(runewords)
+
+
+UNIQUES, SETS, RUNEWORDS = _load_catalog()
+BASES = _base_names()
+_base_records = {_compact(base.name): base for base in BASES}
+for entity in (*UNIQUES, *SETS):
+    base_name = entity.base_name
+    if base_name and _compact(base_name) not in _base_records:
+        base = _Base(
+            name=base_name,
+            slot=entity.slot,
+            aliases=(base_name,),
+        )
+        _base_records[_compact(base_name)] = base
+BASES = tuple(_base_records.values())
+UNIQUES_BY_BASE: dict[str, list[_Entity]] = {}
+SETS_BY_BASE: dict[str, list[_Entity]] = {}
+for entity in UNIQUES:
+    UNIQUES_BY_BASE.setdefault(_compact(entity.base_name), []).append(entity)
+for entity in SETS:
+    SETS_BY_BASE.setdefault(_compact(entity.base_name), []).append(entity)
+
+
+def _similarity(left: str, right: str) -> float:
+    left_key = _compact(left)
+    right_key = _compact(right)
+    if not left_key or not right_key:
+        return 0.0
+    if left_key == right_key:
+        return 1.0
+    if right_key in left_key:
+        return 0.92 + 0.07 * len(right_key) / len(left_key)
+    if left_key in right_key:
+        ratio = len(left_key) / len(right_key)
+        return 0.54 + 0.34 * ratio if ratio < 0.8 else 0.86
+    return SequenceMatcher(None, left_key, right_key).ratio()
+
+
+def _best_text_match(
+    text: str,
+    aliases: tuple[str, ...],
+) -> tuple[float, str]:
+    best_score = 0.0
+    best_alias = ""
+    for alias in aliases:
+        score = _similarity(text, alias)
+        if score > best_score:
+            best_score = score
+            best_alias = alias
+    return best_score, best_alias
+
+
+def _find_base(
+    lines: tuple[str, ...],
+) -> tuple[_Base | None, int | None, float, str]:
+    candidates = []
+    for index, line in enumerate(lines):
+        for base in BASES:
+            score, alias = _best_text_match(line, base.aliases)
+            if score >= 0.72:
+                candidates.append((score, -index, base, index, alias))
+    if not candidates:
+        return None, None, 0.0, ""
+    score, _negative_index, base, index, alias = max(
+        candidates,
+        key=lambda item: (item[0], item[1]),
+    )
+    return base, index, score, alias
+
+
+def _identify_special_item(
+    lines: tuple[str, ...],
+) -> IdentityResult | None:
+    folded = "\n".join(lines)
+    for index, line in enumerate(lines):
+        compact_line = _compact(line)
+        charm_term = next(
+            (
+                term for term in CHARM_BASES
+                if compact_line == _compact(term)
+            ),
+            "",
+        )
+        if charm_term:
+            name, score = _match_from_entities(
+                lines,
+                tuple(
+                    entity for entity in UNIQUES
+                    if _compact(entity.base_name) in {
+                        _compact("小型护身符"),
+                        _compact("大型护身符"),
+                        _compact("超大护身符"),
+                        _compact("护身符"),
+                    }
+                ),
+                upper_index=index,
+            )
+            candidates = (
+                IdentityCandidate(name, "暗金护身符", score, (
+                    "护身符类型行",
+                    "上方暗金名称",
+                )),
+            ) if name else ()
+            return IdentityResult(
+                subject="道具",
+                category="护身符",
+                quality="暗金护身符" if name else "蓝色护身符/其他护身符",
+                base_name=next(
+                    (term for term in CHARM_BASES if term == charm_term),
+                    charm_term,
+                ),
+                base_line=index,
+                confidence=score if name else 0.78,
+                candidates=candidates,
+                evidence=(
+                    f"识别到护身符类型行：{line}",
+                    "在上方文字中匹配暗金护身符名称" if name else
+                    "未匹配固定暗金名称",
+                ),
+                unresolved=not bool(name),
+            )
+        jewel_term = next(
+            (
+                term for term in JEWEL_BASES
+                if compact_line == _compact(term)
+            ),
+            "",
+        )
+        if jewel_term:
+            name, score = _match_from_entities(
+                lines,
+                tuple(
+                    entity for entity in UNIQUES
+                    if _compact(entity.base_name) in {
+                        _compact("珠宝"),
+                    }
+                ),
+                upper_index=index,
+            )
+            return IdentityResult(
+                subject="道具",
+                category="珠宝",
+                quality="暗金珠宝" if name else "蓝色/黄色珠宝",
+                base_name=jewel_term,
+                base_line=index,
+                confidence=score if name else 0.8,
+                candidates=(
+                    IdentityCandidate(name, "暗金珠宝", score, ("珠宝类型行",)),
+                ) if name else (),
+                evidence=(f"识别到珠宝类型行：{line}",),
+                unresolved=not bool(name),
+            )
+
+    item_terms = [term for term in CURRENCY_TERMS if term in folded]
+    if item_terms:
+        return IdentityResult(
+            subject="道具",
+            category="通货",
+            quality="通货",
+            base_name="",
+            base_line=None,
+            confidence=0.9,
+            candidates=(),
+            evidence=(f"识别到通货关键词：{', '.join(item_terms[:4])}",),
+            unresolved=False,
+        )
+    return None
+
+
+def _match_from_entities(
+    lines: tuple[str, ...],
+    entities: tuple[_Entity, ...] | list[_Entity],
+    *,
+    upper_index: int | None = None,
+) -> tuple[str, float]:
+    selected = entities
+    if upper_index is not None:
+        selected = entities
+    best_name = ""
+    best_score = 0.0
+    stop = upper_index if upper_index is not None else len(lines)
+    search_lines = lines[:stop]
+    for entity in selected:
+        for line in search_lines:
+            score, _alias = _best_text_match(line, entity.aliases)
+            if score > best_score:
+                best_score = score
+                best_name = entity.name
+    return best_name, best_score
+
+
+def identify_lines(lines: tuple[str, ...] | list[str]) -> IdentityResult:
+    clean_lines = tuple(
+        line.strip()
+        for line in lines
+        if isinstance(line, str) and line.strip()
+    )
+    special = _identify_special_item(clean_lines)
+    if special is not None:
+        return special
+
+    base, base_index, base_score, matched_base_alias = _find_base(
+        clean_lines
+    )
+    if base is None:
+        return IdentityResult(
+            subject="无法判断",
+            category="",
+            quality="",
+            base_name="",
+            base_line=None,
+            confidence=0.0,
+            candidates=(),
+            evidence=("没有在 OCR 文字中找到可靠的底材名称",),
+            unresolved=True,
+        )
+
+    base_key = _compact(base.name)
+    name_candidates: list[IdentityCandidate] = []
+    for entity in (*UNIQUES_BY_BASE.get(base_key, ()), *SETS_BY_BASE.get(base_key, ())):
+        name_score = 0.0
+        matched_name = ""
+        for index, line in enumerate(clean_lines[:base_index]):
+            score, alias = _best_text_match(line, entity.aliases)
+            if score > name_score:
+                name_score = score
+                matched_name = alias
+        if name_score >= 0.62:
+            confidence = min(0.99, base_score * 0.42 + name_score * 0.58)
+            evidence = [
+                f"底材行匹配：{matched_base_alias}",
+                f"上方名称行匹配：{matched_name}",
+            ]
+            name_candidates.append(IdentityCandidate(
+                entity.name,
+                entity.category,
+                confidence,
+                tuple(evidence),
+            ))
+
+    if name_candidates:
+        name_candidates.sort(key=lambda item: item.score, reverse=True)
+        top = name_candidates[0]
+        margin = (
+            top.score - name_candidates[1].score
+            if len(name_candidates) > 1
+            else top.score
+        )
+        confidence = min(0.99, top.score + min(0.04, margin * 0.1))
+        return IdentityResult(
+            subject="装备",
+            category=top.category,
+            quality=top.category,
+            base_name=base.name,
+            base_line=base_index,
+            confidence=confidence,
+            candidates=tuple(name_candidates[:4]),
+            evidence=(
+                f"底材：{base.name}",
+                *top.evidence,
+            ),
+            unresolved=confidence < 0.72,
+        )
+
+    runeword_candidates = []
+    for entity in RUNEWORDS:
+        best_score = 0.0
+        matched_alias = ""
+        for line in clean_lines[:base_index]:
+            score, alias = _best_text_match(line, entity.aliases)
+            if score > best_score:
+                best_score = score
+                matched_alias = alias
+        if best_score >= 0.78:
+            runeword_candidates.append(IdentityCandidate(
+                entity.name,
+                "符文之语",
+                min(0.98, best_score * 0.7 + base_score * 0.3),
+                (
+                    f"上方名称行匹配：{matched_alias}",
+                    f"合法装备底材：{base.name}",
+                ),
+            ))
+    if runeword_candidates:
+        runeword_candidates.sort(key=lambda item: item.score, reverse=True)
+        top = runeword_candidates[0]
+        return IdentityResult(
+            subject="装备",
+            category="符文之语",
+            quality="符文之语",
+            base_name=base.name,
+            base_line=base_index,
+            confidence=top.score,
+            candidates=tuple(runeword_candidates[:4]),
+            evidence=(
+                f"底材：{base.name}",
+                *top.evidence,
+            ),
+            unresolved=top.score < 0.72,
+        )
+
+    is_white = base_index == 0
+    evidence = (
+        f"底材：{base.name}",
+        "底材位于提示框顶部，优先判断为白色底材"
+        if is_white
+        else "没有匹配到暗金、套装或符文之语名称",
+    )
+    return IdentityResult(
+        subject="装备",
+        category="白装底材" if is_white else "蓝装/黄装/手工候选",
+        quality="白装" if is_white else "品质待确认",
+        base_name=base.name,
+        base_line=base_index,
+        confidence=max(0.7, base_score),
+        candidates=(),
+        evidence=evidence,
+        unresolved=not is_white,
+    )

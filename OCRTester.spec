@@ -9,6 +9,16 @@ rapidocr_datas, rapidocr_binaries, rapidocr_hidden = collect_all("rapidocr")
 
 datas = [
     (str(project_root / "requirements-ocr-tester.txt"), "."),
+    (str(project_root / "data"), "data"),
+    (
+        str(
+            project_root
+            / "vendor"
+            / "d2rprice_data"
+            / "final_items_v3.json"
+        ),
+        "vendor/d2rprice_data",
+    ),
 ]
 datas.extend(rapidocr_datas)
 

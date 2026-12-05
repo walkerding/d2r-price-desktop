@@ -2600,6 +2600,63 @@ class DesktopUiTests(unittest.TestCase):
         self.assertIn("最大伤害=3", text)
         self.assertIn("生命=20", text)
 
+    def test_blue_small_charm_mf_and_all_resistance_query(self):
+        target = None
+        iterator = QTreeWidgetItemIterator(self.window.tree)
+        while iterator.value():
+            payload = iterator.value().data(
+                0,
+                Qt.ItemDataRole.UserRole,
+            )
+            if (
+                isinstance(payload, dict)
+                and payload.get("kind") == "small_charm_blue"
+            ):
+                target = iterator.value()
+                break
+            iterator += 1
+        self.assertIsNotNone(target)
+        self.window.tree.setCurrentItem(target)
+        self.app.processEvents()
+
+        self.window.small_charm_category_combo.setCurrentIndex(
+            self.window.small_charm_category_combo.findData("其他属性")
+        )
+        self.window.small_charm_affix_combo.setCurrentIndex(
+            self.window.small_charm_affix_combo.findData("magic_find")
+        )
+        self.window.small_charm_add_button.click()
+        magic_find = self.window.small_charm_condition_widgets[
+            "magic_find"
+        ]
+        magic_find[1].setText("7")
+        magic_find[2].setText("7")
+
+        self.window.small_charm_affix_combo.setCurrentIndex(
+            self.window.small_charm_affix_combo.findData(
+                "all_resistance"
+            )
+        )
+        self.window.small_charm_add_button.click()
+        all_resistance = self.window.small_charm_condition_widgets[
+            "all_resistance"
+        ]
+        all_resistance[1].setText("4")
+        all_resistance[2].setText("5")
+
+        self.window.source_mode = "sample"
+        self.window.start_small_charm_query()
+        loop = QEventLoop()
+        self.window.worker.finished.connect(loop.quit)
+        QTimer.singleShot(5000, loop.quit)
+        loop.exec()
+        self.app.processEvents()
+        self.assertIsNotNone(self.window.current_result)
+        self.assertGreaterEqual(
+            self.window.result_tables["matched"].rowCount(),
+            1,
+        )
+
     def test_blue_jewel_entry_and_conditions(self):
         target = None
         iterator = QTreeWidgetItemIterator(self.window.tree)

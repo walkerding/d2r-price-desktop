@@ -69,9 +69,21 @@ PRIMARY_SEARCH_TERMS = {
     "fhr": ("打击恢复", "FHR"),
     "frw": ("高跑", "跑步", "FRW"),
     "gold_find": ("金币", "打钱", "EG"),
-    "magic_find": ("MF", "打宝"),
-    "all_resistance": ("全抗", "所有抗性"),
+    "magic_find": ("MF", "打宝", "魔法装备", "寻魔"),
+    "all_resistance": ("全抗", "所有抗性", "RES", "4R"),
 }
+SEARCH_CONDITION_PRIORITY = (
+    "all_resistance",
+    "max_damage_ar",
+    "magic_find",
+    "gold_find",
+    "fhr",
+    "frw",
+    "life",
+    "mana",
+    "strength",
+    "dexterity",
+)
 
 SPACE = re.compile(r"\s+")
 BUNDLE = re.compile(
@@ -283,7 +295,18 @@ def evaluate_rows(
 def search_terms(settings: SmallCharmQuerySettings) -> tuple[str | None, ...]:
     if not settings.conditions:
         return (None,)
-    definition = affix_definition(settings.conditions[0].key)
+    priority = {
+        key: index
+        for index, key in enumerate(SEARCH_CONDITION_PRIORITY)
+    }
+    condition = min(
+        settings.conditions,
+        key=lambda item: priority.get(
+            item.key,
+            len(SEARCH_CONDITION_PRIORITY),
+        ),
+    )
+    definition = affix_definition(condition.key)
     if definition.get("search_terms"):
         return tuple(definition["search_terms"])
     if PRIMARY_SEARCH_TERMS.get(definition["key"]):

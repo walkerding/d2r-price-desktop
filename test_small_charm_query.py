@@ -80,6 +80,32 @@ class SmallCharmQueryTests(unittest.TestCase):
         self.assertEqual(row["values"]["mana"], 17)
         self.assertEqual(row["values"]["all_resistance"], 3)
 
+    def test_mf_all_resistance_prefers_all_res_search_and_parses_4r(self):
+        row = query.standardize_listing(listing("7MF 4R 小符"))
+        self.assertEqual(row["values"]["magic_find"], 7)
+        self.assertEqual(row["values"]["all_resistance"], 4)
+
+        settings = query.SmallCharmQuerySettings(
+            conditions=(
+                query.SmallCharmCondition("magic_find", 7, 7),
+                query.SmallCharmCondition("all_resistance", 4, 5),
+            )
+        )
+        self.assertEqual(
+            query.search_terms(settings),
+            ("全抗", "所有抗性", "RES", "4R"),
+        )
+        result = query.evaluate_rows(
+            [
+                listing("7MF 4R 小符"),
+                listing("5全抗7魔法，5所有抗性7mf"),
+                listing("7MF 4毒抗"),
+            ],
+            settings,
+        )
+        self.assertEqual(len(result["groups"]["matched"]), 2)
+        self.assertEqual(len(result["groups"]["unknown"]), 1)
+
     def test_primary_search_terms(self):
         sharp = query.SmallCharmQuerySettings(
             conditions=(

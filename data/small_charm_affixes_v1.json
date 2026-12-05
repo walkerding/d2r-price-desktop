@@ -61,14 +61,14 @@
       "label": "MF",
       "minimum": 0,
       "maximum": 7,
-      "aliases": ["MF", "打宝", "魔法装备"]
+      "aliases": ["MF", "打宝", "魔法装备", "寻魔", "寻宝"]
     },
     {
       "key": "all_resistance",
       "label": "全抗",
       "minimum": 0,
       "maximum": 5,
-      "aliases": ["全抗", "所有抗性", "四抗"]
+      "aliases": ["全抗", "所有抗性", "四抗", "RES", "R"]
     },
     {
       "key": "lightning_resistance",

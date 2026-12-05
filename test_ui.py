@@ -2522,6 +2522,35 @@ class DesktopUiTests(unittest.TestCase):
             ), slot)
         self.assertFalse(unique_node.isExpanded())
 
+        hellwarden = None
+        iterator = QTreeWidgetItemIterator(self.window.tree)
+        while iterator.value():
+            node = iterator.value()
+            payload = node.data(0, Qt.ItemDataRole.UserRole)
+            if (
+                isinstance(payload, dict)
+                and payload.get("slug") == "hellwardens-will"
+            ):
+                hellwarden = node
+                break
+            iterator += 1
+        self.assertIsNotNone(hellwarden)
+        self.assertEqual(
+            hellwarden.parent().child(
+                hellwarden.parent().indexOfChild(hellwarden) - 1
+            ).text(0),
+            "── 有价值 ──",
+        )
+        ancestors = []
+        current = hellwarden.parent()
+        while current is not None:
+            ancestors.append(current.text(0))
+            current = current.parent()
+        self.assertFalse(any(
+            label.startswith("其他")
+            for label in ancestors
+        ))
+
     def test_blue_small_charm_entry_and_compound_affix(self):
         target = None
         iterator = QTreeWidgetItemIterator(self.window.tree)

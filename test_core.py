@@ -21,6 +21,16 @@ class DesktopCoreTests(unittest.TestCase):
 
     def test_ormus_random_skill_pool_and_filtering(self):
         detail = core.item_detail("ormus-robes")
+        self.assertEqual(detail["canonical_name"], "奥玛斯之袍")
+        self.assertIn("奥马斯", detail["search"])
+        self.assertIn("奥马斯", detail["aliases"])
+        self.assertIn(
+            "ormus-robes",
+            {
+                row["slug"]
+                for row in core.search_items("奥马斯")
+            },
+        )
         self.assertEqual(len(detail["groups"]), 1)
         self.assertEqual(detail["groups"][0]["title"], "随机法师技能（+3）")
         self.assertEqual(len(detail["groups"][0]["options"]), 25)
@@ -75,6 +85,16 @@ class DesktopCoreTests(unittest.TestCase):
         self.assertEqual(lightning["mutex_values"]["闪电"], 3)
         self.assertEqual(lightning["values"]["闪电技能伤害"], 15)
         self.assertFalse(lightning["conflicts"])
+        common_alias = core._standardize_listing(
+            "ormus-robes",
+            {
+                "title": "奥马斯 13冰伤 3暴风雪 冰法毕业衣服",
+                "price": "1",
+            },
+        )
+        self.assertEqual(common_alias["values"]["冰霜技能伤害"], 13)
+        self.assertEqual(common_alias["mutex_values"]["暴风雪"], 3)
+        self.assertFalse(common_alias["conflicts"])
         result = core.run_query(
             "ormus-robes",
             core.QuerySettings(source="sample", mutex=("暴风雪",)),
@@ -96,8 +116,8 @@ class DesktopCoreTests(unittest.TestCase):
         expected = {
             "high": 49,
             "common": 57,
-            "valuable": 4,
-            "other": 292,
+            "valuable": 5,
+            "other": 291,
         }
         actual = Counter(item["value_tier"] for item in core.ITEMS)
         self.assertEqual(actual, expected)
@@ -105,6 +125,10 @@ class DesktopCoreTests(unittest.TestCase):
         self.assertEqual(
             core.ITEMS_BY_SLUG["the-atlantean"]["value_tier"],
             "other",
+        )
+        self.assertEqual(
+            core.ITEMS_BY_SLUG["hellwardens-will"]["value_tier"],
+            "valuable",
         )
 
     def test_new_jewels_use_element_based_display_names(self):

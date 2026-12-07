@@ -8,7 +8,7 @@ from pathlib import Path
 
 APP_NAME = "D2RPriceDesktop"
 APP_DISPLAY_NAME = "D2R 国服查价器"
-APP_VERSION = "0.1.25"
+APP_VERSION = "0.1.26"
 
 PROJECT_ROOT = Path(__file__).resolve().parent
 IS_FROZEN = bool(getattr(sys, "frozen", False))

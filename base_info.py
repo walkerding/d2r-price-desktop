@@ -31,6 +31,7 @@ class BaseInfoExtraction:
     base_name: str
     fields: tuple[BaseInfoField, ...]
     unmatched_lines: tuple[str, ...]
+    fixed_lines: tuple[str, ...] = ()
 
     @property
     def normalized(self) -> dict[str, str]:
@@ -117,7 +118,7 @@ def _socket_value(lines: tuple[str, ...]) -> tuple[str, str, int | None]:
     for index, line in enumerate(lines):
         normalized = unicodedata.normalize("NFKC", line)
         match = re.search(
-            r"(?:镶孔|孔数|凹槽|sockets?)\s*[:：]?\s*\(?(\d+)\)?",
+            r"(?:镶孔|鑲孔|孔数|凹槽|sockets?)\s*[:：]?\s*\(?(\d+)\)?",
             normalized,
             re.I,
         )
@@ -209,14 +210,18 @@ def extract_base_info(
             fields.append(_field(
                 "damage",
                 "双手伤害",
-                _labelled_number(body, ("双手伤害", "双手损伤")),
+                _labelled_number(body, (
+                    "双手伤害", "雙手傷害", "双手损伤",
+                )),
                 offset=offset,
             ))
         elif one_hand:
             fields.append(_field(
                 "damage",
                 "伤害",
-                _labelled_number(body, ("单手伤害", "伤害")),
+                _labelled_number(body, (
+                    "单手伤害", "單手傷害", "伤害",
+                )),
                 offset=offset,
             ))
         fields.append(_field(
@@ -350,10 +355,17 @@ def extract_base_info(
         for field in fields
         if field.line_index is not None
     }
+    fixed_lines = tuple(
+        line
+        for line in body
+        if "不死" in line
+        and ("伤害" in line or "傷害" in line)
+    )
     unmatched = tuple(
         line
         for index, line in enumerate(clean_lines[offset:], start=offset)
         if index not in recognized_lines
+        and line not in fixed_lines
         and not re.search(
             r"需要\s*(?:等级|力量|敏捷)|物品等级|角色等级",
             line,
@@ -363,4 +375,5 @@ def extract_base_info(
         base_name=base_name,
         fields=tuple(fields),
         unmatched_lines=unmatched,
+        fixed_lines=fixed_lines,
     )

@@ -182,6 +182,30 @@ class BaseInfoTests(unittest.TestCase):
         self.assertEqual(values["sockets"], "4")
         self.assertNotIn("+14%最大耐久度", extraction.unmatched_lines)
 
+    def test_traditional_weapon_damage_and_socket_wording(self):
+        extraction = base_info.extract_base_info(
+            "雷锤",
+            (
+                "雷霆重鎚|精【★極品底材★】",
+                "雙手傷害:49-270點",
+                "耐久度:31/31",
+                "需要力量:243",
+                "需要等級:65",
+                "+50%對不死怪物的傷害(DTU)",
+                "【ETH】無形(無法修復),鑲孔(5)",
+            ),
+            base_line=0,
+        )
+        values = extraction.normalized
+        self.assertEqual(values["damage"], "49-270")
+        self.assertEqual(values["durability"], "31/31")
+        self.assertEqual(values["form"], "无形")
+        self.assertEqual(values["sockets"], "5")
+        self.assertIn(
+            "+50%對不死怪物的傷害(DTU)",
+            extraction.fixed_lines,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

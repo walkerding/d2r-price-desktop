@@ -200,6 +200,43 @@ class DesktopUiTests(unittest.TestCase):
         self.assertTrue(self.window.barbarian_bc_check.isChecked())
         self.assertFalse(self.window.barbarian_fi_check.isChecked())
 
+    def test_ocr_white_thunder_maul_selects_exact_weapon_base(self):
+        lines = (
+            "雷霆重鎚|精【★極品底材★】",
+            "雙手傷害:49-270點",
+            "耐久度:31/31",
+            "【ETH】無形(無法修復),鑲孔(5)",
+        )
+        identity = item_identity.identify_lines(lines)
+        base = base_info.extract_base_info(
+            identity.base_name,
+            lines,
+            base_line=identity.base_line,
+        )
+        values = {
+            field.key: field.value
+            for field in base.fields
+            if field.value
+        }
+        self.window.apply_ocr_result({
+            "identity": identity,
+            "values": values,
+        })
+        self.assertEqual(self.window.current_mode, "selected_weapon")
+        self.assertEqual(
+            self.window.selected_weapon_kind,
+            "钉头锤",
+        )
+        self.assertEqual(
+            self.window.selected_base_combo.currentData(),
+            "7gm",
+        )
+        self.assertEqual(
+            self.window.selected_form_combo.currentData(),
+            "无形",
+        )
+        self.assertTrue(self.window.selected_socket_checks[5].isChecked())
+
     def test_condition_remove_button_uses_unified_cross_style(self):
         editor = ui.SkillConditionEditor(("测试技能",))
         self.assertTrue(editor.add_skill("测试技能"))

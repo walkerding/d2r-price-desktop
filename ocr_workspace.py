@@ -253,7 +253,7 @@ def _analysis_fields(
             )
             for field in base.fields
         )
-        return (), editable, "底材规范化信息"
+        return base.fixed_lines, editable, "底材规范化信息"
     return (), (), ""
 
 

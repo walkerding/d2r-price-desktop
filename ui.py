@@ -6683,6 +6683,44 @@ class MainWindow(QMainWindow):
                 f"OCR 已带入野蛮人头盔：{base_name}"
             )
             return
+        selected_base = next(
+            (
+                item for item in white_weapon_bases.ALL_BASES
+                if base_name in item.get("aliases", ())
+            ),
+            None,
+        )
+        if selected_base is not None:
+            weapon_kind = selected_base.get("weapon_kind") or ""
+            code = selected_base.get("code") or ""
+            if (
+                weapon_kind in selected_weapon_query.BY_KIND
+                and code in {
+                    base["code"]
+                    for base in selected_weapon_query.BY_KIND[weapon_kind]
+                }
+            ):
+                self.current_mode = "selected_weapon"
+                self.show_selected_weapon_search(weapon_kind, code)
+                form = values.get("form") or ""
+                if form:
+                    self._select_combo_data(
+                        self.selected_form_combo,
+                        form,
+                    )
+                sockets = values.get("sockets") or ""
+                if sockets.isdigit():
+                    index = int(sockets)
+                    if 0 <= index < len(self.selected_socket_checks):
+                        self.selected_socket_checks[index].setChecked(True)
+                enhanced = values.get("enhanced_damage") or ""
+                if enhanced:
+                    self.selected_ed_min_edit.setText(str(enhanced))
+                    self.selected_ed_max_edit.setText(str(enhanced))
+                self.footer_status.setText(
+                    f"OCR 已带入{weapon_kind}底材：{base_name}"
+                )
+                return
         QMessageBox.information(
             self,
             "白装结果已识别",

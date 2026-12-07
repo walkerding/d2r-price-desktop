@@ -71,6 +71,66 @@ class BaseInfoTests(unittest.TestCase):
         self.assertEqual(values["enhanced_durability"], "10")
         self.assertEqual(values["sockets"], "6")
 
+    def test_amazon_bow_uses_existing_base_skill_definition(self):
+        extraction = base_info.extract_base_info(
+            "女族长弓",
+            (
+                "女族长弓",
+                "+3 弓和十字弓技能（仅限亚马逊）",
+                "+15% 增强伤害",
+                "+10% 增强耐久",
+                "4孔",
+            ),
+            base_line=0,
+        )
+        values = extraction.normalized
+        skill_key = "base_skill:staff_skill:amazon_bow:bow_staff"
+        self.assertEqual(values[skill_key], "+3")
+        self.assertEqual(values["enhanced_damage"], "15")
+        self.assertEqual(values["enhanced_durability"], "10")
+
+    def test_dagger_staff_and_class_helmet_base_skills_are_discovered(self):
+        cases = (
+            (
+                "传说匕刺",
+                "+3 深渊",
+                "深渊",
+            ),
+            (
+                "战斗法杖",
+                "+3 暴风雪",
+                "暴风雪",
+            ),
+            (
+                "颚骨帽",
+                "+3 战斗命令",
+                "战斗命令 BO",
+            ),
+            (
+                "狼头",
+                "+3 龙卷风",
+                "龙卷风",
+            ),
+        )
+        for base, skill_line, expected_label in cases:
+            extraction = base_info.extract_base_info(
+                base,
+                (base, skill_line),
+                base_line=0,
+            )
+            skills = [
+                field
+                for field in extraction.fields
+                if field.label.startswith("底材技能 · ")
+            ]
+            matching = [
+                field
+                for field in skills
+                if expected_label in field.label
+            ]
+            self.assertTrue(matching, (base, skill_line, skills))
+            self.assertEqual(matching[0].value, "+3")
+
 
 if __name__ == "__main__":
     unittest.main()

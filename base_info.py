@@ -8,6 +8,8 @@ import unicodedata
 from dataclasses import dataclass
 from pathlib import Path
 
+import item_affixes
+
 
 ROOT = Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parent))
 BASE_INDEX_PATH = ROOT / "data" / "d2core_base_names_v1.json"
@@ -272,6 +274,61 @@ def extract_base_info(
             "孔数",
             _socket_value(body),
             offset=offset,
+        ))
+
+    base_skills = item_affixes.extract_base_skills(
+        base_name,
+        clean_lines,
+        base_line=base_line,
+    )
+    matches_by_key = {
+        match.definition.key: match
+        for match in base_skills.matches
+    }
+    if len(base_skills.definitions) <= 4:
+        for definition in base_skills.definitions:
+            match = matches_by_key.get(definition.key)
+            status = "未找到"
+            value = ""
+            line = ""
+            line_index = None
+            if match is not None:
+                value = match.value_text
+                line = match.line
+                line_index = match.line_index
+                status = {
+                    "matched": "已识别",
+                    "outside": "数值超出范围",
+                    "value_missing": "有词条但缺数值",
+                }.get(match.status, "需人工确认")
+            fields.append(BaseInfoField(
+                key=f"base_skill:{definition.key}",
+                label=f"底材技能 · {definition.label}",
+                value=value,
+                status=status,
+                line=line,
+                line_index=line_index,
+            ))
+    elif base_skills.matches:
+        for match in base_skills.matches:
+            fields.append(BaseInfoField(
+                key=f"base_skill:{match.definition.key}",
+                label=f"底材技能 · {match.definition.label}",
+                value=match.value_text,
+                status={
+                    "matched": "已识别",
+                    "outside": "数值超出范围",
+                    "value_missing": "有词条但缺数值",
+                }.get(match.status, "需人工确认"),
+                line=match.line,
+                line_index=match.line_index,
+            ))
+    elif base_skills.definitions:
+        fields.append(BaseInfoField(
+            key="base_skill",
+            label="底材技能",
+            value="",
+            status="未找到",
         ))
 
     recognized_lines = {

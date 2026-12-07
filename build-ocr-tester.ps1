@@ -5,7 +5,7 @@ param(
 $ErrorActionPreference = "Stop"
 $root = Split-Path -Parent $MyInvocation.MyCommand.Path
 $python = Join-Path (Split-Path -Parent $root) ".venv-d2rprice\Scripts\python.exe"
-$version = "0.2.10"
+$version = "0.2.11"
 $output = Join-Path $root "dist\D2R-OCR-Tester-$version"
 $portable = Join-Path $root "dist\D2R-OCR-Tester-$version-portable-x64.zip"
 

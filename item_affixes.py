@@ -151,7 +151,15 @@ CLASS_SKILLS = (
 )
 
 AMAZON_STAFF_SKILLS = (
-    ("bow_staff", "亚马逊弓技能", ("亚马逊弓技能", "弓箭技能", "弓技能", "弓系技能")),
+    (
+        "bow_staff",
+        "亚马逊弓技能",
+        (
+            "亚马逊弓技能", "亚马逊技能", "弓箭技能", "弓技能",
+            "弓系技能", "弓和十字弓技能", "弓和弩技能",
+            "弓与弩技能",
+        ),
+    ),
     (
         "javelin_staff",
         "亚马逊标枪技能",
@@ -378,6 +386,13 @@ class AffixMatch:
     matched_text: str
     confidence: float
     status: str
+
+
+@dataclass(frozen=True)
+class BaseSkillExtraction:
+    base_name: str
+    definitions: tuple[AffixDefinition, ...]
+    matches: tuple[AffixMatch, ...]
 
 
 @dataclass(frozen=True)
@@ -664,6 +679,8 @@ def _specific_skill_definitions(
             groups.append("sorceress_staff")
         elif subtype == "爪子":
             groups.append("claw")
+        elif subtype == "匕首":
+            groups.append("warlock_dagger")
         elif subtype == "手杖":
             groups.append("necro_wand")
         elif subtype == "权杖":
@@ -721,11 +738,11 @@ def _specific_skill_definitions(
                     category="底材技能（临时表）",
                     kind="staff_skill",
                 ))
-        if group == "warlock_book":
+        if group in {"warlock_book", "warlock_dagger"}:
             payload = _load_json(DATA_ROOT / "warlock_book_skill_candidates_v1.json")
             for skill in payload.get("items", ()):
                 definitions.append(AffixDefinition(
-                    key=f"staff_skill:warlock:{skill.get('name')}",
+                    key=f"staff_skill:{group}:{skill.get('name')}",
                     label=skill.get("name") or "",
                     minimum=1,
                     maximum=3,
@@ -899,6 +916,72 @@ def _candidate_matches(
                     ))
                 start = normalized_line.find(key, start + 1)
     return matches
+
+
+def extract_base_skills(
+    base_name: str,
+    lines: tuple[str, ...] | list[str],
+    *,
+    base_line: int | None = None,
+) -> BaseSkillExtraction:
+    clean_lines = tuple(
+        line.strip()
+        for line in lines
+        if isinstance(line, str) and line.strip()
+    )
+    row = _base_record(base_name, clean_lines)
+    slot, subtype = _slot_for_base(row, base_name)
+    definitions = _specific_skill_definitions(row, slot, subtype)
+    start = max(0, (base_line or 0) + 1)
+    matches = []
+    for line_index in range(start, len(clean_lines)):
+        line = clean_lines[line_index]
+        if _is_metadata_line(line):
+            continue
+        candidates = _candidate_matches(line, line_index, definitions)
+        if not candidates:
+            continue
+        candidates.sort(key=lambda item: (
+            -(item[1] - item[0]),
+            item[0],
+            item[3].key,
+        ))
+        selected = []
+        occupied = []
+        selected_definitions = set()
+        for start_at, end_at, priority, definition, alias in candidates:
+            if definition.key in selected_definitions:
+                continue
+            if any(
+                start_at < used_end and end_at > used_start
+                for used_start, used_end in occupied
+            ):
+                continue
+            selected.append((start_at, end_at, priority, definition, alias))
+            occupied.append((start_at, end_at))
+            selected_definitions.add(definition.key)
+        for start_at, end_at, _priority, definition, alias in selected:
+            value, value_text, status = _value_near_alias(
+                _normalize(line),
+                start_at,
+                end_at,
+                definition,
+            )
+            matches.append(AffixMatch(
+                definition=definition,
+                value=value,
+                value_text=value_text,
+                line_index=line_index,
+                line=line,
+                matched_text=alias,
+                confidence=0.96 if status == "matched" else 0.7,
+                status=status,
+            ))
+    return BaseSkillExtraction(
+        base_name=base_name,
+        definitions=definitions,
+        matches=tuple(matches),
+    )
 
 
 def _is_metadata_line(line: str) -> bool:

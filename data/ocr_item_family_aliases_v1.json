@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "source": "D2R OCR curated canonical families; combined from official names, old translations and market usage",
+  "families": [
+    {
+      "id": "charm_small",
+      "canonical": "小型护身符",
+      "aliases": [
+        "小型护身符",
+        "小型神符",
+        "小护身符",
+        "小神符",
+        "小護身符",
+        "小符",
+        "小型咒符",
+        "Small Charm",
+        "SC"
+      ]
+    },
+    {
+      "id": "charm_large",
+      "canonical": "大型护身符",
+      "aliases": [
+        "大型护身符",
+        "大型神符",
+        "大护身符",
+        "大神符",
+        "大護身符",
+        "大符",
+        "中型护身符",
+        "中型神符",
+        "大型咒符",
+        "Large Charm",
+        "LC"
+      ]
+    },
+    {
+      "id": "charm_grand",
+      "canonical": "超大护身符",
+      "aliases": [
+        "超大护身符",
+        "超大型护身符",
+        "超大護身符",
+        "超大型護身符",
+        "巨型神符",
+        "超大符",
+        "巨型护身符",
+        "巨型護身符",
+        "特大护身符",
+        "超大咒符",
+        "Grand Charm",
+        "GC"
+      ]
+    },
+    {
+      "id": "charm_generic",
+      "canonical": "护身符",
+      "aliases": [
+        "护身符",
+        "護身符",
+        "神符",
+        "咒符"
+      ]
+    }
+  ]
+}

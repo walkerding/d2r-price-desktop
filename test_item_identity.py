@@ -84,7 +84,7 @@ class ItemIdentityTests(unittest.TestCase):
             "3孔",
         ])
         self.assertEqual(result.subject, "装备")
-        self.assertEqual(result.category, "蓝装/黄装/手工候选")
+        self.assertEqual(result.category, "蓝装/黄装候选")
         self.assertTrue(result.unresolved)
 
     def test_title_color_resolves_blue_yellow_and_crafted_quality(self):
@@ -109,6 +109,77 @@ class ItemIdentityTests(unittest.TestCase):
         self.assertEqual(crafted.category, "手工装")
         self.assertFalse(crafted.unresolved)
 
+    def test_explicit_title_color_wins_for_one_two_and_three_affixes(self):
+        cases = (
+            ("blue", "蓝装", ["+10% 快速施法"]),
+            (
+                "yellow",
+                "黄装",
+                ["+10% 快速施法", "+20 生命", "+30 火焰抗性"],
+            ),
+            (
+                "orange",
+                "手工装",
+                ["+10% 快速施法", "+20 生命", "+30 火焰抗性"],
+            ),
+        )
+        for color, expected, affixes in cases:
+            lines = ["测试之环", "戒指", *affixes]
+            result = item_identity.identify_lines(
+                lines,
+                colors=[color, *("neutral" for _line in lines[1:])],
+            )
+            self.assertEqual(result.category, expected)
+            self.assertFalse(result.unresolved)
+
+    def test_multilingual_and_decorated_aliases_remain_matchable(self):
+        variants = (
+            "安达莉尔的面貌",
+            "安头",
+            "安達利爾的面貌",
+            "Andariel's Visage",
+            "超低出安头",
+            "安头 低价出",
+            "【超低出】安头【秒发】",
+        )
+        for variant in variants:
+            result = item_identity.identify_lines([
+                variant,
+                "恶魔面甲",
+            ])
+            self.assertEqual(result.category, "暗金", variant)
+            self.assertEqual(result.base_name, "恶魔面甲")
+            self.assertEqual(
+                result.candidates[0].name,
+                "安达莉尔的面貌",
+            )
+
+    def test_charm_family_aliases_use_shared_canonical_groups(self):
+        variants = {
+            "护身符": "护身符",
+            "小型神符": "小型护身符",
+            "小護身符": "小型护身符",
+            "Small Charm (SC)": "小型护身符",
+            "大型神符": "大型护身符",
+            "中型神符": "大型护身符",
+            "巨型神符": "超大护身符",
+            "超大型护身符": "超大护身符",
+            "超大護身符": "超大护身符",
+            "特大护身符": "超大护身符",
+            "Grand Charm": "超大护身符",
+        }
+        for shown, canonical in variants.items():
+            result = item_identity.identify_lines([
+                shown,
+                "7% 更佳机会取得魔法物品",
+            ])
+            self.assertEqual(
+                (result.subject, result.category),
+                ("道具", "护身符"),
+                shown,
+            )
+            self.assertEqual(result.base_name, canonical, shown)
+
     def test_alternate_base_translations_and_colored_layout(self):
         javelin = item_identity.identify_lines([
             "女杰标枪",
@@ -118,7 +189,7 @@ class ItemIdentityTests(unittest.TestCase):
         self.assertEqual(javelin.base_name, "女族长标枪")
         self.assertEqual(
             javelin.category,
-            "蓝装/黄装/手工候选",
+            "蓝装",
         )
 
         boots = item_identity.identify_lines([
@@ -129,7 +200,7 @@ class ItemIdentityTests(unittest.TestCase):
         self.assertEqual(boots.base_name, "轻板甲靴")
         self.assertEqual(
             boots.category,
-            "蓝装/黄装/手工候选",
+            "蓝装",
         )
 
         necro_head = item_identity.identify_lines([
@@ -140,8 +211,48 @@ class ItemIdentityTests(unittest.TestCase):
         self.assertEqual(necro_head.base_name, "邪身头骨")
         self.assertEqual(
             necro_head.category,
-            "蓝装/黄装/手工候选",
+            "蓝装",
         )
+
+    def test_starred_amulet_line_is_a_canonical_anchor(self):
+        result = item_identity.identify_lines(
+            [
+                "风暴之珠",
+                "项链★",
+                "+3 召唤技能（仅限德鲁伊）",
+                "伤害降低 18%",
+            ],
+            colors=["yellow", "neutral", "blue", "blue"],
+        )
+        self.assertEqual(result.subject, "装备")
+        self.assertEqual(result.base_name, "项链")
+        self.assertEqual(result.base_line, 1)
+        self.assertEqual(result.category, "黄装")
+        self.assertFalse(result.unresolved)
+
+    def test_runeword_requires_a_compatible_base(self):
+        result = item_identity.identify_lines(
+            ["精神", "链甲手套"],
+            colors=["blue", "yellow"],
+        )
+        self.assertEqual(result.category, "蓝装")
+        self.assertEqual(result.base_name, "链甲手套")
+        self.assertEqual(result.candidates, ())
+
+    def test_equipment_base_prevents_annotation_currency_override(self):
+        result = item_identity.identify_lines(
+            [
+                "骨髓行走",
+                "[2支配估髅/200ED/20STR]",
+                "骸骨靴[精]",
+                "防御：198",
+            ],
+            colors=["yellow", "red", "yellow", "blue"],
+        )
+        self.assertEqual(result.subject, "装备")
+        self.assertEqual(result.category, "暗金")
+        self.assertEqual(result.base_name, "白骨链靴")
+        self.assertEqual(result.candidates[0].name, "骨髓行走")
 
     def test_upgraded_unique_base_still_matches_unique_name(self):
         result = item_identity.identify_lines([

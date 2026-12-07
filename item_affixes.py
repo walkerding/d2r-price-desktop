@@ -13,7 +13,7 @@ ROOT = Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parent))
 DATA_ROOT = ROOT / "data"
 
 SPACE_AND_PUNCT = re.compile(
-    r"[\s·・,，。:：;；()（）\[\]【】<>《》'\"`/]+"
+    r"[\s·・,，。:：;；()（）\[\]【】<>《》'\"`/★☆]+"
 )
 NUMBERS = re.compile(
     r"(?<!\d)([-+]?\d{1,5})"
@@ -23,14 +23,26 @@ CHINESE_NUMBER = re.compile(r"([0-3一二三])\s*(?:级)?")
 METADATA_LINE = re.compile(
     r"(?:需要\s*(?:等级|力量|敏捷|精力|体力)|"
     r"(?:物品|角色)?等级\s*[:：]|"
-    r"耐久度?|已打孔|未打孔|无形|有形|"
-    r"仅限(?:法师|亚马逊|死灵法师|圣骑士|野蛮人|德鲁伊|刺客|术士))",
+    r"耐久度?|已打孔|未打孔|无形|有形)",
+    re.I,
+)
+CLASS_RESTRICTION_ONLY_LINE = re.compile(
+    r"^\s*(?:[（(]\s*)?(?:仅限|限|专用|专属)",
     re.I,
 )
 BASE_FIELD_LINE = re.compile(
     r"^\s*(?:防御|护甲|单手伤害|双手伤害|投掷伤害|伤害)\s*[:：]",
     re.I,
 )
+INVALID_UI_LINE = re.compile(
+    r"(?:Shift|Ctrl|Alt|左键|物品栏|进行对比|即可装备|移动到|DD373|"
+    r"第\s*\d+\s*页|储藏箱|堆叠仓库|共享仓库)",
+    re.I,
+)
+MATCH_SUPPRESSIONS = {
+    "life": {"life_steal", "damage_to_mana"},
+    "mana": {"mana_steal", "damage_to_mana"},
+}
 GENERIC_TYPE_LINES = frozenset({
     "标枪", "长矛", "弓", "十字弓", "斧", "剑", "匕首", "爪子",
     "法杖", "权杖", "手杖", "法球", "盾牌", "死灵法师首级",
@@ -102,6 +114,10 @@ QUALITY_LABELS = {
     "蓝装": "蓝色魔法装备",
     "黄装": "亮金装备",
     "手工装": "橙色手工装备",
+}
+QUALITY_CLASS_FALLBACKS = {
+    "蓝装/黄装候选": "蓝装",
+    "黄装/手工装候选": "黄装",
 }
 
 BLUE_CATALOGS = {
@@ -327,6 +343,24 @@ class AffixDefinition:
     aliases: tuple[str, ...]
     category: str
     kind: str = "stat"
+    scope: str = ""
+
+
+CLASS_SCOPE_NAMES = {
+    "amazon": ("亚马逊",),
+    "sorceress": ("法师", "女巫"),
+    "necromancer": ("死灵法师", "死灵"),
+    "paladin": ("圣骑士", "圣骑"),
+    "barbarian": ("野蛮人", "野人"),
+    "druid": ("德鲁伊", "德鲁依", "小德"),
+    "assassin": ("刺客",),
+    "warlock": ("术士",),
+}
+CLASS_SCOPE_BY_NAME = {
+    name: scope
+    for scope, names in CLASS_SCOPE_NAMES.items()
+    for name in names
+}
 
 
 @dataclass(frozen=True)
@@ -522,17 +556,30 @@ def _skill_tab_definitions(quality: str, slot: str, subtype: str) -> tuple[Affix
     for row in SKILL_TABS:
         if allowed is not None and row.get("key") not in allowed:
             continue
+        label = row.get("label") or ""
+        label_match = re.search(r"（([^）]+)）", label)
+        scope = (
+            CLASS_SCOPE_BY_NAME.get(label_match.group(1), "")
+            if label_match
+            else ""
+        )
+        generic_label = re.sub(r"（[^）]+）", "", label)
+        generic_aliases = [generic_label]
+        if "系" in generic_label:
+            generic_aliases.append(generic_label.replace("系", ""))
         definitions.append(AffixDefinition(
             key=f"skill_tab:{row.get('key')}",
-            label=row.get("label") or "",
+            label=label,
             minimum=1,
             maximum=maximum,
             aliases=_alias_variants((
-                row.get("label") or "",
+                label,
+                *generic_aliases,
                 *(row.get("aliases") or ()),
             )),
             category="技能树词条",
             kind="skill_tab",
+            scope=scope,
         ))
     return tuple(definitions)
 
@@ -672,6 +719,39 @@ def _generic_skill_alias_allowed(alias: str, line: str, start: int, end: int) ->
     ))
 
 
+def _scoped_alias_allowed(
+    definition: AffixDefinition,
+    alias: str,
+    line: str,
+) -> bool:
+    if not definition.scope:
+        return True
+    alias_key = _normalize(alias)
+    scope_names = CLASS_SCOPE_NAMES.get(definition.scope, ())
+    if any(_normalize(name) in alias_key for name in scope_names):
+        return True
+    contextual = re.search(
+        r"(?:仅限|限|专用|专属)(亚马逊|女巫|法师|死灵法师|死灵|"
+        r"圣骑士|圣骑|野蛮人|野人|德鲁伊|德鲁依|小德|刺客|术士)",
+        line,
+    )
+    if not contextual:
+        return False
+    return CLASS_SCOPE_BY_NAME.get(contextual.group(1), "") == definition.scope
+
+
+def _short_alias_allowed(alias: str, line: str, start: int, end: int) -> bool:
+    key = _normalize(alias)
+    if not key or len(key) > 3 or not key.isascii():
+        return True
+    before = line[start - 1] if start else ""
+    after = line[end] if end < len(line) else ""
+    return not (
+        before.isascii() and before.isalpha()
+        or after.isascii() and after.isalpha()
+    )
+
+
 def _number_value(token: str) -> int | float | None:
     try:
         value = float(token)
@@ -768,6 +848,15 @@ def _candidate_matches(
                     normalized_line,
                     start,
                     end,
+                ) and _scoped_alias_allowed(
+                    definition,
+                    alias,
+                    normalized_line,
+                ) and _short_alias_allowed(
+                    alias,
+                    normalized_line,
+                    start,
+                    end,
                 ):
                     matches.append((
                         start,
@@ -785,7 +874,11 @@ def _is_metadata_line(line: str) -> bool:
         return True
     if METADATA_LINE.search(line):
         return True
+    if CLASS_RESTRICTION_ONLY_LINE.search(line):
+        return True
     if BASE_FIELD_LINE.search(line):
+        return True
+    if INVALID_UI_LINE.search(line):
         return True
     if re.match(r"^\s*[^\d+\-]*\d+\s*/\s*\d+\s*$", line):
         return True
@@ -799,6 +892,8 @@ def extract_affixes(
     quality: str,
     base_line: int | None = None,
 ) -> AffixExtraction:
+    requested_quality = quality
+    quality = QUALITY_CLASS_FALLBACKS.get(quality, quality)
     clean_lines = tuple(line.strip() for line in lines if isinstance(line, str))
     row = _base_record(base_name, clean_lines)
     slot, subtype = _slot_for_base(row, base_name)
@@ -824,10 +919,18 @@ def extract_affixes(
         if not candidates:
             unmatched.append(line)
             continue
-        candidates.sort(key=lambda item: (item[0], -(item[1] - item[0]), -item[2]))
+        candidates.sort(key=lambda item: (
+            -item[2],
+            -(item[1] - item[0]),
+            item[0],
+            item[3].key,
+        ))
         selected = []
         occupied = []
+        selected_definitions = set()
         for start_at, end_at, priority, definition, alias in candidates:
+            if definition.key in selected_definitions:
+                continue
             if any(
                 start_at < used_end and end_at > used_start
                 for used_start, used_end in occupied
@@ -835,9 +938,24 @@ def extract_affixes(
                 continue
             selected.append((start_at, end_at, priority, definition, alias))
             occupied.append((start_at, end_at))
+            selected_definitions.add(definition.key)
         if not selected:
             unmatched.append(line)
             continue
+        specific_keys = {
+            definition.key
+            for _start, _end, _priority, definition, _alias in selected
+        }
+        selected = [
+            candidate
+            for candidate in selected
+            if not (
+                candidate[3].key in MATCH_SUPPRESSIONS
+                and specific_keys.intersection(
+                    MATCH_SUPPRESSIONS[candidate[3].key]
+                )
+            )
+        ]
         for start_at, end_at, _priority, definition, alias in selected:
             value, value_text, status = _value_near_alias(
                 _normalize(line),
@@ -875,7 +993,7 @@ def extract_affixes(
         )
     return AffixExtraction(
         item_name=base_name,
-        quality=quality,
+        quality=requested_quality,
         slot=slot,
         weapon_subtype=subtype,
         definitions_loaded=len(definitions),

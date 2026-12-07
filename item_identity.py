@@ -9,20 +9,23 @@ from dataclasses import dataclass
 from difflib import SequenceMatcher
 from pathlib import Path
 
+import item_affixes
 import item_variables
+import ocr_alias_resolver
 
 
 ROOT = Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parent))
 DATA_ROOT = ROOT / "data"
 DATABASE_PATH = ROOT / "vendor" / "d2rprice_data" / "final_items_v3.json"
 
-SPACE_AND_PUNCT = re.compile(r"[\s·・,，。:：;；()（）\[\]【】<>《》'\"`]+")
+SPACE_AND_PUNCT = re.compile(r"[\s·・,，。:：;；()（）\[\]【】<>《》'\"`★☆]+")
 CURRENCY_TERMS = (
     "符文", "宝石", "骷髅", "完美宝石", "恐惧之钥", "憎恨之钥",
     "毁灭之钥", "赦免徽章", "洗点", "精华", "代币", "钥匙",
 )
 CHARM_BASES = ("小型护身符", "大型护身符", "超大护身符", "护身符")
 JEWEL_BASES = ("珠宝",)
+ANNOTATION_MARKERS = ("出售", "回收", "代工", "联系")
 GENERIC_TYPE_LINES = frozenset({
     "标枪", "长矛", "弓", "十字弓", "斧", "剑", "匕首", "爪子",
     "法杖", "权杖", "手杖", "法球", "盾牌", "死灵法师首级",
@@ -49,6 +52,7 @@ OCR_TRANSLATION = str.maketrans({
     "袍": "袍",
 })
 BASE_ALIAS_OVERRIDES = {
+    "项链": ("项链", "护符", "项链★", "Amulet"),
     "女族长标枪": ("女杰标枪", "女傑標槍", "女士标枪"),
     "轻板甲靴": ("轻铠靴", "輕鎧靴", "轻型铠靴"),
     "邪身头骨": ("僵尸头颅", "殭屍頭顱", "僵尸头骨"),
@@ -93,6 +97,8 @@ class _Entity:
     aliases: tuple[str, ...]
     slot: str = ""
     key: str = ""
+    base_group: str = ""
+    base_codes: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -100,6 +106,8 @@ class _Base:
     name: str
     slot: str
     aliases: tuple[str, ...]
+    group: str = ""
+    codes: tuple[str, ...] = ()
 
 
 def _load_json(path: Path):
@@ -133,10 +141,32 @@ def _item_names(row: dict) -> tuple[str, ...]:
     ))
 
 
+def _group_from_item_type(item_type: str) -> str:
+    key = _compact(item_type)
+    if key == "amul":
+        return "accessory"
+    if key in {"helm", "phlm", "pelt", "circ"}:
+        return "helmet"
+    if key == "tors":
+        return "body_armor"
+    if key in {"shie", "ashd", "head", "grim", "book", "scro"}:
+        return "shield"
+    if key:
+        return "weapon"
+    return ""
+
+
 def _base_names() -> tuple[_Base, ...]:
     entries: dict[str, _Base] = {}
 
-    def add_base(name: str, slot: str, aliases) -> None:
+    def add_base(
+        name: str,
+        slot: str,
+        aliases,
+        *,
+        group: str = "",
+        codes=(),
+    ) -> None:
         if not name:
             return
         key = _compact(name)
@@ -146,30 +176,51 @@ def _base_names() -> tuple[_Base, ...]:
             name,
             *aliases,
         ))
-        entries[key] = _Base(name, slot, merged_aliases)
+        entries[key] = _Base(
+            name,
+            existing.slot if existing and existing.slot else slot,
+            merged_aliases,
+            existing.group if existing and existing.group else group,
+            _unique((
+                *(existing.codes if existing else ()),
+                *codes,
+            )),
+        )
 
     d2core_path = DATA_ROOT / "d2core_base_names_v1.json"
     d2core_payload = _load_json(d2core_path)
     for row in d2core_payload.get("items", ()):
+        name = row.get("name") or ""
+        aliases = tuple(row.get("names") or ())
+        if str(row.get("code") or "").casefold() == "amu":
+            name = "项链"
+            aliases = _unique((*aliases, "项链", "护符", "Amulet"))
         add_base(
-            row.get("name") or "",
+            name,
             row.get("item_type") or "",
-            row.get("names") or (),
+            aliases,
+            group=_group_from_item_type(row.get("item_type") or ""),
+            codes=(
+                row.get("code"),
+                row.get("norm_code"),
+                row.get("exceptional_code"),
+                row.get("elite_code"),
+            ),
         )
 
     files = (
-        "helmet_elite_bases_v1.json",
-        "barbarian_helm_bases_v1.json",
-        "druid_helm_bases_v1.json",
-        "body_armor_elite_bases_v1.json",
-        "character_body_armor_bases_v1.json",
-        "white_weapon_bases_v1.json",
-        "general_shields_v1.json",
-        "paladin_shields_v1.json",
-        "necro_heads_v1.json",
-        "warlock_books_v1.json",
+        ("helmet_elite_bases_v1.json", "helmet"),
+        ("barbarian_helm_bases_v1.json", "helmet"),
+        ("druid_helm_bases_v1.json", "helmet"),
+        ("body_armor_elite_bases_v1.json", "body_armor"),
+        ("character_body_armor_bases_v1.json", "body_armor"),
+        ("white_weapon_bases_v1.json", "weapon"),
+        ("general_shields_v1.json", "shield"),
+        ("paladin_shields_v1.json", "shield"),
+        ("necro_heads_v1.json", "shield"),
+        ("warlock_books_v1.json", "shield"),
     )
-    for filename in files:
+    for filename, group in files:
         payload = _load_json(DATA_ROOT / filename)
         rows = payload.get("items", payload) if isinstance(payload, dict) else payload
         for row in rows:
@@ -189,7 +240,13 @@ def _base_names() -> tuple[_Base, ...]:
                 or row.get("slot")
                 or ""
             )
-            add_base(name, slot, aliases)
+            add_base(
+                name,
+                slot,
+                aliases,
+                group=group,
+                codes=(row.get("code"),),
+            )
     return tuple(entries.values())
 
 
@@ -263,6 +320,8 @@ def _load_catalog():
                     *(item.get("search_terms") or ()),
                 )),
                 key=f"runeword:{group}:{item.get('key') or ''}",
+                base_group=group,
+                base_codes=tuple(item.get("base_codes") or ()),
             ))
     return tuple(uniques), tuple(sets), tuple(runewords)
 
@@ -272,13 +331,14 @@ BASES = _base_names()
 _base_records = {_compact(base.name): base for base in BASES}
 for entity in (*UNIQUES, *SETS):
     base_name = entity.base_name
-    if base_name and _compact(base_name) not in _base_records:
+    base_key = _compact(base_name)
+    if base_name and base_key not in _base_records:
         base = _Base(
             name=base_name,
             slot=entity.slot,
             aliases=(base_name,),
         )
-        _base_records[_compact(base_name)] = base
+        _base_records[base_key] = base
 for canonical, aliases in BASE_ALIAS_OVERRIDES.items():
     key = _compact(canonical)
     base = _base_records.get(key)
@@ -288,6 +348,8 @@ for canonical, aliases in BASE_ALIAS_OVERRIDES.items():
         name=base.name,
         slot=base.slot,
         aliases=_unique((*base.aliases, *aliases)),
+        group=base.group,
+        codes=base.codes,
     )
 BASES = tuple(_base_records.values())
 UNIQUES_BY_BASE: dict[str, list[_Entity]] = {}
@@ -327,6 +389,26 @@ def _best_text_match(
     return best_score, best_alias
 
 
+def _best_identity_name_match(
+    text: str,
+    aliases: tuple[str, ...],
+) -> tuple[float, str]:
+    match = ocr_alias_resolver.best_alias_match(text, aliases)
+    return match.score, match.alias
+
+
+def _runeword_base_compatible(entity: _Entity, base: _Base) -> bool:
+    if entity.base_group and base.group != entity.base_group:
+        return False
+    if entity.base_codes:
+        base_codes = {code.casefold() for code in base.codes if code}
+        if not base_codes.intersection(
+            code.casefold() for code in entity.base_codes
+        ):
+            return False
+    return True
+
+
 def _variable_evidence(
     entity: _Entity,
     lines: tuple[str, ...],
@@ -338,6 +420,7 @@ def _variable_evidence(
         entity.category,
         lines,
         start_line=start_line,
+        allow_pre_start_metadata=True,
     )
     if not extraction.definitions:
         return 0.0, ()
@@ -385,10 +468,64 @@ def _title_quality_color(
     base_index: int,
 ) -> str:
     quality_colors = {"blue", "yellow", "orange"}
-    for index in range(min(base_index, len(lines) - 1), -1, -1):
+    for index in range(min(base_index - 1, len(lines) - 1), -1, -1):
+        if any(
+            marker in _compact(lines[index])
+            for marker in ANNOTATION_MARKERS
+        ):
+            continue
         if index < len(colors) and colors[index] in quality_colors:
             return colors[index]
     return ""
+
+
+def _probable_affix_count(
+    base_name: str,
+    lines: tuple[str, ...],
+    base_index: int,
+) -> int:
+    counts = set()
+    for quality in ("蓝装", "黄装"):
+        extraction = item_affixes.extract_affixes(
+            base_name,
+            lines,
+            quality=quality,
+            base_line=base_index,
+        )
+        for match in extraction.matches:
+            if match.definition.category.startswith("底材技能"):
+                continue
+            if match.status in {
+                "matched", "outside", "value_missing", "ambiguous",
+            }:
+                counts.add((match.line_index, match.definition.key))
+    return len(counts)
+
+
+def _canonical_charm_term(text: str) -> str:
+    return ocr_alias_resolver.canonical_family(text)
+
+
+def _classify_magic_family(
+    base_name: str,
+    lines: tuple[str, ...],
+    base_index: int,
+    title_color: str,
+) -> tuple[str, str]:
+    direct = {
+        "blue": "蓝装",
+        "yellow": "黄装",
+        "orange": "手工装",
+    }.get(title_color, "")
+    if direct:
+        return direct, f"名称行颜色判断：{direct}"
+
+    count = _probable_affix_count(base_name, lines, base_index)
+    if count <= 1:
+        return "蓝装", f"名称颜色不可用，独立随机词条不超过 1 条（实际 {count} 条）"
+    if count == 2:
+        return "蓝装/黄装候选", "名称颜色不可用，且识别到 2 条独立随机词条"
+    return "黄装/手工装候选", f"名称颜色不可用，且识别到 {count} 条随机词条"
 
 
 def _identify_special_item(
@@ -397,24 +534,13 @@ def _identify_special_item(
     folded = "\n".join(lines)
     for index, line in enumerate(lines):
         compact_line = _compact(line)
-        charm_term = next(
-            (
-                term for term in CHARM_BASES
-                if compact_line == _compact(term)
-            ),
-            "",
-        )
+        charm_term = _canonical_charm_term(line)
         if charm_term:
             entity, score = _match_from_entities(
                 lines,
                 tuple(
                     entity for entity in UNIQUES
-                    if _compact(entity.base_name) in {
-                        _compact("小型护身符"),
-                        _compact("大型护身符"),
-                        _compact("超大护身符"),
-                        _compact("护身符"),
-                    }
+                    if _canonical_charm_term(entity.base_name)
                 ),
                 upper_index=index,
             )
@@ -428,15 +554,12 @@ def _identify_special_item(
                 subject="道具",
                 category="护身符",
                 quality="暗金护身符" if entity else "蓝色护身符/其他护身符",
-                base_name=next(
-                    (term for term in CHARM_BASES if term == charm_term),
-                    charm_term,
-                ),
+                base_name=charm_term,
                 base_line=index,
                 confidence=score if entity else 0.78,
                 candidates=candidates,
                 evidence=(
-                    f"识别到护身符类型行：{line}",
+                    f"识别到护身符类型行：{line} → {charm_term}",
                     "在上方文字中匹配暗金护身符名称" if entity else
                     "未匹配固定暗金名称",
                 ),
@@ -480,20 +603,25 @@ def _identify_special_item(
                 unresolved=not bool(entity),
             )
 
-    item_terms = [term for term in CURRENCY_TERMS if term in folded]
-    if item_terms:
-        return IdentityResult(
-            subject="道具",
-            category="通货",
-            quality="通货",
-            base_name="",
-            base_line=None,
-            confidence=0.9,
-            candidates=(),
-            evidence=(f"识别到通货关键词：{', '.join(item_terms[:4])}",),
-            unresolved=False,
-        )
     return None
+
+
+def _identify_currency(lines: tuple[str, ...]) -> IdentityResult | None:
+    folded = "\n".join(lines)
+    item_terms = [term for term in CURRENCY_TERMS if term in folded]
+    if not item_terms:
+        return None
+    return IdentityResult(
+        subject="道具",
+        category="通货",
+        quality="通货",
+        base_name="",
+        base_line=None,
+        confidence=0.9,
+        candidates=(),
+        evidence=(f"识别到通货关键词：{', '.join(item_terms[:4])}",),
+        unresolved=False,
+    )
 
 
 def _has_generic_type_line(
@@ -523,7 +651,10 @@ def _match_from_entities(
     search_lines = lines[:stop]
     for entity in selected:
         for line in search_lines:
-            score, _alias = _best_text_match(line, entity.aliases)
+            score, _alias = _best_identity_name_match(
+                line,
+                entity.aliases,
+            )
             if score > best_score:
                 best_score = score
                 best_entity = entity
@@ -535,12 +666,19 @@ def identify_lines(
     *,
     colors: tuple[str, ...] | list[str] | None = None,
 ) -> IdentityResult:
-    clean_lines = tuple(
-        line.strip()
-        for line in lines
+    source_colors = tuple(colors or ())
+    clean_pairs = tuple(
+        (
+            line.strip(),
+            source_colors[index]
+            if index < len(source_colors)
+            else "",
+        )
+        for index, line in enumerate(lines)
         if isinstance(line, str) and line.strip()
     )
-    clean_colors = tuple(colors or ())
+    clean_lines = tuple(pair[0] for pair in clean_pairs)
+    clean_colors = tuple(pair[1] for pair in clean_pairs)
     special = _identify_special_item(clean_lines)
     if special is not None:
         return special
@@ -549,6 +687,9 @@ def identify_lines(
         clean_lines
     )
     if base is None:
+        currency = _identify_currency(clean_lines)
+        if currency is not None:
+            return currency
         return IdentityResult(
             subject="无法判断",
             category="",
@@ -576,12 +717,15 @@ def identify_lines(
     for entity in (*UNIQUES_BY_BASE.get(base_key, ()), *SETS_BY_BASE.get(base_key, ())):
         name_score = 0.0
         matched_name = ""
-        for index, line in enumerate(clean_lines[:base_index]):
-            score, alias = _best_text_match(line, entity.aliases)
+        for line in clean_lines[:base_index]:
+            score, alias = _best_identity_name_match(
+                line,
+                entity.aliases,
+            )
             if score > name_score:
                 name_score = score
                 matched_name = alias
-        if name_score >= 0.62:
+        if name_score >= 0.78:
             variable_bonus, variable_notes = _variable_evidence(
                 entity,
                 clean_lines,
@@ -633,11 +777,14 @@ def identify_lines(
         best_score = 0.0
         matched_alias = ""
         for line in clean_lines[:base_index]:
-            score, alias = _best_text_match(line, entity.aliases)
+            score, alias = _best_identity_name_match(
+                line,
+                entity.aliases,
+            )
             if score > best_score:
                 best_score = score
                 matched_alias = alias
-        if best_score >= 0.88:
+        if best_score >= 0.9:
             variable_bonus, variable_notes = _variable_evidence(
                 entity,
                 clean_lines,
@@ -680,18 +827,23 @@ def identify_lines(
 
     runeword_candidates = []
     for entity in RUNEWORDS:
+        if not _runeword_base_compatible(entity, base):
+            continue
         best_score = 0.0
         matched_alias = ""
         for line in clean_lines[:base_index]:
-            score, alias = _best_text_match(line, entity.aliases)
+            score, alias = _best_identity_name_match(
+                line,
+                entity.aliases,
+            )
             if score > best_score:
                 best_score = score
                 matched_alias = alias
-        if best_score >= 0.78:
+        if best_score >= 0.8:
             variable_bonus, variable_notes = _variable_evidence(
                 entity,
                 clean_lines,
-                1,
+                base_index + 1,
             )
             runeword_candidates.append(IdentityCandidate(
                 entity.name,
@@ -704,7 +856,7 @@ def identify_lines(
                 ),
                 (
                     f"上方名称行匹配：{matched_alias}",
-                    f"合法装备底材：{base.name}",
+                    f"底材与符文之语兼容：{base.name}",
                     *variable_notes,
                 ),
                 key=entity.key,
@@ -725,6 +877,7 @@ def identify_lines(
                 *top.evidence,
             ),
             unresolved=top.score < 0.72,
+            quality_color=title_color,
         )
 
     is_white = (
@@ -738,15 +891,30 @@ def identify_lines(
         "orange": "手工装",
     }
     colored_quality = quality_by_color.get(title_color, "")
+    if not is_white:
+        family, family_reason = _classify_magic_family(
+            base.name,
+            clean_lines,
+            base_index,
+            title_color,
+        )
+        return IdentityResult(
+            subject="装备",
+            category=family,
+            quality=family,
+            base_name=base.name,
+            base_line=base_index,
+            confidence=0.9 if "/" not in family else 0.76,
+            candidates=(),
+            evidence=(base_evidence, family_reason),
+            unresolved="/" in family,
+            quality_color=title_color,
+        )
     evidence = (
         base_evidence,
         "底材位于提示框顶部，优先判断为白色底材"
         if is_white
-        else (
-            f"名称行颜色判断：{colored_quality}"
-            if colored_quality
-            else "没有匹配到暗金、套装或符文之语名称"
-        ),
+        else "没有匹配到暗金、套装或符文之语名称",
     )
     return IdentityResult(
         subject="装备",

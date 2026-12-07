@@ -26,6 +26,10 @@ RUNEWORD_PATHS = (
 VAR_TOKEN = re.compile(r"\{v\d*\}")
 NUMBERS = re.compile(r"[-+]?\d+(?:\.\d+)?")
 LABEL_NOISE = re.compile(r"[\s+＋%％()（）\[\]【】]")
+CANONICAL_METADATA_LINE = re.compile(
+    r"^\s*\[\s*(?:MAX|MIN)\s*:\s*\d{1,5}\s*[A-Za-z]+\s*\]\s*$",
+    re.I,
+)
 
 VARIABLE_ALIASES = {
     "冰霜技能伤害": ("冰伤", "冰系伤害", "CSD"),
@@ -401,8 +405,14 @@ def _match_definition(
     definition: VariableDefinition,
     lines: tuple[str, ...],
     used_lines: set[int],
+    line_indices: tuple[int, ...] | None = None,
 ) -> VariableMatch:
-    for line_index, line in enumerate(lines):
+    for offset, line in enumerate(lines):
+        line_index = (
+            line_indices[offset]
+            if line_indices is not None
+            else offset
+        )
         if line_index in used_lines:
             continue
         normalized_line = _normalize(line)
@@ -517,16 +527,30 @@ def extract_variables(
     lines: tuple[str, ...] | list[str],
     *,
     start_line: int = 0,
+    allow_pre_start_metadata: bool = False,
 ) -> VariableExtraction:
     definitions = definitions_for(item_key, category)
     offset = max(0, start_line)
-    searchable = tuple(lines[offset:])
+    indexed_lines = tuple(
+        (index, line)
+        for index, line in enumerate(lines)
+        if index >= offset
+        or (
+            allow_pre_start_metadata
+            and CANONICAL_METADATA_LINE.match(line)
+        )
+    )
+    searchable = tuple(line for _index, line in indexed_lines)
+    line_indices = tuple(index for index, _line in indexed_lines)
     used_lines: set[int] = set()
     matches = []
     for definition in definitions:
-        match = _match_definition(definition, searchable, used_lines)
-        if match.line_index is not None:
-            match = replace(match, line_index=match.line_index + offset)
+        match = _match_definition(
+            definition,
+            searchable,
+            used_lines,
+            line_indices,
+        )
         matches.append(match)
     return VariableExtraction(
         item_key=item_key,

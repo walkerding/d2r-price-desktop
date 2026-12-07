@@ -127,6 +127,53 @@ class ItemVariableTests(unittest.TestCase):
         self.assertEqual(match.value, 775)
         self.assertEqual(match.line_index, 1)
 
+    def test_runeword_boundary_keeps_canonical_metadata_but_ignores_seller_annotation(self):
+        lines = (
+            "[MAX:100ED/60PR]",
+            "解药",
+            "覆面甲[精]",
+            "防御:500",
+            "+92% 强化防御(EDef)",
+            "抗毒 +42%",
+        )
+        extraction = item_variables.extract_variables(
+            "runeword:helmet:cure",
+            "解药",
+            "符文之语",
+            lines,
+            start_line=3,
+            allow_pre_start_metadata=True,
+        )
+        located = [
+            match
+            for match in extraction.matches
+            if match.line_index is not None
+        ]
+        self.assertEqual(len(located), 1)
+        self.assertEqual(located[0].definition.label, "强化防御")
+        self.assertEqual(located[0].value, 92)
+        self.assertEqual(located[0].line_index, 4)
+
+        canonical = item_variables.extract_variables(
+            "runeword:body_armor:enigma",
+            "谜团",
+            "符文之语",
+            (
+                "谜团",
+                "[MAX:775DEF]",
+                "法师铠甲",
+                "防御:1042",
+            ),
+            start_line=3,
+            allow_pre_start_metadata=True,
+        )
+        match = canonical.matches[0]
+        self.assertEqual((match.definition.label, match.value), (
+            "符文防御",
+            775,
+        ))
+        self.assertEqual(match.line_index, 1)
+
     def test_white_base_variables_match_defense_durability_and_sockets(self):
         extraction = item_variables.extract_base_variables(
             "灰幕寿衣",

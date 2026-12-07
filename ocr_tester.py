@@ -583,7 +583,13 @@ class OCRTesterWindow(QMainWindow):
         self.variable_table.setRowCount(0)
         self.variable_frame.setVisible(False)
         lines = tuple(line.text for line in result.lines)
-        if identity.quality in {"蓝装", "黄装", "手工装"} and identity.base_name:
+        if identity.quality in {
+            "蓝装",
+            "黄装",
+            "手工装",
+            "蓝装/黄装候选",
+            "黄装/手工装候选",
+        } and identity.base_name:
             extraction = item_affixes.extract_affixes(
                 identity.base_name,
                 lines,
@@ -606,12 +612,13 @@ class OCRTesterWindow(QMainWindow):
                 category,
                 lines,
                 start_line=(
-                    1
-                    if category == "符文之语"
-                    else identity.base_line + 1
+                    identity.base_line + 1
                     if identity.base_line is not None
+                    else 1
+                    if category == "符文之语"
                     else 0
                 ),
+                allow_pre_start_metadata=True,
             )
         elif identity.base_name:
             extraction = item_variables.extract_base_variables(

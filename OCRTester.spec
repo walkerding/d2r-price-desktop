@@ -1,10 +1,13 @@
 # -*- mode: python ; coding: utf-8 -*-
+import os
 from pathlib import Path
 
 from PyInstaller.utils.hooks import collect_all
 
 
 project_root = Path(SPECPATH)
+product_version = os.environ.get("OCR_TESTER_VERSION", "dev")
+product_name = f"D2R-OCR-Tester-{product_version}"
 rapidocr_datas, rapidocr_binaries, rapidocr_hidden = collect_all("rapidocr")
 
 datas = [
@@ -70,5 +73,5 @@ coll = COLLECT(
     strip=False,
     upx=False,
     upx_exclude=[],
-    name="D2R-OCR-Tester",
+    name=product_name,
 )

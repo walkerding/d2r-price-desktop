@@ -33,6 +33,7 @@ runtime/*.png
 runtime/*.csv
 runtime/**/*.log
 runtime/**/*.png
+runtime/ocr-market-validation-*/
 runtime/live-coverage.json
 runtime/live-coverage-details.json
 runtime/frozen-smoke.json

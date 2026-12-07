@@ -53,6 +53,55 @@ class ItemAffixTests(unittest.TestCase):
         self.assertIn("fire_resistance", keys)
         self.assertNotIn("life", keys)
 
+    def test_one_affix_definition_is_counted_once_for_bilingual_aliases(self):
+        extraction = item_affixes.extract_affixes(
+            "三重冠",
+            (
+                "珠宝匠之均衡的三重冠",
+                "三重冠[扩]",
+                "+29 敏捷 (Dexterity)",
+                "+120 法力 (Mana)",
+            ),
+            quality="黄装",
+            base_line=1,
+        )
+        keys = [
+            match.definition.key
+            for match in extraction.matches
+        ]
+        self.assertEqual(keys.count("dexterity"), 1)
+        self.assertEqual(keys.count("mana"), 1)
+
+    def test_ui_instruction_lines_are_ignored_as_invalid_information(self):
+        extraction = item_affixes.extract_affixes(
+            "三重冠",
+            (
+                "珠宝匠之稳定的三重冠",
+                "三重冠[扩]",
+                "4% 生命于击中时偷取 (LL)",
+                "凹槽 (3)",
+                "Shift+左键点击即可装备",
+                "按住 SHIFT 进行对比",
+            ),
+            quality="蓝装",
+            base_line=1,
+        )
+        values = {
+            match.definition.key: match.value
+            for match in extraction.matches
+        }
+        self.assertEqual(values["life_steal"], 4)
+        self.assertEqual(values["sockets"], 3)
+        self.assertNotIn("life", values)
+        self.assertNotIn(
+            "Shift+左键点击即可装备",
+            extraction.unmatched_lines,
+        )
+        self.assertNotIn(
+            "按住 SHIFT 进行对比",
+            extraction.unmatched_lines,
+        )
+
     def test_mod_wording_and_damage_range_are_tolerated(self):
         extraction = item_affixes.extract_affixes(
             "戒指",
@@ -206,6 +255,29 @@ class ItemAffixTests(unittest.TestCase):
         self.assertEqual(values["all_skills"], 2)
         self.assertEqual(values["fcr"], 10)
         self.assertIn("亮金词缀范围", extraction.note)
+
+    def test_class_restriction_disambiguates_generic_skill_tab_names(self):
+        extraction = item_affixes.extract_affixes(
+            "项链",
+            (
+                "风暴之珠",
+                "项链★",
+                "+3 召唤技能（仅限德鲁伊）",
+                "伤害降低 18%",
+            ),
+            quality="蓝装/黄装候选",
+            base_line=1,
+        )
+        matches = {
+            match.definition.key: match
+            for match in extraction.matches
+        }
+        self.assertEqual(
+            matches["skill_tab:druid_summon"].value,
+            3,
+        )
+        self.assertNotIn("skill_tab:necro_summon", matches)
+        self.assertEqual(matches["damage_reduction"].value, 18)
 
     def test_gloves_belt_boots_and_shield_use_their_own_ranges(self):
         cases = (

@@ -1161,7 +1161,8 @@ class MainWindow(QMainWindow):
         self.current_body_runeword_key = ""
         self.current_weapon_runeword_key = ""
         self.current_currency_key = ""
-        self.ocr_window = None
+        self.ocr_workspace = None
+        self._ocr_previous_widget: QWidget | None = None
         self.current_blue_accessory_slot = "ring"
         self.current_blue_armor_family = "body"
         self.current_blue_helmet_family = "circlet"
@@ -6462,24 +6463,34 @@ class MainWindow(QMainWindow):
         return False
 
     def open_ocr_tester(self) -> None:
-        if (
-            self.ocr_window is not None
-            and self.ocr_window.isVisible()
-        ):
-            self.ocr_window.showNormal()
-            self.ocr_window.raise_()
-            self.ocr_window.activateWindow()
-            return
-        from ocr_tester import OCRTesterWindow
+        from ocr_workspace import OCRWorkspace
 
-        window = OCRTesterWindow(apply_enabled=True)
-        window.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose, True)
-        window.applyRequested.connect(self.apply_ocr_result)
-        window.destroyed.connect(
-            lambda _object=None: setattr(self, "ocr_window", None)
+        if self.ocr_workspace is None:
+            workspace = OCRWorkspace()
+            workspace.applyRequested.connect(self.apply_ocr_result)
+            workspace.manualRequested.connect(
+                self.return_to_manual_lookup
+            )
+            self.ocr_workspace = workspace
+            self.content_stack.addWidget(workspace)
+        current = self.content_stack.currentWidget()
+        if current is not self.ocr_workspace:
+            self._ocr_previous_widget = current
+        self.detail_title.setText("截图识别")
+        self.detail_meta.setText(
+            "识别装备提示框，检查并可修改词条值后带入查价设置"
         )
-        self.ocr_window = window
-        window.show()
+        self.content_stack.setCurrentWidget(self.ocr_workspace)
+        self.ocr_workspace.run_button.setFocus()
+
+    def return_to_manual_lookup(self) -> None:
+        target = self._ocr_previous_widget
+        if target is None or self.content_stack.indexOf(target) < 0:
+            target = self.detail_page
+        self.content_stack.setCurrentWidget(target)
+        self.search_edit.setFocus()
+        self.search_edit.selectAll()
+        self.footer_status.setText("已切换到手动查找")
 
     def _select_combo_data(self, combo: QComboBox, value) -> bool:
         index = combo.findData(value)
@@ -6504,6 +6515,8 @@ class MainWindow(QMainWindow):
             return
         candidate = candidates[0]
         applied = 0
+        overrides = payload.get("values") or {}
+        state_overrides = payload.get("state_values") or {}
         if candidate.category == "暗金":
             slug = candidate.key
             if not self._select_slug(slug):
@@ -6514,18 +6527,21 @@ class MainWindow(QMainWindow):
                 self.show_item(slug)
             if variables is not None:
                 for match in variables.matches:
-                    if match.status != "matched" or match.value is None:
-                        continue
                     key = core.equipment_query._clean(
                         match.definition.label
                     )
+                    value = overrides.get(key)
+                    if value is None:
+                        if match.status != "matched" or match.value is None:
+                            continue
+                        value = match.value
                     fields = self.variable_inputs.get(
                         key
                     )
                     if fields is None:
                         continue
                     low, high = fields
-                    text = str(match.value)
+                    text = str(value)
                     low.setText(text)
                     high.setText(text)
                     applied += 1
@@ -6536,17 +6552,16 @@ class MainWindow(QMainWindow):
                         "drilled": "打孔",
                         "inlaid": "镶嵌",
                     }.get(field.key, ""))
+                    value = state_overrides.get(field.key, field.value)
                     if combo is not None and self._select_combo_data(
                         combo,
-                        field.value,
+                        value,
                     ):
                         applied += 1
         elif candidate.category == "套装":
             self.show_set_item(candidate.key)
             if variables is not None:
                 for match in variables.matches:
-                    if match.status != "matched" or match.value is None:
-                        continue
                     for low, high, definition in (
                         self.set_variable_inputs.values()
                     ):
@@ -6559,7 +6574,15 @@ class MainWindow(QMainWindow):
                             )
                         ):
                             continue
-                        text = str(int(match.value))
+                        value = overrides.get(definition.get("key"))
+                        if value is None:
+                            if (
+                                match.status != "matched"
+                                or match.value is None
+                            ):
+                                continue
+                            value = match.value
+                        text = str(int(float(value)))
                         low.setText(text)
                         high.setText(text)
                         applied += 1
@@ -6573,14 +6596,18 @@ class MainWindow(QMainWindow):
                     None,
                 )
                 if socket_field is not None:
-                    count = re.search(r"\d+", socket_field.value)
+                    socket_state = state_overrides.get(
+                        socket_field.key,
+                        socket_field.value,
+                    )
+                    count = re.search(r"\d+", socket_state)
                     socket_value = (
                         count.group(0)
                         if count
                         else "1"
-                        if socket_field.value == "已打孔"
+                        if socket_state == "已打孔"
                         else "0"
-                        if socket_field.value == "未打孔"
+                        if socket_state == "未打孔"
                         else ""
                     )
                     if socket_value and self._select_combo_data(

@@ -54,8 +54,8 @@ def main() -> int:
             app.processEvents()
             window.open_ocr_tester()
             app.processEvents()
-            if window.ocr_window is None:
-                raise RuntimeError("integrated OCR window was not created")
+            if window.ocr_workspace is None:
+                raise RuntimeError("integrated OCR workspace was not created")
             write_stage(stage="ocr-window-ready")
             import ocr_text
             ocr_text._get_engine()

@@ -28,7 +28,7 @@ hiddenimports = [
     *rapidocr_hidden,
     "ocr_alias_resolver",
     "ocr_text",
-    "ocr_tester",
+    "ocr_workspace",
     "item_affixes",
     "item_identity",
     "item_states",

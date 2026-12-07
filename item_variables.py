@@ -30,6 +30,12 @@ CANONICAL_METADATA_LINE = re.compile(
     r"^\s*\[\s*(?:MAX|MIN)\s*:\s*\d{1,5}\s*[A-Za-z]+\s*\]\s*$",
     re.I,
 )
+VARIABLE_METADATA_LINE = re.compile(
+    r"需要\s*(?:等级|力量|敏捷|体力|精力)|"
+    r"(?:物品|角色)等级|"
+    r"等级\s*\d+\s*(?:沙漠)?佣",
+    re.I,
+)
 
 VARIABLE_ALIASES = {
     "冰霜技能伤害": ("冰伤", "冰系伤害", "CSD"),
@@ -38,7 +44,15 @@ VARIABLE_ALIASES = {
     "毒素技能伤害": ("毒伤", "毒素伤害", "PD"),
     "魔法技能伤害": ("魔法伤害", "魔伤", "MD"),
     "强化防御": ("增强防御", "防御强化", "ED", "EDef"),
-    "防御": ("DEF", "Defense"),
+    "防御": ("DEF", "Defense", "防御值"),
+    "击中时偷取生命": (
+        "吸血", "生命偷取", "吸取生命", "吸取生命值",
+        "生命于击中时偷取", "击中偷取生命", "LL",
+    ),
+    "力量": ("STR", "力量值"),
+    "敏捷": ("DEX", "敏捷值"),
+    "体力": ("VIT", "体力值"),
+    "精力": ("ENR", "ENG", "精力值"),
     "法力回复": ("回蓝", "法力重生", "Mana Regen"),
     "每次消灭恢复的法力": ("EK", "击杀回蓝", "杀敌回蓝"),
     "每次消灭恢复的生命": ("LK", "击杀回血", "杀敌回血"),
@@ -401,25 +415,37 @@ def _number_candidates(line: str) -> list[float]:
     return list(dict.fromkeys(result))
 
 
+def _alias_in_line(alias: str, line: str) -> bool:
+    alias_key = _normalize(alias)
+    if len(alias_key) < 2:
+        return False
+    if alias_key.isascii() and len(alias_key) <= 4:
+        searchable = unicodedata.normalize("NFKC", line or "").casefold()
+        return bool(re.search(
+            rf"(?<![A-Za-z]){re.escape(alias_key)}(?![A-Za-z])",
+            searchable,
+        ))
+    return alias_key in _normalize(line)
+
+
 def _match_definition(
     definition: VariableDefinition,
     lines: tuple[str, ...],
     used_lines: set[int],
     line_indices: tuple[int, ...] | None = None,
 ) -> VariableMatch:
+    candidates: list[tuple[tuple[int, int], VariableMatch]] = []
     for offset, line in enumerate(lines):
         line_index = (
             line_indices[offset]
             if line_indices is not None
             else offset
         )
-        if line_index in used_lines:
+        if line_index in used_lines or VARIABLE_METADATA_LINE.search(line):
             continue
-        normalized_line = _normalize(line)
         matched_aliases = [
             alias for alias in definition.aliases
-            if len(_normalize(alias)) >= 2
-            and _normalize(alias) in normalized_line
+            if _alias_in_line(alias, line)
         ]
         if not matched_aliases:
             continue
@@ -429,8 +455,7 @@ def _match_definition(
                 (choice, alias)
                 for choice in definition.choices
                 for alias in choice.aliases
-                if len(_normalize(alias)) >= 2
-                and _normalize(alias) in normalized_line
+                if _alias_in_line(alias, line)
             ]
             if not choice_aliases:
                 continue
@@ -443,8 +468,7 @@ def _match_definition(
                 if choice.minimum <= value <= choice.maximum
             ]
             if len(values) == 1:
-                used_lines.add(line_index)
-                return VariableMatch(
+                match = VariableMatch(
                     definition,
                     values[0] if not values[0].is_integer() else int(values[0]),
                     line_index,
@@ -453,15 +477,19 @@ def _match_definition(
                     0.96,
                     "matched",
                 )
-            return VariableMatch(
-                definition,
-                None,
-                line_index,
-                line,
-                choice.name,
-                0.6,
-                "ambiguous",
-            )
+                candidates.append(((3, len(matched_alias)), match))
+            else:
+                match = VariableMatch(
+                    definition,
+                    None,
+                    line_index,
+                    line,
+                    choice.name,
+                    0.6,
+                    "ambiguous",
+                )
+                candidates.append(((2, len(matched_alias)), match))
+            continue
 
         values = [
             value for value in _number_candidates(line)
@@ -476,8 +504,7 @@ def _match_definition(
             elif len(values) == 1:
                 selected_value = values[0]
         if selected_value is not None:
-            used_lines.add(line_index)
-            return VariableMatch(
+            match = VariableMatch(
                 definition,
                 (
                     int(selected_value)
@@ -490,8 +517,9 @@ def _match_definition(
                 0.94,
                 "matched",
             )
-        if len(values) > 1:
-            return VariableMatch(
+            candidates.append(((3, len(matched_alias)), match))
+        elif len(values) > 1:
+            match = VariableMatch(
                 definition,
                 None,
                 line_index,
@@ -500,24 +528,32 @@ def _match_definition(
                 0.58,
                 "ambiguous",
             )
+            candidates.append(((2, len(matched_alias)), match))
+        else:
+            match = VariableMatch(
+                definition,
+                None,
+                line_index,
+                line,
+                matched_alias,
+                0.55,
+                "value_missing",
+            )
+            candidates.append(((1, len(matched_alias)), match))
+    if not candidates:
         return VariableMatch(
             definition,
             None,
-            line_index,
-            line,
-            matched_alias,
-            0.55,
-            "value_missing",
+            None,
+            "",
+            "",
+            0.0,
+            "missing",
         )
-    return VariableMatch(
-        definition,
-        None,
-        None,
-        "",
-        "",
-        0.0,
-        "missing",
-    )
+    _rank, match = max(candidates, key=lambda item: item[0])
+    if match.status == "matched" and match.line_index is not None:
+        used_lines.add(match.line_index)
+    return match
 
 
 def extract_variables(

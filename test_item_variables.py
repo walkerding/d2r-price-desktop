@@ -66,6 +66,56 @@ class ItemVariableTests(unittest.TestCase):
         self.assertEqual(values["强化防御"], 190)
         self.assertEqual(values["每次消灭恢复的法力"], 5)
 
+    def test_andariel_tooltip_aliases_and_noisy_ui_lines_are_handled(self):
+        lines = (
+            "安达莉尔的面容",
+            "佣兵用,弓马过渡用",
+            "[10LL/150ED/30STR]",
+            "恶魔头盖骨面具[精]★",
+            "防御:339",
+            "耐久度:10/20",
+            "菲泽尔",
+            "需要力量:102",
+            "需要等级:83",
+            "等级90沙漠佣",
+            "被击中时有15%机会施展等级15剧毒新星",
+            "生命",
+            "212042所有技能",
+            "+20%提升攻击速度(IAS)",
+            "力量",
+            "52%",
+            "10%生命于击中时偷取(LL)",
+            "敏捷",
+            "小霜抗性",
+            "75%",
+            "+119%增强防御(EDef)",
+            "104年30为量(STR电抗性",
+            "伤害",
+            "80%",
+            "防御",
+            "85%",
+            "抗火(FR)-30%",
+            "抗毒(PR)+70%",
+            "等级3涂毒(7/20聚气)",
+        )
+        extraction = item_variables.extract_variables(
+            "andariels-visage",
+            "安达莉尔的面貌",
+            "暗金",
+            lines,
+            start_line=4,
+        )
+        values = {
+            match.definition.label: match
+            for match in extraction.matches
+        }
+        life_steal = values["击中时偷取生命"]
+        strength = values["力量"]
+        self.assertEqual((life_steal.value, life_steal.status), (10, "matched"))
+        self.assertEqual(life_steal.line_index, 16)
+        self.assertEqual((strength.value, strength.status), (30, "matched"))
+        self.assertEqual(strength.line_index, 21)
+
     def test_set_item_variables_are_matched(self):
         extraction = item_variables.extract_variables(
             "tal_rasha_belt",

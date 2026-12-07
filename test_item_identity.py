@@ -246,6 +246,39 @@ class ItemIdentityTests(unittest.TestCase):
         self.assertEqual(result.category, "黄装")
         self.assertFalse(result.unresolved)
 
+    def test_short_colored_ui_fragment_does_not_make_white_base_yellow(self):
+        result = item_identity.identify_lines(
+            [
+                "物",
+                "颚骨帽|普",
+                "防御:14",
+                "耐久度(DUR): 21 / 25",
+                "(仅限野蛮人)",
+                "需要力量: 25",
+                "需要等级: 30",
+                "+1 至战斗指挥(仅限野蛮人)",
+                "+3 至战斗号令(仅限野蛮人)",
+                "+2 至增强速度",
+                "镶孔(3)",
+            ],
+            colors=[
+                "yellow",
+                "neutral",
+                "blue",
+                "orange",
+                "red",
+                "orange",
+                "orange",
+                "blue",
+                "blue",
+                "blue",
+                "blue",
+            ],
+        )
+        self.assertEqual(result.category, "白装底材")
+        self.assertEqual(result.base_name, "颚骨帽")
+        self.assertFalse(result.unresolved)
+
     def test_runeword_requires_a_compatible_base(self):
         result = item_identity.identify_lines(
             ["精神", "链甲手套"],

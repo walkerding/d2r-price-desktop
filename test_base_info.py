@@ -133,6 +133,31 @@ class BaseInfoTests(unittest.TestCase):
             self.assertTrue(matching, (base, skill_line, skills))
             self.assertEqual(matching[0].value, "+3")
 
+    def test_barbarian_white_helm_shows_all_three_staffmods(self):
+        extraction = base_info.extract_base_info(
+            "颚骨帽",
+            (
+                "物",
+                "颚骨帽|普",
+                "防御:14",
+                "耐久度(DUR): 21 / 25",
+                "+1 至战斗指挥(仅限野蛮人)",
+                "+3 至战斗号令(仅限野蛮人)",
+                "+2 至增强速度",
+                "镶孔(3)",
+            ),
+            base_line=1,
+        )
+        skills = {
+            field.label.split(" · ", 1)[-1]: field.value
+            for field in extraction.fields
+            if field.label.startswith("底材技能 · ")
+        }
+        self.assertEqual(skills["战斗指挥 BC"], "+1")
+        self.assertEqual(skills["战斗命令 BO"], "+3")
+        self.assertEqual(skills["增强速度"], "+2")
+        self.assertEqual(extraction.normalized["durability"], "21/25")
+
     def test_maximum_durability_is_enhanced_durability(self):
         extraction = base_info.extract_base_info(
             "深海巨妖之壳",

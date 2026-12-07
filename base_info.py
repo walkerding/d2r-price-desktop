@@ -100,14 +100,16 @@ def _labelled_number(
         normalized = unicodedata.normalize("NFKC", line)
         labels_pattern = "|".join(re.escape(label) for label in labels)
         match = re.search(
-            rf"(?:{labels_pattern})\s*[:：]?\s*"
+            rf"(?:{labels_pattern})"
+            rf"(?:\s*[（(][^）)]*[）)])?\s*[:：]?\s*"
             rf"([0-9]+(?:\s*[-~～—–]\s*[0-9]+)?"
             rf"(?:\s*[/／]\s*[0-9]+)?)",
             normalized,
             re.I,
         )
         if match:
-            return match.group(1).replace("／", "/"), line, index
+            value = re.sub(r"\s*[/／]\s*", "/", match.group(1))
+            return value, line, index
     return "", "", None
 
 

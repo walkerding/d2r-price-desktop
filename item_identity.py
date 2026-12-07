@@ -469,14 +469,43 @@ def _title_quality_color(
 ) -> str:
     quality_colors = {"blue", "yellow", "orange"}
     for index in range(min(base_index - 1, len(lines) - 1), -1, -1):
+        compact = _compact(lines[index])
+        if len(compact) < 2 or "dd373" in compact:
+            continue
         if any(
-            marker in _compact(lines[index])
+            marker in compact
             for marker in ANNOTATION_MARKERS
         ):
             continue
         if index < len(colors) and colors[index] in quality_colors:
             return colors[index]
     return ""
+
+
+def _has_meaningful_line_above(
+    lines: tuple[str, ...],
+    base_index: int,
+) -> bool:
+    return any(
+        len(compact) >= 2
+        and "dd373" not in compact
+        for line in lines[:base_index]
+        for compact in (_compact(line),)
+    )
+
+
+def _has_base_metadata_below(
+    lines: tuple[str, ...],
+    base_index: int,
+) -> bool:
+    return any(
+        re.match(
+            r"^(?:防御|护甲|耐久度?|需要\s*(?:力量|敏捷|等级)|"
+            r"伤害|单手伤害|双手伤害)",
+            _compact(line),
+        )
+        for line in lines[base_index + 1:base_index + 8]
+    )
 
 
 def _probable_affix_count(
@@ -895,7 +924,11 @@ def identify_lines(
         )
 
     is_white = (
-        base_index == 0
+        not _has_meaningful_line_above(clean_lines, base_index)
+        and (
+            base_index == 0
+            or _has_base_metadata_below(clean_lines, base_index)
+        )
         and not _has_generic_type_line(clean_lines, base_index)
         and not title_color
     )

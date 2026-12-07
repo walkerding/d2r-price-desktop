@@ -401,14 +401,33 @@ class OCRWorkspace(QWidget):
         self.result_panel.setObjectName("variableBlock")
         result_layout = QVBoxLayout(self.result_panel)
         result_layout.setContentsMargins(12, 10, 12, 10)
-        result_layout.setSpacing(7)
-        self.identity_label = QLabel("识别后将在这里显示装备判断。")
+        result_layout.setSpacing(9)
+        identity_card = QFrame()
+        identity_card.setObjectName("ocrIdentityCard")
+        identity_layout = QVBoxLayout(identity_card)
+        identity_layout.setContentsMargins(12, 10, 12, 10)
+        identity_layout.setSpacing(4)
+        identity_head = QHBoxLayout()
+        self.identity_name = QLabel("尚未识别")
+        self.identity_name.setObjectName("ocrIdentityName")
+        identity_head.addWidget(self.identity_name, 1)
+        self.identity_confidence = QLabel("")
+        self.identity_confidence.setObjectName("ocrConfidence")
+        identity_head.addWidget(self.identity_confidence)
+        identity_layout.addLayout(identity_head)
+        self.identity_meta = QLabel("")
+        self.identity_meta.setWordWrap(True)
+        self.identity_meta.setObjectName("meta")
+        identity_layout.addWidget(self.identity_meta)
+        self.identity_label = QLabel(
+            "识别后将在这里显示装备判断。"
+        )
         self.identity_label.setWordWrap(True)
-        self.identity_label.setTextFormat(Qt.TextFormat.RichText)
-        result_layout.addWidget(self.identity_label)
+        result_layout.addWidget(identity_card)
 
         self.fixed_label = QLabel("固定词条")
         self.fixed_label.setWordWrap(True)
+        self.fixed_label.setObjectName("ocrFixedBlock")
         result_layout.addWidget(self.fixed_label)
 
         self.editable_title = QLabel("可变词条")
@@ -461,7 +480,15 @@ class OCRWorkspace(QWidget):
         self.raw_text.setReadOnly(True)
         self.raw_text.setPlaceholderText("原始 OCR 文字")
         self.raw_text.setMaximumHeight(115)
+        self.raw_text.setVisible(False)
         result_layout.addWidget(self.raw_text)
+        self.raw_toggle = QPushButton(
+            "查看原始 OCR 文本（仅用于排查）"
+        )
+        self.raw_toggle.setCheckable(True)
+        self.raw_toggle.setObjectName("utilityButton")
+        self.raw_toggle.toggled.connect(self.raw_text.setVisible)
+        result_layout.addWidget(self.raw_toggle)
 
         action_row = QHBoxLayout()
         self.status_label = QLabel("")
@@ -484,6 +511,36 @@ class OCRWorkspace(QWidget):
         splitter.setStretchFactor(1, 3)
         splitter.setSizes([390, 720])
         root.addWidget(splitter, 1)
+        self.setStyleSheet("""
+            QFrame#ocrIdentityCard {
+                background: palette(alternate-base);
+                border: 1px solid palette(mid);
+                border-radius: 8px;
+            }
+            QLabel#ocrIdentityName {
+                font-size: 19px;
+                font-weight: 700;
+                color: palette(text);
+            }
+            QLabel#ocrConfidence {
+                color: #2f6d48;
+                background: rgba(47, 109, 72, 28);
+                border-radius: 8px;
+                padding: 3px 8px;
+            }
+            QLabel#ocrFixedBlock {
+                background: palette(alternate-base);
+                border-radius: 7px;
+                padding: 9px;
+            }
+            QLineEdit[ocrValue="true"] {
+                background: palette(base);
+                border: 1px solid palette(mid);
+                border-radius: 5px;
+                min-height: 28px;
+                padding: 2px 7px;
+            }
+        """)
 
     def _image_bytes(self) -> bytes:
         buffer = QBuffer()
@@ -554,24 +611,36 @@ class OCRWorkspace(QWidget):
     def _recognized(self, analysis: OCRAnalysis) -> None:
         self._analysis = analysis
         identity = analysis.identity
-        color = "#23633d" if not identity.unresolved else "#9a5c12"
         status = "需确认" if identity.unresolved else "已识别"
-        parts = [
-            f"<b style='color:{color}'>{status}</b> · "
-            f"{identity.subject}",
-            f"分类：{identity.category}",
+        candidate = (
+            identity.candidates[0]
+            if identity.candidates
+            else None
+        )
+        self.identity_name.setText(
+            candidate.name if candidate is not None else status
+        )
+        self.identity_confidence.setText(
+            f"置信度 {candidate.score:.0%}"
+            if candidate is not None else status
+        )
+        meta = [
+            identity.category,
+            identity.quality,
+            f"底材：{identity.base_name}" if identity.base_name else "",
         ]
-        if identity.quality:
-            parts.append(f"品质：{identity.quality}")
-        if identity.base_name:
-            parts.append(f"底材：<b>{identity.base_name}</b>")
-        if identity.candidates:
-            candidate = identity.candidates[0]
-            parts.append(
-                f"装备：<b>{candidate.name}</b> "
-                f"（{candidate.score:.0%}）"
-            )
-        self.identity_label.setText("<br>".join(parts))
+        self.identity_meta.setText(
+            " · ".join(value for value in meta if value)
+        )
+        self.identity_label.setText(
+            " · ".join(filter(None, (
+                identity.subject,
+                "可带入查价设置"
+                if candidate is not None
+                and candidate.category in {"暗金", "套装"}
+                else "当前结果可查看和修改",
+            )))
+        )
         self.fixed_label.setText(
             "固定词条：\n" + (
                 "\n".join("• " + value for value in analysis.fixed)
@@ -614,6 +683,7 @@ class OCRWorkspace(QWidget):
             edit = QLineEdit()
             edit.setPlaceholderText(definition.recognized)
             edit.setProperty("ocr_value", definition.recognized)
+            edit.setProperty("ocrValue", "true")
             edit.setAlignment(Qt.AlignmentFlag.AlignCenter)
             self.editable_table.setCellWidget(row, 2, edit)
             self._rows.append((definition, edit))

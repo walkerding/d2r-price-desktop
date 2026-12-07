@@ -269,12 +269,20 @@ def extract_base_info(
     if row.get("max_sockets") or item_type in {
         "tors", "shie", "ashd", "head", "grim", "helm", "phlm",
     }:
-        fields.append(_field(
+        socket_field = _field(
             "sockets",
             "孔数",
             _socket_value(body),
             offset=offset,
-        ))
+        )
+        fields.append(socket_field)
+        if not socket_field.value and row.get("max_sockets"):
+            fields.append(BaseInfoField(
+                key="task_sockets",
+                label="任务打孔",
+                value=str(row["max_sockets"]),
+                status="按底材计算",
+            ))
 
     base_skills = item_affixes.extract_base_skills(
         base_name,

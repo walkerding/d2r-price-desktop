@@ -30,6 +30,7 @@ import ocr_text
 import base_info
 import item_affixes
 import item_identity
+import item_states
 import item_variables
 
 
@@ -124,6 +125,7 @@ class OCRTesterWindow(QMainWindow):
         self._result: ocr_text.OCRResult | None = None
         self._identity: item_identity.IdentityResult | None = None
         self._variable_extraction: item_variables.VariableExtraction | None = None
+        self._state_extraction: item_states.ItemStateExtraction | None = None
         self._affix_extraction: item_affixes.AffixExtraction | None = None
         self._base_info: base_info.BaseInfoExtraction | None = None
         self._worker: OCRWorker | None = None
@@ -380,6 +382,7 @@ class OCRTesterWindow(QMainWindow):
         self._result = None
         self._identity = None
         self._variable_extraction = None
+        self._state_extraction = None
         self._affix_extraction = None
         self._base_info = None
         self.preview.set_image(self._image)
@@ -442,6 +445,7 @@ class OCRTesterWindow(QMainWindow):
         self._result = None
         self._identity = None
         self._variable_extraction = None
+        self._state_extraction = None
         self._affix_extraction = None
         self._base_info = None
         self.preview.clear_image()
@@ -583,6 +587,7 @@ class OCRTesterWindow(QMainWindow):
         result: ocr_text.OCRResult,
     ) -> None:
         self._variable_extraction = None
+        self._state_extraction = None
         self._affix_extraction = None
         self._base_info = None
         self.variable_table.setRowCount(0)
@@ -717,6 +722,51 @@ class OCRTesterWindow(QMainWindow):
                 colors.get(match.status, "#6d675c")
             )))
             self.variable_table.setItem(row, 3, status_item)
+        state = item_states.extract_item_state(
+            candidate.key,
+            candidate.name,
+            category,
+            identity.base_name,
+            lines,
+            base_line=identity.base_line,
+            variables=extraction,
+        )
+        if state.fields:
+            self._state_extraction = state
+            self.variable_title.setText("变量与状态识别")
+            self.variable_table.setHorizontalHeaderLabels([
+                "词条 / 状态",
+                "范围 / 说明",
+                "识别值",
+                "状态",
+            ])
+            start_row = self.variable_table.rowCount()
+            self.variable_table.setRowCount(start_row + len(state.fields))
+            for offset, field in enumerate(state.fields):
+                row = start_row + offset
+                self.variable_table.setItem(
+                    row,
+                    0,
+                    QTableWidgetItem(field.label),
+                )
+                self.variable_table.setItem(
+                    row,
+                    1,
+                    QTableWidgetItem(""),
+                )
+                value_item = QTableWidgetItem(field.value)
+                if field.line:
+                    value_item.setToolTip(field.line)
+                self.variable_table.setItem(row, 2, value_item)
+                status_item = QTableWidgetItem(field.status)
+                status_item.setForeground(QBrush(QColor(
+                    {
+                        "已识别": "#23633d",
+                        "默认判断": "#5b6f8a",
+                        "需人工确认": "#9a5c12",
+                    }.get(field.status, "#6d675c")
+                )))
+                self.variable_table.setItem(row, 3, status_item)
 
     def _render_affix_extraction(
         self,
@@ -812,6 +862,7 @@ class OCRTesterWindow(QMainWindow):
         status_colors = {
             "已识别": "#23633d",
             "默认判断": "#5b6f8a",
+            "按底材计算": "#5b6f8a",
             "未找到": "#8a8175",
         }
         row = 0

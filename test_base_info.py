@@ -48,6 +48,8 @@ class BaseInfoTests(unittest.TestCase):
         self.assertEqual(by_key["enhanced_defense"].value, "")
         self.assertEqual(by_key["enhanced_durability"].value, "")
         self.assertEqual(by_key["sockets"].value, "")
+        self.assertEqual(by_key["task_sockets"].value, "4")
+        self.assertEqual(by_key["task_sockets"].status, "按底材计算")
         self.assertEqual(by_key["enhanced_defense"].status, "未找到")
 
     def test_ethereal_form_and_weapon_fields(self):

@@ -68,6 +68,7 @@ VARIABLE_ALIASES = {
     "提高攻击速度": ("IAS", "攻速"),
     "快速打击恢复": ("FHR", "打击恢复"),
     "高速跑步/行走": ("FRW", "高跑"),
+    "孔数": ("镶孔", "Sockets"),
 }
 SET_VARIABLE_ALIASES = {
     "magic_find": (
@@ -152,6 +153,7 @@ def _normalize(text: str) -> str:
 def _clean_label(template: str) -> str:
     value = VAR_TOKEN.sub("", template or "")
     value = value.replace("%", "").replace("+", "").strip(" -－")
+    value = re.sub(r"[（(]\s*[)）]", "", value)
     return value.strip()
 
 
@@ -206,6 +208,8 @@ def _unique_definitions(item: dict) -> tuple[VariableDefinition, ...]:
             label = _clean_label(entry.get("t") or "")
             if not label:
                 continue
+            if "镶孔" in label or "孔数" in label:
+                label = "孔数"
             aliases = _unique((
                 label,
                 *(entry.get("写法") or ()),
@@ -217,6 +221,22 @@ def _unique_definitions(item: dict) -> tuple[VariableDefinition, ...]:
                 minimum=span[0],
                 maximum=span[1],
                 aliases=aliases,
+            ))
+            continue
+
+        text = entry.get("text") or ""
+        fixed_socket = re.search(
+            r"镶孔\s*[（(]?\s*(\d+)\s*[)）]?",
+            text,
+        )
+        if fixed_socket:
+            sockets = int(fixed_socket.group(1))
+            variables.append(VariableDefinition(
+                key=f"fixed_socket_{index}",
+                label="孔数",
+                minimum=sockets,
+                maximum=sockets,
+                aliases=("孔数", "镶孔", "Sockets"),
             ))
 
     if item.get("slug") == "ormus-robes":

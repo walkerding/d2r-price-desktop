@@ -137,6 +137,28 @@ class ItemVariableTests(unittest.TestCase):
         self.assertEqual(values["防御"], 38)
         self.assertEqual(values["MF"], 13)
 
+    def test_fixed_socket_affix_is_treated_as_an_item_term(self):
+        extraction = item_variables.extract_variables(
+            "black-hades",
+            "黑色黑帝斯",
+            "暗金",
+            (
+                "黑色黑帝斯",
+                "混沌护甲",
+                "防御:500",
+                "镶孔 (3)",
+            ),
+            start_line=2,
+        )
+        socket_matches = [
+            match
+            for match in extraction.matches
+            if match.definition.label == "孔数"
+        ]
+        self.assertEqual(len(socket_matches), 1)
+        self.assertEqual(socket_matches[0].value, 3)
+        self.assertEqual(socket_matches[0].status, "matched")
+
     def test_identity_uses_variable_hits_as_evidence(self):
         result = item_identity.identify_lines([
             "奥玛斯之袍",

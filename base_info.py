@@ -260,7 +260,11 @@ def extract_base_info(
                 body,
                 (
                     "增强耐久", "强化耐久", "耐久增强",
-                    "增加耐久", "耐久度提高",
+                    "增加耐久", "提高耐久", "耐久度提高",
+                    "最大耐久度", "最大耐久", "耐久度最大值",
+                    "增加最大耐久度", "提高最大耐久度",
+                    "Increased Durability",
+                    "Maximum Durability",
                 ),
             ),
             offset=offset,

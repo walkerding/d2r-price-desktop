@@ -133,6 +133,30 @@ class BaseInfoTests(unittest.TestCase):
             self.assertTrue(matching, (base, skill_line, skills))
             self.assertEqual(matching[0].value, "+3")
 
+    def test_maximum_durability_is_enhanced_durability(self):
+        extraction = base_info.extract_base_info(
+            "深海巨妖之壳",
+            (
+                "精良深海巨妖之壳",
+                "防御:903",
+                "耐久度:28/28",
+                "需要力量:164",
+                "需要等级:61",
+                "+15%强化防御",
+                "+14%最大耐久度",
+                "无形的(无法修复),镶孔(4)",
+            ),
+            base_line=0,
+        )
+        values = extraction.normalized
+        self.assertEqual(values["form"], "无形")
+        self.assertEqual(values["defense"], "903")
+        self.assertEqual(values["enhanced_defense"], "15")
+        self.assertEqual(values["durability"], "28/28")
+        self.assertEqual(values["enhanced_durability"], "14")
+        self.assertEqual(values["sockets"], "4")
+        self.assertNotIn("+14%最大耐久度", extraction.unmatched_lines)
+
 
 if __name__ == "__main__":
     unittest.main()

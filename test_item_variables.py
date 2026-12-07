@@ -116,6 +116,51 @@ class ItemVariableTests(unittest.TestCase):
         self.assertEqual((strength.value, strength.status), (30, "matched"))
         self.assertEqual(strength.line_index, 21)
 
+    def test_bloodpact_skill_scope_can_be_on_a_separate_ocr_line(self):
+        lines = (
+            "血契碎片",
+            "秘银刺",
+            "+1 所有技能",
+            "+30% 更快速施法",
+            "+3 至束缚恶魔",
+            "(仅限术士)",
+            "+3 至红液沸腾",
+            "(仅限术士)",
+            "+3 至血誓(仅限术士)",
+            "+14%生命最大值",
+            "27%额外几率获得魔法物品",
+        )
+        extraction = item_variables.extract_variables(
+            "bloodpact-shard",
+            "血契碎片",
+            "暗金",
+            lines,
+            start_line=2,
+        )
+        values = {
+            match.definition.label: match.value
+            for match in extraction.matches
+        }
+        self.assertEqual(values["至束缚恶魔（仅限术士）"], 3)
+        self.assertEqual(values["至红液沸腾（仅限术士）"], 3)
+        self.assertEqual(values["至血誓（仅限术士）"], 3)
+
+    def test_thunderstroke_fixed_attack_speed_is_not_a_variable(self):
+        definitions = item_variables.definitions_for(
+            "thunderstroke",
+            "暗金",
+        )
+        labels = {
+            definition.label
+            for definition in definitions
+        }
+        self.assertNotIn("攻击速度", labels)
+        self.assertNotIn("提高攻击速度", labels)
+        self.assertEqual(
+            {"标枪和长矛技能 (仅限亚马逊)", "强化伤害"},
+            labels,
+        )
+
     def test_set_item_variables_are_matched(self):
         extraction = item_variables.extract_variables(
             "tal_rasha_belt",

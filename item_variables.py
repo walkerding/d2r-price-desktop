@@ -157,6 +157,20 @@ def _clean_label(template: str) -> str:
     return value.strip()
 
 
+def _scope_free_aliases(label: str) -> tuple[str, ...]:
+    aliases = [label]
+    plain = re.sub(
+        r"\s*[（(]\s*(?:仅限|限|专用|专属)[^）)]*[）)]",
+        "",
+        label,
+    ).strip()
+    if plain and plain != label:
+        aliases.append(plain)
+    if plain.startswith("至") and len(plain) > 2:
+        aliases.append(plain[1:].strip())
+    return _unique(aliases)
+
+
 def _simple_range(entry: dict) -> tuple[int, int] | None:
     value = entry.get("v")
     if (
@@ -211,7 +225,7 @@ def _unique_definitions(item: dict) -> tuple[VariableDefinition, ...]:
             if "镶孔" in label or "孔数" in label:
                 label = "孔数"
             aliases = _unique((
-                label,
+                *_scope_free_aliases(label),
                 *(entry.get("写法") or ()),
                 *VARIABLE_ALIASES.get(label, ()),
             ))
@@ -268,6 +282,7 @@ def _set_definitions(item: dict) -> tuple[VariableDefinition, ...]:
             maximum=variable["maximum"],
             aliases=_unique((
                 variable.get("label"),
+                *_scope_free_aliases(variable.get("label") or ""),
                 *(variable.get("aliases") or ()),
                 *VARIABLE_ALIASES.get(variable.get("label") or "", ()),
                 *SET_VARIABLE_ALIASES.get(variable.get("key") or "", ()),

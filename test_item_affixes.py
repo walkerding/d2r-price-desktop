@@ -272,6 +272,26 @@ class ItemAffixTests(unittest.TestCase):
             {"深渊", "瘴气锁链"},
         )
 
+    def test_warlock_dagger_recognizes_red_liquid_boil(self):
+        extraction = item_affixes.extract_base_skills(
+            "秘银刺",
+            (
+                "血契碎片",
+                "秘银刺",
+                "+3 至红液沸腾",
+                "(仅限术士)",
+            ),
+            base_line=1,
+        )
+        self.assertIn(
+            3,
+            [
+                match.value
+                for match in extraction.matches
+                if match.definition.label == "红液沸腾"
+            ],
+        )
+
     def test_crafted_amulet_matches_all_skills_and_keeps_note(self):
         extraction = item_affixes.extract_affixes(
             "项链",

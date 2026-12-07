@@ -72,7 +72,7 @@ class ClassOffhandDataTests(unittest.TestCase):
         )
         self.assertFalse(warlock["complete"])
         self.assertFalse(necro["complete"])
-        self.assertEqual(len(warlock["items"]), 9)
+        self.assertEqual(len(warlock["items"]), 10)
         self.assertEqual(len(necro["items"]), 12)
 
 

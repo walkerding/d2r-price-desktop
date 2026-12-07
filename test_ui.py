@@ -2045,7 +2045,7 @@ class DesktopUiTests(unittest.TestCase):
         self.window.tree.setCurrentItem(targets["warlock_book"])
         self.app.processEvents()
         self.assertEqual(self.window.current_mode, "warlock_book")
-        self.assertEqual(self.window.warlock_skill_combo.count(), 10)
+        self.assertEqual(self.window.warlock_skill_combo.count(), 11)
         self.assertEqual(
             [
                 self.window.warlock_socket_combo.itemText(index)

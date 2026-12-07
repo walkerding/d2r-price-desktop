@@ -17,6 +17,7 @@ from PySide6.QtWidgets import (  # noqa: E402
 )
 
 import core  # noqa: E402
+import base_info  # noqa: E402
 import blue_accessory_query  # noqa: E402
 import blue_armor_query  # noqa: E402
 import blue_helmet_query  # noqa: E402
@@ -154,6 +155,50 @@ class DesktopUiTests(unittest.TestCase):
         self.assertEqual(skill_inputs[1].text(), "3")
         self.assertEqual(damage_inputs[0].text(), "190")
         self.assertEqual(damage_inputs[1].text(), "190")
+
+    def test_ocr_white_barbarian_helm_opens_existing_query_page(self):
+        lines = (
+            "物",
+            "颚骨帽|普",
+            "防御:14",
+            "耐久度(DUR): 21 / 25",
+            "+1 至战斗指挥(仅限野蛮人)",
+            "+3 至战斗号令(仅限野蛮人)",
+            "+2 至增强速度",
+            "镶孔(3)",
+        )
+        identity = item_identity.identify_lines(
+            lines,
+            colors=[
+                "yellow", "neutral", "blue", "orange",
+                "blue", "blue", "blue", "blue",
+            ],
+        )
+        base = base_info.extract_base_info(
+            identity.base_name,
+            lines,
+            base_line=identity.base_line,
+        )
+        values = {
+            field.key: field.value
+            for field in base.fields
+            if field.value
+        }
+        self.window.apply_ocr_result({
+            "identity": identity,
+            "values": values,
+        })
+        self.assertEqual(self.window.current_mode, "barbarian_helmet")
+        self.assertIs(
+            self.window.content_stack.currentWidget(),
+            self.window.barbarian_helmet_page,
+        )
+        self.assertEqual(
+            self.window.barbarian_socket_combo.currentData(),
+            "天然3孔",
+        )
+        self.assertTrue(self.window.barbarian_bc_check.isChecked())
+        self.assertFalse(self.window.barbarian_fi_check.isChecked())
 
     def test_condition_remove_button_uses_unified_cross_style(self):
         editor = ui.SkillConditionEditor(("测试技能",))

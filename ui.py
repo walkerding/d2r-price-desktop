@@ -57,6 +57,7 @@ import blue_weapon_query
 import blue_jewel_query
 import body_armor_query
 import body_armor_runeword_query
+import base_info
 import bow_query
 import character_body_armor_query
 import class_offhand_query
@@ -6507,6 +6508,12 @@ class MainWindow(QMainWindow):
         states = payload.get("states")
         candidates = getattr(identity, "candidates", ())
         if not candidates:
+            if (
+                getattr(identity, "category", "") == "白装底材"
+                and getattr(identity, "base_name", "")
+            ):
+                self._apply_ocr_white_base(identity, payload)
+                return
             QMessageBox.information(
                 self,
                 "OCR 未确定物品",
@@ -6626,6 +6633,62 @@ class MainWindow(QMainWindow):
             return
         self.footer_status.setText(
             f"OCR 已回填 {candidate.name}：{applied} 项"
+        )
+
+    def _apply_ocr_white_base(
+        self,
+        identity,
+        payload: dict,
+    ) -> None:
+        base_name = identity.base_name
+        row = next(
+            (
+                item for item in base_info.BASE_ROWS
+                if base_name in (item.get("names") or ())
+            ),
+            None,
+        )
+        item_type = (row or {}).get("item_type") or ""
+        values = payload.get("values") or {}
+        if item_type == "phlm":
+            self.current_mode = "barbarian_helmet"
+            self.show_barbarian_helmet_search()
+            form = values.get("form") or ""
+            if form:
+                self._select_combo_data(self.barbarian_form_combo, form)
+            sockets = str(values.get("sockets") or "")
+            if sockets == "3":
+                self._select_combo_data(
+                    self.barbarian_socket_combo,
+                    "天然3孔",
+                )
+            elif sockets == "0":
+                self._select_combo_data(
+                    self.barbarian_socket_combo,
+                    "无孔/任务3孔",
+                )
+            enhanced_defense = values.get("enhanced_defense") or ""
+            if enhanced_defense:
+                self.barbarian_ed_min_edit.setText(str(enhanced_defense))
+                self.barbarian_ed_max_edit.setText(str(enhanced_defense))
+            bc = values.get(
+                "base_skill:staff_skill:barbarian_helm:bc"
+            )
+            fi = values.get(
+                "base_skill:staff_skill:barbarian_helm:fi"
+            )
+            self.barbarian_bc_check.setChecked(bool(bc))
+            self.barbarian_fi_check.setChecked(bool(fi))
+            self.footer_status.setText(
+                f"OCR 已带入野蛮人头盔：{base_name}"
+            )
+            return
+        QMessageBox.information(
+            self,
+            "白装结果已识别",
+            f"已识别为“{base_name}”，但该底材类型尚未接入"
+            "自动带入查价设置。\n\n"
+            "结果仍保留在识别工作区中。",
         )
 
     def _on_tree_item_clicked(

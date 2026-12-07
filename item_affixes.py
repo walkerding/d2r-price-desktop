@@ -62,6 +62,8 @@ SLOT_LABELS = {
     "offhand": "副手",
     "weapon": "武器",
     "jewel": "珠宝",
+    "grand_charm": "超大护身符",
+    "small_charm": "小型护身符",
 }
 
 ARMOR_SLOTS = {
@@ -114,6 +116,9 @@ QUALITY_LABELS = {
     "蓝装": "蓝色魔法装备",
     "黄装": "亮金装备",
     "手工装": "橙色手工装备",
+    "蓝色护身符": "蓝色护身符",
+    "黄色护身符": "黄色护身符",
+    "手工护身符": "橙色手工护身符",
 }
 QUALITY_CLASS_FALLBACKS = {
     "蓝装/黄装候选": "蓝装",
@@ -448,6 +453,14 @@ def _base_record(base_name: str, lines: tuple[str, ...]) -> dict | None:
 
 
 def _slot_for_base(row: dict | None, base_name: str) -> tuple[str, str]:
+    charm_slot = {
+        "超大护身符": "grand_charm",
+        "Grand Charm": "grand_charm",
+        "小型护身符": "small_charm",
+        "Small Charm": "small_charm",
+    }.get(base_name)
+    if charm_slot:
+        return charm_slot, ""
     if row is None:
         key = _normalize(base_name)
         fallback_slots = {
@@ -481,6 +494,10 @@ def _slot_for_base(row: dict | None, base_name: str) -> tuple[str, str]:
 
 
 def _catalog_file(quality: str, slot: str) -> str:
+    if slot == "grand_charm":
+        return "grand_charm_affixes_v1.json"
+    if slot == "small_charm":
+        return "small_charm_affixes_v1.json"
     if quality == "蓝装":
         return BLUE_CATALOGS.get(slot, "")
     if slot == "jewel":
@@ -498,7 +515,11 @@ def _stat_definitions(
         return ()
     payload = _load_json(DATA_ROOT / filename)
     definitions = []
-    for affix in payload.get("affixes", ()):
+    for affix in (
+        payload.get("affixes")
+        or payload.get("suffixes")
+        or ()
+    ):
         ranges = affix.get("ranges")
         if ranges is not None:
             span = ranges.get(slot)
@@ -541,7 +562,10 @@ def _stat_definitions(
 
 
 def _skill_tab_definitions(quality: str, slot: str, subtype: str) -> tuple[AffixDefinition, ...]:
-    if slot not in {"amulet", "gloves", "helmet", "weapon", "offhand"}:
+    if slot not in {
+        "amulet", "gloves", "helmet", "weapon", "offhand",
+        "grand_charm",
+    }:
         return ()
     allowed = None
     if slot == "gloves":
@@ -552,7 +576,13 @@ def _skill_tab_definitions(quality: str, slot: str, subtype: str) -> tuple[Affix
             "assassin_martial",
         }
     definitions = []
-    maximum = 2 if quality in {"黄装", "手工装"} else 3
+    maximum = (
+        1
+        if slot == "grand_charm"
+        else 2
+        if quality in {"黄装", "手工装", "黄色护身符", "手工护身符"}
+        else 3
+    )
     for row in SKILL_TABS:
         if allowed is not None and row.get("key") not in allowed:
             continue
@@ -729,6 +759,8 @@ def _scoped_alias_allowed(
     alias_key = _normalize(alias)
     scope_names = CLASS_SCOPE_NAMES.get(definition.scope, ())
     if any(_normalize(name) in alias_key for name in scope_names):
+        return True
+    if any(_normalize(name) in line for name in scope_names):
         return True
     contextual = re.search(
         r"(?:仅限|限|专用|专属)(亚马逊|女巫|法师|死灵法师|死灵|"

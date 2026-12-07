@@ -180,6 +180,22 @@ class ItemIdentityTests(unittest.TestCase):
             )
             self.assertEqual(result.base_name, canonical, shown)
 
+    def test_blue_grand_charm_quality_comes_from_title_color(self):
+        result = item_identity.identify_lines(
+            [
+                "术法之大型护符",
+                "超大护身符",
+                "+1 火焰系技能（法师）",
+                "+45 生命",
+            ],
+            colors=["blue", "neutral", "blue", "blue"],
+        )
+        self.assertEqual(result.subject, "道具")
+        self.assertEqual(result.category, "护身符")
+        self.assertEqual(result.quality, "蓝色护身符")
+        self.assertEqual(result.base_name, "超大护身符")
+        self.assertFalse(result.unresolved)
+
     def test_alternate_base_translations_and_colored_layout(self):
         javelin = item_identity.identify_lines([
             "女杰标枪",

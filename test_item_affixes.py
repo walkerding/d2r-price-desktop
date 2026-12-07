@@ -191,6 +191,42 @@ class ItemAffixTests(unittest.TestCase):
         self.assertEqual(values["ias"], 15)
         self.assertEqual(values["mana_after_kill"], 2)
 
+    def test_blue_grand_charm_matches_skill_tab_and_suffix(self):
+        extraction = item_affixes.extract_affixes(
+            "超大护身符",
+            (
+                "术法之大型护符",
+                "超大护身符",
+                "+1 火焰系技能（法师）",
+                "+45 生命",
+                "需要等级：91",
+            ),
+            quality="蓝色护身符",
+            base_line=1,
+        )
+        values = {
+            match.definition.key: match.value
+            for match in extraction.matches
+        }
+        self.assertEqual(values["skill_tab:sorceress_fire"], 1)
+        self.assertEqual(values["life"], 45)
+
+    def test_grand_charm_skill_scope_can_appear_before_the_skill_name(self):
+        extraction = item_affixes.extract_affixes(
+            "超大护身符",
+            (
+                "术法之大型护符",
+                "超大护身符",
+                "+1 法师火焰系技能",
+            ),
+            quality="蓝色护身符",
+            base_line=1,
+        )
+        self.assertEqual(
+            extraction.matches[0].definition.key,
+            "skill_tab:sorceress_fire",
+        )
+
     def test_staff_wand_and_offhand_staffmods(self):
         staff = item_affixes.extract_affixes(
             "战斗法杖",

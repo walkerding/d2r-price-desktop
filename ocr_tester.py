@@ -27,6 +27,7 @@ from PySide6.QtWidgets import (
 )
 
 import ocr_text
+import base_info
 import item_affixes
 import item_identity
 import item_variables
@@ -124,6 +125,7 @@ class OCRTesterWindow(QMainWindow):
         self._identity: item_identity.IdentityResult | None = None
         self._variable_extraction: item_variables.VariableExtraction | None = None
         self._affix_extraction: item_affixes.AffixExtraction | None = None
+        self._base_info: base_info.BaseInfoExtraction | None = None
         self._worker: OCRWorker | None = None
         self._build_ui()
 
@@ -379,6 +381,7 @@ class OCRTesterWindow(QMainWindow):
         self._identity = None
         self._variable_extraction = None
         self._affix_extraction = None
+        self._base_info = None
         self.preview.set_image(self._image)
         self.table.setRowCount(0)
         self.copy_button.setEnabled(False)
@@ -440,6 +443,7 @@ class OCRTesterWindow(QMainWindow):
         self._identity = None
         self._variable_extraction = None
         self._affix_extraction = None
+        self._base_info = None
         self.preview.clear_image()
         self.table.setRowCount(0)
         self.run_button.setEnabled(False)
@@ -580,16 +584,28 @@ class OCRTesterWindow(QMainWindow):
     ) -> None:
         self._variable_extraction = None
         self._affix_extraction = None
+        self._base_info = None
         self.variable_table.setRowCount(0)
         self.variable_frame.setVisible(False)
         lines = tuple(line.text for line in result.lines)
-        if identity.quality in {
+        charm_quality = identity.category == "护身符" and not identity.candidates
+        if (
+            identity.quality in {
             "蓝装",
             "黄装",
             "手工装",
             "蓝装/黄装候选",
             "黄装/手工装候选",
-        } and identity.base_name:
+            }
+            or (
+                charm_quality
+                and identity.quality in {
+                    "蓝色护身符",
+                    "黄色护身符",
+                    "手工护身符",
+                }
+            )
+        ) and identity.base_name:
             extraction = item_affixes.extract_affixes(
                 identity.base_name,
                 lines,
@@ -599,6 +615,14 @@ class OCRTesterWindow(QMainWindow):
             if extraction.matches or extraction.unmatched_lines:
                 self._render_affix_extraction(extraction)
                 return
+        if identity.category == "白装底材" and identity.base_name:
+            normalized = base_info.extract_base_info(
+                identity.base_name,
+                lines,
+                base_line=identity.base_line,
+            )
+            self._render_base_info(normalized)
+            return
         if identity.candidates:
             candidate = identity.candidates[0]
             category = (
@@ -764,6 +788,71 @@ class OCRTesterWindow(QMainWindow):
         self.variable_frame.setVisible(True)
         if extraction.note:
             self.status.setText(extraction.note)
+
+    def _render_base_info(
+        self,
+        extraction: base_info.BaseInfoExtraction,
+    ) -> None:
+        self._base_info = extraction
+        recognized = sum(
+            field.status in {"已识别", "默认判断"}
+            for field in extraction.fields
+        )
+        self.variable_title.setText(
+            f"底材规范化信息 · 已填充 {recognized}/{len(extraction.fields)}"
+        )
+        self.variable_table.setHorizontalHeaderLabels([
+            "字段",
+            "规范化值",
+            "状态",
+            "来源行",
+        ])
+        rows = len(extraction.fields) + len(extraction.unmatched_lines)
+        self.variable_table.setRowCount(rows)
+        status_colors = {
+            "已识别": "#23633d",
+            "默认判断": "#5b6f8a",
+            "未找到": "#8a8175",
+        }
+        row = 0
+        for field in extraction.fields:
+            self.variable_table.setItem(
+                row,
+                0,
+                QTableWidgetItem(field.label),
+            )
+            value_item = QTableWidgetItem(field.value)
+            if field.line:
+                value_item.setToolTip(field.line)
+            self.variable_table.setItem(row, 1, value_item)
+            status_item = QTableWidgetItem(field.status)
+            status_item.setForeground(QBrush(QColor(
+                status_colors.get(field.status, "#6d675c")
+            )))
+            self.variable_table.setItem(row, 2, status_item)
+            source = ""
+            if field.line_index is not None:
+                source = (
+                    f"第 {field.line_index + 1} 行："
+                    f"{field.line}"
+                )
+            self.variable_table.setItem(
+                row,
+                3,
+                QTableWidgetItem(source),
+            )
+            row += 1
+        for line in extraction.unmatched_lines:
+            label_item = QTableWidgetItem("未匹配 OCR 行")
+            label_item.setForeground(QBrush(QColor("#8a8175")))
+            self.variable_table.setItem(row, 0, label_item)
+            self.variable_table.setItem(row, 1, QTableWidgetItem(""))
+            status_item = QTableWidgetItem("需人工确认")
+            status_item.setForeground(QBrush(QColor("#8a8175")))
+            self.variable_table.setItem(row, 2, status_item)
+            self.variable_table.setItem(row, 3, QTableWidgetItem(line))
+            row += 1
+        self.variable_frame.setVisible(True)
 
     def _failed(self, details: str) -> None:
         QMessageBox.critical(

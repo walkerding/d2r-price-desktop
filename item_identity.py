@@ -530,8 +530,8 @@ def _classify_magic_family(
 
 def _identify_special_item(
     lines: tuple[str, ...],
+    colors: tuple[str, ...],
 ) -> IdentityResult | None:
-    folded = "\n".join(lines)
     for index, line in enumerate(lines):
         compact_line = _compact(line)
         charm_term = _canonical_charm_term(line)
@@ -550,10 +550,20 @@ def _identify_special_item(
                     "上方暗金名称",
                 ), key=entity.key),
             ) if entity else ()
+            title_color = _title_quality_color(
+                lines,
+                colors,
+                index,
+            )
+            charm_quality = {
+                "blue": "蓝色护身符",
+                "yellow": "黄色护身符",
+                "orange": "手工护身符",
+            }.get(title_color, "蓝色护身符/其他护身符")
             return IdentityResult(
                 subject="道具",
                 category="护身符",
-                quality="暗金护身符" if entity else "蓝色护身符/其他护身符",
+                quality="暗金护身符" if entity else charm_quality,
                 base_name=charm_term,
                 base_line=index,
                 confidence=score if entity else 0.78,
@@ -563,7 +573,8 @@ def _identify_special_item(
                     "在上方文字中匹配暗金护身符名称" if entity else
                     "未匹配固定暗金名称",
                 ),
-                unresolved=not bool(entity),
+                unresolved=not bool(entity) and not bool(title_color),
+                quality_color=title_color,
             )
         jewel_term = next(
             (
@@ -658,7 +669,10 @@ def _match_from_entities(
             if score > best_score:
                 best_score = score
                 best_entity = entity
-    return best_entity, best_score
+    return (
+        best_entity if best_score >= 0.78 else None,
+        best_score,
+    )
 
 
 def identify_lines(
@@ -679,7 +693,7 @@ def identify_lines(
     )
     clean_lines = tuple(pair[0] for pair in clean_pairs)
     clean_colors = tuple(pair[1] for pair in clean_pairs)
-    special = _identify_special_item(clean_lines)
+    special = _identify_special_item(clean_lines, clean_colors)
     if special is not None:
         return special
 

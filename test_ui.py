@@ -27,6 +27,9 @@ import blue_jewel_query  # noqa: E402
 import currency_query  # noqa: E402
 import crafted_query  # noqa: E402
 import grand_charm_query  # noqa: E402
+import item_identity  # noqa: E402
+import item_states  # noqa: E402
+import item_variables  # noqa: E402
 import rare_jewel_query  # noqa: E402
 import small_charm_query  # noqa: E402
 import ui  # noqa: E402
@@ -89,6 +92,66 @@ class DesktopUiTests(unittest.TestCase):
         )
         self.app.processEvents()
         self.assertFalse(branch.isExpanded())
+
+    def test_ocr_button_is_integrated_and_opens_tester_with_apply(self):
+        self.assertEqual(self.window.ocr_button.text(), "截图识别")
+        with patch("ocr_tester.OCRTesterWindow") as window_class:
+            window_class.return_value.isVisible.return_value = False
+            self.window.open_ocr_tester()
+            window_class.assert_called_once_with(apply_enabled=True)
+            window_class.return_value.show.assert_called_once()
+
+    def test_integrated_ocr_window_exposes_apply_action(self):
+        self.window.open_ocr_tester()
+        self.assertIsNotNone(self.window.ocr_window)
+        self.assertEqual(
+            self.window.ocr_window.apply_button.text(),
+            "应用到查价器",
+        )
+        self.assertFalse(self.window.ocr_window.apply_button.isHidden())
+        self.window.ocr_window.close()
+        self.app.processEvents()
+
+    def test_ocr_unique_variables_can_be_applied_to_main_window(self):
+        lines = (
+            "雷击",
+            "女族长标枪",
+            "+4 标枪和长矛技能",
+            "+200% 强化伤害",
+            "+15% 提高攻击速度",
+        )
+        identity = item_identity.identify_lines(lines)
+        candidate = identity.candidates[0]
+        variables = item_variables.extract_variables(
+            candidate.key,
+            candidate.name,
+            "暗金",
+            lines,
+            start_line=identity.base_line + 1,
+        )
+        states = item_states.extract_item_state(
+            candidate.key,
+            candidate.name,
+            "暗金",
+            identity.base_name,
+            lines,
+            base_line=identity.base_line,
+            variables=variables,
+        )
+        self.window.apply_ocr_result({
+            "identity": identity,
+            "variables": variables,
+            "states": states,
+        })
+        self.assertEqual(self.window.current_slug, "thunderstroke")
+        skill_inputs = self.window.variable_inputs[
+            "标枪和长矛技能(仅限亚马逊)"
+        ]
+        damage_inputs = self.window.variable_inputs["强化伤害"]
+        self.assertEqual(skill_inputs[0].text(), "4")
+        self.assertEqual(skill_inputs[1].text(), "4")
+        self.assertEqual(damage_inputs[0].text(), "200")
+        self.assertEqual(damage_inputs[1].text(), "200")
 
     def test_condition_remove_button_uses_unified_cross_style(self):
         editor = ui.SkillConditionEditor(("测试技能",))

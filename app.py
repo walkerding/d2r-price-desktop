@@ -52,6 +52,14 @@ def main() -> int:
             write_stage(stage="window-created")
             window.show()
             app.processEvents()
+            window.open_ocr_tester()
+            app.processEvents()
+            if window.ocr_window is None:
+                raise RuntimeError("integrated OCR window was not created")
+            write_stage(stage="ocr-window-ready")
+            import ocr_text
+            ocr_text._get_engine()
+            write_stage(stage="ocr-engine-ready")
             write_stage(
                 stage="window-ready",
                 ok=True,

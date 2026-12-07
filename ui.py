@@ -1161,6 +1161,7 @@ class MainWindow(QMainWindow):
         self.current_body_runeword_key = ""
         self.current_weapon_runeword_key = ""
         self.current_currency_key = ""
+        self.ocr_window = None
         self.current_blue_accessory_slot = "ring"
         self.current_blue_armor_family = "body"
         self.current_blue_helmet_family = "circlet"
@@ -1217,6 +1218,12 @@ class MainWindow(QMainWindow):
         subtitle.setObjectName("subtitle")
         header.addWidget(subtitle)
         header.addStretch(1)
+
+        self.ocr_button = QPushButton("截图识别")
+        self.ocr_button.setObjectName("utilityButton")
+        self.ocr_button.setToolTip("识别 D2R 装备提示框并回填当前物品")
+        self.ocr_button.clicked.connect(self.open_ocr_tester)
+        header.addWidget(self.ocr_button)
 
         self.realm_combo = QComboBox()
         self.realm_combo.setMinimumWidth(240)
@@ -6453,6 +6460,146 @@ class MainWindow(QMainWindow):
                 return True
             iterator += 1
         return False
+
+    def open_ocr_tester(self) -> None:
+        if (
+            self.ocr_window is not None
+            and self.ocr_window.isVisible()
+        ):
+            self.ocr_window.showNormal()
+            self.ocr_window.raise_()
+            self.ocr_window.activateWindow()
+            return
+        from ocr_tester import OCRTesterWindow
+
+        window = OCRTesterWindow(apply_enabled=True)
+        window.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose, True)
+        window.applyRequested.connect(self.apply_ocr_result)
+        window.destroyed.connect(
+            lambda _object=None: setattr(self, "ocr_window", None)
+        )
+        self.ocr_window = window
+        window.show()
+
+    def _select_combo_data(self, combo: QComboBox, value) -> bool:
+        index = combo.findData(value)
+        if index < 0:
+            return False
+        combo.setCurrentIndex(index)
+        return True
+
+    def apply_ocr_result(self, payload: object) -> None:
+        if not isinstance(payload, dict):
+            return
+        identity = payload.get("identity")
+        variables = payload.get("variables")
+        states = payload.get("states")
+        candidates = getattr(identity, "candidates", ())
+        if not candidates:
+            QMessageBox.information(
+                self,
+                "OCR 未确定物品",
+                "截图已识别，但没有确定到可回填的主程序物品。",
+            )
+            return
+        candidate = candidates[0]
+        applied = 0
+        if candidate.category == "暗金":
+            slug = candidate.key
+            if not self._select_slug(slug):
+                self.search_edit.clear()
+                self._populate_tree()
+                self._select_slug(slug)
+            if self.current_slug != slug:
+                self.show_item(slug)
+            if variables is not None:
+                for match in variables.matches:
+                    if match.status != "matched" or match.value is None:
+                        continue
+                    key = core.equipment_query._clean(
+                        match.definition.label
+                    )
+                    fields = self.variable_inputs.get(
+                        key
+                    )
+                    if fields is None:
+                        continue
+                    low, high = fields
+                    text = str(match.value)
+                    low.setText(text)
+                    high.setText(text)
+                    applied += 1
+            if states is not None:
+                for field in states.fields:
+                    combo = self.state_combos.get({
+                        "form": "形态",
+                        "drilled": "打孔",
+                        "inlaid": "镶嵌",
+                    }.get(field.key, ""))
+                    if combo is not None and self._select_combo_data(
+                        combo,
+                        field.value,
+                    ):
+                        applied += 1
+        elif candidate.category == "套装":
+            self.show_set_item(candidate.key)
+            if variables is not None:
+                for match in variables.matches:
+                    if match.status != "matched" or match.value is None:
+                        continue
+                    for low, high, definition in (
+                        self.set_variable_inputs.values()
+                    ):
+                        if (
+                            core.equipment_query._clean(
+                                definition.get("label") or ""
+                            )
+                            != core.equipment_query._clean(
+                                match.definition.label
+                            )
+                        ):
+                            continue
+                        text = str(int(match.value))
+                        low.setText(text)
+                        high.setText(text)
+                        applied += 1
+                        break
+            if states is not None:
+                socket_field = next(
+                    (
+                        field for field in states.fields
+                        if field.key in {"drilled", "socket_count"}
+                    ),
+                    None,
+                )
+                if socket_field is not None:
+                    count = re.search(r"\d+", socket_field.value)
+                    socket_value = (
+                        count.group(0)
+                        if count
+                        else "1"
+                        if socket_field.value == "已打孔"
+                        else "0"
+                        if socket_field.value == "未打孔"
+                        else ""
+                    )
+                    if socket_value and self._select_combo_data(
+                        self.set_socket_combo,
+                        socket_value,
+                    ):
+                        applied += 1
+        else:
+            QMessageBox.information(
+                self,
+                "OCR 结果已保留",
+                f"已识别为“{candidate.name}”（{candidate.category}）。\n\n"
+                "当前版本先支持暗金和套装的自动回填；"
+                "其他类型可在识别窗口中查看规范化结果。",
+            )
+            return
+        self.footer_status.setText(
+            f"OCR 已回填 {candidate.name}：{applied} 项"
+        )
 
     def _on_tree_item_clicked(
         self,

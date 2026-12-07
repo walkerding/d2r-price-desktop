@@ -117,8 +117,11 @@ class OCRWorker(QThread):
 
 
 class OCRTesterWindow(QMainWindow):
-    def __init__(self) -> None:
+    applyRequested = Signal(object)
+
+    def __init__(self, *, apply_enabled: bool = False) -> None:
         super().__init__()
+        self.apply_enabled = apply_enabled
         self.setWindowTitle("D2R 装备截图 OCR 测试器")
         self.resize(1280, 800)
         self._image = QImage()
@@ -281,6 +284,12 @@ class OCRTesterWindow(QMainWindow):
         self.copy_button.setEnabled(False)
         self.copy_button.clicked.connect(self.copy_text)
         action_row.addWidget(self.copy_button)
+        self.apply_button = QPushButton("应用到查价器")
+        self.apply_button.setObjectName("primary")
+        self.apply_button.setEnabled(False)
+        self.apply_button.setVisible(self.apply_enabled)
+        self.apply_button.clicked.connect(self.apply_to_main)
+        action_row.addWidget(self.apply_button)
         self.status = QLabel("")
         self.status.setObjectName("muted")
         self.status.setWordWrap(True)
@@ -388,6 +397,7 @@ class OCRTesterWindow(QMainWindow):
         self.preview.set_image(self._image)
         self.table.setRowCount(0)
         self.copy_button.setEnabled(False)
+        self.apply_button.setEnabled(False)
         self.run_button.setEnabled(True)
         self.status.setText("")
         self.identity_label.setText(
@@ -452,6 +462,7 @@ class OCRTesterWindow(QMainWindow):
         self.table.setRowCount(0)
         self.run_button.setEnabled(False)
         self.copy_button.setEnabled(False)
+        self.apply_button.setEnabled(False)
         self.status.setText("")
         self.identity_label.setText(
             "完成文字识别后，这里会显示装备判断结果。"
@@ -536,6 +547,10 @@ class OCRTesterWindow(QMainWindow):
         )
         self._render_identity(self._identity)
         self._render_variables(self._identity, result)
+        self.apply_button.setEnabled(
+            self.apply_enabled
+            and self._identity.subject != "无法判断"
+        )
 
     def _render_identity(
         self,
@@ -920,6 +935,20 @@ class OCRTesterWindow(QMainWindow):
         if self._result is not None:
             QApplication.clipboard().setText(self._result.text)
             self.status.setText("全部识别文字已复制。")
+
+    def apply_to_main(self) -> None:
+        if self._result is None or self._identity is None:
+            return
+        self.applyRequested.emit({
+            "identity": self._identity,
+            "variables": self._variable_extraction,
+            "affixes": self._affix_extraction,
+            "base_info": self._base_info,
+            "states": self._state_extraction,
+            "lines": tuple(
+                line.text for line in self._result.lines
+            ),
+        })
 
 
 def main() -> int:

@@ -7,6 +7,7 @@ import unittest
 os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 
 from PySide6.QtWidgets import QApplication
+from PySide6.QtGui import QImage, QColor
 
 import item_identity
 import item_states
@@ -93,6 +94,15 @@ class OCRWorkspaceTests(unittest.TestCase):
         workspace.apply_results()
         self.assertEqual(received[0]["values"]["强化伤害"], "190")
         workspace.deleteLater()
+
+    def test_clipboard_image_reader_accepts_qt_image(self):
+        image = QImage(20, 12, QImage.Format.Format_RGB32)
+        image.fill(QColor("#336699"))
+        QApplication.clipboard().setImage(image)
+        loaded, source = ocr_workspace.clipboard_image()
+        self.assertFalse(loaded.isNull())
+        self.assertEqual((loaded.width(), loaded.height()), (20, 12))
+        self.assertIn(source, {"qt-image", "qt-pixmap"})
 
 
 if __name__ == "__main__":

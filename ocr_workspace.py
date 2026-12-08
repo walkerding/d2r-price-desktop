@@ -133,6 +133,66 @@ class OCRImagePreview(QLabel):
                     return
 
 
+def _pil_image_to_qimage(image) -> QImage:
+    rgba = image.convert("RGBA")
+    data = rgba.tobytes("raw", "RGBA")
+    qimage = QImage(
+        data,
+        rgba.width,
+        rgba.height,
+        rgba.width * 4,
+        QImage.Format.Format_RGBA8888,
+    )
+    return qimage.copy()
+
+
+def clipboard_image() -> tuple[QImage, str]:
+    """Read common Windows screenshot clipboard formats in fallback order."""
+    clipboard = QApplication.clipboard()
+    mime = clipboard.mimeData()
+
+    image = clipboard.image()
+    if not image.isNull():
+        return image, "qt-image"
+
+    pixmap = clipboard.pixmap()
+    if pixmap is not None and not pixmap.isNull():
+        return pixmap.toImage(), "qt-pixmap"
+
+    if mime is not None and mime.hasUrls():
+        for url in mime.urls():
+            if not url.isLocalFile():
+                continue
+            path = Path(url.toLocalFile())
+            if path.suffix.lower() not in ocr_text.SUPPORTED_SUFFIXES:
+                continue
+            image = QImage(str(path))
+            if not image.isNull():
+                return image, "file-url"
+
+    try:
+        from PIL import ImageGrab
+        grabbed = ImageGrab.grabclipboard()
+    except Exception:
+        grabbed = None
+    if isinstance(grabbed, list):
+        for filename in grabbed:
+            path = Path(filename)
+            if path.suffix.lower() not in ocr_text.SUPPORTED_SUFFIXES:
+                continue
+            image = QImage(str(path))
+            if not image.isNull():
+                return image, "pil-file"
+    elif grabbed is not None:
+        try:
+            image = _pil_image_to_qimage(grabbed)
+        except Exception:
+            image = QImage()
+        if not image.isNull():
+            return image, "pil-image"
+    return QImage(), ""
+
+
 def _norm_key(text: str) -> str:
     return core.equipment_query._clean(text or "")
 
@@ -558,20 +618,19 @@ class OCRWorkspace(QWidget):
         self.status_label.setText("图片已载入，点击“开始识别”。")
 
     def paste_image(self) -> None:
-        clipboard = QApplication.clipboard()
-        if clipboard.mimeData().hasImage():
-            image = clipboard.image()
-            if not image.isNull():
-                self.set_image(image)
-                return
-        for url in clipboard.mimeData().urls():
-            path = Path(url.toLocalFile())
-            if path.suffix.lower() in ocr_text.SUPPORTED_SUFFIXES:
-                image = QImage(str(path))
-                if not image.isNull():
-                    self.set_image(image)
-                    return
-        QMessageBox.information(self, "剪贴板中没有图片", "请先截图。")
+        image, source = clipboard_image()
+        if not image.isNull():
+            self.set_image(image)
+            self.status_label.setText(
+                f"已从剪贴板读取截图（{source}），点击“开始识别”。"
+            )
+            return
+        QMessageBox.information(
+            self,
+            "剪贴板中没有图片",
+            "没有读取到截图。请确认截图工具已经把图片复制到剪贴板，"
+            "而不是只保存成文件。",
+        )
 
     def choose_image(self) -> None:
         filename, _selected = QFileDialog.getOpenFileName(

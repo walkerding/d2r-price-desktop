@@ -16,7 +16,7 @@ Git `HEAD` 是 `b8476f3`，并不包含当前完整状态。接手时工作区�
 
 - 44 个已跟踪文件存在未提交修改；
 - 原有 6 个未跟踪源码/测试文件，另加 `docs\HANDOFF_TECHNICAL.md` 和
-  `docs\D2R_GAME_INFORMATION_REFERENCE.md`；
+  `docs\gameplay-and-pricing-algorithm-reference.md`；
 - 当前版本已经是 0.1.37；
 - 仓库没有配置远端。
 
@@ -446,7 +446,7 @@ version
 - 赛季/模式/版本是否透传；
 - 查询缓存 URL；
 - 单元测试和 UI 测试；
-- 研究文档与 `D2R_GAME_INFORMATION_REFERENCE.md` 中的游戏规则。
+- 研究文档与 `gameplay-and-pricing-algorithm-reference.md` 中的游戏规则与查价算法参考。
 
 ### 6.3 用户可见信息
 
@@ -473,7 +473,7 @@ version
 
 ## 8. 新 provider 第一天建议
 
-1. 阅读本文件与 `D2R_GAME_INFORMATION_REFERENCE.md`；
+1. 阅读本文件与 `gameplay-and-pricing-algorithm-reference.md`；
 2. 检查 `git status`，确认未提交状态完整，不重置；
 3. 跑一次全量测试；
 4. 用 0.1.37 便携包做一次冻结启动；

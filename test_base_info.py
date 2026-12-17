@@ -206,6 +206,32 @@ class BaseInfoTests(unittest.TestCase):
             extraction.fixed_lines,
         )
 
+    def test_weapon_attack_rating_and_paladin_all_resistance(self):
+        weapon = base_info.extract_base_info(
+            "狂战斧",
+            (
+                "狂战斧",
+                "双手伤害:30-70",
+                "+15% 增强伤害",
+                "+3 攻击准确率",
+                "6孔",
+            ),
+            base_line=0,
+        )
+        self.assertEqual(weapon.normalized["attack_rating"], "3")
+
+        shield = base_info.extract_base_info(
+            "神圣小盾",
+            (
+                "神圣小盾",
+                "防御:150",
+                "+45 所有抗性",
+                "4孔",
+            ),
+            base_line=0,
+        )
+        self.assertEqual(shield.normalized["all_resistance"], "45")
+
 
 if __name__ == "__main__":
     unittest.main()

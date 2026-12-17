@@ -66,6 +66,11 @@ def _base_row(base_name: str) -> dict | None:
     return BASE_BY_ALIAS.get(_normalize(base_name))
 
 
+def base_row(base_name: str) -> dict | None:
+    """Look up a normal/exceptional/elite base row by any known name."""
+    return _base_row(base_name)
+
+
 def _percent_value(
     lines: tuple[str, ...],
     labels: tuple[str, ...],
@@ -233,6 +238,18 @@ def extract_base_info(
             ),
             offset=offset,
         ))
+        fields.append(_field(
+            "attack_rating",
+            "增加命中率 AR",
+            _percent_value(
+                body,
+                (
+                    "攻击准确率", "准确率", "命中率",
+                    "增加准确", "准确", "AR", "Attack Rating",
+                ),
+            ),
+            offset=offset,
+        ))
     elif is_armor:
         fields.append(_field(
             "defense",
@@ -249,6 +266,19 @@ def extract_base_info(
             ),
             offset=offset,
         ))
+        if item_type in {"ashd", "shie"}:
+            fields.append(_field(
+                "all_resistance",
+                "所有抗性",
+                _percent_value(
+                    body,
+                    (
+                        "所有抗性", "全抗", "四抗",
+                        "All Resistances", "All Resistance",
+                    ),
+                ),
+                offset=offset,
+            ))
 
     if row.get("durability") or any(
         re.search(r"耐久度?|durability", line, re.I)

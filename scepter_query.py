@@ -9,7 +9,9 @@ from pathlib import Path
 from typing import Callable
 
 import class_offhand_query
+import base_search_terms
 import core
+import dd373_white_filters
 import white_weapon_bases
 from d2rprice.models import Query
 
@@ -406,7 +408,23 @@ def fetch_pool(
     channel = core.Dd373Channel(fetcher)
     rows: dict[str, dict] = {}
     errors: list[str] = []
-    for term in SEARCH_TERMS:
+    terms = (
+        base_search_terms.terms_for_base(
+            BASE_BY_CODE[settings.base_code]
+        )
+        if settings.base_code
+        else base_search_terms.terms_for_bases(BASES)
+    )
+    attach_property = dd373_white_filters.filter_property(
+        channel,
+        type_id=WHITE_TYPE_ID,
+        sub_type_id=WEAPON_SUB_TYPE_ID,
+        realm=realm,
+        weapon_kind="权杖",
+        form=settings.form,
+        sockets=settings.sockets,
+    )
+    for term in terms:
         page = 1
         while settings.max_pages is None or page <= settings.max_pages:
             if cancelled and cancelled():
@@ -420,6 +438,7 @@ def fetch_pool(
                     sub_type_id=WEAPON_SUB_TYPE_ID,
                     realm=realm,
                     keyword=term,
+                    attach_property=attach_property or None,
                     page=page,
                 ))
             except Exception as exc:  # noqa: BLE001 - surfaced to the UI

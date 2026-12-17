@@ -13,6 +13,25 @@ def listing(title):
 
 
 class YellowAccessoryTests(unittest.TestCase):
+    def test_yellow_amulet_skills_are_grouped_by_profession(self):
+        rows = query.affixes_for_category(
+            "技能词条",
+            "amulet",
+        )
+        sorceress = [
+            row["label"] for row in rows
+            if row.get("group") == "法师"
+        ]
+        self.assertEqual(
+            sorceress,
+            [
+                "法师全职业技能",
+                "火焰系技能（法师）",
+                "闪电系技能（法师）",
+                "冰冷系技能（法师）",
+            ],
+        )
+
     def test_dual_leech_uses_all_aliases_with_market_keyword_first(self):
         life_first = query.YellowAccessorySettings(
             slot="ring",

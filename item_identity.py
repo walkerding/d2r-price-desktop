@@ -561,50 +561,62 @@ def _identify_special_item(
     lines: tuple[str, ...],
     colors: tuple[str, ...],
 ) -> IdentityResult | None:
+    charm_hits = []
     for index, line in enumerate(lines):
-        compact_line = _compact(line)
         charm_term = _canonical_charm_term(line)
         if charm_term:
-            entity, score = _match_from_entities(
-                lines,
-                tuple(
-                    entity for entity in UNIQUES
-                    if _canonical_charm_term(entity.base_name)
-                ),
-                upper_index=index,
-            )
-            candidates = (
-                IdentityCandidate(entity.name, "暗金护身符", score, (
-                    "护身符类型行",
-                    "上方暗金名称",
-                ), key=entity.key),
-            ) if entity else ()
-            title_color = _title_quality_color(
-                lines,
-                colors,
-                index,
-            )
-            charm_quality = {
-                "blue": "蓝色护身符",
-                "yellow": "黄色护身符",
-                "orange": "手工护身符",
-            }.get(title_color, "蓝色护身符/其他护身符")
-            return IdentityResult(
-                subject="道具",
-                category="护身符",
-                quality="暗金护身符" if entity else charm_quality,
-                base_name=charm_term,
-                base_line=index,
-                confidence=score if entity else 0.78,
-                candidates=candidates,
-                evidence=(
-                    f"识别到护身符类型行：{line} → {charm_term}",
-                    "在上方文字中匹配暗金护身符名称" if entity else
-                    "未匹配固定暗金名称",
-                ),
-                unresolved=not bool(entity) and not bool(title_color),
-                quality_color=title_color,
-            )
+            charm_hits.append((index, line, charm_term))
+    if charm_hits:
+        exact_hits = [
+            hit for hit in charm_hits
+            if _compact(hit[1]) == _compact(hit[2])
+        ]
+        index, line, charm_term = (
+            exact_hits[0] if exact_hits else charm_hits[0]
+        )
+        entity, score = _match_from_entities(
+            lines,
+            tuple(
+                entity for entity in UNIQUES
+                if _canonical_charm_term(entity.base_name)
+            ),
+            upper_index=index,
+        )
+        candidates = (
+            IdentityCandidate(entity.name, "暗金护身符", score, (
+                "护身符类型行",
+                "上方暗金名称",
+            ), key=entity.key),
+        ) if entity else ()
+        title_color = _title_quality_color(
+            lines,
+            colors,
+            index,
+        )
+        charm_quality = {
+            "blue": "蓝色护身符",
+            "yellow": "黄色护身符",
+            "orange": "手工护身符",
+        }.get(title_color, "蓝色护身符/其他护身符")
+        return IdentityResult(
+            subject="道具",
+            category="护身符",
+            quality="暗金护身符" if entity else charm_quality,
+            base_name=charm_term,
+            base_line=index,
+            confidence=score if entity else 0.86 if title_color else 0.78,
+            candidates=candidates,
+            evidence=(
+                f"识别到护身符类型行：{line} → {charm_term}",
+                "在上方文字中匹配暗金护身符名称" if entity else
+                "未匹配固定暗金名称",
+            ),
+            unresolved=not bool(entity) and not bool(title_color),
+            quality_color=title_color,
+        )
+
+    for index, line in enumerate(lines):
+        compact_line = _compact(line)
         jewel_term = next(
             (
                 term for term in JEWEL_BASES
@@ -623,13 +635,27 @@ def _identify_special_item(
                 ),
                 upper_index=index,
             )
+            title_color = _title_quality_color(
+                lines,
+                colors,
+                index,
+            )
+            jewel_quality = (
+                "暗金珠宝"
+                if entity
+                else "蓝色珠宝"
+                if title_color == "blue"
+                else "黄色珠宝"
+                if title_color == "yellow"
+                else "蓝色/黄色珠宝"
+            )
             return IdentityResult(
                 subject="道具",
                 category="珠宝",
-                quality="暗金珠宝" if entity else "蓝色/黄色珠宝",
+                quality=jewel_quality,
                 base_name=jewel_term,
                 base_line=index,
-                confidence=score if entity else 0.8,
+                confidence=score if entity else 0.86 if title_color else 0.8,
                 candidates=(
                     IdentityCandidate(
                         entity.name,
@@ -640,7 +666,8 @@ def _identify_special_item(
                     ),
                 ) if entity else (),
                 evidence=(f"识别到珠宝类型行：{line}",),
-                unresolved=not bool(entity),
+                unresolved=not bool(entity) and not bool(title_color),
+                quality_color=title_color,
             )
 
     return None

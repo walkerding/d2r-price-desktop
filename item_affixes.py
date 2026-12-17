@@ -414,6 +414,12 @@ def _load_json(path: Path) -> dict:
 
 def _normalize(text: str) -> str:
     value = unicodedata.normalize("NFKC", text or "")
+    value = (
+        value
+        .replace("巫师", "法师")
+        .replace("魔法师", "法师")
+        .replace("法术", "技能")
+    )
     return SPACE_AND_PUNCT.sub("", value).casefold()
 
 
@@ -514,10 +520,12 @@ def _catalog_file(quality: str, slot: str) -> str:
         return "grand_charm_affixes_v1.json"
     if slot == "small_charm":
         return "small_charm_affixes_v1.json"
-    if quality == "蓝装":
-        return BLUE_CATALOGS.get(slot, "")
+    if slot == "jewel" and quality in {"蓝装", "蓝色珠宝"}:
+        return BLUE_CATALOGS["jewel"]
     if slot == "jewel":
         return RARE_JEWEL_CATALOG
+    if quality == "蓝装":
+        return BLUE_CATALOGS.get(slot, "")
     return YELLOW_CATALOG
 
 

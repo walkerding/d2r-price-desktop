@@ -9,7 +9,9 @@ from pathlib import Path
 from typing import Callable
 
 import class_offhand_query
+import base_search_terms
 import core
+import dd373_white_filters
 import white_weapon_bases
 from d2rprice.models import Query
 
@@ -43,8 +45,9 @@ SELLER_ALIASES = {
         "绝密斧",
     ),
     "7wc": (
+        "鲛尾",
+        "蛟尾",
         "鲛尾巨斧",
-        "鲛尾蛟尾巨型砍斧",
         "巨型斩镰",
     ),
     "7vo": ("巨神之斧", "巨神长柄斧"),
@@ -168,15 +171,29 @@ def _matched_bases(title: str) -> list[str]:
                     start + len(alias),
                     -len(alias),
                     code,
+                    alias,
                 ))
                 start = identity.find(
                     alias.casefold(),
                     start + len(alias),
                 )
+    # Short aliases such as "砍斧" are substrings of more specific names
+    # such as "巨型砍斧". Drop the short lexical alias even when another
+    # alias of the correct base appears earlier in the title.
+    candidates = [
+        candidate
+        for candidate in candidates
+        if not any(
+            other[4] != candidate[4]
+            and len(other[4]) > len(candidate[4])
+            and candidate[4].casefold() in other[4].casefold()
+            for other in candidates
+        )
+    ]
     candidates.sort(key=lambda row: (row[0], row[2]))
     selected = []
     occupied = []
-    for start, end, _negative_length, code in candidates:
+    for start, end, _negative_length, code, _alias in candidates:
         if code in selected:
             continue
         if any(start < used_end and end > used_start for used_start, used_end in occupied):
@@ -439,9 +456,24 @@ def fetch_pool(
     rows: dict[str, dict] = {}
     errors: list[str] = []
     terms = (
-        (BASE_BY_CODE[settings.base_code]["name"],)
+        base_search_terms.terms_for_base(
+            BASE_BY_CODE[settings.base_code],
+            *SELLER_ALIASES.get(settings.base_code, ()),
+        )
         if settings.base_code
-        else SEARCH_TERMS
+        else base_search_terms.terms_for_bases(
+            BASES,
+            SELLER_ALIASES,
+        )
+    )
+    attach_property = dd373_white_filters.filter_property(
+        channel,
+        type_id=WHITE_TYPE_ID,
+        sub_type_id=WEAPON_SUB_TYPE_ID,
+        realm=realm,
+        weapon_kind="长柄武器",
+        form=settings.form,
+        sockets=settings.sockets,
     )
     for term in terms:
         page = 1
@@ -457,6 +489,7 @@ def fetch_pool(
                     sub_type_id=WEAPON_SUB_TYPE_ID,
                     realm=realm,
                     keyword=term,
+                    attach_property=attach_property or None,
                     page=page,
                 ))
             except Exception as exc:  # noqa: BLE001 - surfaced to the UI

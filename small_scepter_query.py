@@ -9,7 +9,9 @@ from pathlib import Path
 from typing import Callable
 
 import class_offhand_query
+import base_search_terms
 import core
+import dd373_white_filters
 import white_weapon_bases
 from d2rprice.models import Query
 
@@ -341,40 +343,64 @@ def fetch_pool(
     rows: dict[str, dict] = {}
     errors: list[str] = []
     terms = (
-        (BASE_BY_CODE[settings.base_code]["name"],)
+        base_search_terms.terms_for_base(
+            BASE_BY_CODE[settings.base_code]
+        )
         if settings.base_code
-        else tuple(base["name"] for base in BASES)
+        else base_search_terms.terms_for_bases(BASES)
+    )
+    attach_property = dd373_white_filters.filter_property(
+        channel,
+        type_id=WHITE_TYPE_ID,
+        sub_type_id=WEAPON_SUB_TYPE_ID,
+        realm=realm,
+        weapon_kind="权杖",
+        form=settings.form,
+        sockets=settings.sockets,
     )
     for term in terms:
         if cancelled and cancelled():
             break
-        try:
-            result = channel.query(Query(
-                kind="keyword",
-                type_id=WHITE_TYPE_ID,
-                sub_type_id=WEAPON_SUB_TYPE_ID,
-                realm=realm,
-                keyword=term,
-                page=1,
-            ))
-        except Exception as exc:  # noqa: BLE001
-            errors.append(f"{term}：{exc}")
-            continue
-        if result.warning == core.WARNING_RATE_LIMITED:
-            errors.append("DD373 返回了人机验证/WAF 页面")
-            return list(rows.values()), errors, True, result.request_url
-        page_html = fetcher.fetch(result.request_url).html
-        labels_by_shop = class_offhand_query._dd373_card_labels(page_html)
-        for listing in result.listings:
-            rows.setdefault(listing.shop_number or listing.title, {
-                "title": listing.title,
-                "price": str(listing.price_cny),
-                "url": listing.url,
-                "shop_number": listing.shop_number,
-                "dd373_labels": list(
-                    labels_by_shop.get(listing.shop_number, ())
-                ),
-            })
+        page = 1
+        while settings.max_pages is None or page <= settings.max_pages:
+            try:
+                result = channel.query(Query(
+                    kind="keyword",
+                    type_id=WHITE_TYPE_ID,
+                    sub_type_id=WEAPON_SUB_TYPE_ID,
+                    realm=realm,
+                    keyword=term,
+                    attach_property=attach_property or None,
+                    page=page,
+                ))
+            except Exception as exc:  # noqa: BLE001
+                errors.append(f"{term} 第 {page} 页：{exc}")
+                break
+            if result.warning == core.WARNING_RATE_LIMITED:
+                errors.append("DD373 返回了人机验证/WAF 页面")
+                return (
+                    list(rows.values()),
+                    errors,
+                    True,
+                    result.request_url,
+                )
+            page_html = fetcher.fetch(result.request_url).html
+            labels_by_shop = class_offhand_query._dd373_card_labels(
+                page_html
+            )
+            for listing in result.listings:
+                rows.setdefault(listing.shop_number or listing.title, {
+                    "title": listing.title,
+                    "price": str(listing.price_cny),
+                    "url": listing.url,
+                    "shop_number": listing.shop_number,
+                    "dd373_labels": list(
+                        labels_by_shop.get(listing.shop_number, ())
+                    ),
+                })
+            if not result.has_more:
+                break
+            page += 1
     return list(rows.values()), errors, False, ""
 
 

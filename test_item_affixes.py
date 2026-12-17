@@ -7,6 +7,31 @@ import item_affixes
 
 
 class ItemAffixTests(unittest.TestCase):
+    def test_blue_and_yellow_jewels_use_their_own_affix_catalogs(self):
+        blue = {
+            row.key
+            for row in item_affixes._stat_definitions(
+                "蓝色珠宝",
+                "jewel",
+                None,
+            )
+        }
+        yellow = {
+            row.key
+            for row in item_affixes._stat_definitions(
+                "黄色珠宝",
+                "jewel",
+                None,
+            )
+        }
+        self.assertIn("ias", blue)
+        self.assertIn("enhanced_damage", blue)
+        self.assertNotIn("stamina", blue)
+        self.assertNotIn("thorns", blue)
+        self.assertIn("stamina", yellow)
+        self.assertIn("thorns", yellow)
+        self.assertGreater(len(yellow), len(blue))
+
     def test_blue_ring_affixes_use_ring_ranges(self):
         lines = (
             "痛苦之环",
@@ -226,6 +251,46 @@ class ItemAffixTests(unittest.TestCase):
             extraction.matches[0].definition.key,
             "skill_tab:sorceress_fire",
         )
+
+    def test_grand_charm_limited_sorceress_fire_and_life(self):
+        extraction = item_affixes.extract_affixes(
+            "超大护身符",
+            (
+                "术法之超大护身符",
+                "超大护身符",
+                "+1 火系技能（限法师）",
+                "+22 生命",
+            ),
+            quality="蓝色护身符",
+            base_line=1,
+        )
+        values = {
+            match.definition.key: match.value
+            for match in extraction.matches
+        }
+        self.assertEqual(values["skill_tab:sorceress_fire"], 1)
+        self.assertEqual(values["life"], 22)
+
+    def test_grand_charm_wizard_fire_spell_wording(self):
+        extraction = item_affixes.extract_affixes(
+            "超大护身符",
+            (
+                "续命之燃烧",
+                "特咒符 GC",
+                "放在物品栏里以享受加成",
+                "需要等级：42",
+                "+1 火系法术（仅限巫师）",
+                "◆+22 生命(Life)",
+            ),
+            quality="蓝色护身符",
+            base_line=1,
+        )
+        values = {
+            match.definition.key: match.value
+            for match in extraction.matches
+        }
+        self.assertEqual(values["skill_tab:sorceress_fire"], 1)
+        self.assertEqual(values["life"], 22)
 
     def test_staff_wand_and_offhand_staffmods(self):
         staff = item_affixes.extract_affixes(

@@ -83,6 +83,7 @@ import wand_query
 import yellow_accessory_query
 import white_weapon_bases
 import weapon_runeword_query
+import ocr_query_apply
 
 
 WEAPON_KIND_ORDER = (
@@ -4398,7 +4399,7 @@ class MainWindow(QMainWindow):
         self.blue_armor_title.setObjectName("sectionTitle")
         blue_armor_form_layout.addWidget(self.blue_armor_title)
         self.blue_armor_meta = QLabel(
-            "底材 + 孔数 + 防御 + 最多2条词缀 · 固定非赛季"
+            "底材 + 孔数 + 防御 + 最多2条词缀 · 跟随全局区服"
         )
         self.blue_armor_meta.setObjectName("meta")
         blue_armor_form_layout.addWidget(self.blue_armor_meta)
@@ -4517,7 +4518,7 @@ class MainWindow(QMainWindow):
         self.blue_helmet_title.setObjectName("sectionTitle")
         blue_helmet_form_layout.addWidget(self.blue_helmet_title)
         self.blue_helmet_meta = QLabel(
-            "底材 + 孔数 + 最多2条词缀 · 固定非赛季"
+            "底材 + 孔数 + 最多2条词缀 · 跟随全局区服"
         )
         self.blue_helmet_meta.setObjectName("meta")
         blue_helmet_form_layout.addWidget(self.blue_helmet_meta)
@@ -4613,7 +4614,7 @@ class MainWindow(QMainWindow):
         self.blue_weapon_title = QLabel("蓝色魔法武器")
         self.blue_weapon_title.setObjectName("sectionTitle")
         blue_weapon_form_layout.addWidget(self.blue_weapon_title)
-        self.blue_weapon_meta = QLabel("子类 + 底材 + 孔数 + 最多2条词缀 · 固定非赛季")
+        self.blue_weapon_meta = QLabel("子类 + 底材 + 孔数 + 最多2条词缀 · 跟随全局区服")
         self.blue_weapon_meta.setObjectName("meta")
         blue_weapon_form_layout.addWidget(self.blue_weapon_meta)
         blue_weapon_base_row = QHBoxLayout()
@@ -4697,7 +4698,7 @@ class MainWindow(QMainWindow):
         self.yellow_accessory_title = QLabel("黄色亮金饰品")
         self.yellow_accessory_title.setObjectName("sectionTitle")
         yellow_form_layout.addWidget(self.yellow_accessory_title)
-        self.yellow_accessory_meta = QLabel("最多6条稀有词缀 · 固定非赛季")
+        self.yellow_accessory_meta = QLabel("最多6条稀有词缀 · 跟随全局区服")
         self.yellow_accessory_meta.setObjectName("meta")
         yellow_form_layout.addWidget(self.yellow_accessory_meta)
         self.yellow_accessory_base_area = QWidget()
@@ -6311,6 +6312,67 @@ class MainWindow(QMainWindow):
             parent_node.addChild(child)
             equipment_count += 1
 
+        def fixed_search_match(node: QTreeWidgetItem) -> bool:
+            if not needle:
+                return True
+            text = f"{stable_label(node)} {node.text(1)}".casefold()
+            if needle in text:
+                return True
+            aliases = {
+                "项链": ("amulet", "项链"),
+                "戒指": ("ring", "戒指"),
+                "手套": ("gloves", "手套"),
+                "腰带": ("belt", "腰带"),
+                "鞋子": ("boots", "鞋子", "靴"),
+                "头盔": ("helmet", "头盔"),
+                "胸甲": ("body", "胸甲", "衣服"),
+                "副手": ("offhand", "副手", "盾牌"),
+                "武器": ("weapon", "武器"),
+                "护身符": ("charm", "护身符", "神符"),
+                "珠宝": ("jewel", "珠宝", "珠"),
+            }
+            for canonical, values in aliases.items():
+                if canonical not in text:
+                    continue
+                if any(value.casefold() in needle for value in values):
+                    return True
+            return False
+
+        def prune_fixed_search(
+            node: QTreeWidgetItem,
+            ancestor_matches: bool = False,
+        ) -> bool:
+            matches = ancestor_matches or fixed_search_match(node)
+            for index in range(node.childCount() - 1, -1, -1):
+                child = node.child(index)
+                child_matches = prune_fixed_search(child, matches)
+                payload = child.data(0, Qt.ItemDataRole.UserRole)
+                if needle and not child.childCount() and not child_matches:
+                    node.removeChild(child)
+                elif (
+                    needle
+                    and not child.childCount()
+                    and payload is None
+                    and not child_matches
+                ):
+                    node.removeChild(child)
+            return matches or node.childCount() > 0
+
+        fixed_roots = (
+            blue_accessory_node,
+            yellow_equipment_node,
+            crafted_node,
+            charm_node,
+            jewel_node,
+        )
+        if needle:
+            for fixed_root in fixed_roots:
+                prune_fixed_search(fixed_root)
+                if not fixed_root.childCount():
+                    parent = fixed_root.parent()
+                    if parent is not None:
+                        parent.removeChild(fixed_root)
+
         def recursive_count(node: QTreeWidgetItem) -> int:
             payload = node.data(0, Qt.ItemDataRole.UserRole)
             if isinstance(payload, dict) and payload.get("kind") in {
@@ -6320,7 +6382,13 @@ class MainWindow(QMainWindow):
                 "small_charm_blue", "blue_jewel", "rare_jewel",
                 "blue_accessory", "blue_armor", "blue_helmet",
                 "blue_weapon", "yellow_accessory",
-                "crafted",
+                "crafted", "helmet_base", "barbarian_helmet",
+                "druid_helmet", "mercenary_body_armor",
+                "character_body_armor", "monarch_shield",
+                "paladin_shield", "warlock_book", "necro_head",
+                "bow_elite", "polearm_elite", "selected_weapon",
+                "wand_skill", "scepter_skill", "small_scepter",
+                "dagger_skill", "claw_skill",
             }:
                 return 1
             return sum(
@@ -6392,14 +6460,31 @@ class MainWindow(QMainWindow):
             currency_root.child(i).childCount()
             for i in range(currency_root.childCount())
         )
-        currency_root.setText(0, f"通货（{currency_count}）")
-        equipment_root.setText(0, f"装备道具（{equipment_count}）")
         blue_accessory_node.setText(
             0,
             f"蓝色魔法装备（{recursive_count(blue_accessory_node)}）",
         )
         yellow_equipment_node.setText(0, f"黄色亮金装备（{recursive_count(yellow_equipment_node)}）")
         crafted_node.setText(0, f"橙色手工（{recursive_count(crafted_node)}）")
+        if needle:
+            for index in range(
+                equipment_root.childCount() - 1,
+                -1,
+                -1,
+            ):
+                child = equipment_root.child(index)
+                if recursive_count(child) == 0:
+                    equipment_root.removeChild(child)
+            if currency_count == 0:
+                for index in range(self.tree.topLevelItemCount() - 1, -1, -1):
+                    if self.tree.topLevelItem(index) is currency_root:
+                        self.tree.takeTopLevelItem(index)
+                        break
+        currency_root.setText(0, f"通货（{currency_count}）")
+        equipment_root.setText(
+            0,
+            f"装备道具（{recursive_count(equipment_root)}）",
+        )
         if expanded_paths:
             iterator = QTreeWidgetItemIterator(self.tree)
             while iterator.value():
@@ -6495,6 +6580,12 @@ class MainWindow(QMainWindow):
 
     def _select_combo_data(self, combo: QComboBox, value) -> bool:
         index = combo.findData(value)
+        if (
+            index < 0
+            and isinstance(value, str)
+            and value.isdigit()
+        ):
+            index = combo.findData(int(value))
         if index < 0:
             return False
         combo.setCurrentIndex(index)
@@ -6514,6 +6605,12 @@ class MainWindow(QMainWindow):
             ):
                 self._apply_ocr_white_base(identity, payload)
                 return
+            if getattr(identity, "category", "") == "通货":
+                if self._apply_ocr_currency(identity, payload):
+                    return
+            if payload.get("affixes") is not None:
+                if self._apply_ocr_magic(identity, payload):
+                    return
             QMessageBox.information(
                 self,
                 "OCR 未确定物品",
@@ -6524,7 +6621,7 @@ class MainWindow(QMainWindow):
         applied = 0
         overrides = payload.get("values") or {}
         state_overrides = payload.get("state_values") or {}
-        if candidate.category == "暗金":
+        if candidate.category.startswith("暗金"):
             slug = candidate.key
             if not self._select_slug(slug):
                 self.search_edit.clear()
@@ -6622,13 +6719,18 @@ class MainWindow(QMainWindow):
                         socket_value,
                     ):
                         applied += 1
+        elif candidate.category == "符文之语":
+            applied = self._apply_ocr_runeword(
+                candidate,
+                variables,
+                payload,
+            )
         else:
             QMessageBox.information(
                 self,
                 "OCR 结果已保留",
                 f"已识别为“{candidate.name}”（{candidate.category}）。\n\n"
-                "当前版本先支持暗金和套装的自动回填；"
-                "其他类型可在识别窗口中查看规范化结果。",
+                "没有找到对应的查价页面。",
             )
             return
         self.footer_status.setText(
@@ -6641,93 +6743,825 @@ class MainWindow(QMainWindow):
         payload: dict,
     ) -> None:
         base_name = identity.base_name
-        row = next(
-            (
-                item for item in base_info.BASE_ROWS
-                if base_name in (item.get("names") or ())
-            ),
-            None,
-        )
-        item_type = (row or {}).get("item_type") or ""
         values = payload.get("values") or {}
-        if item_type == "phlm":
-            self.current_mode = "barbarian_helmet"
-            self.show_barbarian_helmet_search()
-            form = values.get("form") or ""
-            if form:
-                self._select_combo_data(self.barbarian_form_combo, form)
-            sockets = str(values.get("sockets") or "")
-            if sockets == "3":
-                self._select_combo_data(
-                    self.barbarian_socket_combo,
-                    "天然3孔",
-                )
-            elif sockets == "0":
-                self._select_combo_data(
-                    self.barbarian_socket_combo,
-                    "无孔/任务3孔",
-                )
-            enhanced_defense = values.get("enhanced_defense") or ""
-            if enhanced_defense:
-                self.barbarian_ed_min_edit.setText(str(enhanced_defense))
-                self.barbarian_ed_max_edit.setText(str(enhanced_defense))
-            bc = values.get(
-                "base_skill:staff_skill:barbarian_helm:bc"
-            )
-            fi = values.get(
-                "base_skill:staff_skill:barbarian_helm:fi"
-            )
-            self.barbarian_bc_check.setChecked(bool(bc))
-            self.barbarian_fi_check.setChecked(bool(fi))
-            self.footer_status.setText(
-                f"OCR 已带入野蛮人头盔：{base_name}"
+        route = ocr_query_apply.white_base_route(
+            base_name,
+            form=str(values.get("form") or ""),
+        )
+        if route is None:
+            QMessageBox.information(
+                self,
+                "白装结果已识别",
+                f"已识别为“{base_name}”，但这个底材不在现有查价页面中。",
             )
             return
-        selected_base = next(
-            (
-                item for item in white_weapon_bases.ALL_BASES
-                if base_name in item.get("aliases", ())
-            ),
-            None,
-        )
-        if selected_base is not None:
-            weapon_kind = selected_base.get("weapon_kind") or ""
-            code = selected_base.get("code") or ""
-            if (
-                weapon_kind in selected_weapon_query.BY_KIND
-                and code in {
-                    base["code"]
-                    for base in selected_weapon_query.BY_KIND[weapon_kind]
-                }
-            ):
-                self.current_mode = "selected_weapon"
-                self.show_selected_weapon_search(weapon_kind, code)
-                form = values.get("form") or ""
-                if form:
-                    self._select_combo_data(
-                        self.selected_form_combo,
-                        form,
-                    )
-                sockets = values.get("sockets") or ""
-                if sockets.isdigit():
-                    index = int(sockets)
-                    if 0 <= index < len(self.selected_socket_checks):
-                        self.selected_socket_checks[index].setChecked(True)
-                enhanced = values.get("enhanced_damage") or ""
-                if enhanced:
-                    self.selected_ed_min_edit.setText(str(enhanced))
-                    self.selected_ed_max_edit.setText(str(enhanced))
-                self.footer_status.setText(
-                    f"OCR 已带入{weapon_kind}底材：{base_name}"
-                )
+        form = str(values.get("form") or "有形")
+        sockets = str(values.get("sockets") or "")
+        ed = str(values.get("enhanced_defense") or values.get("enhanced_damage") or "")
+        edur = str(values.get("enhanced_durability") or "")
+        defense = str(values.get("defense") or "")
+        ar = str(values.get("attack_rating") or "")
+        resistance = str(values.get("all_resistance") or "")
+        skills = self._ocr_base_skill_levels(payload)
+        applied = 0
+
+        def set_pair(
+            low,
+            high,
+            value: str,
+        ) -> None:
+            nonlocal applied
+            if not value:
                 return
-        QMessageBox.information(
-            self,
-            "白装结果已识别",
-            f"已识别为“{base_name}”，但该底材类型尚未接入"
-            "自动带入查价设置。\n\n"
-            "结果仍保留在识别工作区中。",
+            low.setText(value)
+            high.setText(value)
+            applied += 1
+
+        def select(combo, value: str) -> None:
+            nonlocal applied
+            if value and self._select_combo_data(combo, value):
+                applied += 1
+
+        def check_socket(checks, value: str, zero_label="0孔") -> None:
+            nonlocal applied
+            if not value.isdigit():
+                return
+            number = int(value)
+            if 0 <= number < len(checks):
+                checks[number].setChecked(True)
+                applied += 1
+
+        if route.mode == "helmet_base":
+            self.show_helmet_search()
+            select(self.helmet_base_combo, route.base_code)
+            select(self.helmet_form_combo, form)
+            set_pair(self.helmet_defense_min_edit, self.helmet_defense_max_edit, defense)
+            set_pair(self.helmet_ed_min_edit, self.helmet_ed_max_edit, ed)
+        elif route.mode == "barbarian_helmet":
+            self.show_barbarian_helmet_search()
+            select(self.barbarian_form_combo, form)
+            if sockets == "3":
+                select(self.barbarian_socket_combo, "天然3孔")
+            elif sockets == "0":
+                select(self.barbarian_socket_combo, "无孔/任务3孔")
+            set_pair(self.barbarian_ed_min_edit, self.barbarian_ed_max_edit, ed)
+            self.barbarian_bc_check.setChecked(self._ocr_skill(skills, "战斗指挥", "BC") > 0)
+            self.barbarian_fi_check.setChecked(self._ocr_skill(skills, "寻找物品", "FI") > 0)
+        elif route.mode == "druid_helmet":
+            self.show_druid_helmet_search()
+            for name, level in skills.items():
+                index = self.druid_skill_combo.findData(name)
+                if index >= 0:
+                    self.druid_skill_combo.setCurrentIndex(index)
+                    applied += 1
+                    break
+            select(self.druid_socket_combo, "天然3孔" if sockets == "3" else "无孔/任务3孔" if sockets == "0" else "")
+            select(self.druid_form_combo, form)
+            set_pair(self.druid_ed_min_edit, self.druid_ed_max_edit, ed)
+        elif route.mode == "mercenary_body_armor":
+            self.show_body_armor_search()
+            select(self.body_base_combo, route.base_code)
+            set_pair(self.body_defense_min_edit, self.body_defense_max_edit, defense)
+            set_pair(self.body_ed_min_edit, self.body_ed_max_edit, ed)
+            if sockets == "0":
+                self.body_socket_0_check.setChecked(True)
+                applied += 1
+            elif sockets == "3":
+                self.body_socket_3_check.setChecked(True)
+                applied += 1
+            elif sockets == "4":
+                self.body_socket_4_check.setChecked(True)
+                applied += 1
+        elif route.mode == "character_body_armor":
+            self.show_character_body_search()
+            select(self.character_body_base_combo, route.base_code)
+            set_pair(self.character_body_defense_min_edit, self.character_body_defense_max_edit, defense)
+            set_pair(self.character_body_ed_min_edit, self.character_body_ed_max_edit, ed)
+            set_pair(self.character_body_durability_min_edit, self.character_body_durability_max_edit, edur)
+            if sockets == "0":
+                self.character_body_socket_0_check.setChecked(True)
+                applied += 1
+            elif sockets == "3":
+                self.character_body_socket_3_check.setChecked(True)
+                applied += 1
+            elif sockets == "4":
+                self.character_body_socket_4_check.setChecked(True)
+                applied += 1
+        elif route.mode == "monarch_shield":
+            self.show_monarch_shield_search()
+            select(self.monarch_form_combo, form)
+            set_pair(self.monarch_defense_min_edit, self.monarch_defense_max_edit, defense)
+            set_pair(self.monarch_ed_min_edit, self.monarch_ed_max_edit, ed)
+            for value, checkbox in (
+                ("0", self.monarch_socket_0_check),
+                ("3", self.monarch_socket_3_check),
+                ("4", self.monarch_socket_4_check),
+            ):
+                if sockets == value:
+                    checkbox.setChecked(True)
+                    applied += 1
+        elif route.mode == "paladin_shield":
+            self.show_paladin_shield_search()
+            select(self.paladin_shield_base_combo, route.base_code)
+            set_pair(self.paladin_resistance_min_edit, self.paladin_resistance_max_edit, resistance)
+            set_pair(self.paladin_ed_min_edit, self.paladin_ed_max_edit, ed)
+            for value, checkbox in (
+                ("0", self.paladin_socket_0_check),
+                ("3", self.paladin_socket_3_check),
+                ("4", self.paladin_socket_4_check),
+            ):
+                if sockets == value:
+                    checkbox.setChecked(True)
+                    applied += 1
+        elif route.mode == "warlock_book":
+            self.show_warlock_book_search()
+            self._select_first_skill(self.warlock_skill_combo, skills)
+            select(self.warlock_socket_combo, "天然2孔" if sockets == "2" else "无孔/任务2孔" if sockets == "0" else "")
+            select(self.warlock_form_combo, form)
+        elif route.mode == "necro_head":
+            self.show_necro_head_search()
+            self._select_first_skill(self.necro_skill_combo, skills)
+            select(self.necro_socket_combo, "天然2孔" if sockets == "2" else "无孔/任务2孔" if sockets == "0" else "")
+            select(self.necro_form_combo, form)
+        elif route.mode == "bow_elite":
+            self.show_bow_search(route.base_code)
+            self.bow_amazon_skill_check.setChecked(self._ocr_skill(skills, "弓") >= 3)
+            set_pair(self.bow_ed_min_edit, self.bow_ed_max_edit, ed)
+            set_pair(self.bow_ar_min_edit, self.bow_ar_max_edit, ar)
+            check_socket(self.bow_socket_checks, sockets)
+        elif route.mode == "polearm_elite":
+            self.show_polearm_search(route.base_code)
+            select(self.polearm_form_combo, form)
+            set_pair(self.polearm_ed_min_edit, self.polearm_ed_max_edit, ed)
+            set_pair(self.polearm_ar_min_edit, self.polearm_ar_max_edit, ar)
+            check_socket(self.polearm_socket_checks, sockets)
+        elif route.mode == "selected_weapon":
+            self.show_selected_weapon_search(route.weapon_kind, route.base_code)
+            select(self.selected_form_combo, form)
+            self.selected_amazon_skill_check.setChecked(self._ocr_skill(skills, "标枪", "长矛") >= 3)
+            set_pair(self.selected_ed_min_edit, self.selected_ed_max_edit, ed)
+            set_pair(self.selected_ar_min_edit, self.selected_ar_max_edit, ar)
+            check_socket(self.selected_socket_checks, sockets)
+        elif route.mode == "wand_skill":
+            self.show_wand_search(route.base_code)
+            poison = self._ocr_skill(skills, "剧毒新星")
+            if poison > 0 and self._ocr_skill(skills, "骨矛") == 0:
+                select(self.wand_skill_combo, "剧毒新星")
+            else:
+                select(self.wand_skill_combo, "骨矛")
+                self.wand_skill_1_edit.setText(str(self._ocr_skill(skills, "骨矛") or 3))
+                self.wand_skill_2_edit.setText(str(self._ocr_skill(skills, "骨魂") or 3))
+            self.wand_socket_0_check.setChecked(sockets == "0")
+            self.wand_socket_2_check.setChecked(sockets == "2")
+        elif route.mode == "scepter_skill":
+            self.show_scepter_search()
+            select(self.scepter_base_combo, route.base_code)
+            hammer = self._ocr_skill(skills, "祝福之锤")
+            fist = self._ocr_skill(skills, "天堂之拳")
+            if fist > 0 and hammer == 0:
+                select(self.scepter_route_combo, "天堂之拳")
+                self.scepter_skill_1_edit.setText(str(fist or 3))
+                self.scepter_skill_2_edit.setText(str(self._ocr_skill(skills, "圣光弹")))
+            else:
+                select(self.scepter_route_combo, "祝福之锤")
+                self.scepter_skill_1_edit.setText(str(hammer or 3))
+                self.scepter_skill_2_edit.setText(str(self._ocr_skill(skills, "专注")))
+            self.scepter_socket_0_check.setChecked(sockets == "0")
+            self.scepter_socket_4_check.setChecked(sockets == "4")
+            self.scepter_socket_5_check.setChecked(sockets == "5")
+            select(self.scepter_form_combo, form)
+        elif route.mode == "small_scepter":
+            self.show_small_scepter_search()
+            select(self.small_scepter_base_combo, route.base_code)
+            select(self.small_scepter_form_combo, form)
+            check_socket(self.small_scepter_socket_checks, sockets)
+            set_pair(self.small_scepter_ed_min_edit, self.small_scepter_ed_max_edit, ed)
+            set_pair(self.small_scepter_ar_min_edit, self.small_scepter_ar_max_edit, ar)
+            set_pair(self.small_scepter_durability_min_edit, self.small_scepter_durability_max_edit, edur)
+        elif route.mode == "dagger_skill":
+            self.show_dagger_search()
+            select(self.dagger_base_combo, route.base_code)
+            self.dagger_abyss_edit.setText(str(self._ocr_skill(skills, "深渊") or 3))
+            self.dagger_chain_edit.setText(str(self._ocr_skill(skills, "瘴气锁链")))
+            self.dagger_socket_0_check.setChecked(sockets == "0")
+            self.dagger_socket_3_check.setChecked(sockets == "3")
+            select(self.dagger_form_combo, form)
+        elif route.mode == "claw_skill":
+            self.show_claw_search(route.base_code)
+            for name, level in list(skills.items())[:3]:
+                if name in claw_query.SKILL_NAME_SET:
+                    self.claw_skill_editor.add_skill(name, max(1, level))
+            select(self.claw_form_combo, form)
+            self.claw_socket_0_check.setChecked(sockets == "0")
+            self.claw_socket_3_check.setChecked(sockets == "3")
+        self.current_mode = {
+            "helmet_base": "helmet",
+        }.get(route.mode, route.mode)
+        self.footer_status.setText(
+            f"OCR 已带入白装底材：{base_name}"
+            + (f"，{applied} 项" if applied else "")
         )
+
+    def _ocr_base_skill_levels(self, payload: dict) -> dict[str, int]:
+        result = {}
+        base = payload.get("base")
+        for field in getattr(base, "fields", ()):
+            if not field.label.startswith("底材技能"):
+                continue
+            name = field.label.split(" · ", 1)[-1].strip()
+            value = re.search(r"\d+", field.value or "")
+            if name and value:
+                result[name] = int(value.group(0))
+        for key, text in (payload.get("values") or {}).items():
+            if not str(key).startswith("base_skill:"):
+                continue
+            value = re.search(r"\d+", str(text or ""))
+            if value is None:
+                continue
+            suffix = str(key).rsplit(":", 1)[-1]
+            name = {
+                "bc": "战斗指挥 BC",
+                "bo": "战斗命令 BO",
+                "fi": "寻找物品 FI",
+                "speed": "增强速度",
+            }.get(suffix, suffix)
+            result.setdefault(name, int(value.group(0)))
+        return result
+
+    @staticmethod
+    def _ocr_skill(skills: dict[str, int], *aliases: str) -> int:
+        for name, value in skills.items():
+            if any(alias in name for alias in aliases):
+                return value
+        return 0
+
+    def _select_first_skill(
+        self,
+        combo: QComboBox,
+        skills: dict[str, int],
+    ) -> None:
+        for name in skills:
+            index = combo.findData(name)
+            if index >= 0:
+                combo.setCurrentIndex(index)
+                return
+
+    def _apply_ocr_runeword(
+        self,
+        candidate,
+        variables,
+        payload: dict,
+    ) -> int:
+        route = ocr_query_apply.runeword_route(candidate.key)
+        if route is None:
+            return 0
+        identity = payload.get("identity")
+        base_name = getattr(identity, "base_name", "")
+        values = payload.get("values") or {}
+        base_row = base_info._base_row(base_name) or {}
+        base_code = str(base_row.get("code") or "")
+        form = str(values.get("form") or "有形")
+        ed = str(values.get("enhanced_defense") or values.get("enhanced_damage") or "")
+        edur = str(values.get("enhanced_durability") or "")
+        defense = str(values.get("defense") or "")
+        resistance = str(values.get("all_resistance") or "")
+        ar = str(values.get("attack_rating") or "")
+        skills = self._ocr_base_skill_levels(payload)
+
+        def pair(low, high, value: str) -> None:
+            if value:
+                low.setText(value)
+                high.setText(value)
+
+        def fill_variables(mapping) -> int:
+            total = 0
+            if variables is None:
+                return total
+            for low, high, definition in mapping.values():
+                label = core.equipment_query._clean(
+                    definition.get("label") or ""
+                )
+                match = next(
+                    (
+                        row for row in variables.matches
+                        if core.equipment_query._clean(
+                            row.definition.label
+                        ) == label
+                    ),
+                    None,
+                )
+                if match is None:
+                    continue
+                value = (payload.get("values") or {}).get(label)
+                if value is None and match.status == "matched":
+                    value = match.value
+                if value is None:
+                    continue
+                low.setText(str(value))
+                high.setText(str(value))
+                total += 1
+            return total
+
+        if route.mode == "shield_runeword":
+            self.show_shield_runeword(route.runeword_key)
+            if base_code == str(offhand_shield_query.MONARCH_BASE["code"]):
+                base_type = "monarch"
+            elif base_code in ocr_query_apply.PALADIN_SHIELD_CODES:
+                base_type = "paladin_elite"
+            elif base_code in ocr_query_apply.NECRO_HEAD_CODES:
+                base_type = "necro_head"
+            elif base_code in ocr_query_apply.WARLOCK_BOOK_CODES:
+                base_type = "warlock_book"
+            elif int(base_row.get("max_sockets") or 0) >= 3:
+                base_type = "general3"
+            else:
+                base_type = "general2"
+            self._select_combo_data(self.runeword_base_type_combo, base_type)
+            self._refresh_runeword_bases()
+            self._select_combo_data(self.runeword_base_combo, base_code)
+            self._select_combo_data(self.runeword_form_combo, form)
+            pair(self.runeword_res_min_edit, self.runeword_res_max_edit, resistance)
+            pair(self.runeword_base_ed_min_edit, self.runeword_base_ed_max_edit, ed)
+            pair(self.runeword_durability_min_edit, self.runeword_durability_max_edit, edur)
+            pair(self.runeword_def_min_edit, self.runeword_def_max_edit, defense)
+            self._select_first_skill(self.runeword_skill_combo, skills)
+            return fill_variables(self.runeword_variable_inputs) + 6
+        if route.mode == "helmet_runeword":
+            self.show_helmet_runeword(route.runeword_key)
+            base_type = (
+                "barbarian"
+                if base_code in ocr_query_apply.BARBARIAN_HELMET_CODES
+                else "druid"
+                if base_code in ocr_query_apply.DRUID_HELMET_CODES
+                else "general"
+            )
+            self._select_combo_data(
+                self.helmet_runeword_base_type_combo,
+                base_type,
+            )
+            self._refresh_helmet_runeword_bases()
+            self._select_combo_data(
+                self.helmet_runeword_base_combo,
+                base_code,
+            )
+            self._select_combo_data(
+                self.helmet_runeword_form_combo,
+                form,
+            )
+            pair(
+                self.helmet_runeword_ed_min_edit,
+                self.helmet_runeword_ed_max_edit,
+                ed,
+            )
+            pair(
+                self.helmet_runeword_durability_min_edit,
+                self.helmet_runeword_durability_max_edit,
+                edur,
+            )
+            pair(
+                self.helmet_runeword_def_min_edit,
+                self.helmet_runeword_def_max_edit,
+                defense,
+            )
+            self._select_first_skill(
+                self.helmet_runeword_skill_combo,
+                skills,
+            )
+            return fill_variables(
+                self.helmet_runeword_variable_inputs
+            ) + 4
+        if route.mode == "body_runeword":
+            self.show_body_runeword(route.runeword_key)
+            self._select_combo_data(
+                self.body_runeword_base_combo,
+                base_code,
+            )
+            self._select_combo_data(
+                self.body_runeword_form_combo,
+                form,
+            )
+            pair(
+                self.body_runeword_ed_min_edit,
+                self.body_runeword_ed_max_edit,
+                ed,
+            )
+            pair(
+                self.body_runeword_durability_min_edit,
+                self.body_runeword_durability_max_edit,
+                edur,
+            )
+            pair(
+                self.body_runeword_def_min_edit,
+                self.body_runeword_def_max_edit,
+                defense,
+            )
+            return fill_variables(
+                self.body_runeword_variable_inputs
+            ) + 3
+        if route.mode == "weapon_runeword":
+            self.show_weapon_runeword(route.runeword_key)
+            weapon = next(
+                (
+                    row for row in white_weapon_bases.ALL_BASES
+                    if row.get("code") == base_code
+                ),
+                None,
+            )
+            kind = str((weapon or {}).get("weapon_kind") or "")
+            self._select_combo_data(
+                self.weapon_runeword_kind_combo,
+                kind,
+            )
+            self._refresh_weapon_runeword_bases()
+            self._select_combo_data(
+                self.weapon_runeword_base_combo,
+                base_code,
+            )
+            self._select_combo_data(
+                self.weapon_runeword_form_combo,
+                form,
+            )
+            pair(
+                self.weapon_runeword_ed_min_edit,
+                self.weapon_runeword_ed_max_edit,
+                ed,
+            )
+            pair(
+                self.weapon_runeword_ar_min_edit,
+                self.weapon_runeword_ar_max_edit,
+                ar,
+            )
+            pair(
+                self.weapon_runeword_durability_min_edit,
+                self.weapon_runeword_durability_max_edit,
+                edur,
+            )
+            amazon = self._ocr_skill(skills, "弓")
+            if self.weapon_runeword_base_skill_container.isVisible():
+                self.weapon_runeword_base_skill_check.setChecked(
+                    amazon >= 3
+                )
+            for name in skills:
+                if name in claw_query.SKILL_NAME_SET:
+                    tree = next(
+                        (
+                            tree_name
+                            for tree_name, names
+                            in claw_query.SKILL_NAMES_BY_TREE.items()
+                            if name in names
+                        ),
+                        "",
+                    )
+                    self._select_combo_data(
+                        self.weapon_runeword_claw_tree_combo,
+                        tree,
+                    )
+                    self._refresh_weapon_runeword_claw_skills()
+                    self._select_combo_data(
+                        self.weapon_runeword_claw_skill_combo,
+                        name,
+                    )
+                    break
+            return fill_variables(
+                self.weapon_runeword_variable_inputs
+            ) + 4
+        return 0
+
+    def _apply_ocr_magic(
+        self,
+        identity,
+        payload: dict,
+    ) -> bool:
+        affixes = payload.get("affixes")
+        matches = tuple(getattr(affixes, "matches", ()))
+        route = ocr_query_apply.magic_route(
+            getattr(identity, "base_name", ""),
+            getattr(identity, "quality", ""),
+            condition_count=len(matches),
+        )
+        if route is None:
+            return False
+        base = payload.get("base")
+        values = payload.get("values") or {}
+        form = str(values.get("form") or "有形")
+        sockets = str(values.get("sockets") or "")
+        defense = str(values.get("defense") or "")
+        if route.mode == "grand_charm_blue":
+            self.show_grand_charm()
+        elif route.mode == "small_charm_blue":
+            self.show_small_charm()
+        elif route.mode == "blue_jewel":
+            self.show_blue_jewel()
+        elif route.mode == "rare_jewel":
+            self.show_rare_jewel()
+        elif route.mode == "blue_accessory":
+            self.show_blue_accessory(route.slot)
+        elif route.mode == "blue_armor":
+            self.show_blue_armor(route.family)
+            self._select_combo_data(self.blue_armor_base_combo, route.base_code)
+            self._select_combo_data(self.blue_armor_form_combo, form)
+            self._select_combo_data(self.blue_armor_socket_combo, sockets)
+            self.blue_armor_defense_min.clear()
+            self.blue_armor_defense_max.clear()
+            if defense:
+                self.blue_armor_defense_min.setText(defense)
+                self.blue_armor_defense_max.setText(defense)
+        elif route.mode == "blue_helmet":
+            self.show_blue_helmet(route.family)
+            self._select_combo_data(self.blue_helmet_base_combo, route.base_code)
+            self._select_combo_data(self.blue_helmet_form_combo, form)
+            self._select_combo_data(self.blue_helmet_socket_combo, sockets)
+        elif route.mode == "blue_weapon":
+            self.show_blue_weapon(route.weapon_kind)
+            self._select_combo_data(self.blue_weapon_base_combo, route.base_code)
+            self._select_combo_data(self.blue_weapon_form_combo, form)
+            self._select_combo_data(self.blue_weapon_socket_combo, sockets)
+        elif route.mode in {"yellow_accessory", "crafted"}:
+            if route.mode == "crafted":
+                self.show_crafted(route.slot, route.weapon_kind)
+            else:
+                self.show_yellow_accessory(route.slot, route.weapon_kind)
+            self._select_combo_data(
+                self.yellow_accessory_base_combo,
+                route.base_code,
+            )
+            self._select_combo_data(
+                self.yellow_accessory_form_combo,
+                form,
+            )
+            self._select_combo_data(
+                self.yellow_accessory_socket_combo,
+                sockets,
+            )
+        else:
+            return False
+        applied = self._ocr_add_magic_conditions(
+            route.mode,
+            matches,
+            values,
+        )
+        self.footer_status.setText(
+            f"OCR 已带入魔法/亮金装备：{getattr(identity, 'base_name', '')}"
+            f"，{applied} 条词条"
+        )
+        return True
+
+    def _ocr_add_magic_conditions(
+        self,
+        mode: str,
+        matches,
+        overrides: dict,
+    ) -> int:
+        if mode == "grand_charm_blue":
+            return self._ocr_add_from_page(
+                self.grand_charm_category_combo,
+                self.grand_charm_affix_combo,
+                self.grand_charm_add_button,
+                self.grand_charm_condition_widgets,
+                self._refresh_grand_charm_affix_options,
+                lambda category: grand_charm_query.affixes_for_category(
+                    category,
+                    self.grand_charm_profession_combo.currentData() or "",
+                ),
+                matches,
+                overrides,
+                prepare=self._ocr_prepare_grand_charm,
+            )
+        if mode == "small_charm_blue":
+            return self._ocr_add_from_page(
+                self.small_charm_category_combo,
+                self.small_charm_affix_combo,
+                self.small_charm_add_button,
+                self.small_charm_condition_widgets,
+                self._refresh_small_charm_options,
+                small_charm_query.affixes_for_category,
+                matches,
+                overrides,
+            )
+        if mode == "blue_jewel":
+            return self._ocr_add_from_page(
+                self.blue_jewel_category_combo,
+                self.blue_jewel_affix_combo,
+                self.blue_jewel_add_button,
+                self.blue_jewel_condition_widgets,
+                self._refresh_blue_jewel_options,
+                blue_jewel_query.affixes_for_category,
+                matches,
+                overrides,
+            )
+        if mode == "rare_jewel":
+            return self._ocr_add_from_page(
+                self.rare_jewel_category_combo,
+                self.rare_jewel_affix_combo,
+                self.rare_jewel_add_button,
+                self.rare_jewel_condition_widgets,
+                self._refresh_rare_jewel_options,
+                rare_jewel_query.affixes_for_category,
+                matches,
+                overrides,
+            )
+        if mode == "blue_accessory":
+            return self._ocr_add_from_page(
+                self.blue_accessory_category_combo,
+                self.blue_accessory_affix_combo,
+                self.blue_accessory_add_button,
+                self.blue_accessory_condition_widgets,
+                self._refresh_blue_accessory_options,
+                lambda category: blue_accessory_query.affixes_for_category(
+                    self.current_blue_accessory_slot,
+                    category,
+                ),
+                matches,
+                overrides,
+            )
+        if mode == "blue_armor":
+            return self._ocr_add_from_page(
+                self.blue_armor_category_combo,
+                self.blue_armor_affix_combo,
+                self.blue_armor_add_button,
+                self.blue_armor_condition_widgets,
+                self._refresh_blue_armor_options,
+                lambda category: blue_armor_query.affixes_for_category(
+                    self.current_blue_armor_family,
+                    category,
+                ),
+                matches,
+                overrides,
+            )
+        if mode == "blue_helmet":
+            return self._ocr_add_from_page(
+                self.blue_helmet_category_combo,
+                self.blue_helmet_affix_combo,
+                self.blue_helmet_add_button,
+                self.blue_helmet_condition_widgets,
+                self._refresh_blue_helmet_options,
+                lambda category: blue_helmet_query.affixes_for_category(
+                    self.current_blue_helmet_family,
+                    category,
+                ),
+                matches,
+                overrides,
+            )
+        if mode == "blue_weapon":
+            return self._ocr_add_from_page(
+                self.blue_weapon_category_combo,
+                self.blue_weapon_affix_combo,
+                self.blue_weapon_add_button,
+                self.blue_weapon_condition_widgets,
+                self._refresh_blue_weapon_options,
+                lambda category: blue_weapon_query.affixes_for_category(
+                    category,
+                    self.current_blue_weapon_category,
+                ),
+                matches,
+                overrides,
+            )
+        if mode in {"yellow_accessory", "crafted"}:
+            provider = (
+                crafted_query.affixes_for_category
+                if mode == "crafted"
+                else yellow_accessory_query.affixes_for_category
+            )
+            return self._ocr_add_from_page(
+                self.yellow_accessory_category_combo,
+                self.yellow_accessory_affix_combo,
+                self.yellow_accessory_add_button,
+                self.yellow_accessory_condition_widgets,
+                self._refresh_yellow_accessory_options,
+                lambda category: provider(
+                    category,
+                    self.current_yellow_accessory_slot,
+                    self.current_yellow_weapon_category,
+                ),
+                matches,
+                overrides,
+            )
+        return 0
+
+    def _ocr_add_from_page(
+        self,
+        category_combo: QComboBox,
+        affix_combo: QComboBox,
+        add_button,
+        widgets: dict,
+        refresh,
+        provider,
+        matches,
+        overrides: dict,
+        *,
+        prepare=None,
+    ) -> int:
+        added = 0
+        for match in matches:
+            if match.status != "matched" or match.value is None:
+                continue
+            selected = False
+            for category_index in range(category_combo.count()):
+                category_combo.setCurrentIndex(category_index)
+                category = category_combo.currentData() or ""
+                if prepare is not None:
+                    prepare(match, category)
+                refresh()
+                candidates = tuple(provider(category))
+                best = None
+                best_index = -1
+                for option_index in range(affix_combo.count()):
+                    key = affix_combo.itemData(option_index)
+                    candidate = next(
+                        (
+                            row for row in candidates
+                            if row.get("key") == key
+                        ),
+                        None,
+                    )
+                    if candidate is None:
+                        continue
+                    score = ocr_query_apply.condition_match_score(
+                        match,
+                        candidate,
+                    )
+                    if best is None or score > best[0]:
+                        best = (score, candidate)
+                        best_index = option_index
+                if best is None or best[0] <= 0:
+                    continue
+                affix_combo.setCurrentIndex(best_index)
+                add_button.click()
+                data = widgets.get(best[1]["key"])
+                if data is None:
+                    continue
+                text = (
+                    overrides.get(match.definition.key)
+                    or match.value_text
+                    or str(match.value)
+                )
+                number = re.search(r"[-+]?\d+(?:\.\d+)?", text)
+                if number is None:
+                    number_text = str(match.value)
+                else:
+                    number_text = number.group(0).lstrip("+")
+                if len(data) == 3 and isinstance(data[1], dict):
+                    component_inputs = data[1]
+                    for component_key, inputs in component_inputs.items():
+                        component_definition = inputs[2]
+                        if ocr_query_apply.condition_match_score(
+                            match,
+                            component_definition,
+                        ) > 0:
+                            inputs[0].setText(number_text)
+                            inputs[1].setText(number_text)
+                            break
+                else:
+                    data[1].setText(number_text)
+                    data[2].setText(number_text)
+                added += 1
+                selected = True
+                break
+            if not selected:
+                continue
+        return added
+
+    def _ocr_prepare_grand_charm(self, match, category: str) -> None:
+        if category != "技能类":
+            return
+        source = getattr(match.definition, "key", "")
+        if source.startswith("skill_tab:"):
+            source = source.split(":", 1)[1]
+        prefix = source.split("_", 1)[0]
+        profession = {
+            "amazon": "亚马逊",
+            "sorceress": "法师",
+            "necromancer": "死灵法师",
+            "paladin": "圣骑士",
+            "barbarian": "野蛮人",
+            "druid": "德鲁伊",
+            "assassin": "刺客",
+            "warlock": "术士",
+        }.get(prefix, "")
+        if profession:
+            self._select_combo_data(
+                self.grand_charm_profession_combo,
+                profession,
+            )
+
+    def _apply_ocr_currency(
+        self,
+        identity,
+        payload: dict,
+    ) -> bool:
+        route = ocr_query_apply.currency_route(
+            payload.get("lines") or ()
+        )
+        if route is None:
+            return False
+        item = currency_query.item_for(route.currency_key)
+        self.show_currency({
+            "item_key": item["key"],
+            "card": item["card"],
+            "label": item["label"],
+        })
+        self.footer_status.setText(f"OCR 已带入通货：{item['label']}")
+        return True
 
     def _on_tree_item_clicked(
         self,
@@ -6941,6 +7775,23 @@ class MainWindow(QMainWindow):
         high.setPlaceholderText(str(maximum))
         low.setProperty("default_value", str(minimum))
         high.setProperty("default_value", str(maximum))
+
+    def _populate_grouped_affix_combo(
+        self,
+        combo: QComboBox,
+        affixes,
+    ) -> None:
+        combo.clear()
+        current_group = ""
+        for affix in affixes:
+            group = affix.get("group") or ""
+            if group and group != current_group:
+                combo.addItem(f"──────── {group} ────────", None)
+                item = combo.model().item(combo.count() - 1)
+                if item is not None:
+                    item.setEnabled(False)
+                current_group = group
+            combo.addItem(affix["label"], affix["key"])
 
     def _refresh_grand_charm_professions(self, *_args) -> None:
         is_skill = (
@@ -7433,15 +8284,13 @@ class MainWindow(QMainWindow):
 
     def _refresh_blue_accessory_options(self, *_args) -> None:
         category = self.blue_accessory_category_combo.currentData() or ""
-        self.blue_accessory_affix_combo.clear()
-        for affix in blue_accessory_query.affixes_for_category(
-            self.current_blue_accessory_slot,
-            category,
-        ):
-            self.blue_accessory_affix_combo.addItem(
-                affix["label"],
-                affix["key"],
-            )
+        self._populate_grouped_affix_combo(
+            self.blue_accessory_affix_combo,
+            blue_accessory_query.affixes_for_category(
+                self.current_blue_accessory_slot,
+                category,
+            ),
+        )
         self._refresh_blue_accessory_add_button()
 
     def _refresh_blue_accessory_add_button(self, *_args) -> None:
@@ -7534,7 +8383,7 @@ class MainWindow(QMainWindow):
         )
         self.blue_accessory_title.setText(title)
         self.blue_accessory_meta.setText(
-            "蓝色品质 · 单前缀 + 单后缀 · 固定使用非赛季挂单"
+            "蓝色品质 · 单前缀 + 单后缀 · 跟随全局区服选择"
         )
         self._clear_blue_accessory_conditions()
         self.blue_accessory_category_combo.blockSignals(True)
@@ -7963,8 +8812,10 @@ class MainWindow(QMainWindow):
                 affix for affix in affixes
                 if affix["key"] in allowed
             )
-        for affix in affixes:
-            self.yellow_accessory_affix_combo.addItem(affix["label"], affix["key"])
+        self._populate_grouped_affix_combo(
+            self.yellow_accessory_affix_combo,
+            affixes,
+        )
         self._refresh_yellow_accessory_add_button()
 
     def _refresh_yellow_accessory_add_button(self, *_args) -> None:
@@ -8462,6 +9313,26 @@ class MainWindow(QMainWindow):
         maximum_edit.setPlaceholderText(str(maximum))
         minimum_edit.setProperty("default_value", str(minimum))
         maximum_edit.setProperty("default_value", str(maximum))
+
+    def _refresh_implicit_defense_bounds(self, *_args) -> None:
+        detail = self.current_detail or {}
+        bounds = detail.get("defense_bounds") or {}
+        widgets = self.variable_inputs.get("防御")
+        if not bounds or widgets is None:
+            return
+        form_combo = self.state_combos.get("形态")
+        form = form_combo.currentData() if form_combo is not None else ""
+        if form == "有型":
+            form = "有形"
+        selected = bounds.get(form or "不限") or bounds.get("不限") or []
+        if len(selected) != 2:
+            return
+        self._set_defense_placeholders(
+            widgets[0],
+            widgets[1],
+            int(selected[0]),
+            int(selected[1]),
+        )
 
     @staticmethod
     def _parse_optional_defense(
@@ -9736,8 +10607,16 @@ class MainWindow(QMainWindow):
                         combo.addItem(option, option)
                 state_row.addWidget(combo, 1)
                 self.state_combos[key] = combo
+            if (
+                detail.get("implicit_defense")
+                and "形态" in self.state_combos
+            ):
+                self.state_combos["形态"].currentIndexChanged.connect(
+                    self._refresh_implicit_defense_bounds
+                )
             state_layout.addLayout(state_row)
             self.detail_layout.addWidget(state_box)
+            self._refresh_implicit_defense_bounds()
 
         fetch_box, fetch_layout = self._new_block("stateBlock")
         words = " / ".join(detail["search"]) or "未配置检索词"
@@ -9920,6 +10799,31 @@ class MainWindow(QMainWindow):
             if low_text or high_text:
                 low = float(low_text or low_input.property("default_value"))
                 high = float(high_text or high_input.property("default_value"))
+                if variable.get("implicit"):
+                    form_combo = self.state_combos.get("形态")
+                    form = (
+                        form_combo.currentData()
+                        if form_combo is not None
+                        else ""
+                    )
+                    if form == "有型":
+                        form = "有形"
+                    allowed = (
+                        (self.current_detail or {})
+                        .get("defense_bounds", {})
+                        .get(form or "不限")
+                    )
+                    if low > high:
+                        raise ValueError("防御范围的低值不能大于高值。")
+                    if (
+                        isinstance(allowed, list)
+                        and len(allowed) == 2
+                        and (low < allowed[0] or high > allowed[1])
+                    ):
+                        raise ValueError(
+                            "防御范围超出当前形态允许值："
+                            f"{allowed[0]}–{allowed[1]}。"
+                        )
                 ranges[variable["key"]] = (low, high)
 
         states = {}
@@ -11874,7 +12778,7 @@ class MainWindow(QMainWindow):
             slot=self.current_blue_accessory_slot,
             source=self.source_mode,
             conditions=tuple(conditions),
-            season="非赛季",
+            season=realm.get("season", ""),
             mode=realm.get("mode", ""),
             version=realm.get("version", ""),
             cookie_header=self.cookie_header(),
@@ -11959,7 +12863,7 @@ class MainWindow(QMainWindow):
             defense_max=defense_max,
             source=self.source_mode,
             conditions=tuple(conditions),
-            season="非赛季",
+            season=realm.get("season", ""),
             mode=realm.get("mode", ""),
             version=realm.get("version", ""),
             cookie_header=self.cookie_header(),
@@ -12026,7 +12930,7 @@ class MainWindow(QMainWindow):
             sockets=self.blue_helmet_socket_combo.currentData(),
             source=self.source_mode,
             conditions=tuple(conditions),
-            season="非赛季",
+            season=realm.get("season", ""),
             mode=realm.get("mode", ""),
             version=realm.get("version", ""),
             cookie_header=self.cookie_header(),
@@ -12075,7 +12979,7 @@ class MainWindow(QMainWindow):
             sockets=self.blue_weapon_socket_combo.currentData(),
             source=self.source_mode,
             conditions=tuple(conditions),
-            season="非赛季",
+            season=realm.get("season", ""),
             mode=realm.get("mode", ""),
             version=realm.get("version", ""),
             cookie_header=self.cookie_header(),
@@ -12111,10 +13015,10 @@ class MainWindow(QMainWindow):
             QMessageBox.warning(self,"词条范围有误",str(exc)); return
         realm=self.realm_combo.currentData() or {}
         if self.current_crafted_mode:
-            settings=crafted_query.CraftedSettings(slot=self.current_yellow_accessory_slot,recipe=self.yellow_accessory_recipe_combo.currentData() or "",weapon_category=self.current_yellow_weapon_category,base_code=self.yellow_accessory_base_combo.currentData() or "",form=self.yellow_accessory_form_combo.currentData() or "",sockets=self.yellow_accessory_socket_combo.currentData(),source=self.source_mode,conditions=tuple(conditions),season="非赛季",mode=realm.get("mode",""),version=realm.get("version",""),cookie_header=self.cookie_header())
+            settings=crafted_query.CraftedSettings(slot=self.current_yellow_accessory_slot,recipe=self.yellow_accessory_recipe_combo.currentData() or "",weapon_category=self.current_yellow_weapon_category,base_code=self.yellow_accessory_base_combo.currentData() or "",form=self.yellow_accessory_form_combo.currentData() or "",sockets=self.yellow_accessory_socket_combo.currentData(),source=self.source_mode,conditions=tuple(conditions),season=realm.get("season",""),mode=realm.get("mode",""),version=realm.get("version",""),cookie_header=self.cookie_header())
             title=crafted_query.LABELS[settings.slot]
         else:
-            settings=yellow_accessory_query.YellowAccessorySettings(slot=self.current_yellow_accessory_slot,weapon_category=self.current_yellow_weapon_category,base_code=self.yellow_accessory_base_combo.currentData() or "",form=self.yellow_accessory_form_combo.currentData() or "",sockets=self.yellow_accessory_socket_combo.currentData(),source=self.source_mode,conditions=tuple(conditions),season="非赛季",mode=realm.get("mode",""),version=realm.get("version",""),cookie_header=self.cookie_header())
+            settings=yellow_accessory_query.YellowAccessorySettings(slot=self.current_yellow_accessory_slot,weapon_category=self.current_yellow_weapon_category,base_code=self.yellow_accessory_base_combo.currentData() or "",form=self.yellow_accessory_form_combo.currentData() or "",sockets=self.yellow_accessory_socket_combo.currentData(),source=self.source_mode,conditions=tuple(conditions),season=realm.get("season",""),mode=realm.get("mode",""),version=realm.get("version",""),cookie_header=self.cookie_header())
             title=yellow_accessory_query.LABELS[settings.slot]
         self.current_mode="crafted" if self.current_crafted_mode else "yellow_accessory"; self.current_result=None
         self._yellow_background_pending=False; self._yellow_partial_result=None

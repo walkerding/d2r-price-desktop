@@ -9,7 +9,9 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Callable
 
+import base_search_terms
 import core
+import dd373_white_filters
 from d2rprice.models import Query
 
 
@@ -93,6 +95,10 @@ for _family in FAMILIES.values():
     _family["base_by_code"] = {
         item["code"]: item for item in _family["bases"]
     }
+    _family["search_terms"] = tuple(dict.fromkeys((
+        *_family["search_terms"],
+        *base_search_terms.terms_for_bases(_family["bases"]),
+    )))
     _family["candidate_names"] = tuple(
         item["name"] for item in _family["candidate_data"]["items"]
     )
@@ -493,6 +499,18 @@ def fetch_pool(
         opener=_cookie_opener(settings.cookie_header),
     )
     channel = core.Dd373Channel(fetcher)
+    remote_sockets = (
+        (2,) if settings.socket_mode == "天然2孔"
+        else (0,) if settings.socket_mode == "无孔/任务2孔"
+        else ()
+    )
+    attach_property = dd373_white_filters.filter_property(
+        channel,
+        type_id=WHITE_TYPE_ID,
+        sub_type_id=family["sub_type_id"],
+        realm=realm,
+        sockets=remote_sockets,
+    )
     rows: dict[str, dict] = {}
     errors: list[str] = []
     for term in family["search_terms"]:
@@ -511,6 +529,7 @@ def fetch_pool(
                     sub_type_id=family["sub_type_id"],
                     realm=realm,
                     keyword=term,
+                    attach_property=attach_property or None,
                     page=page,
                 ))
             except Exception as exc:  # noqa: BLE001 - surfaced to the UI

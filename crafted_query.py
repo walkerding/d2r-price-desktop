@@ -43,12 +43,17 @@ GROUPS={
 
 
 def affix_definition(key:str,slot:str)->dict:
+    if key=="fcr":
+        return {
+            **EXTRA_BY_KEY["fcr"],
+            "maximum":20 if slot=="amulet" else 10,
+        }
     if key in EXTRA_BY_KEY:return EXTRA_BY_KEY[key]
     return yellow.affix_definition(key,slot)
 
 
 def affixes_for_category(category:str,slot:str,weapon_category:str="")->tuple[dict,...]:
-    if category=="配方词条":return tuple(EXTRA_BY_KEY[k] for k in GROUPS[category])
+    if category=="配方词条":return tuple(affix_definition(k,slot) for k in GROUPS[category])
     if category=="技能词条":return yellow.affixes_for_category(category,slot,weapon_category)
     if category=="底材技能":return yellow.affixes_for_category(category,slot,weapon_category)
     return tuple(yellow.affix_definition(k,slot) for k in GROUPS.get(category,()) if _supports(k,slot))
@@ -64,17 +69,18 @@ def _supports(key:str,slot:str)->bool:
     except ValueError:return False
 
 
-def _extra_values(title:str)->dict[str,int]:
+def _extra_values(title:str,slot:str)->dict[str,int]:
     result={}
     for row in EXTRA_AFFIXES:
+        definition=affix_definition(row["key"],slot)
         value=yellow._number(title,tuple(row["aliases"]))
-        if value is not None and row["minimum"]<=value<=row["maximum"]:result[row["key"]]=value
+        if value is not None and definition["minimum"]<=value<=definition["maximum"]:result[row["key"]]=value
     return result
 
 
 def standardize_listing(raw:dict,slot:str,weapon_category:str="")->dict:
     row=yellow.standardize_listing(raw,slot,weapon_category)
-    extra=_extra_values(row["title"])
+    extra=_extra_values(row["title"],slot)
     row["module"]="crafted";row["values"].update(extra)
     if row["category_group"]=="unrecognised" and extra:row["category_group"]="candidate";row["reason"]=""
     return row
@@ -98,7 +104,7 @@ def evaluate_rows(rows:list[dict],settings:CraftedSettings)->dict:
     extras=[c for c in settings.conditions if c.key in EXTRA_BY_KEY]
     if extras:
         for row in result["groups"]["matched"]:
-            row["module"]="crafted";row["values"].update(_extra_values(row["title"]))
+            row["module"]="crafted";row["values"].update(_extra_values(row["title"],settings.slot))
             if not all(c.minimum<=row["values"].get(c.key,-1)<=c.maximum for c in extras):
                 row["group"]="outside";row["reason"]="配方词条不在范围"
         moved=[r for r in result["groups"]["matched"] if r["group"]=="outside"]
@@ -123,7 +129,11 @@ def fetch_pool(settings:CraftedSettings,progress=None,cancelled=None):
         data=json.loads((yellow.ROOT/"runtime"/"charm-research"/"crafted-equipment-survey-nonseason.json").read_text(encoding="utf-8"))["parts"]
         labels={"weapon":"武器","helmet":"头盔","offhand":"副手","body":"衣服","belt":"腰带","gloves":"手套","boots":"鞋子","ring":"戒指","amulet":"项链"}
         return data[labels[settings.slot]],[],False,""
-    realm=core.realm_for("非赛季",settings.version or "术士君临",settings.mode or "普通")
+    realm=core.realm_for(
+        settings.season or core.default_realm().season,
+        settings.version or "术士君临",
+        settings.mode or "普通",
+    )
     def opener(req,timeout):
         if settings.cookie_header:req.add_unredirected_header("Cookie",settings.cookie_header)
         return urllib.request.urlopen(req,timeout=timeout)

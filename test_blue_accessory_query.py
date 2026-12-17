@@ -16,6 +16,38 @@ def listing(title: str, price: str = "10.00") -> dict:
 
 
 class BlueAccessoryQueryTests(unittest.TestCase):
+    def test_amulet_skills_are_grouped_by_profession(self):
+        rows = query.affixes_for_category("amulet", "技能词条")
+        labels = [row["label"] for row in rows]
+        self.assertIn("法师全职业技能", labels)
+        self.assertIn("火焰系技能（法师）", labels)
+        self.assertIn("刺客全职业技能", labels)
+        self.assertIn("术士全职业技能", labels)
+        self.assertNotIn("bo", {row["key"] for row in rows})
+        sorceress = [row["label"] for row in rows if row["group"] == "法师"]
+        self.assertEqual(
+            sorceress,
+            [
+                "法师全职业技能",
+                "火焰系技能（法师）",
+                "闪电系技能（法师）",
+                "冰冷系技能（法师）",
+            ],
+        )
+        barbarian = [
+            row["label"] for row in rows
+            if row.get("group") == "野蛮人"
+        ]
+        self.assertEqual(
+            barbarian,
+            [
+                "野蛮人全职业技能",
+                "战斗技能（野蛮人）",
+                "支配技能（野蛮人）",
+                "战吼技能（野蛮人）",
+            ],
+        )
+
     def test_slot_specific_ranges(self):
         self.assertEqual(
             query.affix_definition("all_resistance", "ring")["maximum"],

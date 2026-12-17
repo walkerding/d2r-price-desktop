@@ -220,7 +220,7 @@ def _analysis_fields(
     base: base_info.BaseInfoExtraction | None,
 ) -> tuple[tuple[str, ...], tuple[EditableOCRField, ...], str]:
     candidate = identity.candidates[0] if identity.candidates else None
-    if candidate is not None and candidate.category == "暗金":
+    if candidate is not None and candidate.category.startswith("暗金"):
         detail = core.item_detail(candidate.key)
         editable = []
         for row in detail["variable"]:
@@ -268,6 +268,17 @@ def _analysis_fields(
 
     if candidate is not None and candidate.category == "符文之语":
         editable = []
+        if base is not None:
+            editable.extend(
+                EditableOCRField(
+                    key=field.key,
+                    label=field.label,
+                    minimum=None,
+                    maximum=None,
+                    recognized=field.value,
+                )
+                for field in base.fields
+            )
         if variables is not None:
             matches = {
                 _norm_key(match.definition.label): match
@@ -288,7 +299,8 @@ def _analysis_fields(
                         else ""
                     ),
                 ))
-        return (), tuple(editable), "符文之语变量"
+        fixed = tuple(base.fixed_lines) if base is not None else ()
+        return fixed, tuple(editable), "符文之语底材与变量"
 
     if affixes is not None and affixes.matches:
         editable = []
@@ -300,7 +312,18 @@ def _analysis_fields(
                 maximum=match.definition.maximum,
                 recognized=match.value_text,
             ))
-        return (), tuple(editable), "装备词条"
+        if base is not None:
+            editable.extend(
+                EditableOCRField(
+                    key=field.key,
+                    label=field.label,
+                    minimum=None,
+                    maximum=None,
+                    recognized=field.value,
+                )
+                for field in base.fields
+            )
+        return (), tuple(editable), "装备词条与底材信息"
 
     if base is not None:
         editable = tuple(
@@ -358,6 +381,12 @@ def analyze_image(source: bytes | str | Path) -> OCRAnalysis:
                 base_line=identity.base_line,
                 variables=variables,
             )
+        if category == "符文之语" and identity.base_name:
+            base = base_info.extract_base_info(
+                identity.base_name,
+                lines,
+                base_line=identity.base_line,
+            )
     elif identity.quality in {
         "蓝装",
         "黄装",
@@ -365,13 +394,21 @@ def analyze_image(source: bytes | str | Path) -> OCRAnalysis:
         "蓝装/黄装候选",
         "黄装/手工装候选",
         "蓝色护身符",
+        "蓝色护身符/其他护身符",
         "黄色护身符",
         "手工护身符",
+        "蓝色珠宝",
+        "黄色珠宝",
     } and identity.base_name:
         affixes = item_affixes.extract_affixes(
             identity.base_name,
             lines,
             quality=identity.quality,
+            base_line=identity.base_line,
+        )
+        base = base_info.extract_base_info(
+            identity.base_name,
+            lines,
             base_line=identity.base_line,
         )
     elif identity.category == "白装底材" and identity.base_name:
@@ -691,12 +728,16 @@ class OCRWorkspace(QWidget):
         self.identity_meta.setText(
             " · ".join(value for value in meta if value)
         )
+        can_apply = bool(
+            candidate is not None
+            or analysis.editable
+            or identity.category == "通货"
+        )
         self.identity_label.setText(
             " · ".join(filter(None, (
                 identity.subject,
                 "可带入查价设置"
-                if candidate is not None
-                and candidate.category in {"暗金", "套装"}
+                if can_apply
                 else "当前结果可查看和修改",
             )))
         )
@@ -716,9 +757,7 @@ class OCRWorkspace(QWidget):
         self.status_label.setText(
             warning or "识别完成。灰色数字为识别值，可直接覆盖修改。"
         )
-        self.apply_button.setEnabled(
-            bool(analysis.identity.candidates or analysis.editable)
-        )
+        self.apply_button.setEnabled(can_apply)
 
     def _fill_editable_fields(
         self,
@@ -795,7 +834,12 @@ class OCRWorkspace(QWidget):
         self.applyRequested.emit({
             "identity": self._analysis.identity,
             "variables": self._analysis.variables,
+            "affixes": self._analysis.affixes,
             "states": self._analysis.states,
+            "base": self._analysis.base,
+            "lines": tuple(
+                line.text for line in self._analysis.ocr.lines
+            ),
             "values": values,
             "state_values": state_values,
         })

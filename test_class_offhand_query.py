@@ -6,6 +6,17 @@ import class_offhand_query as query
 
 
 class ClassOffhandQueryTests(unittest.TestCase):
+    def test_family_search_terms_include_base_names_and_aliases(self):
+        warlock_terms = set(query.FAMILIES["warlock_book"]["search_terms"])
+        self.assertIn("典籍", warlock_terms)
+        self.assertIn("秘典", warlock_terms)
+        self.assertIn("术士宝典", warlock_terms)
+
+        necro_terms = set(query.FAMILIES["necro_head"]["search_terms"])
+        self.assertIn("保存完好的头骨", necro_terms)
+        self.assertIn("防腐之首", necro_terms)
+        self.assertIn("剧毒新星", necro_terms)
+
     def test_plus_three_skills_handle_prefix_suffix_and_to_wording(self):
         self.assertEqual(
             set(query.plus3_skills(

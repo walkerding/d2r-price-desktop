@@ -19,6 +19,23 @@ class DesktopCoreTests(unittest.TestCase):
     def test_database_is_available(self):
         self.assertEqual(len(core.ITEMS), 402)
 
+    def test_slot_and_equipment_category_terms_search_all_matching_items(self):
+        necklaces = core.search_items("项链")
+        self.assertEqual(len(necklaces), 13)
+        self.assertTrue(all(row["slot"] == "项链" for row in necklaces))
+
+        boots = core.search_items("鞋子")
+        self.assertEqual(len(boots), 14)
+        self.assertTrue(all(row["slot"] == "鞋子" for row in boots))
+
+        body_armor = core.search_items("胸甲")
+        self.assertEqual(len(body_armor), 37)
+        self.assertTrue(all(row["slot"] == "衣服" for row in body_armor))
+
+        shields = core.search_items("盾牌")
+        self.assertGreaterEqual(len(shields), 25)
+        self.assertTrue(any("盾" in row["slot"] for row in shields))
+
     def test_ormus_random_skill_pool_and_filtering(self):
         detail = core.item_detail("ormus-robes")
         self.assertEqual(detail["canonical_name"], "奥玛斯之袍")
@@ -641,6 +658,123 @@ class DesktopCoreTests(unittest.TestCase):
             6,
         )
 
+    def test_renewed_sunder_signed_resistance_shorthands(self):
+        cases = (
+            (
+                "renewed-crack-of-the-heavens",
+                "焕新的天堂裂痕 破电 -10电抗 20打击恢复",
+                "-敌人的闪电抗性",
+            ),
+            (
+                "renewed-cold-rupture",
+                "焕新的寒冰裂口 破冰 -10冰抗 20打击恢复",
+                "-敌人的冰霜抗性",
+            ),
+            (
+                "renewed-rotting-fissure",
+                "焕新的腐烂裂迹 破毒 -10毒抗 20打击恢复",
+                "-敌人的毒素抗性",
+            ),
+            (
+                "renewed-bone-break",
+                "焕新的白骨裂纹 破物 -10物抗 20打击恢复",
+                "-敌人的物理伤害抗性",
+            ),
+            (
+                "renewed-flame-rift",
+                "焕新的火焰裂隙 破火 -10 8属性 20FHR",
+                "-敌人的火焰抗性",
+            ),
+            (
+                "renewed-black-cleft",
+                "焕新的漆黑裂痕 破魔 -10 8属性 20FHR",
+                "-敌人的魔法抗性",
+            ),
+        )
+        for slug, title, field in cases:
+            with self.subTest(slug=slug, title=title):
+                row = core._standardize_listing(
+                    slug,
+                    {"title": title, "price": "1"},
+                )
+                self.assertEqual(row["mutex_values"].get(field), 10)
+
+    def test_renewed_sunder_sign_disambiguation_does_not_create_false_hits(
+        self,
+    ):
+        positive = core._standardize_listing(
+            "renewed-crack-of-the-heavens",
+            {
+                "title": "焕新的天堂裂痕 +10电抗 8属性 20FHR",
+                "price": "1",
+            },
+        )
+        self.assertEqual(
+            positive["mutex_values"].get("闪电技能伤害"),
+            10,
+        )
+        self.assertNotIn(
+            "-敌人的闪电抗性",
+            positive["mutex_values"],
+        )
+
+        non_resistance = core._standardize_listing(
+            "renewed-crack-of-the-heavens",
+            {
+                "title": "破电板 赛季刚出炉 +9%电伤 32HP - 10%魔伤",
+                "price": "1",
+            },
+        )
+        self.assertNotIn(
+            "-敌人的闪电抗性",
+            non_resistance["mutex_values"],
+        )
+        standalone_percent = core._standardize_listing(
+            "renewed-crack-of-the-heavens",
+            {
+                "title": "焕新的天堂裂痕 破电 -10%魔伤 20打击恢复",
+                "price": "1",
+            },
+        )
+        self.assertNotIn(
+            "-敌人的闪电抗性",
+            standalone_percent["mutex_values"],
+        )
+
+    def test_renewed_sunder_minus_ten_filter_matches_real_title_shapes(self):
+        raw = [
+            {
+                "title": "焕新的天堂裂痕 破电 -10电抗 20打击恢复",
+                "price": "10",
+            },
+            {
+                "title": "极品麻花破电 -10 8属性 20FHR",
+                "price": "12",
+            },
+            {
+                "title": "焕新的天堂裂痕 +10电抗 8属性 20FHR",
+                "price": "3",
+            },
+            {
+                "title": "破电板 赛季刚出炉 +9%电伤 32HP - 10%魔伤",
+                "price": "4",
+            },
+        ]
+        settings = core.QuerySettings(
+            source="sample",
+            ranges={"-敌人的闪电抗性": (10, 10)},
+            mutex=("-敌人的闪电抗性",),
+        )
+        with patch.object(core, "_load_sample", return_value=raw):
+            result = core.run_query(
+                "renewed-crack-of-the-heavens",
+                settings,
+            )
+        self.assertEqual(
+            [row["price"] for row in result["groups"]["matched"]],
+            ["10", "12"],
+        )
+
     def test_latent_sunder_rejects_renewed_only_properties(self):
         row = core._standardize_listing(
             "latent-cold-rupture",
@@ -1011,6 +1145,188 @@ class DesktopCoreTests(unittest.TestCase):
         )
         self.assertEqual(row["derived"]["成品防御"], 133)
         self.assertEqual(row["confidence"], "trusted")
+        self.assertEqual(row["values"]["防御"], 133)
+
+    def test_harlequin_crest_exposes_implicit_base_defense_range(self):
+        self.assertEqual(
+            [row["slug"] for row in core.search_items("斜角之冠")],
+            ["harlequin-crest"],
+        )
+        detail = core.item_detail("harlequin-crest")
+        self.assertTrue(detail["implicit_defense"])
+        self.assertEqual(
+            detail["defense_bounds"],
+            {"不限": [98, 211], "有形": [98, 141], "无形": [147, 211]},
+        )
+        defense = next(
+            row for row in detail["variable"] if row["key"] == "防御"
+        )
+        self.assertTrue(defense["implicit"])
+        self.assertEqual((defense["minimum"], defense["maximum"]), (98, 211))
+
+        tangible = core._standardize_listing(
+            "harlequin-crest",
+            {"title": "谐角之冠 军帽 141防御", "price": "1"},
+        )
+        self.assertEqual(tangible["values"]["防御"], 141)
+        self.assertEqual(tangible["confidence"], "trusted")
+
+        ethereal = core._standardize_listing(
+            "harlequin-crest",
+            {"title": "无形谐角之冠 军帽 211防御", "price": "1"},
+        )
+        self.assertEqual(ethereal["values"]["防御"], 211)
+        self.assertEqual(ethereal["derived"]["形态"], "无形")
+
+        # Items that already carry an explicit defense/ED affix must not get
+        # a second implicit defense field.
+        self.assertFalse(core.item_detail("griffons-eye")["implicit_defense"])
+        self.assertFalse(core.item_detail("andariels-visage")["implicit_defense"])
+
+    def test_harlequin_crest_defense_range_filters_without_hiding_identity_only(
+        self,
+    ):
+        raw = [
+            {"title": "谐角之冠 军帽 141防御", "price": "10"},
+            {"title": "谐角之冠 军帽 140防御", "price": "8"},
+            {"title": "谐角之冠 军帽", "price": "1"},
+        ]
+        with patch.object(core, "_load_sample", return_value=raw):
+            unfiltered = core.run_query(
+                "harlequin-crest",
+                core.QuerySettings(source="sample"),
+            )
+            filtered = core.run_query(
+                "harlequin-crest",
+                core.QuerySettings(
+                    source="sample",
+                    ranges={"防御": (141, 141)},
+                ),
+            )
+        self.assertEqual(len(unfiltered["groups"]["matched"]), 3)
+        self.assertEqual(
+            [row["price"] for row in filtered["groups"]["matched"]],
+            ["10"],
+        )
+        self.assertEqual(
+            [row["price"] for row in filtered["groups"]["outside"]],
+            ["8"],
+        )
+        self.assertEqual(
+            [row["price"] for row in filtered["groups"]["unknown"]],
+            ["1"],
+        )
+
+    def test_eschutas_temper_aliases_and_compact_elemental_values(self):
+        self.assertEqual(
+            [row["slug"] for row in core.search_items("艾里希的脾气")],
+            ["eschutas-temper"],
+        )
+        row = core._standardize_listing(
+            "eschutas-temper",
+            {
+                "title": "艾斯屈塔的脾气 3技能 18电 18火 22能量",
+                "price": "1",
+            },
+        )
+        self.assertEqual(row["values"], {
+            "巫师技能等级": 3,
+            "闪电技能伤害": 18,
+            "火焰技能伤害": 18,
+            "能量": 22,
+        })
+        self.assertEqual(row["confidence"], "trusted")
+
+        # The old aligned-number fallback sometimes invented a second
+        # elemental value from an unrelated number. Compact parsing must only
+        # consume numbers directly attached to an element.
+        partial = core._standardize_listing(
+            "eschutas-temper",
+            {
+                "title": "艾斯屈塔的脾气 3技能 20电 24精力",
+                "price": "1",
+            },
+        )
+        self.assertEqual(partial["values"], {
+            "巫师技能等级": 3,
+            "闪电技能伤害": 20,
+            "能量": 24,
+        })
+        self.assertNotIn("火焰技能伤害", partial["values"])
+
+    def test_compact_elemental_damage_is_reused_by_other_items(self):
+        nightwing = core._standardize_listing(
+            "nightwings-veil",
+            {"title": "夜翼面纱 15冰 20敏捷", "price": "1"},
+        )
+        self.assertEqual(nightwing["values"]["冰霜技能伤害"], 15)
+
+        ormus = core._standardize_listing(
+            "ormus-robes",
+            {
+                "title": "奥马斯的长袍 3闪电系技能 15电 15火伤",
+                "price": "1",
+            },
+        )
+        self.assertEqual(ormus["values"]["闪电技能伤害"], 15)
+        self.assertEqual(ormus["values"]["火焰技能伤害"], 15)
+
+    def test_eschutas_temper_full_filter_and_skill_only_filter(self):
+        raw = [
+            {
+                "title": "+3+20电+20火+30能量 艾斯屈塔的脾气",
+                "price": "20",
+            },
+            {
+                "title": "艾斯屈塔的脾气 3技能 18电 18火 22能量",
+                "price": "15",
+            },
+            {
+                "title": "艾斯屈塔的脾气 2技能 20电 20火 30能量",
+                "price": "5",
+            },
+        ]
+        full = core.QuerySettings(
+            source="sample",
+            ranges={
+                "巫师技能等级": (3, 3),
+                "闪电技能伤害": (20, 20),
+                "火焰技能伤害": (20, 20),
+                "能量": (30, 30),
+            },
+        )
+        skill_only = core.QuerySettings(
+            source="sample",
+            ranges={"巫师技能等级": (3, 3)},
+        )
+        with patch.object(core, "_load_sample", return_value=raw):
+            full_result = core.run_query("eschutas-temper", full)
+            skill_result = core.run_query("eschutas-temper", skill_only)
+        self.assertEqual(
+            [row["price"] for row in full_result["groups"]["matched"]],
+            ["20"],
+        )
+        self.assertEqual(
+            [row["price"] for row in skill_result["groups"]["matched"]],
+            ["15", "20"],
+        )
+        self.assertEqual(
+            [row["price"] for row in skill_result["groups"]["outside"]],
+            ["5"],
+        )
+
+    def test_generic_alias_terms_are_included_in_live_route(self):
+        route_terms = core._route_for(core.DB["eschutas-temper"])[2]
+        self.assertIn("艾里希的脾气", route_terms)
+        self.assertIn("艾丝屈塔的脾气", route_terms)
+        self.assertIn(
+            "斜角之冠",
+            core._route_for(core.DB["harlequin-crest"])[2],
+        )
+
+        sunder_terms = core._route_for(core.DB["renewed-bone-break"])[2]
+        self.assertIn("破免板", sunder_terms)
+        self.assertIn("焕新破物", sunder_terms)
 
     def test_unique_form_filter_infers_non_ethereal_when_omitted(self):
         result = core.run_query(
@@ -1192,6 +1508,20 @@ class DesktopCoreTests(unittest.TestCase):
             "9gg8qa-1jhmkp-0-0-pskndg%24nv075f-0-1-20-3-0",
             url,
         )
+
+    def test_charm_slots_use_specific_dd373_subtypes(self):
+        expected = {
+            "renewed-crack-of-the-heavens": "82q1nh",
+            "hellfire-torch": "1jhmkp",
+            "annihilus": "1vuk7x",
+        }
+        for slug, sub_type_id in expected.items():
+            with self.subTest(slug=slug):
+                type_id, actual_sub_type_id, _keywords = core._route_for(
+                    core.DB[slug]
+                )
+                self.assertEqual(type_id, "9gg8qa")
+                self.assertEqual(actual_sub_type_id, sub_type_id)
 
     def test_annihilus_compact_values_are_parsed(self):
         row = core._standardize_listing(

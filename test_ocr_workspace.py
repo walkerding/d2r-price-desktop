@@ -12,6 +12,7 @@ from PySide6.QtGui import QImage, QColor
 import item_identity
 import item_states
 import item_variables
+import base_info
 import ocr_text
 import ocr_workspace
 
@@ -103,6 +104,47 @@ class OCRWorkspaceTests(unittest.TestCase):
         self.assertFalse(loaded.isNull())
         self.assertEqual((loaded.width(), loaded.height()), (20, 12))
         self.assertIn(source, {"qt-image", "qt-pixmap"})
+
+    def test_runeword_workspace_contains_base_and_runeword_values(self):
+        lines = (
+            "精神",
+            "神圣小盾",
+            "防御:150",
+            "+45 所有抗性",
+            "+15% 强化防御",
+            "4孔",
+            "+89 法力",
+        )
+        identity = item_identity.identify_lines(
+            lines,
+            colors=[
+                "blue", "neutral", "blue", "blue",
+                "blue", "blue", "blue",
+            ],
+        )
+        candidate = identity.candidates[0]
+        variables = item_variables.extract_variables(
+            candidate.key,
+            candidate.name,
+            "符文之语",
+            lines,
+            start_line=identity.base_line + 1,
+        )
+        base = base_info.extract_base_info(
+            identity.base_name,
+            lines,
+            base_line=identity.base_line,
+        )
+        _fixed, editable, source = ocr_workspace._analysis_fields(
+            identity,
+            variables,
+            None,
+            base,
+        )
+        fields = {field.key: field.recognized for field in editable}
+        self.assertEqual(source, "符文之语底材与变量")
+        self.assertEqual(fields["all_resistance"], "45")
+        self.assertEqual(fields["法力"], "89")
 
 
 if __name__ == "__main__":

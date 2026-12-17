@@ -39,6 +39,31 @@ class CraftedQueryTests(unittest.TestCase):
         self.assertEqual(amulet["skills"]["warlock_chaos"],2)
         self.assertEqual(query.affix_definition("warlock_chaos","amulet")["maximum"],2)
 
+    def test_amulet_fcr_can_reach_twenty_and_matches_assassin(self):
+        title="2刺客技能20快速施法"
+        row=query.standardize_listing(listing(title),"amulet")
+        self.assertEqual(row["classes"]["assassin"],2)
+        self.assertEqual(row["values"]["fcr"],20)
+        self.assertEqual(
+            query.affix_definition("fcr","amulet")["maximum"],
+            20,
+        )
+        self.assertEqual(
+            query.affix_definition("fcr","ring")["maximum"],
+            10,
+        )
+        result=query.evaluate_rows(
+            [listing(title)],
+            query.CraftedSettings(
+                slot="amulet",
+                conditions=(
+                    query.CraftedCondition("assassin",2,2),
+                    query.CraftedCondition("fcr",20,20),
+                ),
+            ),
+        )
+        self.assertEqual(len(result["groups"]["matched"]),1)
+
     def test_sample_structure_gloves(self):
         rows=json.loads((Path(__file__).resolve().parent/"runtime"/"charm-research"/"crafted-equipment-survey-nonseason.json").read_text(encoding="utf-8"))["parts"]["手套"]
         result=query.evaluate_rows(rows,query.CraftedSettings(slot="gloves",source="sample"))

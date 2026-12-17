@@ -634,7 +634,11 @@ def fetch_pool(settings, progress=None, cancelled=None):
     if settings.source == "sample":
         path = ROOT / "runtime" / "charm-research" / "blue-weapon-market-nonseason.json"
         return json.loads(path.read_text(encoding="utf-8")).get("listings", []), [], False, ""
-    realm = core.realm_for("非赛季", settings.version or "术士君临", settings.mode or "普通")
+    realm = core.realm_for(
+        settings.season or core.default_realm().season,
+        settings.version or "术士君临",
+        settings.mode or "普通",
+    )
     channel = core.Dd373Channel(core.Fetcher(min_interval=0.8, timeout=30, ttl=300, cache_dir=core.LOCAL_CACHE, opener=_cookie_opener(settings.cookie_header)))
     rows, errors = {}, []
     terms = list(search_terms(settings))
@@ -658,7 +662,11 @@ def fetch_pool(settings, progress=None, cancelled=None):
             if not result.has_more:
                 break
             page += 1
-        if index == len(terms) - 1 and not rows:
+        if (
+            index == len(terms) - 1
+            and term is not None
+            and not rows
+        ):
             terms.append(None)
     return list(rows.values()), errors, False, ""
 

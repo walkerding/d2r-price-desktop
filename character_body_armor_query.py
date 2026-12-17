@@ -9,7 +9,9 @@ from pathlib import Path
 from typing import Callable
 
 import body_armor_query
+import base_search_terms
 import core
+import dd373_white_filters
 import helmet_base_logic
 from d2rprice.models import Query
 
@@ -420,29 +422,50 @@ def fetch_body_armor_pool(
     )
     rows: dict[str, dict] = {}
     errors: list[str] = []
-    for base in selected:
+    attach_property = dd373_white_filters.filter_property(
+        channel,
+        type_id="tk989m",
+        sub_type_id="xc6g89",
+        realm=realm,
+        form="有形",
+        sockets=settings.sockets,
+    )
+    terms = base_search_terms.terms_for_bases(selected, ALIASES)
+    terms_to_base = {
+        term: base
+        for base in selected
+        for term in base_search_terms.terms_for_base(
+            base,
+            *ALIASES.get(base["code"], ()),
+        )
+    }
+    for term in terms:
+        base = terms_to_base[term]
         page = 1
         while (settings.max_pages is None or page <= settings.max_pages):
             if cancelled and cancelled():
                 break
             if progress:
-                progress(f"抓取 {base['name']} 第 {page} 页…")
+                progress(
+                    f"抓取 {base['name']} · {term} 第 {page} 页…"
+                )
             try:
                 result = channel.query(Query(
                     kind="keyword",
                     type_id="tk989m",
                     sub_type_id="xc6g89",
                     realm=realm,
-                    keyword=base["name"],
+                    keyword=term,
+                    attach_property=attach_property or None,
                     page=page,
                 ))
             except Exception as exc:  # noqa: BLE001
-                errors.append(f"{base['name']} 第 {page} 页：{exc}")
+                errors.append(f"{term} 第 {page} 页：{exc}")
                 break
             if result.warning == core.WARNING_RATE_LIMITED:
                 return list(rows.values()), errors, True, result.request_url
             if result.warning == core.WARNING_PARSE_BROKEN:
-                errors.append(f"{base['name']}：页面结构无法识别")
+                errors.append(f"{term}：页面结构无法识别")
                 break
             for listing in result.listings:
                 rows.setdefault(listing.shop_number or listing.title, {

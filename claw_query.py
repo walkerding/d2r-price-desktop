@@ -9,7 +9,9 @@ from pathlib import Path
 from typing import Callable
 
 import class_offhand_query
+import base_search_terms
 import core
+import dd373_white_filters
 import white_weapon_bases
 from d2rprice.models import Query
 
@@ -563,18 +565,29 @@ def fetch_pool(
     rows: dict[str, dict] = {}
     errors: list[str] = []
     if settings.base_code == FAST_BASE_CODE:
-        terms = tuple(dict.fromkeys(
-            term
-            for code in PRIORITY_CODES
-            for term in LIVE_BASE_TERMS[code]
-        ))
+        terms = base_search_terms.terms_for_bases(
+            (BASE_BY_CODE[code] for code in PRIORITY_CODES),
+            LIVE_BASE_TERMS,
+        )
     elif settings.base_code:
-        terms = LIVE_BASE_TERMS.get(
-            settings.base_code,
-            (BASE_BY_CODE[settings.base_code]["name"],),
+        terms = base_search_terms.terms_for_base(
+            BASE_BY_CODE[settings.base_code],
+            *LIVE_BASE_TERMS.get(settings.base_code, ()),
         )
     else:
-        terms = SEARCH_TERMS
+        terms = base_search_terms.terms_for_bases(
+            BASES,
+            LIVE_BASE_TERMS,
+        )
+    attach_property = dd373_white_filters.filter_property(
+        channel,
+        type_id=WHITE_TYPE_ID,
+        sub_type_id=WEAPON_SUB_TYPE_ID,
+        realm=realm,
+        weapon_kind="爪子",
+        form=settings.form,
+        sockets=settings.sockets,
+    )
     for term in terms:
         page = 1
         while settings.max_pages is None or page <= settings.max_pages:
@@ -589,6 +602,7 @@ def fetch_pool(
                     sub_type_id=WEAPON_SUB_TYPE_ID,
                     realm=realm,
                     keyword=term,
+                    attach_property=attach_property or None,
                     page=page,
                 ))
             except Exception as exc:  # noqa: BLE001 - surfaced to the UI

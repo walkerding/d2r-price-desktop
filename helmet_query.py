@@ -10,6 +10,7 @@ from pathlib import Path
 from typing import Callable
 
 import core
+import dd373_white_filters
 import helmet_base_logic
 from d2rprice.models import Query
 
@@ -378,6 +379,13 @@ def fetch_helmet_pool(
         cache_dir=core.LOCAL_CACHE,
         opener=_cookie_opener(settings.cookie_header),
     ))
+    attach_property = dd373_white_filters.filter_property(
+        channel,
+        type_id=WHITE_TYPE_ID,
+        sub_type_id=HELMET_SUB_TYPE_ID,
+        realm=realm,
+        form=settings.form,
+    )
     rows: dict[str, dict] = {}
     errors: list[str] = []
     page = 1
@@ -392,6 +400,7 @@ def fetch_helmet_pool(
                 type_id=WHITE_TYPE_ID,
                 sub_type_id=HELMET_SUB_TYPE_ID,
                 realm=realm,
+                attach_property=attach_property or None,
                 page=page,
             ))
         except Exception as exc:  # noqa: BLE001 - surfaced in the UI

@@ -1,8 +1,9 @@
 from __future__ import annotations
 
 import os
+import re
 import unittest
-from unittest.mock import patch
+from unittest.mock import MagicMock, patch
 
 os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 os.environ["D2R_PRICE_DISABLE_STARTUP_VERIFY"] = "1"
@@ -29,6 +30,7 @@ import currency_query  # noqa: E402
 import crafted_query  # noqa: E402
 import grand_charm_query  # noqa: E402
 import item_identity  # noqa: E402
+import item_affixes  # noqa: E402
 import item_states  # noqa: E402
 import item_variables  # noqa: E402
 import rare_jewel_query  # noqa: E402
@@ -66,6 +68,125 @@ class DesktopUiTests(unittest.TestCase):
                 slugs.append(payload["slug"])
             iterator += 1
         return slugs
+
+    def test_search_prunes_unrelated_fixed_query_entries(self):
+        self.window.search_edit.setText("项链")
+        self.window._populate_tree()
+        self.app.processEvents()
+        labels = {}
+        for index in range(self.window.tree.topLevelItemCount()):
+            root = self.window.tree.topLevelItem(index)
+            if not root.text(0).startswith("装备道具"):
+                continue
+            for child_index in range(root.childCount()):
+                child = root.child(child_index)
+                labels[
+                    re.sub(r"（\d+）$", "", child.text(0))
+                ] = child.text(0)
+        self.assertEqual(labels["暗金"], "暗金（13）")
+        self.assertEqual(labels["套装"], "套装（1）")
+        self.assertEqual(labels["蓝色魔法装备"], "蓝色魔法装备（1）")
+        self.assertEqual(labels["黄色亮金装备"], "黄色亮金装备（1）")
+        self.assertEqual(labels["橙色手工"], "橙色手工（1）")
+        self.assertNotIn("护身符", labels)
+        self.assertNotIn("珠宝", labels)
+        equipment_count = 0
+        iterator = QTreeWidgetItemIterator(self.window.tree)
+        while iterator.value():
+            payload = iterator.value().data(
+                0,
+                Qt.ItemDataRole.UserRole,
+            )
+            if (
+                isinstance(payload, dict)
+                and payload.get("kind") == "equipment"
+            ):
+                equipment_count += 1
+            iterator += 1
+        self.assertEqual(equipment_count, 13)
+
+        for needle, absent in (
+            ("戒指", ("护身符", "珠宝")),
+            ("护身符", ("蓝色魔法装备", "黄色亮金装备", "橙色手工", "珠宝")),
+            ("珠宝", ("护身符", "黄色亮金装备", "橙色手工")),
+        ):
+            self.window.search_edit.setText(needle)
+            self.window._populate_tree()
+            self.app.processEvents()
+            visible = {
+                re.sub(r"（\d+）$", "", self.window.tree.topLevelItem(i).child(j).text(0))
+                for i in range(self.window.tree.topLevelItemCount())
+                if self.window.tree.topLevelItem(i).text(0).startswith("装备道具")
+                for j in range(self.window.tree.topLevelItem(i).childCount())
+            }
+            for label in absent:
+                self.assertNotIn(label, visible, needle)
+
+    def test_live_equipment_queries_pass_selected_realm_to_workers(self):
+        cases = (
+            (
+                "blue_accessory",
+                "BlueAccessoryQueryWorker",
+                lambda: self.window.show_blue_accessory("amulet"),
+                self.window.start_blue_accessory_query,
+            ),
+            (
+                "blue_armor",
+                "BlueArmorQueryWorker",
+                lambda: self.window.show_blue_armor("body"),
+                self.window.start_blue_armor_query,
+            ),
+            (
+                "blue_helmet",
+                "BlueHelmetQueryWorker",
+                lambda: self.window.show_blue_helmet("circlet"),
+                self.window.start_blue_helmet_query,
+            ),
+            (
+                "blue_weapon",
+                "BlueWeaponQueryWorker",
+                lambda: self.window.show_blue_weapon("剑"),
+                self.window.start_blue_weapon_query,
+            ),
+            (
+                "yellow_accessory",
+                "YellowAccessoryQueryWorker",
+                lambda: self.window.show_yellow_accessory("ring"),
+                self.window.start_yellow_accessory_query,
+            ),
+            (
+                "crafted",
+                "CraftedQueryWorker",
+                lambda: self.window.show_crafted("ring"),
+                self.window.start_yellow_accessory_query,
+            ),
+        )
+        selected = self.window.realm_combo.currentData() or {}
+        for label, worker_name, prepare, start in cases:
+            with self.subTest(label=label):
+                self.window.worker = None
+                prepare()
+                worker = MagicMock()
+                worker.isRunning.return_value = False
+                with patch.object(
+                    ui,
+                    worker_name,
+                    return_value=worker,
+                ) as worker_class:
+                    start()
+                settings = worker_class.call_args.args[0]
+                self.assertEqual(
+                    settings.season,
+                    selected.get("season", ""),
+                )
+                self.assertEqual(
+                    settings.mode,
+                    selected.get("mode", ""),
+                )
+                self.assertEqual(
+                    settings.version,
+                    selected.get("version", ""),
+                )
 
     def test_tree_row_click_toggles_expansion(self):
         branch = self.window.tree.topLevelItem(0)
@@ -236,6 +357,344 @@ class DesktopUiTests(unittest.TestCase):
             "无形",
         )
         self.assertTrue(self.window.selected_socket_checks[5].isChecked())
+
+    def test_ocr_dark_charm_and_currency_are_applied(self):
+        torch_lines = (
+            "地狱火炬",
+            "大型护身符",
+            "+3 刺客技能",
+            "+20 全属性",
+        )
+        torch = item_identity.identify_lines(
+            torch_lines,
+            colors=["yellow", "neutral", "blue", "blue"],
+        )
+        self.window.apply_ocr_result({
+            "identity": torch,
+            "values": {},
+        })
+        self.assertEqual(self.window.current_slug, "hellfire-torch")
+        self.assertEqual(self.window.current_mode, "equipment")
+
+        currency = item_identity.identify_lines(["33号符文"])
+        self.window.apply_ocr_result({
+            "identity": currency,
+            "lines": ("33号符文",),
+            "values": {},
+        })
+        self.assertEqual(self.window.current_mode, "currency")
+        self.assertEqual(
+            self.window.current_currency_key,
+            "符文::33号符文",
+        )
+
+    def test_ocr_runeword_applies_base_and_variables(self):
+        lines = (
+            "精神",
+            "神圣小盾",
+            "防御:150",
+            "+45 所有抗性",
+            "+15% 强化防御",
+            "4孔",
+            "+89 法力",
+        )
+        identity = item_identity.identify_lines(
+            lines,
+            colors=["blue", "neutral", "blue", "blue", "blue", "blue", "blue"],
+        )
+        candidate = identity.candidates[0]
+        variables = item_variables.extract_variables(
+            candidate.key,
+            candidate.name,
+            "符文之语",
+            lines,
+            start_line=identity.base_line + 1,
+        )
+        base = base_info.extract_base_info(
+            identity.base_name,
+            lines,
+            base_line=identity.base_line,
+        )
+        self.window.apply_ocr_result({
+            "identity": identity,
+            "variables": variables,
+            "base": base,
+            "values": base.normalized,
+        })
+        self.assertEqual(self.window.current_mode, "shield_runeword")
+        self.assertEqual(self.window.current_runeword_key, "spirit")
+        self.assertEqual(
+            self.window.runeword_base_combo.currentData(),
+            "pab",
+        )
+        self.assertEqual(
+            self.window.runeword_res_min_edit.text(),
+            "45",
+        )
+        self.assertEqual(
+            self.window.runeword_variable_inputs["mana"][0].text(),
+            "89",
+        )
+
+    def test_ocr_small_charm_opens_page_and_adds_both_affixes(self):
+        lines = (
+            "海蛇之小型护身符",
+            "小型护身符",
+            "7% 更佳机会取得魔法物品",
+            "4 所有抗性",
+        )
+        identity = item_identity.identify_lines(
+            lines,
+            colors=["blue", "neutral", "blue", "blue"],
+        )
+        affixes = item_affixes.extract_affixes(
+            identity.base_name,
+            lines,
+            quality=identity.quality,
+            base_line=identity.base_line,
+        )
+        self.window.apply_ocr_result({
+            "identity": identity,
+            "affixes": affixes,
+            "values": {},
+        })
+        self.assertEqual(self.window.current_mode, "small_charm_blue")
+        self.assertIn(
+            "magic_find",
+            self.window.small_charm_condition_widgets,
+        )
+        self.assertIn(
+            "all_resistance",
+            self.window.small_charm_condition_widgets,
+        )
+
+    def test_ocr_magic_pages_route_and_add_conditions(self):
+        cases = (
+            (
+                ("风暴之环", "戒指", "+10% 快速施法", "+20 生命"),
+                ("blue", "neutral", "blue", "blue"),
+                "blue_accessory",
+            ),
+            (
+                ("珠宝匠之灰幕寿衣", "灰幕寿衣", "防御:500", "+80 生命", "4孔"),
+                ("blue", "neutral", "blue", "blue", "blue"),
+                "blue_armor",
+            ),
+            (
+                ("工匠之权冠", "权冠", "+20% 快速施法", "3孔"),
+                ("blue", "neutral", "blue", "blue"),
+                "blue_helmet",
+            ),
+            (
+                (
+                    "工匠之水晶剑",
+                    "水晶剑",
+                    "+40% 增强伤害",
+                    "+15% 提高攻击速度",
+                    "3孔",
+                ),
+                ("blue", "neutral", "blue", "blue", "blue"),
+                "blue_weapon",
+            ),
+            (
+                (
+                    "风暴之环",
+                    "戒指",
+                    "+10% 快速施法",
+                    "+20 生命",
+                    "+30 火焰抗性",
+                ),
+                ("yellow", "neutral", "blue", "blue", "blue"),
+                "yellow_accessory",
+            ),
+            (
+                (
+                    "血术之戒",
+                    "戒指",
+                    "+10% 快速施法",
+                    "+20 生命",
+                ),
+                ("orange", "neutral", "blue", "blue"),
+                "crafted",
+            ),
+            (
+                (
+                    "红宝石之珠宝",
+                    "珠宝",
+                    "+15% 提高攻击速度",
+                    "+40% 强化伤害",
+                ),
+                ("blue", "neutral", "blue", "blue"),
+                "blue_jewel",
+            ),
+            (
+                (
+                    "血色珠宝",
+                    "珠宝",
+                    "+15% 提高攻击速度",
+                    "+40% 强化伤害",
+                ),
+                ("yellow", "neutral", "blue", "blue"),
+                "rare_jewel",
+            ),
+        )
+        for lines, colors, expected_mode in cases:
+            identity = item_identity.identify_lines(lines, colors=colors)
+            affixes = item_affixes.extract_affixes(
+                identity.base_name,
+                lines,
+                quality=identity.quality,
+                base_line=identity.base_line,
+            )
+            self.window.apply_ocr_result({
+                "identity": identity,
+                "affixes": affixes,
+                "values": {},
+            })
+            self.assertEqual(
+                self.window.current_mode,
+                expected_mode,
+                lines[0],
+            )
+            widgets = (
+                self.window.blue_accessory_condition_widgets
+                if expected_mode == "blue_accessory"
+                else self.window.blue_armor_condition_widgets
+                if expected_mode == "blue_armor"
+                else self.window.blue_helmet_condition_widgets
+                if expected_mode == "blue_helmet"
+                else self.window.blue_weapon_condition_widgets
+                if expected_mode == "blue_weapon"
+                else self.window.blue_jewel_condition_widgets
+                if expected_mode == "blue_jewel"
+                else self.window.rare_jewel_condition_widgets
+                if expected_mode == "rare_jewel"
+                else self.window.yellow_accessory_condition_widgets
+            )
+            self.assertTrue(widgets, lines[0])
+
+        gc_lines = (
+            "术法之超大护身符",
+            "超大护身符",
+            "+1 火焰系技能（法师）",
+            "+45 生命",
+        )
+        gc_identity = item_identity.identify_lines(
+            gc_lines,
+            colors=["blue", "neutral", "blue", "blue"],
+        )
+        gc_affixes = item_affixes.extract_affixes(
+            gc_identity.base_name,
+            gc_lines,
+            quality=gc_identity.quality,
+            base_line=gc_identity.base_line,
+        )
+        self.window.apply_ocr_result({
+            "identity": gc_identity,
+            "affixes": gc_affixes,
+            "values": {},
+        })
+        self.assertEqual(self.window.current_mode, "grand_charm_blue")
+        self.assertIn(
+            "sorceress_fire",
+            self.window.grand_charm_condition_widgets,
+        )
+
+    def test_ocr_user_fire_skill_grand_charm_recognizes_both_affixes(self):
+        lines = (
+            "续命之燃烧",
+            "特咒符 GC",
+            "放在物品栏里以享受加成",
+            "需要等级：42",
+            "+1 火系法术（仅限巫师）",
+            "◆+22 生命(Life)",
+        )
+        identity = item_identity.identify_lines(
+            lines,
+            colors=[
+                "blue", "blue", "neutral",
+                "neutral", "blue", "blue",
+            ],
+        )
+        affixes = item_affixes.extract_affixes(
+            identity.base_name,
+            lines,
+            quality=identity.quality,
+            base_line=identity.base_line,
+        )
+        self.window.apply_ocr_result({
+            "identity": identity,
+            "affixes": affixes,
+            "values": {},
+        })
+        self.assertEqual(self.window.current_mode, "grand_charm_blue")
+        self.assertIn(
+            "sorceress_fire",
+            self.window.grand_charm_condition_widgets,
+        )
+        self.assertIn(
+            "life",
+            self.window.grand_charm_condition_widgets,
+        )
+        fire = self.window.grand_charm_condition_widgets[
+            "sorceress_fire"
+        ]
+        life = self.window.grand_charm_condition_widgets["life"]
+        self.assertEqual(fire[1].text(), "1")
+        self.assertEqual(life[1].text(), "22")
+
+    def test_ocr_other_white_page_groups_route_to_exact_base(self):
+        cases = (
+            (
+                "白骨面甲",
+                ("白骨面甲", "防御:180", "+10% 强化防御"),
+                "helmet",
+                self.window.helmet_base_combo,
+                "uh9",
+            ),
+            (
+                "灰幕寿衣",
+                ("灰幕寿衣", "防御:500", "4孔"),
+                "character_body_armor",
+                self.window.character_body_base_combo,
+                "uui",
+            ),
+            (
+                "神圣小盾",
+                ("神圣小盾", "防御:150", "+45 所有抗性", "4孔"),
+                "paladin_shield",
+                self.window.paladin_shield_base_combo,
+                "pab",
+            ),
+            (
+                "大院长之弓",
+                ("大院长之弓", "+3 弓和十字弓技能", "+3 攻击准确率", "4孔"),
+                "bow_elite",
+                self.window.bow_base_combo,
+                "amc",
+            ),
+            (
+                "巨神戟",
+                ("巨神戟", "无形", "+10% 强化伤害", "4孔"),
+                "polearm_elite",
+                self.window.polearm_base_combo,
+                "7vo",
+            ),
+        )
+        for base_name, lines, expected_mode, combo, code in cases:
+            identity = item_identity.identify_lines(lines)
+            base = base_info.extract_base_info(
+                base_name,
+                lines,
+                base_line=0,
+            )
+            self.window.apply_ocr_result({
+                "identity": identity,
+                "base": base,
+                "values": base.normalized,
+            })
+            self.assertEqual(self.window.current_mode, expected_mode)
+            self.assertEqual(combo.currentData(), code, base_name)
 
     def test_condition_remove_button_uses_unified_cross_style(self):
         editor = ui.SkillConditionEditor(("测试技能",))
@@ -684,6 +1143,31 @@ class DesktopUiTests(unittest.TestCase):
         high.setText("")
         settings = self.window._collect_settings()
         self.assertEqual(settings.ranges["-敌人的闪电抗性"], (18.0, 20.0))
+
+    def test_harlequin_crest_defense_input_follows_selected_form(self):
+        self.window.show_item("harlequin-crest")
+        self.app.processEvents()
+        self.assertIn("防御", self.window.variable_inputs)
+        low, high = self.window.variable_inputs["防御"]
+        self.assertEqual(low.placeholderText(), "98")
+        self.assertEqual(high.placeholderText(), "211")
+
+        form_combo = self.window.state_combos["形态"]
+        tangible_index = form_combo.findData("有型")
+        self.assertGreaterEqual(tangible_index, 0)
+        form_combo.setCurrentIndex(tangible_index)
+        self.app.processEvents()
+        self.assertEqual(low.placeholderText(), "98")
+        self.assertEqual(high.placeholderText(), "141")
+
+        low.setText("141")
+        settings = self.window._collect_settings()
+        self.assertEqual(settings.ranges["防御"], (141.0, 141.0))
+        self.assertEqual(settings.states["形态"], "有型")
+
+        high.setText("142")
+        with self.assertRaisesRegex(ValueError, "98–141"):
+            self.window._collect_settings()
 
     def test_item_ui_does_not_mention_local_samples(self):
         self.window.show_item("griffons-eye")
@@ -1329,7 +1813,7 @@ class DesktopUiTests(unittest.TestCase):
         self.app.processEvents()
         self.assertEqual(
             self.window.result_tables["matched"].rowCount(),
-            91,
+            92,
         )
         self.assertEqual(
             self.window.result_tables["unknown"].rowCount(),
@@ -3072,7 +3556,7 @@ class DesktopUiTests(unittest.TestCase):
         )
         self.assertEqual(
             self.window.blue_accessory_affix_combo.count(),
-            4,
+            6,
         )
         self.window.blue_accessory_affix_combo.setCurrentIndex(
             self.window.blue_accessory_affix_combo.findData(
@@ -3098,11 +3582,22 @@ class DesktopUiTests(unittest.TestCase):
         self.app.processEvents()
         self.assertEqual(
             self.window.blue_accessory_category_combo.count(),
-            6,
+            5,
         )
         self.window.blue_accessory_category_combo.setCurrentIndex(
-            self.window.blue_accessory_category_combo.findData("技能树")
+            self.window.blue_accessory_category_combo.findData("技能词条")
         )
+        group_titles = [
+            self.window.blue_accessory_affix_combo.itemText(index)
+            for index in range(
+                self.window.blue_accessory_affix_combo.count()
+            )
+            if self.window.blue_accessory_affix_combo.itemData(index)
+            is None
+        ]
+        self.assertIn("──────── 法师 ────────", group_titles)
+        self.assertIn("──────── 刺客 ────────", group_titles)
+        self.assertIn("──────── 术士 ────────", group_titles)
         self.window.blue_accessory_affix_combo.setCurrentIndex(
             self.window.blue_accessory_affix_combo.findData(
                 "sorceress_lightning"
@@ -3680,7 +4175,37 @@ class DesktopUiTests(unittest.TestCase):
         )
         self.window.tree.setCurrentItem(nodes["amulet"]);self.app.processEvents()
         self.window.yellow_accessory_category_combo.setCurrentIndex(self.window.yellow_accessory_category_combo.findData("技能词条"))
-        self.assertGreater(self.window.yellow_accessory_affix_combo.count(),0)
+        group_titles = [
+            self.window.yellow_accessory_affix_combo.itemText(index)
+            for index in range(
+                self.window.yellow_accessory_affix_combo.count()
+            )
+            if self.window.yellow_accessory_affix_combo.itemData(index)
+            is None
+        ]
+        self.assertIn("──────── 法师 ────────", group_titles)
+        self.assertIn("──────── 刺客 ────────", group_titles)
+        self.assertGreaterEqual(
+            self.window.yellow_accessory_affix_combo.findData(
+                "assassin"
+            ),
+            0,
+        )
+        self.window.yellow_accessory_category_combo.setCurrentIndex(
+            self.window.yellow_accessory_category_combo.findData(
+                "核心词条"
+            )
+        )
+        self.window.yellow_accessory_affix_combo.setCurrentIndex(
+            self.window.yellow_accessory_affix_combo.findData("fcr")
+        )
+        self.window.yellow_accessory_add_button.click()
+        self.app.processEvents()
+        self.assertEqual(
+            self.window.yellow_accessory_condition_widgets["fcr"][2]
+            .placeholderText(),
+            "20",
+        )
 
     def test_sharp_charm_compound_condition_ui(self):
         self.window.show_grand_charm()

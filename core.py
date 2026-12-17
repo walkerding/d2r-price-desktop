@@ -27,6 +27,7 @@ from app_paths import (
     USER_DATA_ROOT,
     ensure_user_data_dirs,
 )
+import base_info
 
 if str(SOURCE_ROOT) not in sys.path:
     sys.path.insert(0, str(SOURCE_ROOT))
@@ -109,13 +110,69 @@ EXTRA_AFFIX_WRITINGS = {
     "战斗技能(仅限野蛮人)": ("战斗", "战斗技能"),
     "至极地冰暴": ("极地风暴", "极地冰暴"),
     "击中时偷取生命": ("吸",),
-    "-敌人的火焰抗性": ("敌人的火焰抗性", "火焰抗性"),
-    "-敌人的冰霜抗性": ("敌人的冰霜抗性", "冰霜抗性"),
-    "-敌人的闪电抗性": ("敌人的闪电抗性", "闪电抗性"),
-    "-敌人的毒素抗性": ("敌人的毒素抗性", "毒素抗性"),
-    "-敌人的魔法抗性": ("敌人的魔法抗性", "魔法抗性"),
-    "-敌人的物理伤害抗性": ("敌人的物理伤害抗性", "物理伤害抗性"),
+    "-敌人的火焰抗性": (
+        "敌人的火焰抗性", "火焰抗性", "火抗", "抗火", "减火抗",
+    ),
+    "-敌人的冰霜抗性": (
+        "敌人的冰霜抗性", "冰霜抗性", "冰抗", "抗冰", "寒抗", "减冰抗",
+    ),
+    "-敌人的闪电抗性": (
+        "敌人的闪电抗性", "闪电抗性", "电抗", "抗电", "雷抗", "减电抗",
+    ),
+    "-敌人的毒素抗性": (
+        "敌人的毒素抗性", "毒素抗性", "毒抗", "抗毒", "减毒抗",
+    ),
+    "-敌人的魔法抗性": (
+        "敌人的魔法抗性", "魔法抗性", "魔抗", "抗魔", "减魔抗",
+    ),
+    "-敌人的物理伤害抗性": (
+        "敌人的物理伤害抗性", "物理伤害抗性", "物理抗性",
+        "物抗", "物理抗", "减物抗",
+    ),
 }
+
+SUNDER_RESISTANCE_FIELDS = {
+    "renewed-black-cleft": (
+        "敌人的魔法抗性",
+        ("魔法抗性", "魔法抗", "魔抗", "抗魔"),
+        "魔法",
+    ),
+    "renewed-flame-rift": (
+        "敌人的火焰抗性",
+        ("火焰抗性", "火焰抗", "火抗", "抗火", "火炕"),
+        "火焰",
+    ),
+    "renewed-cold-rupture": (
+        "敌人的冰霜抗性",
+        ("冰霜抗性", "冰霜抗", "冰抗", "抗冰", "寒抗"),
+        "冰霜",
+    ),
+    "renewed-crack-of-the-heavens": (
+        "敌人的闪电抗性",
+        ("闪电抗性", "闪电抗", "电抗", "抗电", "雷抗"),
+        "闪电",
+    ),
+    "renewed-rotting-fissure": (
+        "敌人的毒素抗性",
+        ("毒素抗性", "毒素抗", "毒抗", "抗毒"),
+        "毒素",
+    ),
+    "renewed-bone-break": (
+        "敌人的物理伤害抗性",
+        ("物理伤害抗性", "物理抗性", "物理抗", "物抗"),
+        "物理伤害",
+    ),
+}
+
+BARE_NON_RESISTANCE_SUFFIX = re.compile(
+    r"^(?:"
+    r"物免|减伤|魔伤|火伤|冰伤|电伤|毒伤|生命|法力|防御|"
+    r"打击|恢复|高跑|跑速|属性|力量|敏捷|体力|精力|"
+    r"经验|金币|寻魔|增强|强化|"
+    r"MF|EG|FHR|FRW|ED|DR|MDR"
+    r")",
+    re.I,
+)
 
 # The legacy source stores the two latent physical fields as display text with
 # an empty placeholder (`火焰抗性-()`). Translate those malformed labels to the
@@ -336,6 +393,27 @@ def all_items() -> list[dict]:
 ITEMS = all_items()
 ITEMS_BY_SLUG = {row["slug"]: row for row in ITEMS}
 
+SLOT_SEARCH_ALIASES = {
+    "项链": ("项链", "护符", "amulet"),
+    "戒指": ("戒指", "ring"),
+    "头盔": ("头盔", "helm", "helmet"),
+    "头盔（野蛮人专用）": ("头盔", "野蛮人头盔", "barbarian helm"),
+    "头盔（德鲁伊专用）": ("头盔", "德鲁伊头盔", "druid pelt"),
+    "衣服": ("衣服", "胸甲", "护甲", "body armor"),
+    "腰带": ("腰带", "belt"),
+    "手套": ("手套", "gloves"),
+    "鞋子": ("鞋子", "靴子", "靴", "boots"),
+    "武器": ("武器", "weapon"),
+    "副手（盾牌）": ("副手", "盾牌", "shield"),
+    "副手（圣骑士专用）": ("副手", "盾牌", "圣骑士盾", "paladin shield"),
+    "副手（死灵专用）": ("副手", "死灵首级", "尿壶", "necro head"),
+    "副手（术士专用）": ("副手", "术士书", "魔典", "宝典", "warlock book"),
+    "UGC": ("护身符", "超大护身符", "超大符咒", "grand charm"),
+    "ULC": ("护身符", "大型护身符", "火炬", "torch"),
+    "USC": ("护身符", "小型护身符", "毁灭", "annihilus"),
+    "镶嵌物": ("珠宝", "珠子", "镶嵌物", "jewel"),
+}
+
 
 def search_items(needle: str, items: list[dict] | None = None) -> list[dict]:
     needle = (needle or "").strip().casefold()
@@ -343,6 +421,7 @@ def search_items(needle: str, items: list[dict] | None = None) -> list[dict]:
         return list(items or ITEMS)
     found = []
     for row in items or ITEMS:
+        slot = row.get("slot", "")
         haystack = " ".join((
             row.get("name", ""),
             row.get("canonical_name", ""),
@@ -353,6 +432,8 @@ def search_items(needle: str, items: list[dict] | None = None) -> list[dict]:
             row.get("search", ""),
             row.get("slug", ""),
             row.get("base", ""),
+            slot,
+            *SLOT_SEARCH_ALIASES.get(slot, ()),
         )).casefold()
         if needle in haystack:
             found.append(row)
@@ -468,6 +549,102 @@ def _supports_form_state(item: dict) -> bool:
         item.get("slot") not in FORM_INCAPABLE_SLOTS
         and _natural_item_form(item) is None
     )
+
+
+def _implicit_defense_info(item: dict) -> dict | None:
+    """Return base defense bounds for armor without its own defense affix.
+
+    Items such as Harlequin Crest have no enhanced-defense variable, so their
+    rolled defense is simply the underlying armor base's normal range. It is
+    still a real market filter and must be exposed alongside ordinary variable
+    affixes. Items that already contain a defense/ED affix are left untouched.
+    """
+    base_name = (item.get("base") or {}).get("cn") or ""
+    base = base_info.base_row(base_name)
+    if not base or base.get("category") != "armor":
+        return None
+    minimum = base.get("minimum_defense")
+    maximum = base.get("maximum_defense")
+    if (
+        not isinstance(minimum, int)
+        or not isinstance(maximum, int)
+        or minimum <= 0
+        or maximum < minimum
+    ):
+        return None
+    texts = []
+    for entry in item.get("affixes") or []:
+        texts.extend((entry.get("text") or "", entry.get("t") or ""))
+        texts.extend(
+            option.get("t") or ""
+            for option in entry.get("one_of") or ()
+        )
+    if any("防御" in equipment_query._clean(text) for text in texts if text):
+        return None
+    normal = (minimum, maximum)
+    ethereal = (minimum * 3 // 2, maximum * 3 // 2)
+    return {
+        "normal": normal,
+        "ethereal": ethereal,
+        "all": (normal[0], ethereal[1]),
+    }
+
+
+ELEMENTAL_SKILL_DAMAGE_FIELDS = {
+    "闪电": "闪电技能伤害",
+    "雷电": "闪电技能伤害",
+    "火焰": "火焰技能伤害",
+    "冰霜": "冰霜技能伤害",
+    "毒素": "毒素技能伤害",
+    "魔法": "魔法技能伤害",
+    "电": "闪电技能伤害",
+    "雷": "闪电技能伤害",
+    "火": "火焰技能伤害",
+    "冰": "冰霜技能伤害",
+    "毒": "毒素技能伤害",
+    "魔": "魔法技能伤害",
+}
+
+
+def _extract_elemental_skill_damage(title: str, config) -> dict[str, int]:
+    """Recover compact wording such as ``18电 18火`` or ``20电伤``.
+
+    Sellers regularly omit the suffix 伤害. The generic one-character writes
+    are too ambiguous for aligned-number parsing, so this parser only accepts
+    a number directly attached to an elemental token and never crosses a
+    resistance/jewel wording boundary.
+    """
+    ranges = {
+        affix.name: (affix.minimum, affix.maximum)
+        for affix in config.affixes
+        if affix.name in set(ELEMENTAL_SKILL_DAMAGE_FIELDS.values())
+    }
+    if not ranges:
+        return {}
+    element_pattern = "|".join(
+        re.escape(value)
+        for value in sorted(ELEMENTAL_SKILL_DAMAGE_FIELDS, key=len, reverse=True)
+    )
+    pattern = re.compile(
+        rf"(?<![\d\-－−])\+?\s*(\d{{1,3}})\s*[%％]?\s*"
+        rf"(?:满(?:变)?)?\s*({element_pattern})"
+        rf"(?:技能伤害|伤(?:害)?|系(?:伤害)?|"
+        rf"(?!抗|免|吸|珠|板|蛋|球|蛋白|技能|充能))"
+    )
+    found: dict[str, set[int]] = {}
+    for match in pattern.finditer(title):
+        name = ELEMENTAL_SKILL_DAMAGE_FIELDS[match.group(2)]
+        if name not in ranges:
+            continue
+        value = int(match.group(1))
+        minimum, maximum = ranges[name]
+        if minimum <= value <= maximum:
+            found.setdefault(name, set()).add(value)
+    return {
+        name: values.pop()
+        for name, values in found.items()
+        if len(values) == 1
+    }
 
 
 def _mask_item_names(item: dict, title: str) -> str:
@@ -662,35 +839,108 @@ def _normalize_item_field(slug: str, field: dict) -> dict:
 
 def _normalize_sunder_title(slug: str, title: str) -> str:
     """Expand compact resistance wording used for renewed sunder charms."""
-    field_names = {
-        "renewed-black-cleft": "敌人的魔法抗性",
-        "renewed-flame-rift": "敌人的火焰抗性",
-        "renewed-cold-rupture": "敌人的冰霜抗性",
-        "renewed-crack-of-the-heavens": "敌人的闪电抗性",
-        "renewed-rotting-fissure": "敌人的毒素抗性",
-        "renewed-bone-break": "敌人的物理伤害抗性",
-    }
-    field_name = field_names.get(slug)
-    if field_name is None:
+    definition = SUNDER_RESISTANCE_FIELDS.get(slug)
+    if definition is None:
         return title
-    title = re.sub(
-        r"减\s*(\d{1,3})\s*抗",
-        rf"\1{field_name}",
+    field_name, aliases, _element = definition
+    alias_pattern = "|".join(
+        re.escape(alias)
+        for alias in sorted(aliases, key=len, reverse=True)
+    )
+    marked_pattern = re.compile(
+        rf"(?:减|[-－−])\s*((?:[5-9]|10))\s*"
+        rf"(?:敌人的?)?(?:{alias_pattern})(?:性)?",
+        re.I,
+    )
+    title = marked_pattern.sub(
+        lambda found: f"{found.group(1)}{field_name}",
         title,
     )
-    element = {
-        "renewed-black-cleft": "魔法",
-        "renewed-flame-rift": "火焰",
-        "renewed-cold-rupture": "冰霜",
-        "renewed-crack-of-the-heavens": "闪电",
-        "renewed-rotting-fissure": "毒素",
-        "renewed-bone-break": "物理伤害",
-    }[slug]
-    return re.sub(
-        rf"[-－]\s*((?:[5-9]|10))\s*{element}抗性?",
-        rf"\1{field_name}",
-        title,
+
+    # Compact listings often omit the resistance wording entirely:
+    # `新破电-10极品...`, `-10满破电...`, `极品破电板-10/7高跑`.
+    # The item identity already fixes the resistance element, so a single
+    # remaining negative value in this field's legal range is unambiguous.
+    # Values followed by another known suffix stay untouched.
+    bare_pattern = re.compile(r"(?<!\d)[-－−]\s*((?:[5-9]|10))(?!\d)")
+
+    def replace_bare(found: re.Match[str]) -> str:
+        tail = title[found.end():].lstrip(" \t/／,，:：;；%％")
+        if BARE_NON_RESISTANCE_SUFFIX.match(tail):
+            return found.group(0)
+        return f"{found.group(1)}{field_name}"
+
+    return bare_pattern.sub(replace_bare, title)
+
+
+def _sunder_resistance_value(
+    slug: str,
+    title: str,
+) -> tuple[str, int] | None:
+    """Read the signed enemy-resistance option of an upgraded sunder charm.
+
+    The generic aligned-number parser only sees the numeric magnitude. In the
+    first sunder mutex group, "电/冰/毒" are also aliases of elemental skill
+    damage, so a title such as ``-10电抗`` is otherwise recorded as +10 damage.
+    This parser uses the sign and the item identity before alignment.
+    """
+    definition = SUNDER_RESISTANCE_FIELDS.get(slug)
+    if definition is None:
+        return None
+    field_name, aliases, _element = definition
+    alias_pattern = "|".join(
+        re.escape(alias)
+        for alias in sorted(aliases, key=len, reverse=True)
     )
+    marked_pattern = re.compile(
+        rf"(?:减|[-－−])\s*((?:[5-9]|10))\s*"
+        rf"(?:敌人的?)?(?:{alias_pattern}|抗)(?:性)?",
+        re.I,
+    )
+    marked_matches = list(marked_pattern.finditer(title))
+    marked_values = {int(found.group(1)) for found in marked_matches}
+    if len(marked_values) == 1:
+        return field_name, marked_values.pop()
+    if len(marked_values) > 1:
+        return None
+
+    bare_pattern = re.compile(r"(?<!\d)[-－−]\s*((?:[5-9]|10))(?!\d)")
+    bare_values = []
+    for found in bare_pattern.finditer(title):
+        tail = title[found.end():].lstrip(" \t/／,，:：;；%％")
+        if BARE_NON_RESISTANCE_SUFFIX.match(tail):
+            continue
+        bare_values.append(int(found.group(1)))
+    unique = set(bare_values)
+    if len(unique) == 1:
+        return field_name, unique.pop()
+    return None
+
+
+def _sunder_positive_resistance_value(
+    slug: str,
+    title: str,
+) -> int | None:
+    """Read seller shorthand such as ``+10电抗`` meaning skill damage.
+
+    For upgraded sunder charms the first group is one-of: elemental skill
+    damage or enemy resistance reduction. Sellers sometimes type ``抗`` for
+    the damage branch. The explicit plus sign disambiguates it.
+    """
+    definition = SUNDER_RESISTANCE_FIELDS.get(slug)
+    if definition is None:
+        return None
+    _field_name, aliases, _element = definition
+    alias_pattern = "|".join(
+        re.escape(alias)
+        for alias in sorted(aliases, key=len, reverse=True)
+    )
+    pattern = re.compile(
+        rf"[+＋]\s*((?:[5-9]|1[0-5]))\s*(?:{alias_pattern})(?:性)?",
+        re.I,
+    )
+    values = {int(found.group(1)) for found in pattern.finditer(title)}
+    return values.pop() if len(values) == 1 else None
 
 
 def _bundle_reason(slug: str, title: str) -> str:
@@ -825,6 +1075,18 @@ def item_detail(slug: str) -> dict:
                 "counted": True,
             })
 
+    implicit_defense = _implicit_defense_info(item)
+    if implicit_defense is not None:
+        variable.insert(0, {
+            "key": "防御",
+            "text": "{v1}防御",
+            "minimum": implicit_defense["all"][0],
+            "maximum": implicit_defense["all"][1],
+            "writings": ["防御", "防御值", "防", "DEF"],
+            "counted": True,
+            "implicit": True,
+        })
+
     if slug == "ormus-robes":
         fixed = [
             text
@@ -883,6 +1145,16 @@ def item_detail(slug: str) -> dict:
         "has_samples": (SAMPLE_DIR / f"{slug}.json").is_file(),
         "socket_capacity": socket_capacity,
         "socket_locked": socket_locked,
+        "implicit_defense": implicit_defense is not None,
+        "defense_bounds": (
+            {
+                "不限": list(implicit_defense["all"]),
+                "有形": list(implicit_defense["normal"]),
+                "无形": list(implicit_defense["ethereal"]),
+            }
+            if implicit_defense is not None
+            else {}
+        ),
     }
 
 
@@ -947,6 +1219,16 @@ def _config_for(item: dict):
         )
         for field in ranged_fields
     ]
+    implicit_defense = _implicit_defense_info(item)
+    if implicit_defense is not None:
+        config.infos.append(equipment_query.AffixInfo(
+            name="防御",
+            minimum=implicit_defense["all"][0],
+            maximum=implicit_defense["all"][1],
+            writings=("防御", "防御值", "防", "DEF"),
+            counted=True,
+            key="防御",
+        ))
     repaired = []
     for group in config.groups:
         options = []
@@ -1824,6 +2106,21 @@ def _standardize_listing(
         int(detail.get("socket_capacity") or 0),
     )
     parsed_values.update(paired_values)
+    elemental_title = _mask_item_names(item, parser_title)
+    for term in detail.get("search") or []:
+        if len(term) >= 2:
+            elemental_title = re.sub(
+                re.escape(term),
+                lambda found: " " * len(found.group(0)),
+                elemental_title,
+            )
+    elemental_values = _extract_elemental_skill_damage(
+        elemental_title,
+        config,
+    )
+    parsed_values.update(elemental_values)
+    for name in elemental_values:
+        residual_overflow.pop(name, None)
     _repair_alias_collisions(title, parsed_values, config)
     resolved_conflicts = _repair_contextual_aliases(
         slug,
@@ -1851,6 +2148,83 @@ def _standardize_listing(
     if slug.startswith(("latent-", "renewed-")):
         mutex_title = _mask_item_names(item, mutex_title)
     matched_mutex = _matched_mutex_values(mutex_title, config)
+    signed_sunder = _sunder_resistance_value(slug, title)
+    if signed_sunder is not None:
+        resistance_name, resistance_value = signed_sunder
+        first_group_names = {
+            option.name
+            for option in (
+                config.mutex_groups[0].options
+                if config.mutex_groups
+                else ()
+            )
+        }
+        matched_mutex = [
+            entry
+            for entry in matched_mutex
+            if entry["key"] not in first_group_names
+        ]
+        first_group = next(
+            (
+                option
+                for option in (
+                    config.mutex_groups[0].options
+                    if config.mutex_groups
+                    else ()
+                )
+                if option.name in {resistance_name, f"-{resistance_name}"}
+            ),
+            None,
+        )
+        if first_group is not None:
+            matched_mutex.append({
+                "name": first_group.name,
+                "key": equipment_query._clean(first_group.name),
+                "value": resistance_value,
+                "minimum": first_group.minimum,
+                "maximum": first_group.maximum,
+            })
+    else:
+        positive_shorthand = _sunder_positive_resistance_value(slug, title)
+        if positive_shorthand is not None:
+            first_group_names = {
+                option.name
+                for option in (
+                    config.mutex_groups[0].options
+                    if config.mutex_groups
+                    else ()
+                )
+            }
+            matched_mutex = [
+                entry
+                for entry in matched_mutex
+                if entry["key"] not in first_group_names
+            ]
+            damage_option = next(
+                (
+                    option
+                    for option in (
+                        config.mutex_groups[0].options
+                        if config.mutex_groups
+                        else ()
+                    )
+                    if (
+                        not option.name.startswith("-敌人的")
+                        and option.minimum
+                        <= positive_shorthand
+                        <= option.maximum
+                    )
+                ),
+                None,
+            )
+            if damage_option is not None:
+                matched_mutex.append({
+                    "name": damage_option.name,
+                    "key": equipment_query._clean(damage_option.name),
+                    "value": positive_shorthand,
+                    "minimum": damage_option.minimum,
+                    "maximum": damage_option.maximum,
+                })
     if slug == "ormus-robes":
         matched_mutex = [
             entry
@@ -1910,6 +2284,21 @@ def _standardize_listing(
             or _extract_contextual_final_defense(slug, title, detail)
         ),
     }
+    if detail.get("implicit_defense"):
+        defense = derived.get("成品防御")
+        defense_info = next(
+            (
+                info
+                for info in config.infos
+                if info.key == "防御"
+            ),
+            None,
+        )
+        if isinstance(defense, int) and defense_info is not None:
+            if defense_info.minimum <= defense <= defense_info.maximum:
+                parsed_values["防御"] = defense
+            else:
+                residual_overflow["防御"] = defense
     values = _ordered_values(parsed_values, config)
     missing_fields = [
         info.name
@@ -2097,16 +2486,31 @@ def _route_for(item: dict) -> tuple[str, str | None, list[str]]:
     else:
         if slot in {"USC", "ULC", "UGC"}:
             type_id = "9gg8qa"       # DD373: 咒符
+            sub_type_id = {
+                "USC": "1vuk7x",     # 暗金SC(小)
+                "ULC": "1jhmkp",     # 暗金LC(大)
+                "UGC": "82q1nh",     # 暗金GC(超大)
+            }[slot]
         elif slot == "镶嵌物":
             type_id = "hpehn7"       # DD373: 珠宝
+            sub_type_id = None
         else:
             type_id = "h0gmsc"       # DD373: 暗金装备
-        sub_type_id = None
-        keywords = [
-            word.strip()
-            for word in (item.get("search") or "").split(",")
-            if word.strip()
-        ]
+            sub_type_id = None
+        keywords = []
+        for value in (
+            item.get("search") or "",
+            item.get("aliases") or "",
+        ):
+            for word in value.split(","):
+                word = word.strip()
+                if word and word not in keywords:
+                    keywords.append(word)
+        names = item.get("names") or {}
+        for key in ("orig", "tw", "cn"):
+            word = (names.get(key) or "").strip()
+            if word and word not in keywords:
+                keywords.append(word)
     return type_id, sub_type_id, keywords
 
 
@@ -2411,10 +2815,10 @@ def run_query(
             groups["outside"].append(row)
             continue
 
-        has_tradeable_fields = bool(
-            config.counted_keys()
-            or detail["groups"]
-        )
+        counted_keys = set(config.counted_keys())
+        if detail.get("implicit_defense"):
+            counted_keys.discard("防御")
+        has_tradeable_fields = bool(counted_keys or detail["groups"])
         has_observation = bool(
             row["values"]
             or row["mutex"]

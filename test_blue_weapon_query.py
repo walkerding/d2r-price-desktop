@@ -2,6 +2,8 @@
 import json
 import unittest
 from pathlib import Path
+from types import SimpleNamespace
+from unittest.mock import patch
 
 import blue_weapon_query as query
 
@@ -11,6 +13,41 @@ def listing(title: str, price: str = "10") -> dict:
 
 
 class BlueWeaponQueryTests(unittest.TestCase):
+    def test_empty_keyword_falls_back_once_and_honors_realm(self):
+        calls = []
+
+        class RecordingChannel:
+            def __init__(self, _fetcher):
+                pass
+
+            def query(self, request):
+                calls.append(request)
+                return SimpleNamespace(
+                    warning="",
+                    listings=[],
+                    has_more=False,
+                    request_url="",
+                    total_count=0,
+                )
+
+        settings = query.BlueWeaponQuerySettings(
+            category="剑",
+            source="live",
+            season="新赛季",
+            mode="普通",
+            version="术士君临",
+        )
+        with patch.object(query.core, "Dd373Channel", RecordingChannel):
+            query.fetch_pool(settings)
+
+        self.assertEqual(len(calls), 2)
+        self.assertIsNotNone(calls[0].keyword)
+        self.assertIsNone(calls[1].keyword)
+        self.assertTrue(all(
+            request.realm.season == "新赛季"
+            for request in calls
+        ))
+
     def test_sorceress_skill_labels_do_not_use_amazon_names(self):
         labels = {label for label, _aliases in query.ORB_SKILLS}
         self.assertIn("火焰弹", labels)

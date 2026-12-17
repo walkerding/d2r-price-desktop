@@ -527,7 +527,7 @@ def fetch_pool(
             "",
         )
     realm = core.realm_for(
-        "非赛季",
+        settings.season or core.default_realm().season,
         settings.version or "术士君临",
         settings.mode or "普通",
     )

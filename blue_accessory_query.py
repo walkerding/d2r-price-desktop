@@ -116,6 +116,20 @@ PROFESSION_BY_SKILL = {
     "warlock_occult": "warlock",
     "warlock_chaos": "warlock",
 }
+PROFESSION_LABELS = {
+    "amazon": "亚马逊",
+    "sorceress": "法师",
+    "necromancer": "死灵法师",
+    "paladin": "圣骑士",
+    "barbarian": "野蛮人",
+    "druid": "德鲁伊",
+    "assassin": "刺客",
+    "warlock": "术士",
+}
+PROFESSION_ORDER = (
+    "amazon", "sorceress", "necromancer", "paladin",
+    "barbarian", "druid", "assassin", "warlock",
+)
 GLOVE_SKILL_KEYS = {
     "amazon_bow",
     "amazon_passive",
@@ -153,7 +167,7 @@ STAT_GROUPS = {
 }
 CATEGORY_ORDER = {
     "ring": tuple(STAT_GROUPS),
-    "amulet": ("技能树", "职业全技能", *STAT_GROUPS),
+    "amulet": ("技能词条", *STAT_GROUPS),
     "gloves": ("技能树", *STAT_GROUPS),
 }
 PRIMARY_SEARCH_TERMS = {
@@ -399,7 +413,48 @@ def affix_definition(key: str, slot: str) -> dict:
     raise ValueError(f"未知蓝色饰品词条：{slot}/{key}")
 
 
+def _skill_affix(
+    row: dict,
+    profession: str,
+    maximum: int,
+    kind: str,
+) -> dict:
+    return {
+        **row,
+        "kind": kind,
+        "minimum": 1,
+        "maximum": maximum,
+        "group": PROFESSION_LABELS[profession],
+    }
+
+
+def amulet_skill_affixes(maximum: int = 3) -> tuple[dict, ...]:
+    """Return class and skill-tree rows grouped by character class."""
+    skills_by_profession = {
+        profession: tuple(
+            row for row in SKILL_TABS
+            if PROFESSION_BY_SKILL.get(row["key"]) == profession
+        )
+        for profession in PROFESSION_ORDER
+    }
+    result = []
+    for profession in PROFESSION_ORDER:
+        result.append(_skill_affix(
+            CLASS_BY_KEY[profession],
+            profession,
+            min(2, maximum),
+            "class_skill",
+        ))
+        result.extend(
+            _skill_affix(row, profession, maximum, "skill_tab")
+            for row in skills_by_profession[profession]
+        )
+    return tuple(result)
+
+
 def affixes_for_category(slot: str, category: str) -> tuple[dict, ...]:
+    if slot == "amulet" and category == "技能词条":
+        return amulet_skill_affixes(3)
     if category == "技能树":
         if slot not in {"amulet", "gloves"}:
             return ()
@@ -407,16 +462,27 @@ def affixes_for_category(slot: str, category: str) -> tuple[dict, ...]:
             tuple(row for row in SKILL_TABS if row["key"] in GLOVE_SKILL_KEYS)
             if slot == "gloves" else SKILL_TABS
         )
-        return tuple({
-            **row,
-            "kind": "skill_tab",
-            "minimum": 1,
-            "maximum": 3,
-        } for row in rows)
+        return tuple(
+            _skill_affix(
+                row,
+                PROFESSION_BY_SKILL[row["key"]],
+                3,
+                "skill_tab",
+            )
+            for row in rows
+        )
     if category == "职业全技能":
         if slot != "amulet":
             return ()
-        return tuple(CLASS_BY_KEY[row["key"]] for row in CLASS_SKILLS)
+        return tuple(
+            _skill_affix(
+                CLASS_BY_KEY[row["key"]],
+                row["key"],
+                2,
+                "class_skill",
+            )
+            for row in CLASS_SKILLS
+        )
     return tuple(
         _stat_definition(row, slot)
         for key in STAT_GROUPS.get(category, ())
@@ -685,7 +751,7 @@ def fetch_pool(
             "",
         )
     realm = core.realm_for(
-        "非赛季",
+        settings.season or core.default_realm().season,
         settings.version or "术士君临",
         settings.mode or "普通",
     )

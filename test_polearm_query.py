@@ -128,9 +128,9 @@ class PolearmQueryTests(unittest.TestCase):
             raw,
             polearm_query.PolearmQuerySettings(source="sample"),
         )
-        self.assertEqual(len(result["groups"]["matched"]), 152)
+        self.assertEqual(len(result["groups"]["matched"]), 155)
         self.assertEqual(len(result["groups"]["unknown"]), 36)
-        self.assertEqual(len(result["groups"]["bundle"]), 6)
+        self.assertEqual(len(result["groups"]["bundle"]), 4)
 
 
 if __name__ == "__main__":

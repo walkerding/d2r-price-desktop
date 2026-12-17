@@ -155,6 +155,8 @@ def affixes_for_category(
             return tuple(blue_weapon_query.AMAZON_STAFF_DEFS)
         return ()
     if category=="技能词条":
+        if slot == "amulet":
+            return blue_accessory_query.amulet_skill_affixes(2)
         skills=tuple({**r,"kind":"skill_tab","minimum":1,"maximum":2} for r in blue_accessory_query.SKILL_TABS)
         return skills+tuple(blue_accessory_query.CLASS_BY_KEY.values())+(affix_definition("bo",slot),)
     return tuple(_definition(r,slot) for key in GROUPS.get(category,()) for r in AFFIXES if r["key"]==key and slot in r["ranges"])
@@ -327,7 +329,11 @@ def fetch_pool(settings:YellowAccessorySettings,progress=None,cancelled=None):
         data=json.loads(path.read_text(encoding="utf-8"))["parts"]
         labels={"weapon":"武器","helmet":"头盔","offhand":"副手","body":"衣服","belt":"腰带","gloves":"手套","boots":"鞋子","ring":"戒指","amulet":"项链"}
         return data[labels[settings.slot]],[],False,""
-    realm=core.realm_for("非赛季",settings.version or "术士君临",settings.mode or "普通")
+    realm=core.realm_for(
+        settings.season or core.default_realm().season,
+        settings.version or "术士君临",
+        settings.mode or "普通",
+    )
     channel=_live_channel(settings)
     rows={};errors=[];terms=list(search_terms(settings))
     for term in terms:
@@ -369,7 +375,11 @@ def run_query_batched(
         )
         return result
 
-    realm=core.realm_for("非赛季",settings.version or "术士君临",settings.mode or "普通")
+    realm=core.realm_for(
+        settings.season or core.default_realm().season,
+        settings.version or "术士君临",
+        settings.mode or "普通",
+    )
     channel=_live_channel(settings)
     rows={};errors=[];plans=[]
     total_pages=0;analyzed_pages=0

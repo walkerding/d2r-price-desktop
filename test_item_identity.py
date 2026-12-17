@@ -76,6 +76,21 @@ class ItemIdentityTests(unittest.TestCase):
             ("道具", "通货"),
         )
 
+    def test_jewel_title_color_distinguishes_blue_and_yellow(self):
+        blue = item_identity.identify_lines(
+            ["红宝石之珠宝", "珠宝", "+15% 提高攻击速度"],
+            colors=["blue", "neutral", "blue"],
+        )
+        self.assertEqual(blue.quality, "蓝色珠宝")
+        self.assertFalse(blue.unresolved)
+
+        yellow = item_identity.identify_lines(
+            ["血色珠宝", "珠宝", "+15% 提高攻击速度"],
+            colors=["yellow", "neutral", "blue"],
+        )
+        self.assertEqual(yellow.quality, "黄色珠宝")
+        self.assertFalse(yellow.unresolved)
+
     def test_named_blue_or_rare_item_does_not_become_white(self):
         result = item_identity.identify_lines([
             "珠宝匠之稳定的权冠",
@@ -194,6 +209,22 @@ class ItemIdentityTests(unittest.TestCase):
         self.assertEqual(result.category, "护身符")
         self.assertEqual(result.quality, "蓝色护身符")
         self.assertEqual(result.base_name, "超大护身符")
+        self.assertFalse(result.unresolved)
+
+    def test_explicit_charm_base_line_beats_embedded_title_anchor(self):
+        result = item_identity.identify_lines(
+            [
+                "术法之超大护身符",
+                "超大护身符",
+                "+1 火系技能（限法师）",
+                "+22 生命",
+            ],
+            colors=["blue", "neutral", "blue", "blue"],
+        )
+        self.assertEqual(result.category, "护身符")
+        self.assertEqual(result.quality, "蓝色护身符")
+        self.assertEqual(result.base_name, "超大护身符")
+        self.assertEqual(result.base_line, 1)
         self.assertFalse(result.unresolved)
 
     def test_alternate_base_translations_and_colored_layout(self):

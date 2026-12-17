@@ -48,7 +48,7 @@ try {
 
     $buildInfo = @(
         "Product: D2R 国服查价器",
-        "Version: 0.1.27",
+        "Version: 0.1.38",
         "Built: $((Get-Date).ToString('yyyy-MM-dd HH:mm:ss K'))",
         "Python: $(& $python -c 'import platform; print(platform.python_version())')",
         "Target: Windows x64"

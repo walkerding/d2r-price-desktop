@@ -16,6 +16,7 @@ import body_armor_query
 import character_body_armor_query
 import class_offhand_query
 import claw_query
+import crafted_rules
 import currency_query
 import dagger_query
 import druid_helm_query
@@ -183,6 +184,8 @@ def white_base_route(
         return OCRQueryRoute("warlock_book", code, family="warlock_book")
     if code in NECRO_HEAD_CODES:
         return OCRQueryRoute("necro_head", code, family="necro_head")
+    if code in bow_query.STAFFS:
+        return OCRQueryRoute("bow_elite", code, weapon_kind="法杖")
     if code in BOW_CODES:
         return OCRQueryRoute("bow_elite", code, weapon_kind="弓")
     if code in POLEARM_CODES:
@@ -280,6 +283,10 @@ def magic_route(
         slot, subtype = "weapon", page_base["weapon_kind"]
     else:
         slot, subtype = item_affixes._slot_for_base(row, base_name)
+    if slot == 'weapon':
+        from blue_weapon_query import TYPE_BY_CODE
+        if TYPE_BY_CODE.get(code) in {'标枪', '长矛'}:
+            subtype = TYPE_BY_CODE[code]
     if tier == "蓝装":
         if slot in {"ring", "amulet", "gloves"}:
             return OCRQueryRoute("blue_accessory", slot=slot)
@@ -329,6 +336,10 @@ def magic_route(
                 weapon_kind=category,
                 slot=slot,
             )
+        return None
+    if tier == "手工装" and base_name == "手套":
+        return OCRQueryRoute("crafted", slot="gloves")
+    if tier == "手工装" and not crafted_rules.supported(slot, code):
         return None
     if tier in {"黄装", "手工装"}:
         mode = "crafted" if tier == "手工装" else "yellow_accessory"
@@ -382,9 +393,9 @@ def _source_key(key: str, label: str) -> str:
     value = key or ""
     for prefix in ("skill_tab:", "class:"):
         if value.startswith(prefix):
-            return value[len(prefix):]
+            return compact(value[len(prefix):])
     if value.startswith("staff_skill:"):
-        return value.rsplit(":", 1)[-1]
+        return compact(value.rsplit(":", 1)[-1])
     return compact(value or label)
 
 
@@ -457,3 +468,11 @@ CONDITION_PROVIDERS = {
         category
     ),
 }
+
+
+def field_text(values, *keys):
+    """Distinguish explicit numeric zero from missing/cleared OCR inputs."""
+    for key in keys:
+        if key in values and values[key] is not None:
+            return str(values[key]).strip()
+    return ""

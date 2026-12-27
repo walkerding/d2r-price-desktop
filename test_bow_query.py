@@ -1,13 +1,14 @@
 from __future__ import annotations
 
+import os
 import unittest
 
 import bow_query
 
 
 class BowQueryTests(unittest.TestCase):
-    def test_only_two_amazon_bows_are_exposed(self):
-        self.assertEqual(len(bow_query.ELITE_BASES), 2)
+    def test_ten_elite_bows_include_two_amazon_bows(self):
+        self.assertEqual(len(bow_query.ELITE_BASES), 10)
         self.assertTrue(all(
             base["grade"] == "精华" for base in bow_query.ELITE_BASES
         ))
@@ -41,12 +42,13 @@ class BowQueryTests(unittest.TestCase):
         self.assertEqual(row["socket_state"], "task5")
         self.assertEqual(row["sockets"], 0)
 
-    def test_other_bows_are_not_part_of_the_professional_bow_module(self):
+    def test_other_elite_bows_are_available(self):
         row = bow_query.standardize_listing({
             "title": "15ED 3AR 钻石弓 任务5孔",
             "price": "20",
         })
-        self.assertEqual(row["category"], "unrecognised")
+        self.assertEqual(row["category"], "candidate")
+        self.assertFalse(row["amazon_skill_base"])
 
     def test_crossbow_and_spear_are_not_misclassified(self):
         crossbow = bow_query.standardize_listing({
@@ -86,8 +88,8 @@ class BowQueryTests(unittest.TestCase):
             {row["base"] for row in result["groups"]["matched"]},
             {"仕女长之弓"},
         )
-        self.assertEqual(len(result["groups"]["outside"]), 1)
-        self.assertEqual(len(result["groups"]["unrecognised"]), 1)
+        self.assertEqual(len(result["groups"]["outside"]), 2)
+        self.assertEqual(len(result["groups"]["unrecognised"]), 0)
 
         with self.assertRaises(ValueError):
             bow_query.evaluate_rows(
@@ -165,6 +167,7 @@ class BowQueryTests(unittest.TestCase):
                 bow_query.BowQuerySettings(sockets=(7,)),
             )
 
+    @unittest.skipUnless(os.environ.get("D2R_LEGACY_TESTS"), "archived market")
     def test_sample_market_groups_are_stable(self):
         raw, _, _, _ = bow_query.fetch_pool(
             bow_query.BowQuerySettings(source="sample")

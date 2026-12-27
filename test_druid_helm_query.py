@@ -8,8 +8,10 @@ import druid_helm_query as query
 class DruidHelmetQueryTests(unittest.TestCase):
     def test_candidate_skill_table_is_explicitly_provisional(self):
         self.assertFalse(query.CANDIDATE_DATA["complete"])
+        self.assertEqual(len(query.CANDIDATE_NAMES), 30)
+        self.assertEqual(set(query.CANDIDATE_NAMES),{r["name"] for r in query.SKILLS})
         self.assertEqual(
-            set(query.CANDIDATE_NAMES),
+            {r["name"] for r in query.CANDIDATE_DATA["items"]},
             {
                 "狼怒",
                 "龙卷风",

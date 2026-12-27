@@ -1,5 +1,8 @@
 """White elite bow-base query for runeword and Amazon-skill bases."""
 from __future__ import annotations
+import market_skill_aliases as market
+import socket_evidence as socket_info
+import white_search_plan as search_plan
 
 import json
 import re
@@ -13,6 +16,7 @@ import base_search_terms
 import core
 import dd373_white_filters
 import white_weapon_bases
+from item_affixes import ORB_STAFF_SKILLS
 from d2rprice.models import Query
 
 
@@ -28,9 +32,20 @@ BASES = tuple(BASE_DATA.values())
 ALL_ELITE_BASES = tuple(
     base for base in BASES if base["grade"] == "精华"
 )
-ELITE_BASES = tuple(
-    base for base in ALL_ELITE_BASES if base["code"] in {"amc", "amb"}
+ELITE_BASES = tuple({**b, "max_sockets": b["base_max_sockets"]} for b in ALL_ELITE_BASES)
+STAFFS = {b["code"]: b for b in white_weapon_bases.ALL_BY_KIND["法杖"]
+          if b["d2_type"] == "staf" and b["base_max_sockets"] == 6}
+STAFF_NAMES = dict(ORB_STAFF_SKILLS)
+STAFF_GROUPS = (
+    ("火焰系", tuple("火焰弹 温暖 地狱火 烈焰之径 火球 火墙 附魔 陨石 火焰精通 多头蛇".split())),
+    ("闪电系", tuple("电荷弹 静电力场 心灵传动 新星 闪电 连锁闪电 传送 雷云风暴 能量护盾 闪电精通".split())),
+    ("冰冷系", tuple("冰弹 冰封装甲 冰霜新星 冰球爆 碎冰甲 冰尖柱 暴风雪 冰棱甲 冰封球 冰冷精通".split())),
 )
+
+
+def staff_skills(title):
+    return market.levels({n:tuple(dict.fromkeys((n,*aliases))) for n,aliases in STAFF_NAMES.items()},title)
+
 ELITE_BY_CODE = {base["code"]: base for base in ELITE_BASES}
 AMAZON_SKILL_CODES = frozenset({"amb", "amc"})
 
@@ -89,7 +104,7 @@ EMPTY_SOCKET = re.compile(r"无孔|未打孔|没有孔|0\s*孔|光板|0\s*S")
 ETHEREAL = re.compile(r"无形|非有形|ETH(?!\w)", re.I)
 MATERIAL = re.compile(r"有型|有形", re.I)
 BUNDLE = re.compile(
-    r"送|赠|打包|任选|自选|随便挑|买一送一|"
+    r"(?<!传)送|赠|打包|任选|自选|随便挑|买一送一|"
     r"拍\s*1\s*发\s*[2-9]|拍\s*[2-9]"
 )
 COMPLETED_RUNEWORD = re.compile(
@@ -178,10 +193,14 @@ def _socket_state(title: str, base: dict | None) -> tuple[str, int | None]:
     return "unknown", None
 
 
-def standardize_listing(raw: dict) -> dict:
+def standardize_listing(raw: dict, staff=False) -> dict:
     title = raw.get("title") or ""
-    matches = _matched_bases(title)
-    base = ELITE_BY_CODE[matches[0]] if len(matches) == 1 else None
+    if staff:
+        matches = [code for code, base in STAFFS.items()
+                   if any(alias.casefold() in title.casefold() for alias in base["aliases"])]
+    else:
+        matches = _matched_bases(title)
+    base = (STAFFS if staff else ELITE_BY_CODE)[matches[0]] if len(matches) == 1 else None
     dd373_labels = tuple(raw.get("dd373_labels") or ())
     category = "candidate"
     reason = ""
@@ -193,7 +212,9 @@ def standardize_listing(raw: dict) -> dict:
         reason = "标题包含赠品、多件或任选"
     elif len(matches) > 1:
         category = "bundle"
-        reason = "标题同时列出多个精华弓底材"
+        reason = "标题同时列出多个底材"
+    elif staff and not base:
+        category, reason = "unrecognised", "未确认六孔上限双手杖"
     elif dd373_labels and "弓" not in dd373_labels and base is None:
         category = "unrecognised"
         reason = "DD373标签确认不是弓类武器"
@@ -206,6 +227,7 @@ def standardize_listing(raw: dict) -> dict:
     amazon_skill = _numbers(AMAZON_SKILL, title)
     return {
         "module": "white_bow",
+        "staff_skills": staff_skills(title) if staff else None,
         "title": title,
         "price": str(raw.get("price") or "0"),
         "url": raw.get("url") or "",
@@ -243,11 +265,30 @@ class BowQuerySettings:
     version: str = ""
     cookie_header: str = ""
     max_pages: int | None = None
+    staff: bool = False
+    skill_conditions: tuple[tuple[str, int], ...] = ()
+    form: str = ""
+    enhanced_durability: tuple[int,int] | None = None
+    search_mode: str = 'fast'
+    socket_unrestricted: bool | None = None
 
 
 def evaluate_rows(raw_rows: list[dict], settings: BowQuerySettings) -> dict:
-    if settings.base_code and settings.base_code not in ELITE_BY_CODE:
-        raise ValueError("未知的精华弓底材。")
+    import white_base_attributes as optional_attributes
+    optional_attributes.validate(settings,('enhanced_durability',))
+    if not settings.staff and settings.form=="无形":raise ValueError("弓类没有无形版本")
+    if not settings.staff and settings.enhanced_durability is not None:raise ValueError("弓类不具增强耐久")
+    import item_capabilities as capabilities
+    capability_family_codes = list(STAFFS if settings.staff else ELITE_BY_CODE)
+    capability_codes = capabilities.query_codes(getattr(settings, "base_code", ""), capability_family_codes)
+    settings = capabilities.checked_settings(settings, capability_codes, 'white', 'weapon')
+    if settings.skill_conditions and (
+        not settings.staff or len(settings.skill_conditions)>3
+        or len(dict(settings.skill_conditions)) != len(settings.skill_conditions)
+        or any(k not in STAFF_NAMES or v not in (1,2,3) for k,v in settings.skill_conditions)):
+        raise ValueError("请选择至多三种不同的法师技能，等级为 1 至 3。")
+    if settings.base_code and settings.base_code not in (STAFFS if settings.staff else ELITE_BY_CODE):
+        raise ValueError("底材不属于当前武器类别。")
     if settings.require_amazon_skill_3 and settings.base_code not in AMAZON_SKILL_CODES:
         raise ValueError("+3亚马逊技能只能用于女杰或大院长底材。")
     if settings.enhanced_damage:
@@ -269,7 +310,7 @@ def evaluate_rows(raw_rows: list[dict], settings: BowQuerySettings) -> dict:
     if not settings.sockets:
         raise ValueError("至少选择一个孔数。")
     if any(value not in {0, 1, 2, 3, 4, 5, 6} for value in settings.sockets):
-        raise ValueError("弓的孔数只能是0–6。")
+        raise ValueError("武器孔数只能是0–6。")
     groups = {
         "matched": [],
         "outside": [],
@@ -280,14 +321,19 @@ def evaluate_rows(raw_rows: list[dict], settings: BowQuerySettings) -> dict:
         "over": [],
     }
     for raw in raw_rows:
-        row = standardize_listing(raw)
+        row = standardize_listing(raw, settings.staff)
+        socket_info.enrich(row,raw,'category')
+        socket_info.check_weapon_category(row,raw,'法杖' if settings.staff else '弓')
+        optional_attributes.populate(row,('enhanced_durability',))
+        if not row.get('form_evidence'):row['form'] = optional_attributes.parse_form(row['title'])
+        capabilities.flag_impossible_row(row, 'category', capability_family_codes, 'white', 'weapon')
         if row["category"] != "candidate":
             row["group"] = row["category"]
             groups[row["category"]].append(row)
             continue
         if settings.base_code and row["base_code"] != settings.base_code:
             row["group"] = "outside"
-            row["reason"] = "不是当前指定的精华弓"
+            row["reason"] = "不是当前指定的底材"
             groups["outside"].append(row)
             continue
         if (
@@ -309,24 +355,35 @@ def evaluate_rows(raw_rows: list[dict], settings: BowQuerySettings) -> dict:
                 row["reason"] = "亚马逊弓技能不是+3"
                 groups["outside"].append(row)
                 continue
+        if settings.staff:
+            actual = row["staff_skills"]
+            failed = [k for k,v in settings.skill_conditions if k in actual and actual[k] != v]
+            missing = [k for k,v in settings.skill_conditions if k not in actual]
+            if failed or missing:
+                row["group"] = "outside" if failed else "unknown"
+                row["reason"] = ("等级不符：" if failed else "未写明：") + "、".join(failed or missing)
+                groups[row["group"]].append(row)
+                continue
+        if settings.socket_unrestricted is False and row.get('socket_evidence') in {'unknown','drilled_unknown'}:
+            row['group']='unknown';row['reason']='孔数未注明，实际孔数待核';groups['unknown'].append(row);continue
         if row["socket_state"] in {"invalid", "ambiguous"}:
             row["group"] = "outside"
             row["reason"] = "当前孔数无效或存在冲突"
             groups["outside"].append(row)
             continue
-        if row["socket_state"] == "unknown":
+        if row["socket_state"] == "unknown" and not socket_info.passes_unknown(row,settings):
             row["group"] = "unknown"
             row["reason"] = "没有写当前孔数"
             groups["unknown"].append(row)
             continue
         if row["socket_state"] in {"empty", "task0"}:
-            socket_group = 0
+            socket_group=socket_info.group_count(row,settings,(0))
         elif row["socket_state"].startswith("task"):
-            socket_group = 0
+            socket_group=socket_info.group_count(row,settings,(0))
         else:
-            socket_group = row["sockets"]
+            socket_group=socket_info.group_count(row,settings,(row['sockets']))
         row["socket_group"] = socket_group
-        if socket_group not in settings.sockets:
+        if socket_group not in settings.sockets and not socket_info.passes_unknown(row,settings):
             row["group"] = "outside"
             row["reason"] = f"当前孔数 {socket_group} 不在选择范围"
             groups["outside"].append(row)
@@ -360,6 +417,11 @@ def evaluate_rows(raw_rows: list[dict], settings: BowQuerySettings) -> dict:
                 groups["outside"].append(row)
                 continue
         row["group"] = "matched"
+        group, reason = optional_attributes.classify(row, settings, ('enhanced_durability',))
+        if group == "matched":group, reason = optional_attributes.form_group(row,settings, fixed_tangible=not settings.staff)
+        if group != 'matched':
+            row['group']=group;row['reason']=reason
+            groups[group].append(row);continue
         groups["matched"].append(row)
     for rows in groups.values():
         rows.sort(key=lambda row: (
@@ -367,8 +429,8 @@ def evaluate_rows(raw_rows: list[dict], settings: BowQuerySettings) -> dict:
             float(row.get("price") or 0),
         ))
     return {
-        "name": "精华弓底材",
-        "route": "DD373 白色底材 · 武器 · 弓",
+        "name": "双手法杖底材" if settings.staff else "精华弓底材",
+        "route": "DD373 白色底材 · 武器 · " + ("法杖" if settings.staff else "弓"),
         "pool_size": len(raw_rows),
         "groups": groups,
         "fetch_errors": [],
@@ -397,6 +459,8 @@ def fetch_pool(
     progress: Callable[[str], None] | None = None,
     cancelled: Callable[[], bool] | None = None,
 ) -> tuple[list[dict], list[str], bool, str]:
+    if settings.staff and settings.source == "sample":
+        return [], [], False, ""
     if settings.source == "sample":
         payload = json.loads(
             (
@@ -415,14 +479,15 @@ def fetch_pool(
     channel = core.Dd373Channel(fetcher)
     rows: dict[str, dict] = {}
     errors: list[str] = []
+    choices = STAFFS if settings.staff else ELITE_BY_CODE
     terms = (
         base_search_terms.terms_for_base(
-            ELITE_BY_CODE[settings.base_code],
+            choices[settings.base_code],
             *SELLER_ALIASES.get(settings.base_code, ()),
         )
         if settings.base_code
         else base_search_terms.terms_for_bases(
-            ELITE_BASES,
+            tuple(choices.values()),
             SELLER_ALIASES,
         )
     )
@@ -431,17 +496,17 @@ def fetch_pool(
         type_id=WHITE_TYPE_ID,
         sub_type_id=BOW_SUB_TYPE_ID,
         realm=realm,
-        weapon_kind="弓",
+        weapon_kind="法杖" if settings.staff else "弓",
         form=settings.form,
         sockets=settings.sockets,
     )
-    for term in terms:
+    for term in search_plan.terms(settings,terms):
         page = 1
         while settings.max_pages is None or page <= settings.max_pages:
             if cancelled and cancelled():
                 break
             if progress:
-                progress(f"抓取精华弓 · {term} 第 {page} 页…")
+                progress(f"抓取白色武器 · {term} 第 {page} 页…")
             try:
                 result = channel.query(Query(
                     kind="keyword",
@@ -484,6 +549,11 @@ def run_query(
     progress: Callable[[str], None] | None = None,
     cancelled: Callable[[], bool] | None = None,
 ) -> dict:
+    import item_capabilities as capabilities
+    capability_family_codes = list(STAFFS if settings.staff else ELITE_BY_CODE)
+    capability_codes = capabilities.query_codes(getattr(settings, "base_code", ""), capability_family_codes)
+    settings = capabilities.checked_settings(settings, capability_codes, 'white', 'weapon')
+    evaluate_rows([], settings)
     raw, errors, verification, verification_url = fetch_pool(
         settings,
         progress,
@@ -493,4 +563,6 @@ def run_query(
     result["fetch_errors"] = errors
     result["verification_required"] = verification
     result["verification_url"] = verification_url
+    if settings.source != 'sample':result['search_plan']=search_plan.describe(settings)
+    result['cancelled']=bool(cancelled and cancelled())
     return result

@@ -140,30 +140,6 @@
       "aliases": ["最大伤害值", "最大伤害", "最大伤", "最大", "MAX"]
     },
     {
-      "key": "fire_damage",
-      "label": "火焰伤害",
-      "ranges": {"ring": [0, 6], "amulet": [0, 6], "gloves": [0, 6]},
-      "aliases": ["火焰伤害", "火伤"]
-    },
-    {
-      "key": "cold_damage",
-      "label": "冰冷伤害",
-      "ranges": {"ring": [0, 6], "amulet": [0, 6]},
-      "aliases": ["冰冷伤害", "冰霜伤害", "冰伤", "CD"]
-    },
-    {
-      "key": "lightning_damage",
-      "label": "闪电伤害",
-      "ranges": {"ring": [0, 23], "amulet": [0, 23]},
-      "aliases": ["闪电伤害", "电系伤害", "电伤", "LD"]
-    },
-    {
-      "key": "poison_damage",
-      "label": "毒素伤害",
-      "ranges": {"ring": [0, 50], "amulet": [0, 50]},
-      "aliases": ["毒素伤害", "毒伤", "PD"]
-    },
-    {
       "key": "damage_reduction",
       "label": "伤害降低",
       "ranges": {"amulet": [0, 25]},

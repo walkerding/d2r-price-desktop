@@ -1,5 +1,7 @@
 """Provisional query engine for Druid class-specific helmets."""
 from __future__ import annotations
+import socket_evidence as socket_info
+import white_search_plan as search_plan
 
 import json
 import re
@@ -33,9 +35,11 @@ BARBARIAN_DATA = json.loads(
 
 BASES = tuple(BASE_DATA["items"])
 SKILLS = tuple(SKILL_DATA["items"])
-CANDIDATE_NAMES = tuple(
-    item["name"] for item in CANDIDATE_DATA["items"]
-)
+# Keep original sampled evidence independent from complete selectable skill names.
+import white_specific_skills as specific
+HISTORICAL_COUNTS = {item["name"]:item.get("observed_listings") for item in CANDIDATE_DATA["items"]}
+CANDIDATE_NAMES = specific.names("druid")
+SKILL_CHOICES = tuple({"name":name,"observed_listings":HISTORICAL_COUNTS.get(name)} for name in CANDIDATE_NAMES)
 CANDIDATE_SET = set(CANDIDATE_NAMES)
 SKILL_BY_NAME = {item["name"]: item for item in SKILLS}
 RUNEWORD_NAMES = tuple(
@@ -124,26 +128,12 @@ def _has_other_helmet_base(title: str) -> bool:
     )
 
 
+def skill_levels(title: str) -> dict[str,int]:
+    return specific.levels("druid",title)
+
+
 def plus3_skills(title: str) -> list[str]:
-    found_aliases = []
-    for match in re.finditer(
-        rf"(?<!\d)[+＋]?\s*3\s*({ALIAS_PATTERN})",
-        title,
-        re.I,
-    ):
-        found_aliases.append(match.group(1))
-    for match in re.finditer(
-        rf"(?<!\d)(?<!\d\s)({ALIAS_PATTERN})\s*[+＋]?\s*3"
-        rf"(?!\d|\s*(?:孔|[sS](?!\w)))",
-        title,
-        re.I,
-    ):
-        found_aliases.append(match.group(1))
-    return sorted({
-        ALIAS_TO_SKILL[alias.casefold()]
-        for alias in found_aliases
-        if alias.casefold() in ALIAS_TO_SKILL
-    })
+    return sorted(n for n,v in skill_levels(title).items() if v==3)
 
 
 def _socket_state(title: str) -> tuple[str, int | None]:
@@ -239,6 +229,10 @@ class DruidHelmetQuerySettings:
     version: str = ""
     cookie_header: str = ""
     max_pages: int | None = None
+    defense: tuple[int, int] | None = None
+    enhanced_durability: tuple[int, int] | None = None
+    base_code: str = ""
+    search_mode: str = 'fast'
 
 
 def evaluate_rows(
@@ -249,7 +243,7 @@ def evaluate_rows(
         settings.primary_skill != "不限"
         and settings.primary_skill not in CANDIDATE_SET
     ):
-        raise ValueError("未知的德鲁伊候选主技能。")
+        raise ValueError("未知的德鲁伊主技能。")
     if settings.socket_mode not in {"不限", "天然3孔", "无孔/任务3孔"}:
         raise ValueError("未知孔状态。")
     if settings.form not in {"不限", "有形", "无形"}:
@@ -269,13 +263,14 @@ def evaluate_rows(
     }
     for raw in raw_rows:
         row = standardize_listing(raw)
+        socket_info.enrich(row,raw,'category',maximum=3)
         if row["category"] != "candidate":
             row["group"] = row["category"]
             groups[row["category"]].append(row)
             continue
         if not row["primary_candidates"]:
             row["group"] = "outside"
-            row["reason"] = "没有当前候选表中的主技能+3"
+            row["reason"] = "未识别出德鲁伊+3技能"
             groups["outside"].append(row)
             continue
         if (
@@ -301,11 +296,13 @@ def evaluate_rows(
             row["reason"] = "当前孔数为1孔、2孔或非法孔数"
             groups["outside"].append(row)
             continue
-        if row["socket_state"] == "unknown":
+        if row["socket_state"] == "unknown" and settings.socket_mode != "不限":
             row["group"] = "unknown"
             row["reason"] = "没有写当前孔数"
             groups["unknown"].append(row)
             continue
+        if row.get('socket_current') is not None and row['socket_current'] not in {0,3}:
+            row['group']='outside';row['reason']='当前孔数不在本路线可筛范围';groups['outside'].append(row);continue
         if settings.socket_mode == "天然3孔" and row["socket_state"] != "natural3":
             row["group"] = "outside"
             row["reason"] = "不是天然3孔"
@@ -340,6 +337,8 @@ def evaluate_rows(
         row["group"] = "matched"
         groups["matched"].append(row)
 
+    import white_armor_attributes as armor_attrs
+    armor_attrs.apply(groups, settings, ('defense', 'enhanced_durability'), BASES, derive=True, select_base=True)
     for rows in groups.values():
         rows.sort(key=lambda row: (
             0 if row.get("socket_state") == "natural3" else 1,
@@ -368,6 +367,7 @@ def run_query(
     progress: Callable[[str], None] | None = None,
     cancelled: Callable[[], bool] | None = None,
 ) -> dict:
+    evaluate_rows([], settings)
     if settings.source == "sample":
         sample_path = (
             ROOT / "runtime" / "base-research" / "druid-helmet-pool.json"
@@ -385,6 +385,9 @@ def run_query(
                     version=settings.version,
                     cookie_header=settings.cookie_header,
                     max_pages=settings.max_pages,
+                form=settings.form,
+                sockets=3 if settings.socket_mode=='天然3孔' else 0 if settings.socket_mode=='无孔/任务3孔' else None,
+                keyword_terms=search_plan.helm_terms(settings),
                 ),
                 progress,
                 cancelled,
@@ -394,4 +397,6 @@ def run_query(
     result["fetch_errors"] = errors
     result["verification_required"] = verification
     result["verification_url"] = verification_url
+    if settings.source != 'sample':result['search_plan']=search_plan.describe(settings)
+    result['cancelled']=bool(cancelled and cancelled())
     return result

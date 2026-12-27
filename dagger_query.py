@@ -1,5 +1,8 @@
 """Skill query for the six maximum-three-socket Warlock daggers."""
 from __future__ import annotations
+import socket_evidence as socket_info
+import white_search_plan as search_plan
+import white_specific_skills as specific
 
 import json
 import re
@@ -118,18 +121,8 @@ def _matched_bases(title: str) -> list[str]:
     return selected
 
 
-def skill_levels(title: str) -> dict[str, int]:
-    levels = {}
-    for match in re.finditer(
-        rf"(?<!\d)[+＋]?\s*([0-3一二三])\s*(?:至|到)?\s*"
-        rf"({ALIAS_PATTERN})",
-        title,
-        re.I,
-    ):
-        level = _number(match.group(1))
-        skill = WARLOCK_ALIASES[match.group(2).casefold()]
-        levels[skill] = max(level, levels.get(skill, 0))
-    return levels
+def skill_levels(title: str) -> dict[str,int]:
+    return specific.levels('warlock',title)
 
 
 def _socket_state(title: str, base: dict) -> tuple[str, int | None]:
@@ -183,6 +176,9 @@ def standardize_listing(raw: dict) -> dict:
     socket_state, sockets = (
         _socket_state(title, base) if base else ("unknown", None)
     )
+    if base is None and '匕首' in labels:
+        ev=socket_info.parse(title,labels)
+        socket_state,sockets=ev['state'],ev['current']
     return {
         "module": "white_dagger",
         "title": title,
@@ -193,6 +189,8 @@ def standardize_listing(raw: dict) -> dict:
         "reason": reason,
         "base": base["name"] if base else "未写底材",
         "base_code": base["code"] if base else "",
+        'base_evidence':'exact' if base else 'platform_category' if '匕首' in labels else 'unknown',
+        'base_note': '' if base else '平台类别已确认，具体底材型号未写；底材白名单/最大孔能力待核' if '匕首' in labels else '具体底材型号未写',
         "base_grade": base["grade"] if base else "",
         "base_max_sockets": base["base_max_sockets"] if base else None,
         "socket_state": socket_state,
@@ -216,15 +214,30 @@ class DaggerQuerySettings:
     version: str = ""
     cookie_header: str = ""
     max_pages: int | None = None
+    enhanced_damage: tuple[int,int] | None = None
+    attack_rating: tuple[int,int] | None = None
+    enhanced_durability: tuple[int,int] | None = None
+    skill_conditions: tuple[tuple[str,int], ...] | None = None
+    search_mode: str = 'fast'
+    socket_unrestricted: bool | None = None
 
 
 def evaluate_rows(raw_rows: list[dict], settings: DaggerQuerySettings) -> dict:
+    import white_base_attributes as optional_attributes
+    optional_attributes.validate(settings,('enhanced_damage', 'attack_rating', 'enhanced_durability'))
+    import item_capabilities as capabilities
+    capability_family_codes = list(BASE_BY_CODE)
+    capability_codes = capabilities.query_codes(getattr(settings, "base_code", ""), capability_family_codes)
+    settings = capabilities.checked_settings(settings, capability_codes, 'white', 'weapon')
     if settings.base_code and settings.base_code not in BASE_BY_CODE:
         raise ValueError("未知的最大3孔匕首。")
-    if not 1 <= settings.abyss_level <= 3:
-        raise ValueError("深渊技能等级必须在1–3之间。")
-    if not 0 <= settings.miasma_chains_level <= 3:
-        raise ValueError("瘴气锁链等级必须在0–3之间。")
+    if settings.skill_conditions is not None:
+        specific.validate('warlock',settings.skill_conditions)
+    else:
+        if not 1 <= settings.abyss_level <= 3:
+            raise ValueError("深渊技能等级必须在1–3之间。")
+        if not 0 <= settings.miasma_chains_level <= 3:
+            raise ValueError("瘴气锁链等级必须在0–3之间。")
     if not settings.sockets:
         raise ValueError("至少选择一个孔数。")
     if any(value not in {0, 3} for value in settings.sockets):
@@ -243,31 +256,46 @@ def evaluate_rows(raw_rows: list[dict], settings: DaggerQuerySettings) -> dict:
     }
     for raw in raw_rows:
         row = standardize_listing(raw)
+        socket_info.enrich(row,raw,'category')
+        socket_info.check_weapon_category(row,raw,'匕首')
+        if (row.get('category')=='unrecognised' and not row.get('base_code') and not raw.get('dd373_labels')
+                and ("缺少DD373标签确认" in row.get('reason','') or "没有命中3种最大3孔权杖" in row.get('reason',''))
+                and search_plan.skill_terms(settings) and set(row.get('skill_levels',{})) & set(search_plan._selected(settings))):
+            row['category']='unknown';row['reason']='目标技能已识别，但没有平台类别标签或具体底材，商品身份待核'
+
+        optional_attributes.populate(row,('enhanced_damage', 'attack_rating', 'enhanced_durability'))
+        capabilities.flag_impossible_row(row, 'category', capability_family_codes, 'white', 'weapon')
         if row["category"] != "candidate":
             row["group"] = row["category"]
             groups[row["category"]].append(row)
             continue
+        if settings.base_code and not row['base_code']:
+            row['group']='unknown';row['reason']='没有写具体底材，无法确认指定型号';groups['unknown'].append(row);continue
         if settings.base_code and row["base_code"] != settings.base_code:
             row["group"] = "outside"
             row["reason"] = "不是当前指定的匕首底材"
             groups["outside"].append(row)
             continue
-        if row["skill_levels"].get("深渊", 0) < settings.abyss_level:
-            row["group"] = "outside"
-            row["reason"] = f"深渊等级低于+{settings.abyss_level}"
-            groups["outside"].append(row)
-            continue
-        if (
-            settings.miasma_chains_level
-            and row["skill_levels"].get("瘴气锁链", 0)
-            < settings.miasma_chains_level
-        ):
-            row["group"] = "outside"
-            row["reason"] = (
-                f"瘴气锁链等级低于+{settings.miasma_chains_level}"
-            )
-            groups["outside"].append(row)
-            continue
+        if settings.skill_conditions is not None:
+            group,reason=specific.match(row['skill_levels'],settings.skill_conditions)
+            if group!='matched':row['group']=group;row['reason']=reason;groups[group].append(row);continue
+        else:
+            if row["skill_levels"].get("深渊", 0) < settings.abyss_level:
+                row["group"] = "outside"
+                row["reason"] = f"深渊等级低于+{settings.abyss_level}"
+                groups["outside"].append(row)
+                continue
+            if (
+                settings.miasma_chains_level
+                and row["skill_levels"].get("瘴气锁链", 0)
+                < settings.miasma_chains_level
+            ):
+                row["group"] = "outside"
+                row["reason"] = (
+                    f"瘴气锁链等级低于+{settings.miasma_chains_level}"
+                )
+                groups["outside"].append(row)
+                continue
         if settings.form == "有形" and row["form"] == "无形":
             row["group"] = "outside"
             row["reason"] = "不符合有形筛选"
@@ -278,28 +306,32 @@ def evaluate_rows(raw_rows: list[dict], settings: DaggerQuerySettings) -> dict:
             row["reason"] = "不符合无形筛选"
             groups["outside"].append(row)
             continue
+        if settings.socket_unrestricted is False and row.get('socket_evidence') in {'unknown','drilled_unknown'}:
+            row['group']='unknown';row['reason']='孔数未注明，实际孔数待核';groups['unknown'].append(row);continue
         if row["socket_state"] in {"invalid", "ambiguous"}:
             row["group"] = "outside"
             row["reason"] = "匕首只支持0孔和3孔"
             groups["outside"].append(row)
             continue
-        if row["socket_state"] == "unknown":
+        if row["socket_state"] == "unknown" and not socket_info.passes_unknown(row,settings):
             row["group"] = "unknown"
             row["reason"] = "没有写当前孔数"
             groups["unknown"].append(row)
             continue
-        socket_group = (
-            0 if row["socket_state"] == "empty"
-            or row["socket_state"].startswith("task")
-            else row["sockets"]
-        )
+        socket_group=socket_info.group_count(row,settings,(0 if row['socket_state'] == 'empty' or row['socket_state'].startswith('task') else row['sockets']))
         row["socket_group"] = socket_group
-        if socket_group not in settings.sockets:
+        if socket_group not in settings.sockets and not socket_info.passes_unknown(row,settings):
             row["group"] = "outside"
             row["reason"] = f"当前孔数 {socket_group} 不在选择范围"
             groups["outside"].append(row)
             continue
         row["group"] = "matched"
+        group, reason = optional_attributes.classify(row, settings, ('enhanced_damage', 'attack_rating', 'enhanced_durability'))
+        if group != 'matched':
+            row['group']=group;row['reason']=reason
+            groups[group].append(row);continue
+        if not row['base_code'] and row.get('base_evidence')=='platform_category' and (row.get('socket_current')==3 or row.get('socket_task')==3):
+            row['base_note']='平台类别及3孔能力已确认，具体型号未写'
         groups["matched"].append(row)
     for rows in groups.values():
         rows.sort(key=lambda row: float(row.get("price") or 0))
@@ -368,7 +400,7 @@ def fetch_pool(
         form=settings.form,
         sockets=settings.sockets,
     )
-    for term in terms:
+    for term in search_plan.terms(settings,terms):
         page = 1
         while settings.max_pages is None or page <= settings.max_pages:
             if cancelled and cancelled():
@@ -414,6 +446,11 @@ def run_query(
     progress: Callable[[str], None] | None = None,
     cancelled: Callable[[], bool] | None = None,
 ) -> dict:
+    import item_capabilities as capabilities
+    capability_family_codes = list(BASE_BY_CODE)
+    capability_codes = capabilities.query_codes(getattr(settings, "base_code", ""), capability_family_codes)
+    settings = capabilities.checked_settings(settings, capability_codes, 'white', 'weapon')
+    evaluate_rows([], settings)
     raw, errors, verification, verification_url = fetch_pool(
         settings,
         progress,
@@ -423,4 +460,6 @@ def run_query(
     result["fetch_errors"] = errors
     result["verification_required"] = verification
     result["verification_url"] = verification_url
+    if settings.source != 'sample':result['search_plan']=search_plan.describe(settings)
+    result['cancelled']=bool(cancelled and cancelled())
     return result

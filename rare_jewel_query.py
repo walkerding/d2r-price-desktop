@@ -104,8 +104,6 @@ AFFIX_GROUPS = {
     ),
     "其他词条": (
         "magic_find", "gold_find", "damage_to_mana", "thorns",
-        "fire_damage", "cold_damage", "lightning_damage",
-        "poison_damage",
     ),
 }
 PRIMARY_SEARCH_TERMS = {
@@ -137,10 +135,6 @@ PRIMARY_SEARCH_TERMS = {
     "thorns": ("反伤", "反弹"),
     "stamina": ("耐力",),
     "replenish_stamina": ("回复耐力", "耐力回复"),
-    "fire_damage": ("火焰伤害", "火伤"),
-    "cold_damage": ("冰冷伤害", "冰伤", "CD"),
-    "lightning_damage": ("闪电伤害", "电伤", "LD"),
-    "poison_damage": ("毒素伤害", "毒伤", "PD"),
 }
 
 SPACE = re.compile(r"\s+")
@@ -179,20 +173,12 @@ STAT_HINT = re.compile(
 )
 PLAIN_DAMAGE = re.compile(
     r"(?<!\d)(\d{1,3})\s*[%％]?\s*满?\s*"
-    r"(?:提升|增加)?(?:强化|增强)?伤害(?:之|珠|珠宝)?"
+    r"(?:提升|增加)?(?:强化|增强)?伤害(?!\s*(?:火|冰|电|毒|元素))(?:之|珠|珠宝)?"
 )
 PAIRED_DAMAGE = re.compile(
     r"(?<!\d)(\d{1,2})\s*[-—–]\s*(\d{1,2})\s*"
     r"(?:点)?\s*(?:伤害|Damage)(?!\s*(?:火|冰|电|毒|元素))",
     re.I,
-)
-ELEMENTAL_DAMAGE_KEYS = {
-    "fire_damage", "cold_damage", "lightning_damage", "poison_damage",
-}
-FOLLOWING_STAT_WORDS = (
-    "生命", "法力", "精力", "能量", "力量", "敏捷", "耐力",
-    "抗性", "火抗", "冰抗", "电抗", "毒抗", "最大伤害",
-    "最小伤害", "命中", "准确", "MF", "EG", "EK", "FHR",
 )
 UNDEAD_SLASH = re.compile(
     r"(?<!\d)(\d{1,2})\s*/\s*(\d{1,2})\s*"
@@ -230,24 +216,6 @@ def _labelled_number(
     return None
 
 
-def _elemental_label_first(
-    title: str,
-    aliases: tuple[str, ...],
-) -> int | None:
-    labels = "|".join(map(re.escape, aliases))
-    following = "|".join(map(re.escape, FOLLOWING_STAT_WORDS))
-    match = re.search(
-        rf"(?:{labels})\s*(?:提升|增加)?\s*[:：+]?\s*"
-        rf"(\d{{1,3}})(?:\s*[-—–/]\s*(\d{{1,3}}))?"
-        rf"(?!\d)(?!\s*(?:{following}))",
-        title,
-        re.I,
-    )
-    if not match:
-        return None
-    return int(match.group(2) or match.group(1))
-
-
 def _values(title: str) -> dict[str, int]:
     values = {}
     for row in (*AFFIXES, *EXTRA_COMPONENTS.values()):
@@ -259,18 +227,8 @@ def _values(title: str) -> dict[str, int]:
             title,
             tuple(row.get("aliases") or (row["label"],)),
             forbidden,
-            (
-                row["key"] not in ELEMENTAL_DAMAGE_KEYS
-                and row["key"] != "enhanced_damage"
-            ),
+            row["key"] != "enhanced_damage",
         )
-        if row["key"] in ELEMENTAL_DAMAGE_KEYS:
-            label_first = _elemental_label_first(
-                title,
-                tuple(row.get("aliases") or (row["label"],)),
-            )
-            if value is None:
-                value = label_first
         if (
             value is not None
             and row["minimum"] <= value <= row["maximum"]

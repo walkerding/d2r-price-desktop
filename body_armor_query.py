@@ -1,5 +1,6 @@
 """Cross-base query engine for ethereal mercenary body armor."""
 from __future__ import annotations
+import socket_evidence as socket_info
 
 import json
 import re
@@ -297,6 +298,8 @@ class BodyArmorQuerySettings:
     version: str = ""
     cookie_header: str = ""
     max_pages: int | None = None
+    enhanced_durability: tuple[int, int] | None = None
+    socket_unrestricted: bool | None = None
 
 
 def defense_bounds(base_code: str = "") -> tuple[int, int]:
@@ -313,6 +316,10 @@ def evaluate_rows(
     raw_rows: list[dict],
     settings: BodyArmorQuerySettings,
 ) -> dict:
+    import item_capabilities as capabilities
+    capability_family_codes = list(BASE_BY_CODE)
+    capability_codes = capabilities.query_codes(getattr(settings, "base_code", ""), capability_family_codes)
+    settings = capabilities.checked_settings(settings, capability_codes, 'white', 'body')
     if settings.strength_mode not in {"不超过200", "包含高力量", "仅高力量"}:
         raise ValueError("未知力量筛选。")
     if not settings.sockets:
@@ -346,6 +353,8 @@ def evaluate_rows(
     pool = 0
     for raw in raw_rows:
         row = standardize_listing(raw)
+        socket_info.enrich(row,raw,'category')
+        capabilities.flag_impossible_row(row, 'category', capability_family_codes, 'white', 'body')
         if settings.base_code and row["base_code"] != settings.base_code:
             continue
         pool += 1
@@ -364,7 +373,9 @@ def evaluate_rows(
             row["reason"] = "无形力量需求不超过200"
             groups["outside"].append(row)
             continue
-        if row["socket_state"] == "unknown":
+        if settings.socket_unrestricted is False and row.get('socket_evidence') in {'unknown','drilled_unknown'}:
+            row['group']='unknown';row['reason']='孔数未注明，实际孔数待核';groups['unknown'].append(row);continue
+        if row["socket_state"] == "unknown" and not socket_info.passes_unknown(row,settings):
             row["group"] = "unknown"
             row["reason"] = "没有写当前孔数"
             groups["unknown"].append(row)
@@ -374,13 +385,7 @@ def evaluate_rows(
             row["reason"] = "当前孔数不是有效的0、3或4孔"
             groups["outside"].append(row)
             continue
-        socket_group = (
-            3 if row["socket_state"] == "task3"
-            else 0 if row["socket_state"] in {
-                "empty", "implicit_empty", "task4",
-            }
-            else row["sockets"]
-        )
+        socket_group=socket_info.group_count(row,settings,(3 if row['socket_state'] == 'task3' else 0 if row['socket_state'] in {'empty', 'implicit_empty', 'task4'} else row['sockets']))
         if (
             settings.enhanced_defense
             and settings.enhanced_defense != (0, 15)
@@ -408,7 +413,7 @@ def evaluate_rows(
             )
             groups["unknown"].append(row)
             continue
-        if socket_group not in settings.sockets:
+        if socket_group not in settings.sockets and not socket_info.passes_unknown(row,settings):
             row["group"] = "outside"
             row["reason"] = f"当前孔状态不在筛选范围：{socket_group}孔"
             groups["outside"].append(row)
@@ -425,6 +430,8 @@ def evaluate_rows(
         row["group"] = "matched"
         groups["matched"].append(row)
 
+    import white_armor_attributes as armor_attrs
+    armor_attrs.apply(groups, settings, ('enhanced_durability',), BASES, derive=False, select_base=False)
     for rows in groups.values():
         rows.sort(key=lambda row: float(row.get("price") or 0))
     return {
@@ -543,6 +550,11 @@ def run_query(
     progress: Callable[[str], None] | None = None,
     cancelled: Callable[[], bool] | None = None,
 ) -> dict:
+    import item_capabilities as capabilities
+    capability_family_codes = list(BASE_BY_CODE)
+    capability_codes = capabilities.query_codes(getattr(settings, "base_code", ""), capability_family_codes)
+    settings = capabilities.checked_settings(settings, capability_codes, 'white', 'body')
+    evaluate_rows([], settings)
     raw, errors, verification, verification_url = fetch_body_armor_pool(
         settings,
         progress,

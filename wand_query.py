@@ -1,5 +1,8 @@
 """Provisional skill query for white Necromancer wands."""
 from __future__ import annotations
+import market_skill_aliases as market
+import socket_evidence as socket_info
+import white_search_plan as search_plan
 
 import json
 import re
@@ -28,6 +31,7 @@ SKILL_ALIASES = {
     "骨矛": ("骨矛",),
     "骨魂": ("骨魂", "骨灵"),
 }
+SKILL_ALIASES={n:market.merge("necromancer",n,a) for n,a in SKILL_ALIASES.items()}
 ALIAS_TO_SKILL = {
     alias.casefold(): name
     for name, aliases in SKILL_ALIASES.items()
@@ -257,9 +261,21 @@ class WandQuerySettings:
     version: str = ""
     cookie_header: str = ""
     max_pages: int | None = None
+    enhanced_damage: tuple[int,int] | None = None
+    attack_rating: tuple[int,int] | None = None
+    enhanced_durability: tuple[int,int] | None = None
+    form: str = '不限'
+    search_mode: str = 'fast'
+    socket_unrestricted: bool | None = None
 
 
 def evaluate_rows(raw_rows: list[dict], settings: WandQuerySettings) -> dict:
+    import white_base_attributes as optional_attributes
+    optional_attributes.validate(settings,('enhanced_damage', 'attack_rating', 'enhanced_durability'))
+    import item_capabilities as capabilities
+    capability_family_codes = list(BASE_BY_CODE)
+    capability_codes = capabilities.query_codes(getattr(settings, "base_code", ""), capability_family_codes)
+    settings = capabilities.checked_settings(settings, capability_codes, 'white', 'weapon')
     if settings.base_code and settings.base_code not in BASE_BY_CODE:
         raise ValueError("未知的手杖底材。")
     if settings.primary_skill not in {"剧毒新星", "骨矛"}:
@@ -284,6 +300,16 @@ def evaluate_rows(raw_rows: list[dict], settings: WandQuerySettings) -> dict:
     }
     for raw in raw_rows:
         row = standardize_listing(raw)
+        socket_info.enrich(row,raw,'category')
+        socket_info.check_weapon_category(row,raw,KNOWN_WAND_LABELS)
+        if (row.get('category')=='unrecognised' and not row.get('base_code') and not raw.get('dd373_labels')
+                and ("缺少DD373标签确认" in row.get('reason','') or "没有命中3种最大3孔权杖" in row.get('reason',''))
+                and search_plan.skill_terms(settings) and set(row.get('skill_levels',{})) & set(search_plan._selected(settings))):
+            row['category']='unknown';row['reason']='目标技能已识别，但没有平台类别标签或具体底材，商品身份待核'
+
+        optional_attributes.populate(row,('enhanced_damage', 'attack_rating', 'enhanced_durability'))
+        if not row.get('form_evidence'):row['form'] = optional_attributes.parse_form(row['title'])
+        capabilities.flag_impossible_row(row, 'category', capability_family_codes, 'white', 'weapon')
         if row["category"] != "candidate":
             row["group"] = row["category"]
             groups[row["category"]].append(row)
@@ -309,28 +335,31 @@ def evaluate_rows(raw_rows: list[dict], settings: WandQuerySettings) -> dict:
                 )
                 groups["outside"].append(row)
                 continue
+        if settings.socket_unrestricted is False and row.get('socket_evidence') in {'unknown','drilled_unknown'}:
+            row['group']='unknown';row['reason']='孔数未注明，实际孔数待核';groups['unknown'].append(row);continue
         if row["socket_state"] in {"invalid", "ambiguous"}:
             row["group"] = "outside"
             row["reason"] = "手杖只支持0孔和2孔"
             groups["outside"].append(row)
             continue
-        if row["socket_state"] == "unknown":
+        if row["socket_state"] == "unknown" and not socket_info.passes_unknown(row,settings):
             row["group"] = "unknown"
             row["reason"] = "没有写当前孔数"
             groups["unknown"].append(row)
             continue
-        socket_group = (
-            0
-            if row["socket_state"] in {"empty", "task2"}
-            else 2
-        )
+        socket_group=socket_info.group_count(row,settings,(0 if row['socket_state'] in {'empty', 'task2'} else 2))
         row["socket_group"] = socket_group
-        if socket_group not in settings.sockets:
+        if socket_group not in settings.sockets and not socket_info.passes_unknown(row,settings):
             row["group"] = "outside"
             row["reason"] = f"当前孔数 {socket_group} 不在选择范围"
             groups["outside"].append(row)
             continue
         row["group"] = "matched"
+        group, reason = optional_attributes.classify(row, settings, ('enhanced_damage', 'attack_rating', 'enhanced_durability'))
+        if group == "matched":group, reason = optional_attributes.form_group(row,settings)
+        if group != 'matched':
+            row['group']=group;row['reason']=reason
+            groups[group].append(row);continue
         groups["matched"].append(row)
     for rows in groups.values():
         rows.sort(key=lambda row: float(row.get("price") or 0))
@@ -399,9 +428,10 @@ def fetch_pool(
         sub_type_id=WEAPON_SUB_TYPE_ID,
         realm=realm,
         weapon_kind="手杖",
+        form=settings.form,
         sockets=settings.sockets,
     )
-    for term in terms:
+    for term in search_plan.terms(settings,terms):
         page = 1
         while settings.max_pages is None or page <= settings.max_pages:
             if cancelled and cancelled():
@@ -450,6 +480,11 @@ def run_query(
     progress: Callable[[str], None] | None = None,
     cancelled: Callable[[], bool] | None = None,
 ) -> dict:
+    import item_capabilities as capabilities
+    capability_family_codes = list(BASE_BY_CODE)
+    capability_codes = capabilities.query_codes(getattr(settings, "base_code", ""), capability_family_codes)
+    settings = capabilities.checked_settings(settings, capability_codes, 'white', 'weapon')
+    evaluate_rows([], settings)
     raw, errors, verification, verification_url = fetch_pool(
         settings,
         progress,
@@ -459,4 +494,6 @@ def run_query(
     result["fetch_errors"] = errors
     result["verification_required"] = verification
     result["verification_url"] = verification_url
+    if settings.source != 'sample':result['search_plan']=search_plan.describe(settings)
+    result['cancelled']=bool(cancelled and cancelled())
     return result

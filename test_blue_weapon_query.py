@@ -126,15 +126,15 @@ class BlueWeaponQueryTests(unittest.TestCase):
         self.assertEqual(row["skills"]["amazon_javelin"], 3)
         self.assertEqual(row["values"]["ias"], 30)
 
-    def test_shout_weapon_bo_decomposition(self):
+    def test_shout_weapon_does_not_invent_staffmod(self):
         row = query.standardize_listing(
             listing("回音水晶剑 6波头 3战吼 3战斗命令"),
             "战吼武器",
         )
         self.assertEqual(row["base_code"], "crs")
         self.assertEqual(row["skills"]["barbarian_warcries"], 3)
-        self.assertEqual(row["staff"]["bo"], 3)
-        self.assertEqual(row["classes"]["barbarian"], 2)
+        self.assertNotIn("bo", row["staff"])
+        self.assertNotIn("barbarian", row["classes"])
 
     def test_amazon_bow_and_javelin_staffmods_are_first(self):
         bow=query.standardize_listing(listing("女族长弓 3弓技能 20IAS"),"弓")
@@ -142,10 +142,15 @@ class BlueWeaponQueryTests(unittest.TestCase):
         javelin=query.standardize_listing(listing("女族长标枪 3标枪技能 30IAS"),"标枪")
         self.assertEqual(javelin["staff"]["javelin_staff"],3)
         self.assertTrue(all(base["d2_type"]=="abow" for base in query.base_options("弓")[:6]))
-        jav_first=query.base_options("标枪")[:6]
-        self.assertEqual(len(jav_first),6)
-        self.assertTrue(all(base["d2_type"] in {"ajav","aspe"} for base in jav_first))
-        spear=query.standardize_listing(listing("女族长长矛 3标枪技能 30IAS"),"标枪")
+        javs=query.base_options("标枪")
+        self.assertEqual(sum(base["d2_type"]=="ajav" for base in javs),3)
+        self.assertTrue(all(base["d2_type"]=="ajav" for base in javs[:3]))
+        self.assertFalse(any(base["d2_type"]=="aspe" for base in javs))
+        spears=query.base_options("长矛")
+        self.assertEqual(sum(base["d2_type"]=="aspe" for base in spears),6)
+        mislabeled=query.standardize_listing(listing("女族长长矛 3标枪技能 30IAS"),"标枪")
+        self.assertEqual(mislabeled["category_group"],"unrecognised")
+        spear=query.standardize_listing(listing("女族长长矛 3标枪技能 30IAS"),"长矛")
         self.assertEqual(spear["base_type"],"长矛")
         self.assertEqual(spear["staff"]["javelin_staff"],3)
 

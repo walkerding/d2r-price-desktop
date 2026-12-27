@@ -1,5 +1,6 @@
 """Cross-base query engine for useful elite general helmets."""
 from __future__ import annotations
+import socket_evidence as socket_info
 
 import json
 import re
@@ -154,6 +155,8 @@ def standardize_listing(raw: dict) -> dict:
     base = BASE_BY_CODE[matches[0]] if len(matches) == 1 else {}
     title_without_task = TASK_SOCKET.sub(" ", title)
     actual_sockets = _numbers(ACTUAL_SOCKET, title_without_task)
+    if re.search(r"无孔|未打孔|没有孔|光板",title_without_task) and not actual_sockets:
+        actual_sockets = [0]
     task_sockets = _numbers(TASK_SOCKET, title)
     ethereal = bool(ETHEREAL.search(title))
     material = bool(MATERIAL.search(title))
@@ -219,12 +222,18 @@ class HelmetQuerySettings:
     version: str = ""
     cookie_header: str = ""
     max_pages: int | None = None
+    sockets: int | None = None
+    enhanced_durability: tuple[int, int] | None = None
+    keyword_terms: tuple[str,...] = ()
 
 
 def evaluate_rows(
     raw_rows: list[dict],
     settings: HelmetQuerySettings,
 ) -> dict:
+    import item_capabilities as caps
+    codes=[settings.base_code] if settings.base_code else list(BASE_BY_CODE)
+    caps.validate_socket_selection(codes, "white","helmet",settings.sockets)
     if settings.form not in {"有形", "无形"}:
         raise ValueError("形态必须选择有形或无形。")
     if settings.base_code and settings.base_code not in BASE_BY_CODE:
@@ -254,6 +263,8 @@ def evaluate_rows(
     pool = 0
     for raw in raw_rows:
         row = standardize_listing(raw)
+        socket_info.enrich(row,raw,'category')
+        caps.flag_impossible_row(row,'category',codes,'white','helmet')
         if settings.base_code and row["base_code"] != settings.base_code:
             continue
         pool += 1
@@ -327,9 +338,20 @@ def evaluate_rows(
                 row["reason"] = f"防御 {defense} 不在 {low}–{high}"
                 groups["outside"].append(row)
                 continue
+        if settings.sockets is not None:
+            actual=row["sockets"]
+            if actual is None and row["task_socket_mentioned"]:actual=0
+            if actual is None:
+                row["group"]="unknown";row["reason"]="没有写当前孔数"
+                groups["unknown"].append(row);continue
+            if actual != settings.sockets:
+                row["group"]="outside";row["reason"]="孔数不符合条件"
+                groups["outside"].append(row);continue
         row["group"] = "matched"
         groups["matched"].append(row)
 
+    import white_armor_attributes as armor_attrs
+    armor_attrs.apply(groups, settings, ('enhanced_durability',), BASES, derive=False, select_base=False)
     for rows in groups.values():
         rows.sort(key=lambda row: float(row.get("price") or 0))
     return {
@@ -385,43 +407,47 @@ def fetch_helmet_pool(
         sub_type_id=HELMET_SUB_TYPE_ID,
         realm=realm,
         form=settings.form,
+        sockets=(settings.sockets,) if settings.sockets is not None else (),
     )
     rows: dict[str, dict] = {}
     errors: list[str] = []
-    page = 1
-    while settings.max_pages is None or page <= settings.max_pages:
-        if cancelled and cancelled():
-            break
-        if progress:
-            progress(f"抓取精华头盔 {page} 页…")
-        try:
-            result = channel.query(Query(
-                kind="category",
-                type_id=WHITE_TYPE_ID,
-                sub_type_id=HELMET_SUB_TYPE_ID,
-                realm=realm,
-                attach_property=attach_property or None,
-                page=page,
-            ))
-        except Exception as exc:  # noqa: BLE001 - surfaced in the UI
-            errors.append(f"头盔第 {page} 页：{exc}")
-            break
-        if result.warning == core.WARNING_RATE_LIMITED:
-            errors.append("DD373 返回了人机验证/WAF 页面")
-            return list(rows.values()), errors, True, result.request_url
-        if result.warning == core.WARNING_PARSE_BROKEN:
-            errors.append("DD373 页面结构无法识别")
-            break
-        for listing in result.listings:
-            rows.setdefault(listing.shop_number or listing.title, {
-                "title": listing.title,
-                "price": str(listing.price_cny),
-                "url": listing.url,
-                "shop_number": listing.shop_number,
-            })
-        if not result.has_more:
-            break
-        page += 1
+    for term in settings.keyword_terms or (None,):
+        if cancelled and cancelled():break
+        page = 1
+        while settings.max_pages is None or page <= settings.max_pages:
+            if cancelled and cancelled():
+                break
+            if progress:
+                progress(f"抓取头盔 {term or '类别'} {page} 页…")
+            try:
+                result = channel.query(Query(
+                    kind="keyword" if term else "category",
+                    keyword=term or "",
+                    type_id=WHITE_TYPE_ID,
+                    sub_type_id=HELMET_SUB_TYPE_ID,
+                    realm=realm,
+                    attach_property=attach_property or None,
+                    page=page,
+                ))
+            except Exception as exc:  # noqa: BLE001 - surfaced in the UI
+                errors.append(f"头盔第 {page} 页：{exc}")
+                break
+            if result.warning == core.WARNING_RATE_LIMITED:
+                errors.append("DD373 返回了人机验证/WAF 页面")
+                return list(rows.values()), errors, True, result.request_url
+            if result.warning == core.WARNING_PARSE_BROKEN:
+                errors.append("DD373 页面结构无法识别")
+                break
+            for listing in result.listings:
+                rows.setdefault(listing.shop_number or listing.title, {
+                    "title": listing.title,
+                    "price": str(listing.price_cny),
+                    "url": listing.url,
+                    "shop_number": listing.shop_number,
+                })
+            if not result.has_more:
+                break
+            page += 1
     return list(rows.values()), errors, False, ""
 
 
@@ -430,6 +456,7 @@ def run_query(
     progress: Callable[[str], None] | None = None,
     cancelled: Callable[[], bool] | None = None,
 ) -> dict:
+    evaluate_rows([], settings)
     raw, errors, verification, verification_url = fetch_helmet_pool(
         settings,
         progress,

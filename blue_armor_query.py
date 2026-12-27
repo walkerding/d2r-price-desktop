@@ -1,5 +1,9 @@
 """Blue magic body armor and shield query."""
 from __future__ import annotations
+import socket_evidence as socket_info
+
+import affix_rules as rules
+import blue_accessory_query
 
 import json
 import re
@@ -75,6 +79,7 @@ STAT_GROUPS = {
         ),
     },
     "shield": {
+        "技能词条": (),
         "核心词条": (
             "life", "block_chance", "faster_block",
             "all_resistance",
@@ -264,6 +269,8 @@ def _stat_values(title: str, family: str) -> dict[str, int]:
 
 
 def affix_definition(key: str, family: str) -> dict:
+    if family == "shield" and key in rules.SHIELD:
+        return blue_accessory_query.affix_definition(key, "amulet")
     for row in AFFIXES:
         if row["key"] == key and family in row["ranges"]:
             return _stat_definition(row, family)
@@ -271,6 +278,8 @@ def affix_definition(key: str, family: str) -> dict:
 
 
 def affixes_for_category(family: str, category: str) -> tuple[dict, ...]:
+    if family == "shield" and category == "技能词条":
+        return tuple(affix_definition(k, family) for k in sorted(rules.SHIELD))
     return tuple(
         _stat_definition(row, family)
         for key in STAT_GROUPS[family].get(category, ())
@@ -291,6 +300,10 @@ def standardize_listing(raw: dict, family: str) -> dict:
     sockets = _socket_value(title)
     defense = _defense_value(title)
     values = _stat_values(title, family)
+    if family == "shield":
+        trees, classes = rules.filter_hits(blue_accessory_query._skill_hits(title),
+                                           blue_accessory_query._class_hits(title), rules.SHIELD, 3)
+        values.update({k:v for k,v in {**trees, **classes}.items() if v is not None})
     category = "candidate"
     reason = ""
     if SERVICE.search(title):
@@ -355,12 +368,17 @@ def evaluate_rows(
     raw_rows: list[dict],
     settings: BlueArmorQuerySettings,
 ) -> dict:
+    import item_capabilities as capabilities
+    capability_family_codes = list([b["code"] for b in BASES.get(settings.family,())])
+    capability_codes = capabilities.query_codes(getattr(settings, "base_code", ""), capability_family_codes)
+    settings = capabilities.checked_settings(settings, capability_codes, 'blue', '')
     if settings.family not in FAMILY_LABELS:
         raise ValueError(f"未知蓝色装备类别：{settings.family}")
     if settings.base_code and settings.base_code not in BASE_BY_FAMILY_CODE[settings.family]:
         raise ValueError("所选底材不属于当前蓝色装备类别。")
     if len(settings.conditions) > 2:
         raise ValueError("蓝色魔法装备最多只能组合2条词缀。")
+    rules.check_prefixes([c.key for c in settings.conditions if c.key in rules.SHIELD], rules.SHIELD)
     seen = set()
     for condition in settings.conditions:
         definition = affix_definition(condition.key, settings.family)
@@ -388,6 +406,8 @@ def evaluate_rows(
     }
     for raw in raw_rows:
         row = standardize_listing(raw, settings.family)
+        socket_info.enrich(row,raw,'category')
+        capabilities.flag_impossible_row(row, 'category', capability_family_codes, 'blue', '')
         if row["category"] != "candidate":
             row["group"] = row["category"]
             groups[row["category"]].append(row)
@@ -590,6 +610,11 @@ def run_query(
     progress: Callable[[str], None] | None = None,
     cancelled: Callable[[], bool] | None = None,
 ) -> dict:
+    import item_capabilities as capabilities
+    capability_family_codes = list([b["code"] for b in BASES.get(settings.family,())])
+    capability_codes = capabilities.query_codes(getattr(settings, "base_code", ""), capability_family_codes)
+    settings = capabilities.checked_settings(settings, capability_codes, 'blue', '')
+    evaluate_rows([], settings)
     raw, errors, verification, verification_url = fetch_pool(
         settings,
         progress,

@@ -68,7 +68,8 @@ GENERIC_BASE_HINTS = {
     "barbarian": ("野蛮人", "5BO", "5波", "波头", "娃娃头"),
     "druid": ("德鲁伊", "鹿头", "狼头", "熊头", "灵头"),
 }
-BARBARIAN_SKILLS = ("战斗命令", "战斗指挥", "寻找物品")
+import white_specific_skills as specific
+BARBARIAN_SKILLS = specific.names("barbarian")
 DRUID_SKILLS = druid_helm_query.CANDIDATE_NAMES
 
 ASSOCIATION_SPLIT = re.compile(
@@ -164,7 +165,7 @@ def _skill_levels(title: str, base_type: str) -> dict[str, int]:
         }
     if base_type != "barbarian":
         return {}
-    result = {}
+    result = specific.levels("barbarian",title)
     for label, pattern in (
         ("战斗命令", barbarian_helm_query.BO_PATTERN),
         ("战斗指挥", barbarian_helm_query.BC_PATTERN),

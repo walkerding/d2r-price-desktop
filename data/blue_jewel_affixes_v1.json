@@ -160,34 +160,6 @@
       "minimum": 0,
       "maximum": 15,
       "aliases": ["需求降低", "降低需求", "需求"]
-    },
-    {
-      "key": "fire_damage",
-      "label": "火焰伤害",
-      "minimum": 0,
-      "maximum": 50,
-      "aliases": ["火焰伤害", "火伤"]
-    },
-    {
-      "key": "cold_damage",
-      "label": "冰冷伤害",
-      "minimum": 0,
-      "maximum": 50,
-      "aliases": ["冰冷伤害", "冰霜伤害", "冰伤"]
-    },
-    {
-      "key": "lightning_damage",
-      "label": "闪电伤害",
-      "minimum": 0,
-      "maximum": 100,
-      "aliases": ["闪电伤害", "电系伤害", "电伤"]
-    },
-    {
-      "key": "poison_damage",
-      "label": "毒素伤害",
-      "minimum": 0,
-      "maximum": 20,
-      "aliases": ["毒素伤害", "毒素", "毒伤"]
     }
   ]
 }

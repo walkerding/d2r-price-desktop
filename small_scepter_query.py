@@ -1,5 +1,8 @@
 """Generic query for the three maximum-three-socket scepters."""
 from __future__ import annotations
+import socket_evidence as socket_info
+import white_search_plan as search_plan
+import white_specific_skills as specific
 
 import json
 import re
@@ -148,16 +151,26 @@ def standardize_listing(raw: dict) -> dict:
         category = "bundle"
         reason = "标题同时列出多个最大3孔权杖"
     elif base is None:
-        category = "unrecognised"
-        reason = "没有命中3种最大3孔权杖"
+        import scepter_query
+        labels=tuple(raw.get("dd373_labels") or ())
+        if "权杖" in labels and not scepter_query._matched_bases(title):
+            category="candidate"
+            reason=""
+        else:
+            category = "unrecognised"
+            reason = "没有命中3种最大3孔权杖"
     socket_state, sockets = (
         _socket_state(title, base) if base else ("unknown", None)
     )
+    if base is None and "权杖" in (raw.get("dd373_labels") or ()):
+        ev=socket_info.parse(title,raw.get("dd373_labels"))
+        socket_state,sockets=ev['state'],ev['current']
     ed = _numbers(ENHANCED_DAMAGE, title)
     ar = _numbers(ATTACK_RATING, title)
     durability = _numbers(ENHANCED_DURABILITY, title)
     return {
         "module": "small_scepter",
+        "skill_levels": specific.levels("paladin",title),
         "title": title,
         "price": str(raw.get("price") or "0"),
         "url": raw.get("url") or "",
@@ -190,12 +203,20 @@ class SmallScepterQuerySettings:
     version: str = ""
     cookie_header: str = ""
     max_pages: int | None = None
+    skill_conditions: tuple[tuple[str,int],...] = ()
+    search_mode: str = 'fast'
+    socket_unrestricted: bool | None = None
 
 
 def evaluate_rows(
     raw_rows: list[dict],
     settings: SmallScepterQuerySettings,
 ) -> dict:
+    import item_capabilities as capabilities
+    capability_family_codes = list(BASE_BY_CODE)
+    capability_codes = capabilities.query_codes(getattr(settings, "base_code", ""), capability_family_codes)
+    settings = capabilities.checked_settings(settings, capability_codes, 'white', 'weapon')
+    specific.validate("paladin",settings.skill_conditions)
     if settings.base_code and settings.base_code not in BASE_BY_CODE:
         raise ValueError("未知的最大3孔权杖底材。")
     if settings.form not in {"不限", "有形", "无形"}:
@@ -227,10 +248,20 @@ def evaluate_rows(
     }
     for raw in raw_rows:
         row = standardize_listing(raw)
+        socket_info.enrich(row,raw,'category')
+        socket_info.check_weapon_category(row,raw,'权杖')
+        if (row.get('category')=='unrecognised' and not row.get('base_code') and not raw.get('dd373_labels')
+                and ("缺少DD373标签确认" in row.get('reason','') or "没有命中3种最大3孔权杖" in row.get('reason',''))
+                and search_plan.skill_terms(settings) and set(row.get('skill_levels',{})) & set(search_plan._selected(settings))):
+            row['category']='unknown';row['reason']='目标技能已识别，但没有平台类别标签或具体底材，商品身份待核'
+
+        capabilities.flag_impossible_row(row, 'category', capability_family_codes, 'white', 'weapon')
         if row["category"] != "candidate":
             row["group"] = row["category"]
             groups[row["category"]].append(row)
             continue
+        if settings.base_code and not row["base_code"]:
+            row["group"]="unknown";row["reason"]="没有写具体底材，无法确认指定型号";groups["unknown"].append(row);continue
         if settings.base_code and row["base_code"] != settings.base_code:
             row["group"] = "outside"
             row["reason"] = "不是当前指定的底材"
@@ -246,27 +277,27 @@ def evaluate_rows(
             row["reason"] = "不符合无形筛选"
             groups["outside"].append(row)
             continue
+        if settings.socket_unrestricted is False and row.get('socket_evidence') in {'unknown','drilled_unknown'}:
+            row['group']='unknown';row['reason']='孔数未注明，实际孔数待核';groups['unknown'].append(row);continue
         if row["socket_state"] in {"invalid", "ambiguous"}:
             row["group"] = "outside"
             row["reason"] = "孔数无效或冲突"
             groups["outside"].append(row)
             continue
-        if row["socket_state"] == "unknown":
+        if row["socket_state"] == "unknown" and not socket_info.passes_unknown(row,settings):
             row["group"] = "unknown"
             row["reason"] = "没有写当前孔数"
             groups["unknown"].append(row)
             continue
-        socket_group = (
-            0 if row["socket_state"] == "empty"
-            or row["socket_state"].startswith("task")
-            else row["sockets"]
-        )
+        socket_group=socket_info.group_count(row,settings,(0 if row['socket_state'] == 'empty' or row['socket_state'].startswith('task') else row['sockets']))
         row["socket_group"] = socket_group
-        if socket_group not in settings.sockets:
+        if socket_group not in settings.sockets and not socket_info.passes_unknown(row,settings):
             row["group"] = "outside"
             row["reason"] = f"当前孔数 {socket_group} 不在选择范围"
             groups["outside"].append(row)
             continue
+        group,reason=specific.match(row['skill_levels'],settings.skill_conditions)
+        if group!='matched':row['group']=group;row['reason']=reason;groups[group].append(row);continue
         for key, wanted_range in (
             ("enhanced_damage", settings.enhanced_damage),
             ("attack_rating", settings.attack_rating),
@@ -289,6 +320,8 @@ def evaluate_rows(
                 break
         else:
             row["group"] = "matched"
+            if not row["base_code"]:
+                row["group"]="unknown";row["reason"]="仅确认权杖类别，最大3孔白名单资格待核";groups["unknown"].append(row);continue
             groups["matched"].append(row)
     for rows in groups.values():
         rows.sort(key=lambda row: float(row.get("price") or 0))
@@ -358,11 +391,12 @@ def fetch_pool(
         form=settings.form,
         sockets=settings.sockets,
     )
-    for term in terms:
+    for term in search_plan.terms(settings,terms):
         if cancelled and cancelled():
             break
         page = 1
         while settings.max_pages is None or page <= settings.max_pages:
+            if cancelled and cancelled():break
             try:
                 result = channel.query(Query(
                     kind="keyword",
@@ -409,6 +443,11 @@ def run_query(
     progress: Callable[[str], None] | None = None,
     cancelled: Callable[[], bool] | None = None,
 ) -> dict:
+    import item_capabilities as capabilities
+    capability_family_codes = list(BASE_BY_CODE)
+    capability_codes = capabilities.query_codes(getattr(settings, "base_code", ""), capability_family_codes)
+    settings = capabilities.checked_settings(settings, capability_codes, 'white', 'weapon')
+    evaluate_rows([], settings)
     raw, errors, verification, verification_url = fetch_pool(
         settings,
         progress,
@@ -418,4 +457,6 @@ def run_query(
     result["fetch_errors"] = errors
     result["verification_required"] = verification
     result["verification_url"] = verification_url
+    if settings.source != 'sample':result['search_plan']=search_plan.describe(settings)
+    result['cancelled']=bool(cancelled and cancelled())
     return result

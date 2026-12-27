@@ -37,39 +37,7 @@ VARIABLE_METADATA_LINE = re.compile(
     re.I,
 )
 
-VARIABLE_ALIASES = {
-    "冰霜技能伤害": ("冰伤", "冰系伤害", "CSD"),
-    "闪电技能伤害": ("电伤", "雷伤", "闪电伤害", "LD"),
-    "火焰技能伤害": ("火伤", "火焰伤害", "FD"),
-    "毒素技能伤害": ("毒伤", "毒素伤害", "PD"),
-    "魔法技能伤害": ("魔法伤害", "魔伤", "MD"),
-    "强化防御": ("增强防御", "防御强化", "ED", "EDef"),
-    "防御": ("DEF", "Defense", "防御值"),
-    "击中时偷取生命": (
-        "吸血", "生命偷取", "吸取生命", "吸取生命值",
-        "生命于击中时偷取", "击中偷取生命", "LL",
-    ),
-    "力量": ("STR", "力量值"),
-    "敏捷": ("DEX", "敏捷值"),
-    "体力": ("VIT", "体力值"),
-    "精力": ("ENR", "ENG", "精力值"),
-    "法力回复": ("回蓝", "法力重生", "Mana Regen"),
-    "每次消灭恢复的法力": ("EK", "击杀回蓝", "杀敌回蓝"),
-    "每次消灭恢复的生命": ("LK", "击杀回血", "杀敌回血"),
-    "敌人的魔法抗性": ("魔法抗性", "魔抗", "减魔抗"),
-    "敌人的火焰抗性": ("火焰抗性", "火抗", "减火抗"),
-    "敌人的冰霜抗性": ("冰霜抗性", "冰抗", "减冰抗"),
-    "敌人的闪电抗性": ("闪电抗性", "电抗", "减电抗"),
-    "敌人的毒素抗性": ("毒素抗性", "毒抗", "减毒抗"),
-    "所有抗性": ("全抗", "四抗", "RES"),
-    "额外几率获得魔法物品": ("MF", "寻魔", "打宝"),
-    "怪物额外掉落金币": ("EG", "打钱", "金币"),
-    "更快速施法": ("FCR", "施法速度"),
-    "提高攻击速度": ("IAS", "攻速"),
-    "快速打击恢复": ("FHR", "打击恢复"),
-    "高速跑步/行走": ("FRW", "高跑"),
-    "孔数": ("镶孔", "Sockets"),
-}
+from affix_registry import aliases as affix_aliases
 SET_VARIABLE_ALIASES = {
     "magic_find": (
         "MF", "魔法装备", "额外几率获得魔法物品", "寻魔",
@@ -226,8 +194,7 @@ def _unique_definitions(item: dict) -> tuple[VariableDefinition, ...]:
                 label = "孔数"
             aliases = _unique((
                 *_scope_free_aliases(label),
-                *(entry.get("写法") or ()),
-                *VARIABLE_ALIASES.get(label, ()),
+                *affix_aliases(label, entry.get("写法") or (), screen=True),
             ))
             variables.append(VariableDefinition(
                 key=f"variable_{index}",
@@ -284,7 +251,7 @@ def _set_definitions(item: dict) -> tuple[VariableDefinition, ...]:
                 variable.get("label"),
                 *_scope_free_aliases(variable.get("label") or ""),
                 *(variable.get("aliases") or ()),
-                *VARIABLE_ALIASES.get(variable.get("label") or "", ()),
+                *affix_aliases(variable.get("label") or "", screen=True),
                 *SET_VARIABLE_ALIASES.get(variable.get("key") or "", ()),
             )),
         )
@@ -299,7 +266,7 @@ def _runeword_definitions(item: dict) -> tuple[VariableDefinition, ...]:
         aliases = _unique((
             label,
             *(variable.get("aliases") or ()),
-            *VARIABLE_ALIASES.get(label, ()),
+            *affix_aliases(label, screen=True),
             *(("DEF", "MAXDEF") if label == "符文防御" else ()),
         ))
         definitions.append(VariableDefinition(
@@ -585,7 +552,16 @@ def _match_definition(
             0.0,
             "missing",
         )
-    _rank, match = max(candidates, key=lambda item: item[0])
+    def rank(item):
+        score, candidate = item
+        actual_defense = (
+            definition.key == "runeword_defense"
+            and bool(re.match(r"^\s*\+\s*\d+\s*(?:防御|DEF\b)", unicodedata.normalize("NFKC", candidate.line), re.I))
+            and "%" not in candidate.line
+        )
+        return score[0], int(actual_defense), score[1]
+
+    _rank, match = max(candidates, key=rank)
     if match.status == "matched" and match.line_index is not None:
         used_lines.add(match.line_index)
     return match

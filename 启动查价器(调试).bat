@@ -2,10 +2,10 @@
 chcp 65001 >nul
 setlocal
 cd /d "%~dp0"
-set PY=%~dp0..\.venv-d2rprice\Scripts\python.exe
+set "PY=%~dp0..\.venv-d2rprice\Scripts\python.exe"
 if not exist "%PY%" (
   echo 缺少桌面运行环境：
-  echo   %PY%
+  echo   "%PY%"
   pause
   exit /b 1
 )

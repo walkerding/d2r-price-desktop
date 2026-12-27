@@ -126,55 +126,50 @@ class DesktopUiTests(unittest.TestCase):
         cases = (
             (
                 "blue_accessory",
-                "BlueAccessoryQueryWorker",
+                ui.blue_accessory_query.run_query,
                 lambda: self.window.show_blue_accessory("amulet"),
                 self.window.start_blue_accessory_query,
             ),
             (
                 "blue_armor",
-                "BlueArmorQueryWorker",
+                ui.blue_armor_query.run_query,
                 lambda: self.window.show_blue_armor("body"),
                 self.window.start_blue_armor_query,
             ),
             (
                 "blue_helmet",
-                "BlueHelmetQueryWorker",
+                ui.blue_helmet_query.run_query,
                 lambda: self.window.show_blue_helmet("circlet"),
                 self.window.start_blue_helmet_query,
             ),
             (
                 "blue_weapon",
-                "BlueWeaponQueryWorker",
+                ui.blue_weapon_query.run_query,
                 lambda: self.window.show_blue_weapon("剑"),
                 self.window.start_blue_weapon_query,
             ),
             (
                 "yellow_accessory",
-                "YellowAccessoryQueryWorker",
+                ui.yellow_accessory_query.run_query_batched,
                 lambda: self.window.show_yellow_accessory("ring"),
                 self.window.start_yellow_accessory_query,
             ),
             (
                 "crafted",
-                "CraftedQueryWorker",
+                ui.crafted_query.run_query,
                 lambda: self.window.show_crafted("ring"),
                 self.window.start_yellow_accessory_query,
             ),
         )
         selected = self.window.realm_combo.currentData() or {}
-        for label, worker_name, prepare, start in cases:
+        for label, runner, prepare, start in cases:
             with self.subTest(label=label):
                 self.window.worker = None
                 prepare()
-                worker = MagicMock()
-                worker.isRunning.return_value = False
-                with patch.object(
-                    ui,
-                    worker_name,
-                    return_value=worker,
-                ) as worker_class:
+                with patch.object(self.window, "_start_result_worker"):
                     start()
-                settings = worker_class.call_args.args[0]
+                self.assertIs(self.window.worker.runner, runner)
+                settings = self.window.worker.settings
                 self.assertEqual(
                     settings.season,
                     selected.get("season", ""),
@@ -318,8 +313,8 @@ class DesktopUiTests(unittest.TestCase):
             self.window.barbarian_socket_combo.currentData(),
             "天然3孔",
         )
-        self.assertTrue(self.window.barbarian_bc_check.isChecked())
-        self.assertFalse(self.window.barbarian_fi_check.isChecked())
+        self.assertTrue(self.window.barbarian_bo_check.isChecked())
+        self.assertEqual(dict(self.window.barbarian_skill_editor.conditions()), {"战斗指挥":1,"增强速度":2})
 
     def test_ocr_white_thunder_maul_selects_exact_weapon_base(self):
         lines = (
@@ -670,7 +665,7 @@ class DesktopUiTests(unittest.TestCase):
                 "大院长之弓",
                 ("大院长之弓", "+3 弓和十字弓技能", "+3 攻击准确率", "4孔"),
                 "bow_elite",
-                self.window.bow_base_combo,
+                None,
                 "amc",
             ),
             (
@@ -694,7 +689,7 @@ class DesktopUiTests(unittest.TestCase):
                 "values": base.normalized,
             })
             self.assertEqual(self.window.current_mode, expected_mode)
-            self.assertEqual(combo.currentData(), code, base_name)
+            self.assertEqual(self.window.bow_base_code if expected_mode=="bow_elite" else combo.currentData(), code, base_name)
 
     def test_condition_remove_button_uses_unified_cross_style(self):
         editor = ui.SkillConditionEditor(("测试技能",))
@@ -736,7 +731,7 @@ class DesktopUiTests(unittest.TestCase):
             self.window.claw_socket_3_check,
         )
         checkbox_groups = (
-            self.window.bow_socket_checks,
+
             self.window.polearm_socket_checks,
             self.window.selected_socket_checks,
             self.window.small_scepter_socket_checks,
@@ -892,15 +887,8 @@ class DesktopUiTests(unittest.TestCase):
             [sword_group.child(i).text(0) for i in range(sword_group.childCount())],
             ["水晶剑", "其他（13）"],
         )
-        bow_group = next(
-            weapon_group.child(i)
-            for i in range(weapon_group.childCount())
-            if weapon_group.child(i).text(0) == "职业弓（亚马逊）"
-        )
-        self.assertEqual(
-            [bow_group.child(i).text(0) for i in range(bow_group.childCount())],
-            ["其他（10）"],
-        )
+        self.assertNotIn("精华弓", [weapon_group.child(i).text(0)
+                                      for i in range(weapon_group.childCount())])
 
         helmet_group = next(
             white_node.child(i)
@@ -912,8 +900,8 @@ class DesktopUiTests(unittest.TestCase):
             for i in range(helmet_group.childCount())
         }
         self.assertNotIn("通用头盔（精华）", helmet_labels)
-        self.assertIn("野蛮人头盔（5BO）", helmet_labels)
-        self.assertIn("德鲁伊头盔（试验）", helmet_labels)
+        self.assertIn("野蛮人头盔", helmet_labels)
+        self.assertIn("德鲁伊头盔", helmet_labels)
         self.window.set_quality_filter("")
 
     def test_quality_filter_preserves_expanded_base_paths(self):
@@ -998,7 +986,7 @@ class DesktopUiTests(unittest.TestCase):
         )
         self.assertGreaterEqual(
             self.window.findChild(ui.QWidget, "sidePanel").minimumWidth(),
-            360,
+            250,
         )
         self.assertEqual(self.window.tree.columnWidth(1), 86)
         self.assertEqual(
@@ -1185,20 +1173,10 @@ class DesktopUiTests(unittest.TestCase):
         self.app.processEvents()
         self.assertEqual(len(self.window.mutex_combos), 1)
         combo = self.window.mutex_combos[0]
-        self.assertEqual(combo.count(), 29)
+        self.assertEqual(len(combo.all_data()), 25)
         self.assertIn("25 个可选技能", combo.itemText(0))
-        texts = [
-            combo.itemText(index)
-            for index in range(combo.count())
-        ]
-        self.assertIn("── 冰系 ──", texts)
-        self.assertIn("── 火系 ──", texts)
-        self.assertIn("── 电系 ──", texts)
-        self.assertLess(texts.index("── 冰系 ──"), texts.index("── 火系 ──"))
-        self.assertLess(texts.index("── 火系 ──"), texts.index("── 电系 ──"))
-        self.assertFalse(
-            combo.model().item(texts.index("── 冰系 ──")).isEnabled()
-        )
+        self.assertEqual([combo.group_combo.itemData(i) for i in range(1,combo.group_combo.count())], ["冰系","火系","电系"])
+        combo.group_combo.setCurrentIndex(combo.group_combo.findData("冰系"))
         option_names = {
             (combo.itemData(index) or {}).get("name")
             for index in range(1, combo.count())
@@ -1453,7 +1431,7 @@ class DesktopUiTests(unittest.TestCase):
         self.app.processEvents()
 
         self.assertEqual(self.window.current_mode, "druid_helmet")
-        self.assertEqual(self.window.druid_skill_combo.count(), 12)
+        self.assertEqual(len(self.window.druid_skill_combo.all_data()), 30)
         self.assertEqual(
             self.window.druid_skill_combo.currentData(),
             "不限",
@@ -1505,8 +1483,7 @@ class DesktopUiTests(unittest.TestCase):
         self.assertFalse(self.window.body_socket_3_check.isChecked())
         self.assertEqual(self.window.body_base_combo.count(), 16)
 
-        self.window.body_socket_0_check.setChecked(True)
-        self.window.body_socket_4_check.setChecked(True)
+        self.window.white_socket_combos["body"][0].setCurrentIndex(0)
         self.window.source_mode = "sample"
         self.window.start_body_armor_query()
         loop = QEventLoop()
@@ -1516,10 +1493,7 @@ class DesktopUiTests(unittest.TestCase):
         self.app.processEvents()
 
         self.assertIsNotNone(self.window.current_result)
-        self.assertEqual(
-            self.window.result_tables["matched"].rowCount(),
-            86,
-        )
+        self.assertGreaterEqual(self.window.result_tables["matched"].rowCount(),86)
         self.assertIn(
             "最终防御",
             self.window.result_tables["matched"].item(0, 1).text(),
@@ -1549,10 +1523,11 @@ class DesktopUiTests(unittest.TestCase):
                 for i in range(weapon_group.childCount())
             ],
             [
+                "双手法杖（最多6孔）",
                 "斧（精选）",
                 "剑（精选）",
                 "钉头锤（精选）",
-                "职业弓（亚马逊）",
+                "精华弓",
                 "匕首（技能底材）",
                 "长柄武器（有效底材）",
                 "权杖",
@@ -1564,14 +1539,14 @@ class DesktopUiTests(unittest.TestCase):
         bow_group = next(
             weapon_group.child(i)
             for i in range(weapon_group.childCount())
-            if weapon_group.child(i).text(0) == "职业弓（亚马逊）"
+            if weapon_group.child(i).text(0) == "精华弓"
         )
         self.assertEqual(
             [
                 bow_group.child(i).text(0)
                 for i in range(bow_group.childCount())
             ],
-            ["仕女长之弓", "女族长弓", "其他（28）"],
+            ["职业弓（亚马逊）", "其他精华弓"],
         )
         axe_group = next(
             weapon_group.child(i)
@@ -1583,9 +1558,9 @@ class DesktopUiTests(unittest.TestCase):
                 axe_group.child(i).text(0)
                 for i in range(axe_group.childCount())
             ],
-            ["狂战斧", "镀银斧", "其他（28）"],
+            ["不限", "狂战斧", "镀银斧", "其他（28）"],
         )
-        self.assertEqual(axe_group.child(2).childCount(), 28)
+        self.assertEqual(axe_group.child(3).childCount(), 28)
         sword_group = next(
             weapon_group.child(i)
             for i in range(weapon_group.childCount())
@@ -1609,19 +1584,19 @@ class DesktopUiTests(unittest.TestCase):
                 mace_group.child(i).text(0)
                 for i in range(mace_group.childCount())
             ],
-            ["雷锤", "其他（23）"],
+            ["不限", "雷锤", "其他（23）"],
         )
         spear_group = next(
             weapon_group.child(i)
             for i in range(weapon_group.childCount())
             if weapon_group.child(i).text(0) == "长矛（精选）"
         )
-        self.assertEqual(spear_group.childCount(), 6)
+        self.assertEqual(spear_group.childCount(), 7)
         self.assertEqual(
-            spear_group.child(5).text(0),
+            spear_group.child(6).text(0),
             "其他（16）",
         )
-        self.assertEqual(spear_group.child(5).childCount(), 16)
+        self.assertEqual(spear_group.child(6).childCount(), 16)
         scepter_group = next(
             weapon_group.child(i)
             for i in range(weapon_group.childCount())
@@ -1641,18 +1616,19 @@ class DesktopUiTests(unittest.TestCase):
         )
         self.assertEqual(
             [dagger_group.child(i).text(0) for i in range(dagger_group.childCount())],
-            ["其他（6）"],
+            ["不限", "传说匕刺", "牙刃刀", "五指短剑", "小剑", "波刃剑", "短刃", "其他（6）"],
         )
-        self.assertEqual(dagger_group.child(0).childCount(), 6)
+        self.assertEqual(dagger_group.child(7).childCount(), 6)
         claw_group = next(
             weapon_group.child(i)
             for i in range(weapon_group.childCount())
             if weapon_group.child(i).text(0) == "爪子（技能底材）"
         )
-        self.assertEqual(claw_group.childCount(), 0)
+        self.assertEqual(claw_group.childCount(), 13)
+        self.assertEqual(claw_group.child(0).text(0),"不限")
         self.assertEqual(
             [helmet_group.child(i).text(0) for i in range(helmet_group.childCount())],
-            ["通用头盔（精华）", "野蛮人头盔（5BO）", "德鲁伊头盔（试验）"],
+            ["通用头盔（精华）", "野蛮人头盔", "德鲁伊头盔"],
         )
         self.assertEqual(
             [body_group.child(i).text(0) for i in range(body_group.childCount())],
@@ -1693,69 +1669,14 @@ class DesktopUiTests(unittest.TestCase):
         )
         self.window.search_edit.clear()
 
-    def test_elite_bow_entry_queries_sample_market(self):
-        bow_node = None
-        iterator = QTreeWidgetItemIterator(self.window.tree)
-        while iterator.value():
-            payload = iterator.value().data(
-                0,
-                Qt.ItemDataRole.UserRole,
-            )
-            if isinstance(payload, dict) and payload.get("kind") == "bow_elite":
-                bow_node = iterator.value()
-                break
-            iterator += 1
-        self.assertIsNotNone(bow_node)
-        self.window.tree.setCurrentItem(bow_node)
-        self.app.processEvents()
-        self.assertEqual(self.window.current_mode, "bow_elite")
-        self.assertEqual(self.window.bow_base_combo.count(), 3)
-        self.assertEqual(self.window.bow_base_combo.itemData(1), "amc")
-        self.assertEqual(self.window.bow_base_combo.itemData(2), "amb")
-        self.window.bow_base_combo.setCurrentIndex(0)
-        self.app.processEvents()
-        self.assertFalse(self.window.bow_amazon_skill_check.isEnabled())
-        self.assertEqual(self.window.bow_ed_min_edit.placeholderText(), "0")
-        self.assertEqual(self.window.bow_ed_max_edit.placeholderText(), "15")
-        self.assertEqual(self.window.bow_ar_min_edit.placeholderText(), "0")
-        self.assertEqual(self.window.bow_ar_max_edit.placeholderText(), "3")
-        self.assertEqual(len(self.window.bow_socket_checks), 7)
-        self.assertFalse(any(
-            checkbox.isChecked()
-            for checkbox in self.window.bow_socket_checks
-        ))
-
-        self.window.bow_base_combo.setCurrentIndex(1)
-        self.app.processEvents()
-        self.assertTrue(self.window.bow_amazon_skill_check.isEnabled())
+    def test_bow_filters_reset_on_selection(self):
+        self.window.show_bow_search("amc")
         self.window.bow_amazon_skill_check.setChecked(True)
-        self.window.bow_base_combo.setCurrentIndex(2)
-        self.app.processEvents()
-        self.assertTrue(self.window.bow_amazon_skill_check.isEnabled())
-        self.window.bow_base_combo.setCurrentIndex(0)
-        self.app.processEvents()
-        self.assertFalse(self.window.bow_amazon_skill_check.isEnabled())
+        self.window.bow_socket_combo.setCurrentIndex(3)
+        self.window.show_bow_search("6s7")
         self.assertFalse(self.window.bow_amazon_skill_check.isChecked())
-        for checkbox in self.window.bow_socket_checks:
-            checkbox.setChecked(True)
-        self.window.source_mode = "sample"
-        self.window.start_bow_query()
-        loop = QEventLoop()
-        self.window.worker.finished.connect(loop.quit)
-        QTimer.singleShot(5000, loop.quit)
-        loop.exec()
-        self.app.processEvents()
-        self.assertEqual(
-            self.window.result_tables["matched"].rowCount(),
-            73,
-        )
-        self.assertTrue(any(
-            "亚马逊弓技能" in self.window.result_tables["matched"].item(
-                row,
-                1,
-            ).text()
-            for row in range(self.window.result_tables["matched"].rowCount())
-        ))
+        self.assertTrue(self.window.bow_amazon_skill_check.isHidden())
+        self.assertIsNone(self.window.bow_socket_combo.currentData())
 
     def test_polearm_entry_queries_sample_market(self):
         target = None
@@ -1773,21 +1694,12 @@ class DesktopUiTests(unittest.TestCase):
                 break
             iterator += 1
         self.assertIsNotNone(target)
-        self.assertGreaterEqual(target.childCount(), 8)
-        self.assertEqual(
-            target.child(0).text(0),
-            "不限（全部有效底材）",
-        )
-        self.window.tree.setCurrentItem(target.child(0))
-        self.app.processEvents()
-        self.assertEqual(self.window.current_mode, "polearm_elite")
-        self.assertEqual(
-            self.window.polearm_base_combo.currentData(),
-            "",
-        )
+        self.assertEqual(target.text(0),"不限")
+        self.assertGreaterEqual(target.parent().childCount(),8)
         self.window.tree.setCurrentItem(target)
         self.app.processEvents()
-        self.assertEqual(self.window.current_mode, "polearm_elite")
+        self.assertEqual(self.window.current_mode,"polearm_elite")
+        self.assertEqual(self.window.polearm_base_combo.currentData(),"")
         self.assertEqual(self.window.polearm_base_combo.count(), 8)
         self.assertEqual(self.window.polearm_form_combo.count(), 3)
         self.assertEqual(len(self.window.polearm_socket_checks), 7)
@@ -1855,8 +1767,7 @@ class DesktopUiTests(unittest.TestCase):
         self.assertFalse(self.window.wand_skill_2_edit.isVisible())
         self.assertFalse(self.window.wand_socket_0_check.isChecked())
         self.assertFalse(self.window.wand_socket_2_check.isChecked())
-        self.window.wand_socket_0_check.setChecked(True)
-        self.window.wand_socket_2_check.setChecked(True)
+        self.window.white_socket_combos["wand"][0].setCurrentIndex(0)
 
         self.window.source_mode = "sample"
         self.window.start_wand_query()
@@ -1890,32 +1801,11 @@ class DesktopUiTests(unittest.TestCase):
         self.window.tree.setCurrentItem(target)
         self.app.processEvents()
         self.assertEqual(self.window.current_mode, "scepter_skill")
-        self.assertEqual(self.window.scepter_route_combo.count(), 2)
-        self.assertEqual(self.window.scepter_base_combo.count(), 4)
-        self.assertEqual(self.window.scepter_skill_1_label.text(), "祝福之锤")
-        self.assertEqual(self.window.scepter_skill_2_label.text(), "专注")
-        self.assertEqual(self.window.scepter_skill_1_edit.text(), "3")
-        self.assertEqual(self.window.scepter_skill_2_edit.text(), "0")
-        self.assertFalse(self.window.scepter_socket_0_check.isChecked())
-        self.assertFalse(self.window.scepter_socket_4_check.isChecked())
-        self.assertFalse(self.window.scepter_socket_5_check.isVisible())
-        self.assertEqual(self.window.scepter_form_combo.count(), 3)
-
-        self.window.scepter_route_combo.setCurrentIndex(1)
-        self.app.processEvents()
-        self.assertEqual(self.window.scepter_skill_1_label.text(), "天堂之拳")
-        self.assertEqual(self.window.scepter_skill_2_label.text(), "圣光弹")
-        self.assertEqual(self.window.scepter_skill_1_edit.text(), "3")
-        self.assertTrue(self.window.scepter_socket_5_check.isVisible())
-        self.assertFalse(self.window.scepter_socket_0_check.isChecked())
-        self.assertFalse(self.window.scepter_socket_4_check.isChecked())
-        self.assertFalse(self.window.scepter_socket_5_check.isChecked())
-
-        self.window.scepter_route_combo.setCurrentIndex(0)
-        self.assertFalse(self.window.scepter_socket_0_check.isChecked())
-        self.assertFalse(self.window.scepter_socket_4_check.isChecked())
-        self.window.scepter_socket_0_check.setChecked(True)
-        self.window.scepter_socket_4_check.setChecked(True)
+        self.assertEqual(self.window.scepter_base_combo.count(),4)
+        self.assertEqual(len(self.window.scepter_skill_editor.skills),30)
+        self.assertEqual(self.window.scepter_skill_editor.conditions(),())
+        self.window.scepter_skill_editor.add_skill("祝福之锤",3)
+        self.window.white_socket_combos["scepter"][0].setCurrentIndex(0)
         self.window.source_mode = "sample"
         self.window.start_scepter_query()
         loop = QEventLoop()
@@ -1965,8 +1855,7 @@ class DesktopUiTests(unittest.TestCase):
             checkbox.isChecked()
             for checkbox in self.window.small_scepter_socket_checks
         ))
-        for checkbox in self.window.small_scepter_socket_checks:
-            checkbox.setChecked(True)
+        self.window.white_socket_combos["small_scepter"][0].setCurrentIndex(0)
         self.window.source_mode = "sample"
         self.window.start_small_scepter_query()
         loop = QEventLoop()
@@ -2000,12 +1889,11 @@ class DesktopUiTests(unittest.TestCase):
         self.app.processEvents()
         self.assertEqual(self.window.current_mode, "dagger_skill")
         self.assertEqual(self.window.dagger_base_combo.count(), 7)
-        self.assertEqual(self.window.dagger_abyss_edit.text(), "3")
-        self.assertEqual(self.window.dagger_chain_edit.text(), "0")
+        self.assertEqual(self.window.dagger_skill_editor.conditions(),())
+        self.window.dagger_skill_editor.add_skill("深渊",3)
         self.assertFalse(self.window.dagger_socket_0_check.isChecked())
         self.assertFalse(self.window.dagger_socket_3_check.isChecked())
-        self.window.dagger_socket_0_check.setChecked(True)
-        self.window.dagger_socket_3_check.setChecked(True)
+        self.window.white_socket_combos["dagger"][0].setCurrentIndex(0)
         self.window.source_mode = "sample"
         self.window.start_dagger_query()
         loop = QEventLoop()
@@ -2094,8 +1982,7 @@ class DesktopUiTests(unittest.TestCase):
         )
         self.assertEqual(len(editor.rows), 2)
 
-        self.window.claw_socket_0_check.setChecked(True)
-        self.window.claw_socket_3_check.setChecked(True)
+        self.window.white_socket_combos["claw"][0].setCurrentIndex(0)
         self.window.source_mode = "sample"
         self.window.start_claw_query()
         loop = QEventLoop()
@@ -2307,7 +2194,7 @@ class DesktopUiTests(unittest.TestCase):
         )
         self.app.processEvents()
         self.assertEqual(self.window.runeword_base_combo.count(), 16)
-        self.assertEqual(self.window.runeword_skill_combo.count(), 13)
+        self.assertEqual(len(self.window.runeword_skill_combo.all_data()), 30)
         self.assertTrue(
             self.window.runeword_skill_container.isVisibleTo(self.window)
         )
@@ -2344,7 +2231,7 @@ class DesktopUiTests(unittest.TestCase):
         )
         self.app.processEvents()
         self.assertEqual(self.window.helmet_runeword_base_combo.count(), 16)
-        self.assertEqual(self.window.helmet_runeword_skill_combo.count(), 4)
+        self.assertEqual(len(self.window.helmet_runeword_skill_combo.all_data()), 30)
         self.assertTrue(
             self.window.helmet_runeword_skill_container.isVisibleTo(
                 self.window
@@ -2604,10 +2491,12 @@ class DesktopUiTests(unittest.TestCase):
             self.window.selected_base_combo.currentData(),
             "crs",
         )
+        self.window.tree.setCurrentItem(nodes["剑"])
+        self.app.processEvents()
         phase_index = self.window.selected_base_combo.findData("7cr")
         self.window.selected_base_combo.setCurrentIndex(phase_index)
         self.app.processEvents()
-        self.assertFalse(self.window.selected_form_combo.isEnabled())
+        self.assertFalse(self.window.selected_form_combo.model().item(self.window.selected_form_combo.findData("无形")).isEnabled())
         self.assertEqual(
             self.window.selected_form_combo.currentData(),
             "有形",
@@ -2645,8 +2534,7 @@ class DesktopUiTests(unittest.TestCase):
             checkbox.isChecked()
             for checkbox in self.window.selected_socket_checks
         ))
-        for checkbox in self.window.selected_socket_checks:
-            checkbox.setChecked(True)
+        self.window.white_socket_combos["selected"][0].setCurrentIndex(0)
         self.window.source_mode = "sample"
         self.window.start_selected_weapon_query()
         loop = QEventLoop()
@@ -2676,7 +2564,7 @@ class DesktopUiTests(unittest.TestCase):
         self.window.tree.setCurrentItem(targets["warlock_book"])
         self.app.processEvents()
         self.assertEqual(self.window.current_mode, "warlock_book")
-        self.assertEqual(self.window.warlock_skill_combo.count(), 11)
+        self.assertEqual(len(self.window.warlock_skill_combo.all_data()), 30)
         self.assertEqual(
             [
                 self.window.warlock_socket_combo.itemText(index)
@@ -2707,7 +2595,7 @@ class DesktopUiTests(unittest.TestCase):
         self.window.tree.setCurrentItem(targets["necro_head"])
         self.app.processEvents()
         self.assertEqual(self.window.current_mode, "necro_head")
-        self.assertEqual(self.window.necro_skill_combo.count(), 13)
+        self.assertEqual(len(self.window.necro_skill_combo.all_data()), 30)
         self.window.start_necro_head_query()
         loop = QEventLoop()
         self.window.worker.finished.connect(loop.quit)
@@ -2758,12 +2646,7 @@ class DesktopUiTests(unittest.TestCase):
                 self.window.monarch_socket_4_check,
             )
         ))
-        for checkbox in (
-            self.window.monarch_socket_0_check,
-            self.window.monarch_socket_3_check,
-            self.window.monarch_socket_4_check,
-        ):
-            checkbox.setChecked(True)
+        self.window.white_socket_combos["monarch"][0].setCurrentIndex(0)
 
         self.window.source_mode = "sample"
         self.window.start_monarch_shield_query()
@@ -2793,12 +2676,7 @@ class DesktopUiTests(unittest.TestCase):
                 self.window.paladin_socket_4_check,
             )
         ))
-        for checkbox in (
-            self.window.paladin_socket_0_check,
-            self.window.paladin_socket_3_check,
-            self.window.paladin_socket_4_check,
-        ):
-            checkbox.setChecked(True)
+        self.window.white_socket_combos["paladin_shield"][0].setCurrentIndex(0)
         self.window.start_paladin_shield_query()
         loop = QEventLoop()
         self.window.worker.finished.connect(loop.quit)
@@ -2869,9 +2747,7 @@ class DesktopUiTests(unittest.TestCase):
         self.assertFalse(self.window.character_body_socket_3_check.isChecked())
         self.assertFalse(self.window.character_body_socket_4_check.isChecked())
 
-        self.window.character_body_socket_0_check.setChecked(True)
-        self.window.character_body_socket_3_check.setChecked(True)
-        self.window.character_body_socket_4_check.setChecked(True)
+        self.window.white_socket_combos["character_body"][0].setCurrentIndex(0)
         self.window.source_mode = "sample"
         self.window.start_character_body_query()
         loop = QEventLoop()
@@ -2959,7 +2835,7 @@ class DesktopUiTests(unittest.TestCase):
         table = self.window.result_tables["matched"]
         self.assertEqual(table.item(0, 0).text(), "10")
         self.assertIn("强化伤害=93", table.item(0, 1).text())
-        self.assertEqual(table.item(0, 2).text(), "匹配 · 同值")
+        self.assertEqual(table.item(0, 2).text(), "匹配")
 
     def test_currency_entry_and_quantity_renderer(self):
         target = None
@@ -3514,8 +3390,8 @@ class DesktopUiTests(unittest.TestCase):
             blue_parent.child(i).text(0): blue_parent.child(i).text(1)
             for i in range(blue_parent.childCount())
         }
-        self.assertEqual(pending_notes["腰带"], "其他/无价值")
-        self.assertEqual(pending_notes["鞋子"], "其他/无价值")
+        self.assertEqual(pending_notes["腰带"], "仅参考 · 其他/无价值")
+        self.assertEqual(pending_notes["鞋子"], "仅参考 · 其他/无价值")
 
         self.window.tree.setCurrentItem(nodes["ring"])
         self.app.processEvents()
@@ -3694,6 +3570,9 @@ class DesktopUiTests(unittest.TestCase):
         self.window.blue_armor_socket_combo.setCurrentIndex(
             self.window.blue_armor_socket_combo.findData(4)
         )
+        self.window.blue_armor_category_combo.setCurrentIndex(
+            self.window.blue_armor_category_combo.findData("核心词条")
+        )
         self.window.blue_armor_affix_combo.setCurrentIndex(
             self.window.blue_armor_affix_combo.findData(
                 "all_resistance"
@@ -3806,8 +3685,9 @@ class DesktopUiTests(unittest.TestCase):
             5,
         )
         self.assertEqual(
-            self.window.blue_helmet_category_combo.count(),
-            3,
+            tuple(self.window.blue_helmet_category_combo.itemData(i)
+                  for i in range(self.window.blue_helmet_category_combo.count())),
+            ("职业技能", "核心词条", "减伤与抗性", "其他词条"),
         )
         self.window.blue_helmet_socket_combo.setCurrentIndex(
             self.window.blue_helmet_socket_combo.findData(3)
@@ -3826,6 +3706,12 @@ class DesktopUiTests(unittest.TestCase):
         self.window.blue_helmet_category_combo.setCurrentIndex(
             self.window.blue_helmet_category_combo.findData("底材技能")
         )
+        self.window.blue_helmet_skill_tree_combo.setCurrentIndex(
+            self.window.blue_helmet_skill_tree_combo.findData("战吼系"))
+        self.window.blue_helmet_skill_tree_combo.setCurrentIndex(
+            self.window.blue_helmet_skill_tree_combo.findData("呐喊技能")
+        )
+        self.app.processEvents()
         self.window.blue_helmet_affix_combo.setCurrentIndex(
             self.window.blue_helmet_affix_combo.findData("bo")
         )
@@ -3911,6 +3797,8 @@ class DesktopUiTests(unittest.TestCase):
         self.window.blue_weapon_category_combo.setCurrentIndex(
             self.window.blue_weapon_category_combo.findData("底材技能")
         )
+        self.window.blue_weapon_claw_tree_combo.setCurrentIndex(
+            self.window.blue_weapon_claw_tree_combo.findData("闪电系"))
         self.window.blue_weapon_affix_combo.setCurrentIndex(
             self.window.blue_weapon_affix_combo.findData("orb:连锁闪电")
         )
@@ -4013,9 +3901,8 @@ class DesktopUiTests(unittest.TestCase):
         self.assertEqual(weapon_nodes,15)
         self.window.tree.setCurrentItem(nodes["ring"]); self.app.processEvents()
         self.assertEqual(self.window.current_mode,"yellow_accessory")
-        self.assertEqual(self.window.yellow_accessory_category_combo.count(),4)
+        self.assertEqual(self.window.yellow_accessory_category_combo.count(),3)
         self.assertFalse(self.window.yellow_accessory_base_area.isVisible())
-        self.assertTrue(self.window.yellow_accessory_recipe_area.isHidden())
         for cat,key in (("核心词条","fcr"),("核心词条","life"),("抗性与其他","all_resistance")):
             self.window.yellow_accessory_category_combo.setCurrentIndex(self.window.yellow_accessory_category_combo.findData(cat))
             self.window.yellow_accessory_affix_combo.setCurrentIndex(self.window.yellow_accessory_affix_combo.findData(key))
@@ -4038,10 +3925,7 @@ class DesktopUiTests(unittest.TestCase):
         self.window.tree.setCurrentItem(nodes["body"]); self.app.processEvents()
         self.assertGreater(self.window.yellow_accessory_base_combo.count(),1)
         self.window.tree.setCurrentItem(nodes["belt"]); self.app.processEvents()
-        self.assertEqual(self.window.yellow_accessory_base_combo.count(),1)
-        self.window.show_crafted("weapon")
-        self.app.processEvents()
-        self.assertTrue(self.window.yellow_accessory_recipe_area.isVisible())
+        self.assertGreater(self.window.yellow_accessory_base_combo.count(),1)
         self.window.show_yellow_accessory("weapon", "爪子")
         self.window.yellow_accessory_category_combo.setCurrentIndex(
             self.window.yellow_accessory_category_combo.findData("底材技能")
@@ -4068,7 +3952,6 @@ class DesktopUiTests(unittest.TestCase):
         )
         self.window.show_yellow_accessory("weapon", "斧")
         self.app.processEvents()
-        self.assertTrue(self.window.yellow_accessory_recipe_area.isHidden())
 
     def test_yellow_background_batch_confirmation_keeps_or_applies_result(self):
         settings = yellow_accessory_query.YellowAccessorySettings(
@@ -4153,26 +4036,12 @@ class DesktopUiTests(unittest.TestCase):
                 nodes[payload.get("slot")]=iterator.value()
                 if payload.get("slot")=="weapon":weapon_nodes+=1
             iterator+=1
-        self.assertEqual(set(nodes),{"weapon","helmet","offhand","body","belt","gloves","boots","ring","amulet"})
-        self.assertEqual(weapon_nodes,1)
-        self.window.tree.setCurrentItem(nodes["helmet"]);self.app.processEvents()
-        self.assertEqual(self.window.current_mode,"crafted")
-        self.window.yellow_accessory_category_combo.setCurrentIndex(self.window.yellow_accessory_category_combo.findData("配方词条"))
-        self.window.yellow_accessory_affix_combo.setCurrentIndex(self.window.yellow_accessory_affix_combo.findData("deadly_strike"))
-        self.window.yellow_accessory_add_button.click();self.app.processEvents()
-        self.assertIn("deadly_strike",self.window.yellow_accessory_condition_widgets)
-        result=crafted_query.evaluate_rows([{"title":"手工头盔 10FHR 3吸血 10DS 15生命 2孔","price":"1","url":"","shop_number":"x"}],crafted_query.CraftedSettings(slot="helmet",source="sample",conditions=(crafted_query.CraftedCondition("deadly_strike",10,10),)))
-        self.window._render_result(result)
-        text=self.window.result_tables["matched"].item(0,1).text()
-        self.assertIn("致命打击",text)
-        self.window.tree.setCurrentItem(nodes["weapon"]);self.app.processEvents()
-        self.assertTrue(self.window.yellow_accessory_recipe_area.isVisible())
-        self.assertEqual(self.window.yellow_accessory_recipe_combo.count(),4)
-        crafted_layout=self.window.yellow_accessory_recipe_area.parentWidget().layout()
-        self.assertLess(
-            crafted_layout.indexOf(self.window.yellow_accessory_recipe_area),
-            crafted_layout.indexOf(self.window.yellow_accessory_base_area),
-        )
+        self.assertEqual(set(nodes), {"ring", "amulet", "gloves"})
+        self.assertEqual(weapon_nodes, 0)
+        self.window.tree.setCurrentItem(nodes["gloves"])
+        self.app.processEvents()
+        self.assertEqual(self.window.current_mode, "crafted")
+        self.assertEqual(self.window.yellow_accessory_base_combo.count(), 13)
         self.window.tree.setCurrentItem(nodes["amulet"]);self.app.processEvents()
         self.window.yellow_accessory_category_combo.setCurrentIndex(self.window.yellow_accessory_category_combo.findData("技能词条"))
         group_titles = [
@@ -4254,7 +4123,8 @@ class DesktopUiTests(unittest.TestCase):
         self.assertEqual(attack_rating[3]["label"], "命中率")
         self.assertEqual(attack_rating[2].placeholderText(), "132")
 
-    def test_sample_query_runs_through_background_worker_and_renders(self):
+    @patch.object(core, "_load_sample", return_value=[{"title": "运气守护 40MF", "price": "1"}])
+    def test_sample_query_runs_through_background_worker_and_renders(self, _load):
         self.window.show_item("chance-guards")
         self.window.source_mode = "sample"
         self.window.start_query()

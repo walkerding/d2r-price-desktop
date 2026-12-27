@@ -1,5 +1,7 @@
 """Provisional skill-base queries for Warlock books and Necro heads."""
 from __future__ import annotations
+import socket_evidence as socket_info
+import white_search_plan as search_plan
 
 import html as html_module
 import json
@@ -90,7 +92,10 @@ FAMILIES = {
     },
 }
 
-for _family in FAMILIES.values():
+import white_specific_skills as specific
+for _family_key, _family in FAMILIES.items():
+    _family["skill_family"] = "warlock" if _family_key == "warlock_book" else "necromancer"
+    _family["aliases"] = specific.alias_map(_family["skill_family"])
     _family["bases"] = tuple(_family["base_data"]["items"])
     _family["base_by_code"] = {
         item["code"]: item for item in _family["bases"]
@@ -99,9 +104,8 @@ for _family in FAMILIES.values():
         *_family["search_terms"],
         *base_search_terms.terms_for_bases(_family["bases"]),
     )))
-    _family["candidate_names"] = tuple(
-        item["name"] for item in _family["candidate_data"]["items"]
-    )
+    _family["candidate_names"] = specific.names(_family["skill_family"])
+    _family["skill_choices"] = tuple({"name":n} for n in _family["candidate_names"])
     _family["candidate_set"] = set(_family["candidate_names"])
     _family["alias_pattern"] = "|".join(
         re.escape(alias)
@@ -191,29 +195,12 @@ def _dd373_card_labels(html: str) -> dict[str, tuple[str, ...]]:
     return labels_by_shop
 
 
+def skill_levels(title: str, family_key: str) -> dict[str,int]:
+    return specific.levels(FAMILIES[family_key]["skill_family"],title)
+
+
 def plus3_skills(title: str, family_key: str) -> list[str]:
-    family = FAMILIES[family_key]
-    aliases = family["aliases"]
-    pattern = family["alias_pattern"]
-    found = []
-    for match in re.finditer(
-        rf"(?<!\d)[+＋]?\s*3\s*(?:至|到)?\s*({pattern})",
-        title,
-        re.I,
-    ):
-        found.append(match.group(1))
-    for match in re.finditer(
-        rf"(?<!\d)({pattern})\s*[+＋]?\s*3"
-        rf"(?!\d|\s*(?:孔|[sS](?!\w)))",
-        title,
-        re.I,
-    ):
-        found.append(match.group(1))
-    return sorted({
-        aliases[alias.casefold()]
-        for alias in found
-        if alias.casefold() in aliases
-    })
+    return sorted(n for n,v in skill_levels(title,family_key).items() if v==3)
 
 
 def _socket_state(title: str) -> tuple[str, int | None]:
@@ -352,6 +339,11 @@ class ClassOffhandQuerySettings:
     version: str = ""
     cookie_header: str = ""
     max_pages: int | None = None
+    defense: tuple[int, int] | None = None
+    enhanced_defense: tuple[int, int] | None = None
+    enhanced_durability: tuple[int, int] | None = None
+    base_code: str = ""
+    search_mode: str = 'fast'
 
 
 def evaluate_rows(
@@ -382,6 +374,13 @@ def evaluate_rows(
     }
     for raw in raw_rows:
         row = standardize_listing(raw, settings.family)
+        socket_info.enrich(row,raw,'category',maximum=2)
+        if ('dd373_labels' in raw and settings.primary_skill!='不限' and not row.get('base_code')
+                and settings.primary_skill in row.get('primary_candidates',()) and settings.family=='warlock_book'
+                and not (set(raw.get('dd373_labels') or ()) & {'术士书','术士法书','术士宝典'})
+                and row.get('category')=='candidate'):
+            row['category']='unknown';row['reason']='目标技能已识别，术士书类别证据不足，商品身份待核'
+
         if row["category"] != "candidate":
             row["group"] = row["category"]
             groups[row["category"]].append(row)
@@ -421,6 +420,8 @@ def evaluate_rows(
                 groups["unknown"].append(row)
                 continue
             row["effective_socket"] = "未写孔数"
+        if row.get('socket_current') is not None and row['socket_current'] not in {0,2}:
+            row['group']='outside';row['reason']='当前孔数不在本路线可筛范围';groups['outside'].append(row);continue
         if settings.socket_mode == "天然2孔" and row["socket_state"] != "natural2":
             row["group"] = "outside"
             row["reason"] = "不是天然2孔"
@@ -437,6 +438,8 @@ def evaluate_rows(
         row["group"] = "matched"
         groups["matched"].append(row)
 
+    import white_armor_attributes as armor_attrs
+    armor_attrs.apply(groups, settings, ('defense', 'enhanced_defense', 'enhanced_durability'), family["bases"], derive=True, select_base=True)
     for rows in groups.values():
         rows.sort(key=lambda row: (
             0 if row.get("socket_state") == "natural2" else 1,
@@ -510,10 +513,11 @@ def fetch_pool(
         sub_type_id=family["sub_type_id"],
         realm=realm,
         sockets=remote_sockets,
+        form=settings.form,
     )
     rows: dict[str, dict] = {}
     errors: list[str] = []
-    for term in family["search_terms"]:
+    for term in search_plan.terms(settings,family["search_terms"]):
         if cancelled and cancelled():
             break
         page = 1
@@ -569,6 +573,7 @@ def run_query(
     progress: Callable[[str], None] | None = None,
     cancelled: Callable[[], bool] | None = None,
 ) -> dict:
+    evaluate_rows([], settings)
     raw, errors, verification, verification_url = fetch_pool(
         settings,
         progress,
@@ -578,4 +583,6 @@ def run_query(
     result["fetch_errors"] = errors
     result["verification_required"] = verification
     result["verification_url"] = verification_url
+    if settings.source != 'sample':result['search_plan']=search_plan.describe(settings)
+    result['cancelled']=bool(cancelled and cancelled())
     return result

@@ -2,7 +2,22 @@
 """PySide6 desktop interface for the D2R price prototype."""
 from __future__ import annotations
 
+import affix_rules as rules
+
 import sys
+import query_report
+import result_format
+import result_criteria
+import result_view
+import item_capabilities as caps
+import white_form_layout as white_forms
+import quality_form_layout as quality_forms
+import white_specific_skills as specific
+import white_base_attributes
+from skill_picker import GroupedSkillCombo
+from skill_ui_groups import group_for
+import window_layout
+from query_task import QueryController, QueryTask
 import re
 import os
 import traceback
@@ -10,7 +25,7 @@ import urllib.request
 from datetime import datetime
 from pathlib import Path
 
-from PySide6.QtCore import QProcess, QSize, Qt, QThread, QTimer, Signal, QUrl
+from PySide6.QtCore import QEvent, QProcess, QSize, Qt, QThread, QTimer, Signal, QUrl
 from PySide6.QtGui import (
     QBrush,
     QColor,
@@ -22,10 +37,11 @@ from PySide6.QtGui import (
     QPalette,
 )
 from PySide6.QtWidgets import (
-    QAbstractItemView,
     QApplication,
     QCheckBox,
     QComboBox,
+    QFileDialog,
+    QInputDialog,
     QFrame,
     QGridLayout,
     QHBoxLayout,
@@ -37,9 +53,6 @@ from PySide6.QtWidgets import (
     QPushButton,
     QSplitter,
     QStackedWidget,
-    QTabWidget,
-    QTableWidget,
-    QTableWidgetItem,
     QTreeWidget,
     QTreeWidgetItem,
     QTreeWidgetItemIterator,
@@ -64,6 +77,7 @@ import class_offhand_query
 import claw_query
 import currency_query
 import crafted_query
+import crafted_rules
 import dagger_query
 import druid_helm_query
 import grand_charm_query
@@ -82,6 +96,7 @@ import small_scepter_query
 import wand_query
 import yellow_accessory_query
 import white_weapon_bases
+import white_reference_query
 import weapon_runeword_query
 import ocr_query_apply
 
@@ -164,788 +179,6 @@ class StartupSessionCheckWorker(QThread):
             self.completed.emit(True)
 
 
-class QueryWorker(QThread):
-    completed = Signal(object, object)
-    failed = Signal(str)
-    progress = Signal(str)
-
-    def __init__(self, slug: str, settings: core.QuerySettings) -> None:
-        super().__init__()
-        self.slug = slug
-        self.settings = settings
-
-    def run(self) -> None:
-        try:
-            result = core.run_query(
-                self.slug,
-                self.settings,
-                progress=self.progress.emit,
-                cancelled=self.isInterruptionRequested,
-            )
-        except Exception:
-            self.failed.emit(traceback.format_exc())
-            return
-        self.completed.emit(self.slug, result)
-
-
-class HelmetQueryWorker(QThread):
-    completed = Signal(object)
-    failed = Signal(str)
-    progress = Signal(str)
-
-    def __init__(self, settings: helmet_query.HelmetQuerySettings) -> None:
-        super().__init__()
-        self.settings = settings
-
-    def run(self) -> None:
-        try:
-            result = helmet_query.run_query(
-                self.settings,
-                progress=self.progress.emit,
-                cancelled=self.isInterruptionRequested,
-            )
-        except Exception:
-            self.failed.emit(traceback.format_exc())
-            return
-        self.completed.emit(result)
-
-
-class BarbarianHelmetQueryWorker(QThread):
-    completed = Signal(object)
-    failed = Signal(str)
-    progress = Signal(str)
-
-    def __init__(
-        self,
-        settings: barbarian_helm_query.BarbarianHelmetQuerySettings,
-    ) -> None:
-        super().__init__()
-        self.settings = settings
-
-    def run(self) -> None:
-        try:
-            result = barbarian_helm_query.run_query(
-                self.settings,
-                progress=self.progress.emit,
-                cancelled=self.isInterruptionRequested,
-            )
-        except Exception:
-            self.failed.emit(traceback.format_exc())
-            return
-        self.completed.emit(result)
-
-
-class DruidHelmetQueryWorker(QThread):
-    completed = Signal(object)
-    failed = Signal(str)
-    progress = Signal(str)
-
-    def __init__(
-        self,
-        settings: druid_helm_query.DruidHelmetQuerySettings,
-    ) -> None:
-        super().__init__()
-        self.settings = settings
-
-    def run(self) -> None:
-        try:
-            result = druid_helm_query.run_query(
-                self.settings,
-                progress=self.progress.emit,
-                cancelled=self.isInterruptionRequested,
-            )
-        except Exception:
-            self.failed.emit(traceback.format_exc())
-            return
-        self.completed.emit(result)
-
-
-class BodyArmorQueryWorker(QThread):
-    completed = Signal(object)
-    failed = Signal(str)
-    progress = Signal(str)
-
-    def __init__(self, settings: body_armor_query.BodyArmorQuerySettings) -> None:
-        super().__init__()
-        self.settings = settings
-
-    def run(self) -> None:
-        try:
-            result = body_armor_query.run_query(
-                self.settings,
-                progress=self.progress.emit,
-                cancelled=self.isInterruptionRequested,
-            )
-        except Exception:
-            self.failed.emit(traceback.format_exc())
-            return
-        self.completed.emit(result)
-
-
-class CharacterBodyArmorQueryWorker(QThread):
-    completed = Signal(object)
-    failed = Signal(str)
-    progress = Signal(str)
-
-    def __init__(
-        self,
-        settings: character_body_armor_query.CharacterBodyArmorQuerySettings,
-    ) -> None:
-        super().__init__()
-        self.settings = settings
-
-    def run(self) -> None:
-        try:
-            result = character_body_armor_query.run_query(
-                self.settings,
-                progress=self.progress.emit,
-                cancelled=self.isInterruptionRequested,
-            )
-        except Exception:
-            self.failed.emit(traceback.format_exc())
-            return
-        self.completed.emit(result)
-
-
-class MonarchShieldQueryWorker(QThread):
-    completed = Signal(object)
-    failed = Signal(str)
-    progress = Signal(str)
-
-    def __init__(
-        self,
-        settings: offhand_shield_query.MonarchShieldQuerySettings,
-    ) -> None:
-        super().__init__()
-        self.settings = settings
-
-    def run(self) -> None:
-        try:
-            result = offhand_shield_query.run_monarch_query(
-                self.settings,
-                progress=self.progress.emit,
-                cancelled=self.isInterruptionRequested,
-            )
-        except Exception:
-            self.failed.emit(traceback.format_exc())
-            return
-        self.completed.emit(result)
-
-
-class PaladinShieldQueryWorker(QThread):
-    completed = Signal(object)
-    failed = Signal(str)
-    progress = Signal(str)
-
-    def __init__(
-        self,
-        settings: offhand_shield_query.PaladinShieldQuerySettings,
-    ) -> None:
-        super().__init__()
-        self.settings = settings
-
-    def run(self) -> None:
-        try:
-            result = offhand_shield_query.run_paladin_query(
-                self.settings,
-                progress=self.progress.emit,
-                cancelled=self.isInterruptionRequested,
-            )
-        except Exception:
-            self.failed.emit(traceback.format_exc())
-            return
-        self.completed.emit(result)
-
-
-class ClassOffhandQueryWorker(QThread):
-    completed = Signal(object)
-    failed = Signal(str)
-    progress = Signal(str)
-
-    def __init__(
-        self,
-        settings: class_offhand_query.ClassOffhandQuerySettings,
-    ) -> None:
-        super().__init__()
-        self.settings = settings
-
-    def run(self) -> None:
-        try:
-            result = class_offhand_query.run_query(
-                self.settings,
-                progress=self.progress.emit,
-                cancelled=self.isInterruptionRequested,
-            )
-        except Exception:
-            self.failed.emit(traceback.format_exc())
-            return
-        self.completed.emit(result)
-
-
-class BowQueryWorker(QThread):
-    completed = Signal(object)
-    failed = Signal(str)
-    progress = Signal(str)
-
-    def __init__(self, settings: bow_query.BowQuerySettings) -> None:
-        super().__init__()
-        self.settings = settings
-
-    def run(self) -> None:
-        try:
-            result = bow_query.run_query(
-                self.settings,
-                progress=self.progress.emit,
-                cancelled=self.isInterruptionRequested,
-            )
-        except Exception:
-            self.failed.emit(traceback.format_exc())
-            return
-        self.completed.emit(result)
-
-
-class PolearmQueryWorker(QThread):
-    completed = Signal(object)
-    failed = Signal(str)
-    progress = Signal(str)
-
-    def __init__(
-        self,
-        settings: polearm_query.PolearmQuerySettings,
-    ) -> None:
-        super().__init__()
-        self.settings = settings
-
-    def run(self) -> None:
-        try:
-            result = polearm_query.run_query(
-                self.settings,
-                progress=self.progress.emit,
-                cancelled=self.isInterruptionRequested,
-            )
-        except Exception:
-            self.failed.emit(traceback.format_exc())
-            return
-        self.completed.emit(result)
-
-
-class SelectedWeaponQueryWorker(QThread):
-    completed = Signal(object)
-    failed = Signal(str)
-    progress = Signal(str)
-
-    def __init__(
-        self,
-        settings: selected_weapon_query.SelectedWeaponQuerySettings,
-    ) -> None:
-        super().__init__()
-        self.settings = settings
-
-    def run(self) -> None:
-        try:
-            result = selected_weapon_query.run_query(
-                self.settings,
-                progress=self.progress.emit,
-                cancelled=self.isInterruptionRequested,
-            )
-        except Exception:
-            self.failed.emit(traceback.format_exc())
-            return
-        self.completed.emit(result)
-
-
-class WandQueryWorker(QThread):
-    completed = Signal(object)
-    failed = Signal(str)
-    progress = Signal(str)
-
-    def __init__(self, settings: wand_query.WandQuerySettings) -> None:
-        super().__init__()
-        self.settings = settings
-
-    def run(self) -> None:
-        try:
-            result = wand_query.run_query(
-                self.settings,
-                progress=self.progress.emit,
-                cancelled=self.isInterruptionRequested,
-            )
-        except Exception:
-            self.failed.emit(traceback.format_exc())
-            return
-        self.completed.emit(result)
-
-
-class ScepterQueryWorker(QThread):
-    completed = Signal(object)
-    failed = Signal(str)
-    progress = Signal(str)
-
-    def __init__(self, settings: scepter_query.ScepterQuerySettings) -> None:
-        super().__init__()
-        self.settings = settings
-
-    def run(self) -> None:
-        try:
-            result = scepter_query.run_query(
-                self.settings,
-                progress=self.progress.emit,
-                cancelled=self.isInterruptionRequested,
-            )
-        except Exception:
-            self.failed.emit(traceback.format_exc())
-            return
-        self.completed.emit(result)
-
-
-class SmallScepterQueryWorker(QThread):
-    completed = Signal(object)
-    failed = Signal(str)
-    progress = Signal(str)
-
-    def __init__(
-        self,
-        settings: small_scepter_query.SmallScepterQuerySettings,
-    ) -> None:
-        super().__init__()
-        self.settings = settings
-
-    def run(self) -> None:
-        try:
-            result = small_scepter_query.run_query(
-                self.settings,
-                progress=self.progress.emit,
-                cancelled=self.isInterruptionRequested,
-            )
-        except Exception:
-            self.failed.emit(traceback.format_exc())
-            return
-        self.completed.emit(result)
-
-
-class DaggerQueryWorker(QThread):
-    completed = Signal(object)
-    failed = Signal(str)
-    progress = Signal(str)
-
-    def __init__(self, settings: dagger_query.DaggerQuerySettings) -> None:
-        super().__init__()
-        self.settings = settings
-
-    def run(self) -> None:
-        try:
-            result = dagger_query.run_query(
-                self.settings,
-                progress=self.progress.emit,
-                cancelled=self.isInterruptionRequested,
-            )
-        except Exception:
-            self.failed.emit(traceback.format_exc())
-            return
-        self.completed.emit(result)
-
-
-class ClawQueryWorker(QThread):
-    completed = Signal(object)
-    failed = Signal(str)
-    progress = Signal(str)
-
-    def __init__(self, settings: claw_query.ClawQuerySettings) -> None:
-        super().__init__()
-        self.settings = settings
-
-    def run(self) -> None:
-        try:
-            result = claw_query.run_query(
-                self.settings,
-                progress=self.progress.emit,
-                cancelled=self.isInterruptionRequested,
-            )
-        except Exception:
-            self.failed.emit(traceback.format_exc())
-            return
-        self.completed.emit(result)
-
-
-class SetQueryWorker(QThread):
-    completed = Signal(object)
-    failed = Signal(str)
-    progress = Signal(str)
-
-    def __init__(self, settings: set_query.SetQuerySettings) -> None:
-        super().__init__()
-        self.settings = settings
-
-    def run(self) -> None:
-        try:
-            result = set_query.run_query(
-                self.settings,
-                progress=self.progress.emit,
-                cancelled=self.isInterruptionRequested,
-            )
-        except Exception:
-            self.failed.emit(traceback.format_exc())
-            return
-        self.completed.emit(result)
-
-
-class ShieldRunewordQueryWorker(QThread):
-    completed = Signal(object)
-    failed = Signal(str)
-    progress = Signal(str)
-
-    def __init__(
-        self,
-        settings: shield_runeword_query.ShieldRunewordSettings,
-    ) -> None:
-        super().__init__()
-        self.settings = settings
-
-    def run(self) -> None:
-        try:
-            result = shield_runeword_query.run_query(
-                self.settings,
-                progress=self.progress.emit,
-                cancelled=self.isInterruptionRequested,
-            )
-        except Exception:
-            self.failed.emit(traceback.format_exc())
-            return
-        self.completed.emit(result)
-
-
-class HelmetRunewordQueryWorker(QThread):
-    completed = Signal(object)
-    failed = Signal(str)
-    progress = Signal(str)
-
-    def __init__(
-        self,
-        settings: helmet_runeword_query.HelmetRunewordSettings,
-    ) -> None:
-        super().__init__()
-        self.settings = settings
-
-    def run(self) -> None:
-        try:
-            result = helmet_runeword_query.run_query(
-                self.settings,
-                progress=self.progress.emit,
-                cancelled=self.isInterruptionRequested,
-            )
-        except Exception:
-            self.failed.emit(traceback.format_exc())
-            return
-        self.completed.emit(result)
-
-
-class BodyArmorRunewordQueryWorker(QThread):
-    completed = Signal(object)
-    failed = Signal(str)
-    progress = Signal(str)
-
-    def __init__(
-        self,
-        settings: body_armor_runeword_query.BodyArmorRunewordSettings,
-    ) -> None:
-        super().__init__()
-        self.settings = settings
-
-    def run(self) -> None:
-        try:
-            result = body_armor_runeword_query.run_query(
-                self.settings,
-                progress=self.progress.emit,
-                cancelled=self.isInterruptionRequested,
-            )
-        except Exception:
-            self.failed.emit(traceback.format_exc())
-            return
-        self.completed.emit(result)
-
-
-class WeaponRunewordQueryWorker(QThread):
-    completed = Signal(object)
-    failed = Signal(str)
-    progress = Signal(str)
-
-    def __init__(
-        self,
-        settings: weapon_runeword_query.WeaponRunewordSettings,
-    ) -> None:
-        super().__init__()
-        self.settings = settings
-
-    def run(self) -> None:
-        try:
-            result = weapon_runeword_query.run_query(
-                self.settings,
-                progress=self.progress.emit,
-                cancelled=self.isInterruptionRequested,
-            )
-        except Exception:
-            self.failed.emit(traceback.format_exc())
-            return
-        self.completed.emit(result)
-
-
-class CurrencyQueryWorker(QThread):
-    completed = Signal(object)
-    failed = Signal(str)
-    progress = Signal(str)
-
-    def __init__(
-        self,
-        settings: currency_query.CurrencyQuerySettings,
-    ) -> None:
-        super().__init__()
-        self.settings = settings
-
-    def run(self) -> None:
-        try:
-            result = currency_query.run_query(
-                self.settings,
-                progress=self.progress.emit,
-                cancelled=self.isInterruptionRequested,
-            )
-        except Exception:
-            self.failed.emit(traceback.format_exc())
-            return
-        self.completed.emit(result)
-
-
-class GrandCharmQueryWorker(QThread):
-    completed = Signal(object)
-    failed = Signal(str)
-    progress = Signal(str)
-
-    def __init__(
-        self,
-        settings: grand_charm_query.GrandCharmQuerySettings,
-    ) -> None:
-        super().__init__()
-        self.settings = settings
-
-    def run(self) -> None:
-        try:
-            result = grand_charm_query.run_query(
-                self.settings,
-                progress=self.progress.emit,
-                cancelled=self.isInterruptionRequested,
-            )
-        except Exception:
-            self.failed.emit(traceback.format_exc())
-            return
-        self.completed.emit(result)
-
-
-class SmallCharmQueryWorker(QThread):
-    completed = Signal(object)
-    failed = Signal(str)
-    progress = Signal(str)
-
-    def __init__(
-        self,
-        settings: small_charm_query.SmallCharmQuerySettings,
-    ) -> None:
-        super().__init__()
-        self.settings = settings
-
-    def run(self) -> None:
-        try:
-            result = small_charm_query.run_query(
-                self.settings,
-                progress=self.progress.emit,
-                cancelled=self.isInterruptionRequested,
-            )
-        except Exception:
-            self.failed.emit(traceback.format_exc())
-            return
-        self.completed.emit(result)
-
-
-class BlueJewelQueryWorker(QThread):
-    completed = Signal(object)
-    failed = Signal(str)
-    progress = Signal(str)
-
-    def __init__(
-        self,
-        settings: blue_jewel_query.BlueJewelQuerySettings,
-    ) -> None:
-        super().__init__()
-        self.settings = settings
-
-    def run(self) -> None:
-        try:
-            result = blue_jewel_query.run_query(
-                self.settings,
-                progress=self.progress.emit,
-                cancelled=self.isInterruptionRequested,
-            )
-        except Exception:
-            self.failed.emit(traceback.format_exc())
-            return
-        self.completed.emit(result)
-
-
-class BlueAccessoryQueryWorker(QThread):
-    completed = Signal(object)
-    failed = Signal(str)
-    progress = Signal(str)
-
-    def __init__(
-        self,
-        settings: blue_accessory_query.BlueAccessoryQuerySettings,
-    ) -> None:
-        super().__init__()
-        self.settings = settings
-
-    def run(self) -> None:
-        try:
-            result = blue_accessory_query.run_query(
-                self.settings,
-                progress=self.progress.emit,
-                cancelled=self.isInterruptionRequested,
-            )
-        except Exception:
-            self.failed.emit(traceback.format_exc())
-            return
-        self.completed.emit(result)
-
-
-class BlueArmorQueryWorker(QThread):
-    completed = Signal(object)
-    failed = Signal(str)
-    progress = Signal(str)
-
-    def __init__(
-        self,
-        settings: blue_armor_query.BlueArmorQuerySettings,
-    ) -> None:
-        super().__init__()
-        self.settings = settings
-
-    def run(self) -> None:
-        try:
-            result = blue_armor_query.run_query(
-                self.settings,
-                progress=self.progress.emit,
-                cancelled=self.isInterruptionRequested,
-            )
-        except Exception:
-            self.failed.emit(traceback.format_exc())
-            return
-        self.completed.emit(result)
-
-
-class BlueHelmetQueryWorker(QThread):
-    completed = Signal(object)
-    failed = Signal(str)
-    progress = Signal(str)
-
-    def __init__(
-        self,
-        settings: blue_helmet_query.BlueHelmetQuerySettings,
-    ) -> None:
-        super().__init__()
-        self.settings = settings
-
-    def run(self) -> None:
-        try:
-            result = blue_helmet_query.run_query(
-                self.settings,
-                progress=self.progress.emit,
-                cancelled=self.isInterruptionRequested,
-            )
-        except Exception:
-            self.failed.emit(traceback.format_exc())
-            return
-        self.completed.emit(result)
-
-
-class BlueWeaponQueryWorker(QThread):
-    completed = Signal(object)
-    failed = Signal(str)
-    progress = Signal(str)
-
-    def __init__(self, settings: blue_weapon_query.BlueWeaponQuerySettings) -> None:
-        super().__init__()
-        self.settings = settings
-
-    def run(self) -> None:
-        try:
-            result = blue_weapon_query.run_query(
-                self.settings,
-                progress=self.progress.emit,
-                cancelled=self.isInterruptionRequested,
-            )
-        except Exception:
-            self.failed.emit(traceback.format_exc())
-            return
-        self.completed.emit(result)
-
-
-class YellowAccessoryQueryWorker(QThread):
-    completed = Signal(object)
-    partial = Signal(object)
-    notice = Signal(object)
-    failed = Signal(str)
-    progress = Signal(str)
-
-    def __init__(self, settings) -> None:
-        super().__init__()
-        self.settings = settings
-
-    def run(self) -> None:
-        try:
-            result = yellow_accessory_query.run_query_batched(
-                self.settings,
-                progress=self.progress.emit,
-                cancelled=self.isInterruptionRequested,
-                partial_callback=self.partial.emit,
-                notice_callback=self.notice.emit,
-            )
-        except Exception:
-            self.failed.emit(traceback.format_exc())
-            return
-        self.completed.emit(result)
-
-
-class CraftedQueryWorker(QThread):
-    completed=Signal(object);failed=Signal(str);progress=Signal(str)
-    def __init__(self,settings):super().__init__();self.settings=settings
-    def run(self):
-        try:r=crafted_query.run_query(self.settings,progress=self.progress.emit,cancelled=self.isInterruptionRequested)
-        except Exception:self.failed.emit(traceback.format_exc());return
-        self.completed.emit(r)
-
-
-class RareJewelQueryWorker(QThread):
-    completed = Signal(object)
-    failed = Signal(str)
-    progress = Signal(str)
-
-    def __init__(
-        self,
-        settings: rare_jewel_query.RareJewelQuerySettings,
-    ) -> None:
-        super().__init__()
-        self.settings = settings
-
-    def run(self) -> None:
-        try:
-            result = rare_jewel_query.run_query(
-                self.settings,
-                progress=self.progress.emit,
-                cancelled=self.isInterruptionRequested,
-            )
-        except Exception:
-            self.failed.emit(traceback.format_exc())
-            return
-        self.completed.emit(result)
-
-
 class SkillConditionEditor(QWidget):
     """Reusable 1-3 rows of skill-plus-minimum-level filters."""
 
@@ -956,10 +189,13 @@ class SkillConditionEditor(QWidget):
         skills: tuple[str, ...],
         *,
         limit: int = 3,
+        explicit_add: bool = False,
         skill_groups: tuple[tuple[str, tuple[str, ...]], ...] = (),
         parent: QWidget | None = None,
     ) -> None:
         super().__init__(parent)
+        self.explicit_add = True
+        explicit_add = True
         self.skills = tuple(skills)
         self.skill_groups = tuple(skill_groups)
         self._group_skills = {
@@ -993,14 +229,20 @@ class SkillConditionEditor(QWidget):
             for group, _group_skills in self.skill_groups:
                 self.group_combo.addItem(group, group)
             group_box.addWidget(self.group_combo)
-            selectors.addLayout(group_box, 1)
+            selectors.addLayout(group_box)
 
         skill_box = QVBoxLayout()
         skill_box.setContentsMargins(0, 0, 0, 0)
         skill_box.addWidget(QLabel("具体技能"))
         self.combo = QComboBox()
         skill_box.addWidget(self.combo)
-        selectors.addLayout(skill_box, 2)
+        selectors.addLayout(skill_box)
+        if explicit_add:
+            self.add_button = QPushButton("添加技能")
+            selectors.addWidget(self.add_button, 0, Qt.AlignmentFlag.AlignBottom)
+            self.add_button.clicked.connect(self._add_from_combo)
+            self.combo.currentIndexChanged.connect(self._sync_button)
+        selectors.addStretch(1)
         layout.addLayout(selectors)
 
         self.rows_layout = QVBoxLayout()
@@ -1013,13 +255,19 @@ class SkillConditionEditor(QWidget):
             self.group_combo.currentIndexChanged.connect(
                 self._refresh_skill_combo
             )
-        self.combo.activated.connect(self._add_from_combo)
+        if not explicit_add:
+            self.combo.activated.connect(self._add_from_combo)
+
+    def _sync_button(self, *_):
+        self.add_button.setEnabled(bool(self.combo.currentData()) and len(self.rows)<self.limit)
 
     def _refresh_combo(self) -> None:
         full = len(self.rows) >= self.limit
         if self.group_combo is not None:
             self.group_combo.setEnabled(not full)
         self._refresh_skill_combo()
+        if self.explicit_add:
+            self._sync_button()
 
     def _refresh_skill_combo(self, _index: int = -1) -> None:
         selected = {row["skill"] for row in self.rows}
@@ -1038,6 +286,7 @@ class SkillConditionEditor(QWidget):
                 self.combo.addItem("请先选择技能系…", "")
                 self.combo.setEnabled(False)
                 self.combo.blockSignals(False)
+                self._sync_button()
                 return
             available = (
                 self._group_skills.get(group, ())
@@ -1051,6 +300,7 @@ class SkillConditionEditor(QWidget):
             self.combo.setCurrentIndex(0)
             self.combo.setEnabled(True)
         self.combo.blockSignals(False)
+        self._sync_button()
 
     def _add_from_combo(self, _index: int) -> None:
         skill = self.combo.currentData() or ""
@@ -1077,6 +327,8 @@ class SkillConditionEditor(QWidget):
         level_edit.setFixedWidth(48)
         level_edit.setValidator(QIntValidator(1, 3, level_edit))
         level_edit.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        if self.explicit_add:
+            row_layout.addWidget(QLabel("+"))
         row_layout.addWidget(level_edit)
 
         skill_label = QLabel(skill)
@@ -1149,9 +401,10 @@ class MainWindow(QMainWindow):
         super().__init__()
         self.setWindowTitle(app_paths.APP_DISPLAY_NAME)
         self.resize(1420, 900)
-        self.setMinimumSize(1050, 700)
+        self.setMinimumSize(900, 560)
 
         self.current_slug = ""
+        self._nav_payload = None
         self.source_mode = "live"
         self.current_detail: dict | None = None
         self.current_result: dict | None = None
@@ -1165,6 +418,7 @@ class MainWindow(QMainWindow):
         self.current_currency_key = ""
         self.ocr_workspace = None
         self._ocr_previous_widget: QWidget | None = None
+        self._ocr_previous_heading = None
         self.current_blue_accessory_slot = "ring"
         self.current_blue_armor_family = "body"
         self.current_blue_helmet_family = "circlet"
@@ -1174,10 +428,24 @@ class MainWindow(QMainWindow):
         self.current_crafted_mode = False
         self._yellow_background_pending = False
         self._yellow_partial_result: dict | None = None
+        self._report_result = self._report_settings = None
         self.current_small_charm = False
         self.quality_filter = ""
         self.quality_buttons: list[QPushButton] = []
-        self.worker: QueryWorker | HelmetQueryWorker | None = None
+        self.worker: QueryTask | None = None
+        self._query_epoch = 0
+        self._pending_query = None
+        self.queries = QueryController(self)
+        self.queries.progress.connect(lambda *args: self._dispatch_query_callback(self._query_progress, *args))
+        self.queries.completed.connect(lambda *args: self._dispatch_query_callback(self._query_finished, *args))
+        self.queries.cancelled.connect(lambda *args: self._dispatch_query_callback(self._query_cancelled, *args))
+        self.queries.failed.connect(lambda *args: self._dispatch_query_callback(self._query_failed, *args))
+        self.queries.stopped.connect(self._worker_stopped)
+        self.queries.notice.connect(lambda *args: self._dispatch_query_callback(self._yellow_accessory_fetch_notice, *args))
+        self.queries.partial.connect(lambda *args: self._dispatch_query_callback(self._yellow_accessory_query_partial, *args))
+        self._close_after_query = False
+        self._waiting_buttons = set()
+        self._query_buttons = []
         self.startup_check_worker: StartupSessionCheckWorker | None = None
         self.verification_process: QProcess | None = None
         self.variable_inputs: dict[str, tuple[QLineEdit, QLineEdit]] = {}
@@ -1193,7 +461,63 @@ class MainWindow(QMainWindow):
         )
 
         self._build_ui()
+        self.reference_page = QWidget()
+        reference_layout = QVBoxLayout(self.reference_page)
+        reference_note = QLabel("仅参考 · 此目录项暂不提供查价。请选择其他有效底材或装备重新查价。")
+        reference_note.setWordWrap(True)
+        reference_layout.addWidget(reference_note)
+        reference_layout.addStretch(1)
+        self.content_stack.addWidget(self.reference_page)
+        self.white_reference_page = QWidget()
+        simple_layout = QVBoxLayout(self.white_reference_page)
+        simple_layout.setContentsMargins(0, 0, 0, 0)
+        simple_layout.setSpacing(8)
+        note = QLabel("此入口只按所选白色底材的本名及已收录翻译名/别名查找挂单，不增加词条范围或估价。")
+        note.setWordWrap(True)
+        simple_layout.addWidget(note)
+        self.white_reference_terms = QLabel()
+        self.white_reference_terms.setWordWrap(True)
+        self.white_reference_terms.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
+        simple_layout.addWidget(self.white_reference_terms)
+        simple_layout.addStretch(1)
+        simple_actions = QHBoxLayout()
+        self.white_reference_query_button = self._new_query_button()
+        self.white_reference_query_button.setObjectName("primaryButton")
+        self.white_reference_query_button.setMinimumWidth(104)
+        self.white_reference_query_button.setCursor(Qt.CursorShape.PointingHandCursor)
+        self.white_reference_query_button.clicked.connect(self.start_white_reference_query)
+        self.white_reference_cancel_button = QPushButton("取消")
+        self.white_reference_cancel_button.setObjectName("cancelButton")
+        self.white_reference_cancel_button.setMinimumWidth(64)
+        self.white_reference_cancel_button.setCursor(Qt.CursorShape.PointingHandCursor)
+        self.white_reference_cancel_button.setEnabled(False)
+        self.white_reference_cancel_button.clicked.connect(self.cancel_query)
+        self.white_reference_progress_label = QLabel("")
+        self.white_reference_progress_label.setObjectName("status")
+        self.white_reference_progress_label.setWordWrap(True)
+        simple_actions.addWidget(self.white_reference_query_button)
+        simple_actions.addWidget(self.white_reference_cancel_button)
+        simple_actions.addWidget(self.white_reference_progress_label,1)
+        simple_layout.addLayout(simple_actions)
+        self.content_stack.addWidget(self.white_reference_page)
+        self.white_reference_code = ""
+        self.content_stack.currentChanged.connect(lambda _: self.open_listing_button.setVisible(self.content_stack.currentWidget() is not self.reference_page))
+        static_widgets = []
+        for value in vars(self).values():
+            for widget in value if isinstance(value, (list,tuple)) else (value,):
+                if isinstance(widget,(QLineEdit,QCheckBox,QComboBox)):
+                    static_widgets.append(widget)
+        self._static_editor_defaults = {
+            page: [(widget, widget.text() if isinstance(widget,QLineEdit) else
+                    widget.isChecked() if isinstance(widget,QCheckBox) else widget.currentData())
+                   for widget in dict.fromkeys(static_widgets) if page.isAncestorOf(widget)]
+            for page in self.editor_scrolls
+        }
+        self._install_capability_controls()
+        white_forms.install(self)
+        quality_forms.install(self)
         self._populate_realms()
+        self.realm_combo.currentIndexChanged.connect(self._realm_changed)
         self._populate_tree()
         QTimer.singleShot(0, self.tree.scrollToTop)
         if os.environ.get("D2R_PRICE_DISABLE_STARTUP_VERIFY") != "1":
@@ -1220,6 +544,7 @@ class MainWindow(QMainWindow):
         subtitle = QLabel("通货 · 装备 · 底材 · 品质与词条联合查询")
         subtitle.setObjectName("subtitle")
         header.addWidget(subtitle)
+        self.header_subtitle = subtitle
         header.addStretch(1)
 
         self.ocr_button = QPushButton("截图识别")
@@ -1229,7 +554,7 @@ class MainWindow(QMainWindow):
         header.addWidget(self.ocr_button)
 
         self.realm_combo = QComboBox()
-        self.realm_combo.setMinimumWidth(240)
+        self.realm_combo.setMinimumWidth(175)
         realm_label = QLabel("区服")
         realm_label.setObjectName("fieldLabel")
         header.addWidget(realm_label)
@@ -1240,11 +565,12 @@ class MainWindow(QMainWindow):
         splitter = QSplitter(Qt.Orientation.Horizontal)
         splitter.setChildrenCollapsible(False)
         splitter.setHandleWidth(8)
+        self.main_splitter = splitter
         outer.addWidget(splitter, 1)
 
         left = QWidget()
         left.setObjectName("sidePanel")
-        left.setMinimumWidth(360)
+        left.setMinimumWidth(250)
         left_layout = QVBoxLayout(left)
         left_layout.setContentsMargins(10, 10, 10, 10)
         left_layout.setSpacing(8)
@@ -1256,6 +582,9 @@ class MainWindow(QMainWindow):
         sidebar_hint = QLabel("搜索、层级与品质筛选")
         sidebar_hint.setObjectName("meta")
         sidebar_title_row.addWidget(sidebar_hint)
+        self.sidebar_hint = sidebar_hint
+        self.sidebar_panel = left
+        left.installEventFilter(self)
         left_layout.addLayout(sidebar_title_row)
         search_row = QHBoxLayout()
         search_row.setSpacing(6)
@@ -1315,14 +644,15 @@ class MainWindow(QMainWindow):
 
         right = QWidget()
         right.setObjectName("contentPanel")
-        right.setMinimumWidth(620)
+        right.setMinimumWidth(460)
         right_layout = QVBoxLayout(right)
         right_layout.setContentsMargins(0, 0, 0, 0)
         right_layout.setSpacing(8)
         splitter.addWidget(right)
         splitter.setStretchFactor(0, 0)
         splitter.setStretchFactor(1, 1)
-        splitter.setSizes([390, 1010])
+        splitter.setSizes([310, 1090])
+        splitter.handle(1).setToolTip("拖动分隔线调整导航和内容宽度")
 
         detail_header = QFrame()
         detail_header.setObjectName("detailHeader")
@@ -1331,6 +661,7 @@ class MainWindow(QMainWindow):
         detail_header_layout.setSpacing(3)
         self.detail_title = QLabel("请选择一件物品")
         self.detail_title.setObjectName("detailTitle")
+        self.detail_title.setWordWrap(True)
         detail_header_layout.addWidget(self.detail_title)
 
         self.detail_meta = QLabel("")
@@ -1352,7 +683,7 @@ class MainWindow(QMainWindow):
         detail_page_layout.addWidget(self.detail_fields, 1)
 
         action_row = QHBoxLayout()
-        self.query_button = QPushButton("开始查价")
+        self.query_button = self._new_query_button()
         self.query_button.setObjectName("primaryButton")
         self.query_button.clicked.connect(self.start_query)
         action_row.addWidget(self.query_button)
@@ -1455,7 +786,7 @@ class MainWindow(QMainWindow):
         helmet_page_layout.addStretch(1)
 
         helmet_action_row = QHBoxLayout()
-        self.helmet_query_button = QPushButton("开始查价")
+        self.helmet_query_button = self._new_query_button()
         self.helmet_query_button.setObjectName("primaryButton")
         self.helmet_query_button.clicked.connect(self.start_helmet_query)
         helmet_action_row.addWidget(self.helmet_query_button)
@@ -1484,9 +815,9 @@ class MainWindow(QMainWindow):
 
         barbarian_form, barbarian_form_layout = self._new_block("mutexBlock")
         barbarian_intro = QLabel(
-            "查询用于制作 5BO 头的野蛮人专属头盔底材。"
-            "只接受基础技能达到 3BO，并且当前为无孔或天然3孔的底材；"
-            "支持底材 ED 区间筛选。"
+            "查询野蛮人专属头盔底材，可按技能筛选。"
+            "默认要求基础+3 BO，可取消。当前为无孔或天然3孔；"
+            "支持防御、ED、DUR区间筛选。"
         )
         barbarian_intro.setWordWrap(True)
         barbarian_form_layout.addWidget(barbarian_intro)
@@ -1507,7 +838,7 @@ class MainWindow(QMainWindow):
         barbarian_form_layout.addLayout(socket_row)
 
         bonus_row = QHBoxLayout()
-        bonus_row.addWidget(QLabel("加分技能"))
+        # Legacy BC/FI checkboxes retained hidden for older code paths.
         self.barbarian_bc_check = QCheckBox("BC（战斗指挥）")
         self.barbarian_fi_check = QCheckBox("FI（寻找物品/寻物）")
         bonus_row.addWidget(self.barbarian_bc_check)
@@ -1520,6 +851,24 @@ class MainWindow(QMainWindow):
         bonus_row.addWidget(self.barbarian_form_combo)
         bonus_row.addStretch(1)
         barbarian_form_layout.addLayout(bonus_row)
+        self.barbarian_bc_check.hide();self.barbarian_fi_check.hide()
+        self.barbarian_bo_check=QCheckBox('基础技能 +3 BO（战斗命令）')
+        self.barbarian_bo_check.setChecked(True)
+        barbarian_form_layout.addWidget(self.barbarian_bo_check)
+        groups=tuple((tree,tuple(n for n in values if n!='战斗命令')) for tree,values in specific.GROUPS['barbarian'])
+        self.barbarian_skill_editor=SkillConditionEditor(tuple(n for _,values in groups for n in values),skill_groups=groups,explicit_add=True,limit=2)
+        barbarian_form_layout.addWidget(self.barbarian_skill_editor)
+        def update_barb_slots(_=False):
+            editor=self.barbarian_skill_editor
+            if self.barbarian_bo_check.isChecked() and len(editor.rows)>2:
+                self.barbarian_bo_check.blockSignals(True)
+                self.barbarian_bo_check.setChecked(False)
+                self.barbarian_bo_check.blockSignals(False)
+                self.footer_status.setText('基础3BO会占一个技能位置，请先移除一项其他技能')
+                return
+            editor.limit=3-int(self.barbarian_bo_check.isChecked())
+            editor._refresh_combo()
+        self.barbarian_bo_check.toggled.connect(update_barb_slots)
 
         barbarian_ed_row = QHBoxLayout()
         barbarian_ed_row.addWidget(QLabel("底材 ED"))
@@ -1547,7 +896,7 @@ class MainWindow(QMainWindow):
         barbarian_note, barbarian_note_layout = self._new_block("stateBlock")
         note = QLabel(
             "“5BO底材”会按基础3BO处理。1孔、2孔和已完成符文之语"
-            "不会进入匹配结果；形态可按需选择，其他野蛮人技能只展示，不参与加分。"
+            "不会进入匹配结果；勾选3BO时最多再添加两项技能，取消时最多三项。"
         )
         note.setWordWrap(True)
         barbarian_note_layout.addWidget(note)
@@ -1555,7 +904,7 @@ class MainWindow(QMainWindow):
         barbarian_layout.addStretch(1)
 
         barbarian_action_row = QHBoxLayout()
-        self.barbarian_query_button = QPushButton("开始查价")
+        self.barbarian_query_button = self._new_query_button()
         self.barbarian_query_button.setObjectName("primaryButton")
         self.barbarian_query_button.clicked.connect(
             self.start_barbarian_helmet_query
@@ -1578,8 +927,8 @@ class MainWindow(QMainWindow):
 
         druid_form, druid_form_layout = self._new_block("variableBlock")
         druid_intro = QLabel(
-            "查询德鲁伊专属头盔底材。当前主技能候选来自真实 DD373 挂单，"
-            "只覆盖已经观察到的 11 个 +3 技能，不是完整 staffmod 表；"
+            "查询德鲁伊专属头盔底材：完整30项职业技能，"
+            "本页保持+3技能查询；历史样本仅供参考，"
             "支持底材 ED 区间筛选。"
         )
         druid_intro.setWordWrap(True)
@@ -1587,13 +936,13 @@ class MainWindow(QMainWindow):
 
         druid_skill_row = QHBoxLayout()
         druid_skill_row.addWidget(QLabel("主技能"))
-        self.druid_skill_combo = QComboBox()
-        self.druid_skill_combo.addItem("不限（全部已观察候选）", "不限")
-        for candidate in druid_helm_query.CANDIDATE_DATA["items"]:
-            self.druid_skill_combo.addItem(
-                f"+3 {candidate['name']}（样本 {candidate['observed_listings']}）",
-                candidate["name"],
-            )
+        self.druid_skill_group_combo = QComboBox()
+        druid_skill_row.addWidget(self.druid_skill_group_combo, 1)
+        self.druid_skill_combo = GroupedSkillCombo(self.druid_skill_group_combo)
+        self.druid_skill_combo.set_choices([
+            (f"+3 {candidate['name']}（历史样本 {candidate['observed_listings'] if candidate['observed_listings'] is not None else '未统计'}）", candidate["name"], group_for(candidate["name"],family_hint="druid"))
+            for candidate in druid_helm_query.SKILL_CHOICES
+        ], ("不限（全部职业+3技能）", "不限"))
         druid_skill_row.addWidget(self.druid_skill_combo, 2)
         druid_form_layout.addLayout(druid_skill_row)
 
@@ -1640,8 +989,8 @@ class MainWindow(QMainWindow):
 
         druid_note, druid_note_layout = self._new_block("stateBlock")
         note = QLabel(
-            "试验版：未进入候选表的德鲁伊 +3 技能不会作为主技能入口，"
-            "但仍会在标题解析中记录；后续补全 staffmod 表后再扩展。"
+            "完整职业技能表不等于每种底材或物品等级均可生成全部技能，"
+            "历史样本不限制选择，实际挂单词条与底材需核对。"
         )
         note.setWordWrap(True)
         druid_note_layout.addWidget(note)
@@ -1649,7 +998,7 @@ class MainWindow(QMainWindow):
         druid_layout.addStretch(1)
 
         druid_action_row = QHBoxLayout()
-        self.druid_query_button = QPushButton("开始查价")
+        self.druid_query_button = self._new_query_button()
         self.druid_query_button.setObjectName("primaryButton")
         self.druid_query_button.clicked.connect(self.start_druid_helmet_query)
         druid_action_row.addWidget(self.druid_query_button)
@@ -1763,7 +1112,7 @@ class MainWindow(QMainWindow):
         body_layout.addStretch(1)
 
         body_action_row = QHBoxLayout()
-        self.body_query_button = QPushButton("开始查价")
+        self.body_query_button = self._new_query_button()
         self.body_query_button.setObjectName("primaryButton")
         self.body_query_button.clicked.connect(self.start_body_armor_query)
         body_action_row.addWidget(self.body_query_button)
@@ -1913,7 +1262,7 @@ class MainWindow(QMainWindow):
         character_body_layout.addStretch(1)
 
         character_action_row = QHBoxLayout()
-        self.character_body_query_button = QPushButton("开始查价")
+        self.character_body_query_button = self._new_query_button()
         self.character_body_query_button.setObjectName("primaryButton")
         self.character_body_query_button.clicked.connect(
             self.start_character_body_query
@@ -2020,7 +1369,7 @@ class MainWindow(QMainWindow):
         monarch_layout.addStretch(1)
 
         monarch_action_row = QHBoxLayout()
-        self.monarch_query_button = QPushButton("开始查价")
+        self.monarch_query_button = self._new_query_button()
         self.monarch_query_button.setObjectName("primaryButton")
         self.monarch_query_button.clicked.connect(
             self.start_monarch_shield_query
@@ -2151,7 +1500,7 @@ class MainWindow(QMainWindow):
         paladin_layout.addStretch(1)
 
         paladin_action_row = QHBoxLayout()
-        self.paladin_query_button = QPushButton("开始查价")
+        self.paladin_query_button = self._new_query_button()
         self.paladin_query_button.setObjectName("primaryButton")
         self.paladin_query_button.clicked.connect(
             self.start_paladin_shield_query
@@ -2174,7 +1523,7 @@ class MainWindow(QMainWindow):
 
         warlock_form, warlock_form_layout = self._new_block("variableBlock")
         warlock_intro = QLabel(
-            "术士书核心技能试验版。只识别当前核心技能表中的+3技能，"
+            "术士书完整30项职业技能，保持+3技能查询；"
             "支持天然2孔或无孔/任务2孔；职业专属副手最多2孔。"
         )
         warlock_intro.setWordWrap(True)
@@ -2182,10 +1531,13 @@ class MainWindow(QMainWindow):
 
         warlock_skill_row = QHBoxLayout()
         warlock_skill_row.addWidget(QLabel("主技能"))
-        self.warlock_skill_combo = QComboBox()
-        self.warlock_skill_combo.addItem("不限（全部核心候选）", "不限")
-        for candidate in class_offhand_query.WARLOCK_CANDIDATE_DATA["items"]:
-            self.warlock_skill_combo.addItem(candidate["name"], candidate["name"])
+        self.warlock_skill_group_combo = QComboBox()
+        warlock_skill_row.addWidget(self.warlock_skill_group_combo, 1)
+        self.warlock_skill_combo = GroupedSkillCombo(self.warlock_skill_group_combo)
+        self.warlock_skill_combo.set_choices([
+            (candidate["name"], candidate["name"], group_for(candidate["name"],family_hint="warlock"))
+            for candidate in class_offhand_query.FAMILIES["warlock_book"]["skill_choices"]
+        ], ("不限（全部职业+3技能）", "不限"))
         warlock_skill_row.addWidget(self.warlock_skill_combo, 2)
         warlock_form_layout.addLayout(warlock_skill_row)
 
@@ -2210,7 +1562,7 @@ class MainWindow(QMainWindow):
 
         warlock_note, warlock_note_layout = self._new_block("stateBlock")
         note = QLabel(
-            "候选技能来自当前市场观察和已确认玩法方向，不是完整staffmod概率表。"
+            "完整技能表不等于所有底材和物品等级均可生成这些技能。"
             "底材名称经常缺失，因此不要求先选具体书类。"
         )
         note.setWordWrap(True)
@@ -2219,7 +1571,7 @@ class MainWindow(QMainWindow):
         warlock_layout.addStretch(1)
 
         warlock_action_row = QHBoxLayout()
-        self.warlock_query_button = QPushButton("开始查价")
+        self.warlock_query_button = self._new_query_button()
         self.warlock_query_button.setObjectName("primaryButton")
         self.warlock_query_button.clicked.connect(
             self.start_warlock_book_query
@@ -2242,7 +1594,7 @@ class MainWindow(QMainWindow):
 
         necro_form, necro_form_layout = self._new_block("mutexBlock")
         necro_intro = QLabel(
-            "死灵首级/法球核心技能试验版。只识别当前核心技能表中的+3技能，"
+            "死灵首级完整30项职业技能，保持+3技能查询；"
             "支持天然2孔或无孔/任务2孔；职业专属副手最多2孔。"
         )
         necro_intro.setWordWrap(True)
@@ -2250,10 +1602,13 @@ class MainWindow(QMainWindow):
 
         necro_skill_row = QHBoxLayout()
         necro_skill_row.addWidget(QLabel("主技能"))
-        self.necro_skill_combo = QComboBox()
-        self.necro_skill_combo.addItem("不限（全部核心候选）", "不限")
-        for candidate in class_offhand_query.NECRO_CANDIDATE_DATA["items"]:
-            self.necro_skill_combo.addItem(candidate["name"], candidate["name"])
+        self.necro_skill_group_combo = QComboBox()
+        necro_skill_row.addWidget(self.necro_skill_group_combo, 1)
+        self.necro_skill_combo = GroupedSkillCombo(self.necro_skill_group_combo)
+        self.necro_skill_combo.set_choices([
+            (candidate["name"], candidate["name"], group_for(candidate["name"],family_hint="necromancer"))
+            for candidate in class_offhand_query.FAMILIES["necro_head"]["skill_choices"]
+        ], ("不限（全部职业+3技能）", "不限"))
         necro_skill_row.addWidget(self.necro_skill_combo, 2)
         necro_form_layout.addLayout(necro_skill_row)
 
@@ -2279,7 +1634,7 @@ class MainWindow(QMainWindow):
         necro_note, necro_note_layout = self._new_block("stateBlock")
         note = QLabel(
             "“尿壶”在市场上通常指暗金魔胎；本入口只处理白色死灵首级底材。"
-            "候选技能仍为试验版，后续再补充完整staffmod表。"
+            "完整技能表不等于所有底材和物品等级均可生成这些技能；历史“黑暗傀儡”名称待核。"
         )
         note.setWordWrap(True)
         necro_note_layout.addWidget(note)
@@ -2287,7 +1642,7 @@ class MainWindow(QMainWindow):
         necro_layout.addStretch(1)
 
         necro_action_row = QHBoxLayout()
-        self.necro_query_button = QPushButton("开始查价")
+        self.necro_query_button = self._new_query_button()
         self.necro_query_button.setObjectName("primaryButton")
         self.necro_query_button.clicked.connect(
             self.start_necro_head_query
@@ -2309,46 +1664,23 @@ class MainWindow(QMainWindow):
         bow_layout.setSpacing(10)
 
         bow_form, bow_form_layout = self._new_block("fixedBlock")
-        bow_intro = QLabel(
-            "查询女杰/女族长弓与大院长/仕女长之弓两种职业弓。"
-            "其余普通、扩展和精华弓统一归入左侧“其他”。"
-        )
-        bow_intro.setWordWrap(True)
-        bow_form_layout.addWidget(bow_intro)
+        self.bow_intro = QLabel("精华弓 · 职业弓与其他精华弓")
+        self.bow_intro.setWordWrap(True)
+        bow_form_layout.addWidget(self.bow_intro)
+        self.staff_mode = False
 
-        bow_base_row = QHBoxLayout()
-        bow_base_row.addWidget(QLabel("底材"))
-        self.bow_base_combo = QComboBox()
-        self.bow_base_combo.addItem("不限（两种职业弓）", "")
-        ordered_bases = [
-            bow_query.ELITE_BY_CODE["amc"],
-            bow_query.ELITE_BY_CODE["amb"],
-            *(
-                base for base in bow_query.ELITE_BASES
-                if base["code"] not in {"amc", "amb"}
-            ),
-        ]
-        for base in ordered_bases:
-            if base["code"] == "amc":
-                suffix = "大院长 / 主母 / 亚马逊弓技能"
-            elif base["code"] == "amb":
-                suffix = "女杰 / 亚马逊弓技能"
-            else:
-                suffix = f"力量 {base['required_strength']} / 敏捷 {base['required_dexterity']}"
-            self.bow_base_combo.addItem(
-                f"{base['name']}（{suffix}）",
-                base["code"],
-            )
-        bow_base_row.addWidget(self.bow_base_combo, 2)
-        bow_form_layout.addLayout(bow_base_row)
-
+        self.bow_base_code = ""
         bow_skill_row = QHBoxLayout()
-        self.bow_amazon_skill_check = QCheckBox("+3 亚马逊技能")
-        self.bow_amazon_skill_check.setEnabled(False)
+        self.bow_amazon_skill_check = QCheckBox("+3 弓和十字弓技能（亚马逊）")
+        self.bow_amazon_skill_check.hide()
         bow_skill_row.addWidget(self.bow_amazon_skill_check)
         bow_skill_row.addStretch(1)
         bow_form_layout.addLayout(bow_skill_row)
 
+        self.staff_panel = SkillConditionEditor(
+            tuple(bow_query.STAFF_NAMES), skill_groups=bow_query.STAFF_GROUPS, explicit_add=True)
+        self.staff_panel.hide()
+        bow_form_layout.addWidget(self.staff_panel)
         bow_ed_row = QHBoxLayout()
         bow_ed_row.addWidget(QLabel("增强伤害 ED"))
         self.bow_ed_min_edit = QLineEdit()
@@ -2393,22 +1725,17 @@ class MainWindow(QMainWindow):
 
         bow_socket_row = QHBoxLayout()
         bow_socket_row.addWidget(QLabel("孔数"))
-        self.bow_socket_checks: list[QCheckBox] = []
+        self.bow_socket_combo = QComboBox()
+        self.bow_socket_combo.addItem("不限", None)
         for value in range(7):
-            checkbox = QCheckBox(f"{value}孔")
-            bow_socket_row.addWidget(checkbox)
-            self.bow_socket_checks.append(checkbox)
-        bow_socket_row.addStretch(1)
+            self.bow_socket_combo.addItem(f"{value}孔",value)
+        bow_socket_row.addWidget(self.bow_socket_combo,1)
         bow_form_layout.addLayout(bow_socket_row)
-        self.bow_base_combo.currentIndexChanged.connect(
-            self._refresh_bow_skill_input
-        )
-        self._refresh_bow_skill_input()
         bow_layout.addWidget(bow_form)
 
         bow_note, bow_note_layout = self._new_block("stateBlock")
         note = QLabel(
-            "ED和AR采用最小值–最大值区间，只填一边时另一边自动使用灰色默认值。"
+            "ED、AR和适用的DUR均采用最小值–最大值区间，只填一边时另一边自动使用灰色默认值。"
             "孔数按当前状态处理：无孔、明确0孔和任务N孔均归入0孔。"
         )
         note.setWordWrap(True)
@@ -2417,7 +1744,7 @@ class MainWindow(QMainWindow):
         bow_layout.addStretch(1)
 
         bow_action_row = QHBoxLayout()
-        self.bow_query_button = QPushButton("开始查价")
+        self.bow_query_button = self._new_query_button()
         self.bow_query_button.setObjectName("primaryButton")
         self.bow_query_button.clicked.connect(self.start_bow_query)
         bow_action_row.addWidget(self.bow_query_button)
@@ -2538,7 +1865,7 @@ class MainWindow(QMainWindow):
         polearm_layout.addStretch(1)
 
         polearm_action_row = QHBoxLayout()
-        self.polearm_query_button = QPushButton("开始查价")
+        self.polearm_query_button = self._new_query_button()
         self.polearm_query_button.setObjectName("primaryButton")
         self.polearm_query_button.clicked.connect(
             self.start_polearm_query
@@ -2659,7 +1986,7 @@ class MainWindow(QMainWindow):
         selected_weapon_layout.addStretch(1)
 
         selected_action_row = QHBoxLayout()
-        self.selected_query_button = QPushButton("开始查价")
+        self.selected_query_button = self._new_query_button()
         self.selected_query_button.setObjectName("primaryButton")
         self.selected_query_button.clicked.connect(
             self.start_selected_weapon_query
@@ -2749,7 +2076,7 @@ class MainWindow(QMainWindow):
         wand_layout.addStretch(1)
 
         wand_action_row = QHBoxLayout()
-        self.wand_query_button = QPushButton("开始查价")
+        self.wand_query_button = self._new_query_button()
         self.wand_query_button.setObjectName("primaryButton")
         self.wand_query_button.clicked.connect(self.start_wand_query)
         wand_action_row.addWidget(self.wand_query_button)
@@ -2771,7 +2098,7 @@ class MainWindow(QMainWindow):
         scepter_form, scepter_form_layout = self._new_block("fixedBlock")
         scepter_intro = QLabel(
             "只查询最大5孔的战争权杖、神圣权杖和使者杖。"
-            "先选择用途路线，再填写技能等级与孔数。"
+            "可按圣骑士三系选择最多三项技能；不添加则不限定技能。"
         )
         scepter_intro.setWordWrap(True)
         scepter_form_layout.addWidget(scepter_intro)
@@ -2812,6 +2139,13 @@ class MainWindow(QMainWindow):
         )
         scepter_skill_row.addWidget(self.scepter_skill_2_edit, 1)
         scepter_form_layout.addLayout(scepter_skill_row)
+        for row in (scepter_route_row,scepter_skill_row):
+            for i in range(row.count()):
+                if row.itemAt(i).widget():row.itemAt(i).widget().hide()
+        self.scepter_route_combo.addItem('自定义技能','自定义技能')
+        self.scepter_skill_editor=SkillConditionEditor(specific.names('paladin'),skill_groups=specific.GROUPS['paladin'],explicit_add=True)
+        self.scepter_skill_editor.setToolTip("技能树名称用于检索，特殊技能及物等级的实际生成限制仍需核对。")
+        scepter_form_layout.addWidget(self.scepter_skill_editor)
 
         scepter_socket_row = QHBoxLayout()
         scepter_socket_row.addWidget(QLabel("孔数"))
@@ -2836,8 +2170,8 @@ class MainWindow(QMainWindow):
 
         scepter_note, scepter_note_layout = self._new_block("stateBlock")
         note = QLabel(
-            "祝福之锤路线重点看祝福之锤与专注；天堂之拳路线核心为+3天堂之拳，"
-            "圣光弹是唯一明确加分技能。0孔表示尚未打孔，可用于赌孔。"
+            "指定技能按最低等级和同一挂牌共同匹配。"
+            "0孔表示尚未打孔；特殊技能实际生成条件待核验。"
         )
         note.setWordWrap(True)
         scepter_note_layout.addWidget(note)
@@ -2845,7 +2179,7 @@ class MainWindow(QMainWindow):
         scepter_layout.addStretch(1)
 
         scepter_action_row = QHBoxLayout()
-        self.scepter_query_button = QPushButton("开始查价")
+        self.scepter_query_button = self._new_query_button()
         self.scepter_query_button.setObjectName("primaryButton")
         self.scepter_query_button.clicked.connect(self.start_scepter_query)
         scepter_action_row.addWidget(self.scepter_query_button)
@@ -2931,6 +2265,8 @@ class MainWindow(QMainWindow):
             setattr(self, f"{prefix}_min_edit", minimum_edit)
             setattr(self, f"{prefix}_max_edit", maximum_edit)
             small_scepter_form_layout.addLayout(row)
+        self.small_scepter_skill_editor=SkillConditionEditor(specific.names('paladin'),skill_groups=specific.GROUPS['paladin'],explicit_add=True)
+        small_scepter_form_layout.addWidget(self.small_scepter_skill_editor)
         small_scepter_layout.addWidget(small_scepter_form)
 
         low_note, low_note_layout = self._new_block("stateBlock")
@@ -2944,7 +2280,7 @@ class MainWindow(QMainWindow):
         small_scepter_layout.addStretch(1)
 
         low_action_row = QHBoxLayout()
-        self.small_scepter_query_button = QPushButton("开始查价")
+        self.small_scepter_query_button = self._new_query_button()
         self.small_scepter_query_button.setObjectName("primaryButton")
         self.small_scepter_query_button.clicked.connect(
             self.start_small_scepter_query
@@ -2967,7 +2303,7 @@ class MainWindow(QMainWindow):
 
         dagger_form, dagger_form_layout = self._new_block("mutexBlock")
         dagger_intro = QLabel(
-            "只查询6种最大3孔匕首。核心变量为+3深渊；"
+            "只查询6种最大3孔匕首。可自定义术士三系技能；"
             "孔数只保留0孔和3孔。"
         )
         dagger_intro.setWordWrap(True)
@@ -3000,6 +2336,10 @@ class MainWindow(QMainWindow):
         dagger_skill_row.addWidget(self.dagger_chain_edit, 1)
         dagger_skill_row.addWidget(QLabel("其他技能仅展示"))
         dagger_form_layout.addLayout(dagger_skill_row)
+        for i in range(dagger_skill_row.count()):
+            if dagger_skill_row.itemAt(i).widget():dagger_skill_row.itemAt(i).widget().hide()
+        self.dagger_skill_editor=SkillConditionEditor(specific.names('warlock'),skill_groups=specific.GROUPS['warlock'],explicit_add=True)
+        dagger_form_layout.addWidget(self.dagger_skill_editor)
 
         dagger_socket_row = QHBoxLayout()
         dagger_socket_row.addWidget(QLabel("孔数"))
@@ -3018,7 +2358,7 @@ class MainWindow(QMainWindow):
 
         dagger_note, dagger_note_layout = self._new_block("stateBlock")
         note = QLabel(
-            "1孔和2孔没有价值。市场常把匕首写作“虚空底材/虚无底材”，"
+            "当前业务范围仅保留0孔与3孔。市场常把匕首写作“虚空底材/虚无底材”，"
             "联机时会结合DD373标签确认。"
         )
         note.setWordWrap(True)
@@ -3027,7 +2367,7 @@ class MainWindow(QMainWindow):
         dagger_layout.addStretch(1)
 
         dagger_action_row = QHBoxLayout()
-        self.dagger_query_button = QPushButton("开始查价")
+        self.dagger_query_button = self._new_query_button()
         self.dagger_query_button.setObjectName("primaryButton")
         self.dagger_query_button.clicked.connect(self.start_dagger_query)
         dagger_action_row.addWidget(self.dagger_query_button)
@@ -3117,7 +2457,7 @@ class MainWindow(QMainWindow):
         claw_layout.addStretch(1)
 
         claw_action_row = QHBoxLayout()
-        self.claw_query_button = QPushButton("开始查价")
+        self.claw_query_button = self._new_query_button()
         self.claw_query_button.setObjectName("primaryButton")
         self.claw_query_button.setEnabled(False)
         self.claw_query_button.clicked.connect(self.start_claw_query)
@@ -3131,6 +2471,8 @@ class MainWindow(QMainWindow):
         claw_action_row.addWidget(self.claw_progress_label, 1)
         claw_layout.addLayout(claw_action_row)
         self.content_stack.addWidget(self.claw_page)
+        self.claw_base_combo.currentIndexChanged.connect(self._refresh_claw_query_button)
+        self.claw_skill_label = claw_skill_label
         self.claw_skill_editor.changed.connect(
             self._refresh_claw_query_button
         )
@@ -3153,6 +2495,7 @@ class MainWindow(QMainWindow):
         self.set_variable_layout = QVBoxLayout(self.set_variable_area)
         self.set_variable_layout.setContentsMargins(0, 0, 0, 0)
         self.set_variable_layout.setSpacing(5)
+        set_var_title=QLabel("可变词条");set_var_title.setObjectName("panelSubTitle");set_form_layout.addWidget(set_var_title)
         set_form_layout.addWidget(self.set_variable_area)
 
         self.set_socket_container = QWidget()
@@ -3173,8 +2516,9 @@ class MainWindow(QMainWindow):
         set_fixed_block, set_fixed_layout = self._new_block("fixedBlock")
         self.set_fixed_label = QLabel("")
         self.set_fixed_label.setWordWrap(True)
+        set_fixed_title=QLabel("固定词条");set_fixed_title.setObjectName("panelSubTitle");set_fixed_layout.addWidget(set_fixed_title)
         set_fixed_layout.addWidget(self.set_fixed_label)
-        set_item_layout.addWidget(set_fixed_block)
+        set_item_layout.insertWidget(0,set_fixed_block)
 
         self.set_bonus_block, set_bonus_layout = self._new_block(
             "setBonusBlock"
@@ -3189,7 +2533,7 @@ class MainWindow(QMainWindow):
         set_item_layout.addStretch(1)
 
         set_action_row = QHBoxLayout()
-        self.set_query_button = QPushButton("开始查价")
+        self.set_query_button = self._new_query_button()
         self.set_query_button.setObjectName("primaryButton")
         self.set_query_button.clicked.connect(self.start_set_query)
         set_action_row.addWidget(self.set_query_button)
@@ -3320,8 +2664,10 @@ class MainWindow(QMainWindow):
         runeword_skill_row = QHBoxLayout(self.runeword_skill_container)
         runeword_skill_row.setContentsMargins(0, 0, 0, 0)
         runeword_skill_row.addWidget(QLabel("底材 +3 技能"))
-        self.runeword_skill_combo = QComboBox()
-        self.runeword_skill_combo.addItem("不限", "不限")
+        self.runeword_skill_group_combo = QComboBox()
+        runeword_skill_row.addWidget(self.runeword_skill_group_combo, 1)
+        self.runeword_skill_combo = GroupedSkillCombo(self.runeword_skill_group_combo)
+        self.runeword_skill_combo.set_choices([])
         runeword_skill_row.addWidget(self.runeword_skill_combo, 2)
         runeword_form_layout.addWidget(self.runeword_skill_container)
 
@@ -3351,7 +2697,7 @@ class MainWindow(QMainWindow):
         runeword_layout.addStretch(1)
 
         runeword_action_row = QHBoxLayout()
-        self.runeword_query_button = QPushButton("开始查价")
+        self.runeword_query_button = self._new_query_button()
         self.runeword_query_button.setObjectName("primaryButton")
         self.runeword_query_button.clicked.connect(
             self.start_shield_runeword_query
@@ -3474,8 +2820,10 @@ class MainWindow(QMainWindow):
         )
         helmet_rw_skill_row.setContentsMargins(0, 0, 0, 0)
         helmet_rw_skill_row.addWidget(QLabel("底材 +3 技能"))
-        self.helmet_runeword_skill_combo = QComboBox()
-        self.helmet_runeword_skill_combo.addItem("不限", "不限")
+        self.helmet_runeword_skill_group_combo = QComboBox()
+        helmet_rw_skill_row.addWidget(self.helmet_runeword_skill_group_combo, 1)
+        self.helmet_runeword_skill_combo = GroupedSkillCombo(self.helmet_runeword_skill_group_combo)
+        self.helmet_runeword_skill_combo.set_choices([])
         helmet_rw_skill_row.addWidget(
             self.helmet_runeword_skill_combo, 2
         )
@@ -3509,7 +2857,7 @@ class MainWindow(QMainWindow):
         helmet_rw_layout.addStretch(1)
 
         helmet_rw_actions = QHBoxLayout()
-        self.helmet_runeword_query_button = QPushButton("开始查价")
+        self.helmet_runeword_query_button = self._new_query_button()
         self.helmet_runeword_query_button.setObjectName("primaryButton")
         self.helmet_runeword_query_button.clicked.connect(
             self.start_helmet_runeword_query
@@ -3646,7 +2994,7 @@ class MainWindow(QMainWindow):
         body_rw_layout.addStretch(1)
 
         body_rw_actions = QHBoxLayout()
-        self.body_runeword_query_button = QPushButton("开始查价")
+        self.body_runeword_query_button = self._new_query_button()
         self.body_runeword_query_button.setObjectName("primaryButton")
         self.body_runeword_query_button.clicked.connect(
             self.start_body_armor_runeword_query
@@ -3819,6 +3167,7 @@ class MainWindow(QMainWindow):
             self.weapon_runeword_claw_tree_combo, 1
         )
         self.weapon_runeword_claw_skill_combo = QComboBox()
+        self.weapon_runeword_base_combo.currentIndexChanged.connect(self._on_runeword_base_change)
         weapon_rw_claw_row.addWidget(
             self.weapon_runeword_claw_skill_combo, 2
         )
@@ -3856,7 +3205,7 @@ class MainWindow(QMainWindow):
         weapon_rw_layout.addStretch(1)
 
         weapon_rw_actions = QHBoxLayout()
-        self.weapon_runeword_query_button = QPushButton("开始查价")
+        self.weapon_runeword_query_button = self._new_query_button()
         self.weapon_runeword_query_button.setObjectName("primaryButton")
         self.weapon_runeword_query_button.clicked.connect(
             self.start_weapon_runeword_query
@@ -3906,7 +3255,7 @@ class MainWindow(QMainWindow):
         currency_layout.addStretch(1)
 
         currency_actions = QHBoxLayout()
-        self.currency_query_button = QPushButton("开始查价")
+        self.currency_query_button = self._new_query_button()
         self.currency_query_button.setObjectName("primaryButton")
         self.currency_query_button.clicked.connect(
             self.start_currency_query
@@ -4001,7 +3350,7 @@ class MainWindow(QMainWindow):
         grand_charm_layout.addStretch(1)
 
         grand_charm_actions = QHBoxLayout()
-        self.grand_charm_query_button = QPushButton("开始查价")
+        self.grand_charm_query_button = self._new_query_button()
         self.grand_charm_query_button.setObjectName("primaryButton")
         self.grand_charm_query_button.clicked.connect(
             self.start_grand_charm_query
@@ -4092,7 +3441,7 @@ class MainWindow(QMainWindow):
         small_charm_layout.addStretch(1)
 
         small_charm_actions = QHBoxLayout()
-        self.small_charm_query_button = QPushButton("开始查价")
+        self.small_charm_query_button = self._new_query_button()
         self.small_charm_query_button.setObjectName("primaryButton")
         self.small_charm_query_button.clicked.connect(
             self.start_small_charm_query
@@ -4181,7 +3530,7 @@ class MainWindow(QMainWindow):
         blue_jewel_layout.addStretch(1)
 
         blue_jewel_actions = QHBoxLayout()
-        self.blue_jewel_query_button = QPushButton("开始查价")
+        self.blue_jewel_query_button = self._new_query_button()
         self.blue_jewel_query_button.setObjectName("primaryButton")
         self.blue_jewel_query_button.clicked.connect(
             self.start_blue_jewel_query
@@ -4270,7 +3619,7 @@ class MainWindow(QMainWindow):
         rare_jewel_layout.addStretch(1)
 
         rare_jewel_actions = QHBoxLayout()
-        self.rare_jewel_query_button = QPushButton("开始查价")
+        self.rare_jewel_query_button = self._new_query_button()
         self.rare_jewel_query_button.setObjectName("primaryButton")
         self.rare_jewel_query_button.clicked.connect(
             self.start_rare_jewel_query
@@ -4347,7 +3696,7 @@ class MainWindow(QMainWindow):
             self.blue_accessory_condition_area
         )
 
-        blue_accessory_note = QLabel(
+        self.blue_accessory_note = blue_accessory_note = QLabel(
             "蓝色魔法饰品最多组合2条词缀。戒指关注 FCR、法力、"
             "全抗、MF、属性与双吸；项链还会开放技能树和职业全技能。"
         )
@@ -4358,7 +3707,7 @@ class MainWindow(QMainWindow):
         blue_accessory_layout.addStretch(1)
 
         blue_accessory_actions = QHBoxLayout()
-        self.blue_accessory_query_button = QPushButton("开始查价")
+        self.blue_accessory_query_button = self._new_query_button()
         self.blue_accessory_query_button.setObjectName("primaryButton")
         self.blue_accessory_query_button.clicked.connect(
             self.start_blue_accessory_query
@@ -4483,7 +3832,7 @@ class MainWindow(QMainWindow):
         blue_armor_layout.addStretch(1)
 
         blue_armor_actions = QHBoxLayout()
-        self.blue_armor_query_button = QPushButton("开始查价")
+        self.blue_armor_query_button = self._new_query_button()
         self.blue_armor_query_button.setObjectName("primaryButton")
         self.blue_armor_query_button.clicked.connect(
             self.start_blue_armor_query
@@ -4549,6 +3898,16 @@ class MainWindow(QMainWindow):
         )
         blue_helmet_form_layout.addLayout(blue_helmet_category_row)
 
+        self.blue_helmet_skill_tree_container = QWidget()
+        blue_helmet_skill_tree_row = QHBoxLayout(self.blue_helmet_skill_tree_container)
+        blue_helmet_skill_tree_row.setContentsMargins(0, 0, 0, 0)
+        blue_helmet_skill_tree_row.addWidget(QLabel("技能系"))
+        self.blue_helmet_skill_tree_combo = QComboBox()
+        blue_helmet_skill_tree_row.addWidget(self.blue_helmet_skill_tree_combo, 1)
+        blue_helmet_form_layout.addWidget(self.blue_helmet_skill_tree_container)
+        self.blue_helmet_skill_tree_container.hide()
+        self.blue_helmet_skill_tree_combo.currentIndexChanged.connect(self._refresh_blue_helmet_options)
+
         blue_helmet_affix_row = QHBoxLayout()
         blue_helmet_affix_row.addWidget(QLabel("具体词条"))
         self.blue_helmet_affix_combo = QComboBox()
@@ -4583,7 +3942,7 @@ class MainWindow(QMainWindow):
         blue_helmet_layout.addStretch(1)
 
         blue_helmet_actions = QHBoxLayout()
-        self.blue_helmet_query_button = QPushButton("开始查价")
+        self.blue_helmet_query_button = self._new_query_button()
         self.blue_helmet_query_button.setObjectName("primaryButton")
         self.blue_helmet_query_button.clicked.connect(
             self.start_blue_helmet_query
@@ -4621,7 +3980,8 @@ class MainWindow(QMainWindow):
         blue_weapon_base_row.addWidget(QLabel("底材"))
         self.blue_weapon_base_combo = QComboBox()
         blue_weapon_base_row.addWidget(self.blue_weapon_base_combo, 2)
-        blue_weapon_base_row.addWidget(QLabel("孔数"))
+        self.blue_weapon_socket_label = QLabel("孔数")
+        blue_weapon_base_row.addWidget(self.blue_weapon_socket_label)
         self.blue_weapon_socket_combo = QComboBox()
         self.blue_weapon_socket_combo.addItem("不限", None)
         for sockets in range(7):
@@ -4643,7 +4003,7 @@ class MainWindow(QMainWindow):
             self.blue_weapon_claw_tree_container
         )
         blue_weapon_claw_tree_row.setContentsMargins(0, 0, 0, 0)
-        blue_weapon_claw_tree_row.addWidget(QLabel("爪类技能系"))
+        blue_weapon_claw_tree_row.addWidget(QLabel("技能系"))
         self.blue_weapon_claw_tree_combo = QComboBox()
         self.blue_weapon_claw_tree_combo.addItem("选择技能系…", "")
         for tree, _skills in claw_query.SKILL_TREES:
@@ -4674,7 +4034,7 @@ class MainWindow(QMainWindow):
         blue_weapon_layout.addWidget(blue_weapon_form)
         blue_weapon_layout.addStretch(1)
         actions = QHBoxLayout()
-        self.blue_weapon_query_button = QPushButton("开始查价")
+        self.blue_weapon_query_button = self._new_query_button()
         self.blue_weapon_query_button.setObjectName("primaryButton")
         self.blue_weapon_query_button.clicked.connect(self.start_blue_weapon_query)
         actions.addWidget(self.blue_weapon_query_button)
@@ -4686,6 +4046,7 @@ class MainWindow(QMainWindow):
         actions.addWidget(self.blue_weapon_progress_label, 1)
         blue_weapon_layout.addLayout(actions)
         self.content_stack.addWidget(self.blue_weapon_page)
+        self.blue_weapon_base_combo.currentIndexChanged.connect(self._blue_base_changed)
         self.blue_weapon_category_combo.currentIndexChanged.connect(self._refresh_blue_weapon_options)
         self.blue_weapon_claw_tree_combo.currentIndexChanged.connect(
             self._refresh_blue_weapon_options
@@ -4706,18 +4067,14 @@ class MainWindow(QMainWindow):
         base_row.setContentsMargins(0, 0, 0, 0)
         base_row.addWidget(QLabel("底材"))
         self.yellow_accessory_base_combo = QComboBox(); base_row.addWidget(self.yellow_accessory_base_combo, 2)
-        base_row.addWidget(QLabel("孔数")); self.yellow_accessory_socket_combo = QComboBox()
+        self.yellow_accessory_socket_label = QLabel("孔数"); base_row.addWidget(self.yellow_accessory_socket_label); self.yellow_accessory_socket_combo = QComboBox()
         self.yellow_accessory_socket_combo.addItem("不限",None)
         for sockets in range(7): self.yellow_accessory_socket_combo.addItem(f"{sockets}孔",sockets)
         base_row.addWidget(self.yellow_accessory_socket_combo,1)
         base_row.addWidget(QLabel("形态")); self.yellow_accessory_form_combo=QComboBox()
         self.yellow_accessory_form_combo.addItem("不限","");self.yellow_accessory_form_combo.addItem("有形","有形");self.yellow_accessory_form_combo.addItem("无形","无形")
         base_row.addWidget(self.yellow_accessory_form_combo,1)
-        self.yellow_accessory_recipe_area=QWidget(); recipe_row=QHBoxLayout(self.yellow_accessory_recipe_area);recipe_row.setContentsMargins(0,0,0,0)
-        recipe_row.addWidget(QLabel("手工配方"));self.yellow_accessory_recipe_combo=QComboBox()
-        recipe_row.addWidget(self.yellow_accessory_recipe_combo,1);yellow_form_layout.addWidget(self.yellow_accessory_recipe_area)
         yellow_form_layout.addWidget(self.yellow_accessory_base_area)
-        self.yellow_accessory_recipe_combo.currentIndexChanged.connect(self._refresh_crafted_recipe_bases)
         row = QHBoxLayout(); row.addWidget(QLabel("词条分类"))
         self.yellow_accessory_category_combo = QComboBox()
         row.addWidget(self.yellow_accessory_category_combo, 1); yellow_form_layout.addLayout(row)
@@ -4726,7 +4083,7 @@ class MainWindow(QMainWindow):
             self.yellow_accessory_claw_tree_container
         )
         yellow_claw_tree_row.setContentsMargins(0, 0, 0, 0)
-        yellow_claw_tree_row.addWidget(QLabel("爪类技能系"))
+        yellow_claw_tree_row.addWidget(QLabel("技能系"))
         self.yellow_accessory_claw_tree_combo = QComboBox()
         self.yellow_accessory_claw_tree_combo.addItem("选择技能系…", "")
         for tree, _skills in claw_query.SKILL_TREES:
@@ -4749,13 +4106,14 @@ class MainWindow(QMainWindow):
         yellow_form_layout.addWidget(self.yellow_accessory_condition_area)
         yellow_layout.addWidget(yellow_form); yellow_layout.addStretch(1)
         actions = QHBoxLayout()
-        self.yellow_accessory_query_button = QPushButton("开始查价"); self.yellow_accessory_query_button.setObjectName("primaryButton")
+        self.yellow_accessory_query_button = self._new_query_button(); self.yellow_accessory_query_button.setObjectName("primaryButton")
         self.yellow_accessory_query_button.clicked.connect(self.start_yellow_accessory_query)
         actions.addWidget(self.yellow_accessory_query_button)
         self.yellow_accessory_cancel_button = QPushButton("取消"); self.yellow_accessory_cancel_button.setEnabled(False)
         self.yellow_accessory_cancel_button.clicked.connect(self.cancel_query); actions.addWidget(self.yellow_accessory_cancel_button)
         self.yellow_accessory_progress_label = QLabel(""); actions.addWidget(self.yellow_accessory_progress_label, 1)
         yellow_layout.addLayout(actions); self.content_stack.addWidget(self.yellow_accessory_page)
+        self.yellow_accessory_base_combo.currentIndexChanged.connect(self._yellow_base_changed)
         self.yellow_accessory_category_combo.currentIndexChanged.connect(self._refresh_yellow_accessory_options)
         self.yellow_accessory_claw_tree_combo.currentIndexChanged.connect(
             self._refresh_yellow_accessory_options
@@ -4768,35 +4126,39 @@ class MainWindow(QMainWindow):
         result_layout.setSpacing(8)
         result_header = QFrame()
         result_header.setObjectName("sectionHeader")
-        result_head = QHBoxLayout(result_header)
-        result_head.setContentsMargins(12, 8, 12, 8)
+        result_head_outer = QVBoxLayout(result_header)
+        result_head_outer.setContentsMargins(12, 8, 12, 8)
+        result_head_outer.setSpacing(4)
+        result_head = QHBoxLayout()
+        result_head_outer.addLayout(result_head)
         self.result_heading = QLabel("挂单结果")
         self.result_heading.setObjectName("sectionTitle")
-        result_head.addWidget(self.result_heading)
+        self.result_heading.setTextFormat(Qt.TextFormat.PlainText)
+        self.result_heading.setWordWrap(True)
+        result_head.addWidget(self.result_heading, 1)
         self.result_meta = QLabel("")
         self.result_meta.setObjectName("meta")
-        result_head.addWidget(self.result_meta, 1)
-        self.back_button = QPushButton("返回查看装备信息")
+        self.result_meta.setWordWrap(True)
+        self.result_meta.setTextFormat(Qt.TextFormat.PlainText)
+        result_head_outer.addWidget(self.result_meta)
+        self.result_cancel_button = QPushButton("取消查询")
+        self.result_cancel_button.clicked.connect(self.cancel_query)
+        self.result_cancel_button.hide()
+        result_head.addWidget(self.result_cancel_button)
+        self.report_button = QPushButton("反馈异常")
+        self.report_button.setToolTip("选中一条挂单导出本地报告；无选择时仅导出查询概况")
+        self.report_button.setEnabled(False)
+        self.report_button.clicked.connect(self.export_query_report)
+        result_head.addWidget(self.report_button)
+        self.back_button = QPushButton("返回调整条件")
         self.back_button.clicked.connect(self.show_detail_view)
         result_head.addWidget(self.back_button)
         result_layout.addWidget(result_header)
 
-        self.result_tabs = QTabWidget()
-        result_layout.addWidget(self.result_tabs, 1)
-        self.result_tables: dict[str, QTableWidget] = {}
-        for key, label in (
-            ("matched", "匹配"),
-            ("outside", "区间外"),
-            ("unknown", "信息不足"),
-            ("over", "超范围"),
-            ("unrecognised", "未识别"),
-            ("blind", "未鉴定/盲盒"),
-            ("bundle", "套餐/搭售"),
-        ):
-            table = self._build_result_table()
-            table.doubleClicked.connect(self.open_selected_listing)
-            self.result_tabs.addTab(table, label)
-            self.result_tables[key] = table
+        self.results = result_view.ResultView(self._describe_row, self.open_selected_listing)
+        self.result_tabs = self.results.tabs
+        self.result_tables = self.results.tables
+        result_layout.addWidget(self.results, 1)
         self.content_stack.addWidget(self.result_page)
 
         footer_frame = QFrame()
@@ -4812,18 +4174,27 @@ class MainWindow(QMainWindow):
         self.verify_button.setVisible(False)
         self.verify_button.clicked.connect(self.complete_verification)
         footer.addWidget(self.verify_button)
-        open_button = QPushButton("打开选中挂单")
+        self.open_listing_button = open_button = QPushButton("打开选中挂单")
         open_button.clicked.connect(self.open_selected_listing)
         footer.addWidget(open_button)
         right_layout.addWidget(footer_frame)
 
         self._normalize_interface()
+        self.editor_scrolls = {}
+        for index in range(self.content_stack.count()):
+            page = self.content_stack.widget(index)
+            if page is self.result_page:
+                continue
+            self.editor_scrolls[page] = window_layout.install_editor_scroll(page, self._query_buttons)
+            window_layout.normalize_combos(page)
+        self.main_splitter.splitterMoved.connect(self._update_shell_density)
+        self._update_shell_density()
 
         self.setStyleSheet("""
             QMainWindow, QWidget#appRoot { background: #ebe7dd; color: #24231f; }
             QWidget { color: #24231f; font-size: 9pt; }
             QFrame#topBar, QFrame#detailHeader, QFrame#sectionHeader,
-            QFrame#footerBar, QWidget#sidePanel {
+            QFrame#footerBar, QFrame#editorActions, QWidget#sidePanel {
                 background: #fffdf8;
                 border: 1px solid #d8d0c2;
                 border-radius: 8px;
@@ -5031,7 +4402,9 @@ class MainWindow(QMainWindow):
                 color: #7b2f20;
                 font-weight: 600;
             }
-            QSplitter::handle { background: transparent; }
+            QSplitter::handle { background: #d5cbbd; border-radius: 3px; }
+            QSplitter::handle:hover { background: #a99580; }
+            QScrollArea#editorScroll, QWidget#editorBody { background: transparent; }
             QScrollBar:vertical {
                 background: transparent;
                 width: 10px;
@@ -5046,6 +4419,21 @@ class MainWindow(QMainWindow):
                 height: 0;
             }
         """)
+
+    def _update_shell_density(self, *_args):
+        if not hasattr(self, "header_subtitle"):
+            return
+        self.header_subtitle.setVisible(self.width() >= 1330)
+        self.sidebar_hint.setVisible(self.main_splitter.sizes()[0] >= 345)
+
+    def eventFilter(self, watched, event):
+        if watched is getattr(self, "sidebar_panel", None) and event.type() == QEvent.Type.Resize:
+            self.sidebar_hint.setVisible(event.size().width() >= 345)
+        return super().eventFilter(watched, event)
+
+    def resizeEvent(self, event):
+        super().resizeEvent(event)
+        self._update_shell_density()
 
     def _normalize_interface(self) -> None:
         """Apply shared sizing and action semantics across all editor pages."""
@@ -5122,7 +4510,7 @@ class MainWindow(QMainWindow):
         variable_layout = QVBoxLayout(variable_panel)
         variable_layout.setContentsMargins(12, 9, 12, 9)
         variable_layout.setSpacing(5)
-        variable_title = QLabel("可变词条 · 填写 min / max")
+        variable_title = QLabel("可变词条 · 填写最小值 / 最大值")
         variable_title.setObjectName("panelSubTitle")
         variable_layout.addWidget(variable_title)
         variable_layout.addWidget(variable_area)
@@ -5140,6 +4528,7 @@ class MainWindow(QMainWindow):
 
     @staticmethod
     def _normalize_line_edits(widget: QWidget) -> None:
+        window_layout.normalize_combos(widget)
         placeholder_color = QColor("#948c81")
         for edit in widget.findChildren(QLineEdit):
             palette = edit.palette()
@@ -5207,6 +4596,10 @@ class MainWindow(QMainWindow):
                     )
                     if isinstance(label, QLabel):
                         label.setMinimumWidth(86)
+                        if not before.accessibleName():
+                            before.setAccessibleName(f"{label.text()} 最小值")
+                        if not after.accessibleName():
+                            after.setAccessibleName(f"{label.text()} 最大值")
                 has_flexible_control = any(
                     isinstance(
                         layout.itemAt(item_index).widget(),
@@ -5231,24 +4624,6 @@ class MainWindow(QMainWindow):
                     )
                     if not has_horizontal_spacer:
                         layout.addStretch(1)
-
-    def _build_result_table(self) -> QTableWidget:
-        table = QTableWidget(0, 5)
-        table.setHorizontalHeaderLabels(["价格", "标准化信息", "状态", "挂单标题", "店铺号"])
-        table.setEditTriggers(QAbstractItemView.EditTrigger.NoEditTriggers)
-        table.setSelectionBehavior(QAbstractItemView.SelectionBehavior.SelectRows)
-        table.setAlternatingRowColors(True)
-        table.setShowGrid(False)
-        table.setWordWrap(True)
-        table.verticalHeader().setVisible(False)
-        table.verticalHeader().setDefaultSectionSize(32)
-        table.horizontalHeader().setHighlightSections(False)
-        table.horizontalHeader().setSectionResizeMode(0, QHeaderView.ResizeMode.ResizeToContents)
-        table.horizontalHeader().setSectionResizeMode(1, QHeaderView.ResizeMode.Stretch)
-        table.horizontalHeader().setSectionResizeMode(2, QHeaderView.ResizeMode.ResizeToContents)
-        table.horizontalHeader().setSectionResizeMode(3, QHeaderView.ResizeMode.Stretch)
-        table.horizontalHeader().setSectionResizeMode(4, QHeaderView.ResizeMode.ResizeToContents)
-        return table
 
     # ------------------------------------------------------------------ data
 
@@ -5280,7 +4655,8 @@ class MainWindow(QMainWindow):
             if needle
             else None
         )
-        previous = self.current_slug
+        previous_payload = self._nav_payload
+        previous_signals = self.tree.blockSignals(True)
 
         def stable_label(node: QTreeWidgetItem) -> str:
             return re.sub(r"（\d+）$", "", node.text(0)).strip()
@@ -5541,7 +4917,21 @@ class MainWindow(QMainWindow):
         body_group = branch("胸甲")
         offhand_group = branch("副手")
 
+        staff_group = branch("双手法杖（最多6孔）")
+        for code, base in bow_query.STAFFS.items():
+            if grade_ok(base) and (not needle or needle in "双手法杖法师" or any(needle in x.casefold() for x in base["aliases"])):
+                child = QTreeWidgetItem([base["name"],base["grade"]])
+                child.setData(0,Qt.ItemDataRole.UserRole,{"kind":"bow_elite","base_code":code})
+                staff_group.addChild(child)
+        if staff_group.childCount():
+            any_staff = QTreeWidgetItem(["不限","双手法杖"])
+            any_staff.setData(0,Qt.ItemDataRole.UserRole,{"kind":"bow_elite","staff":True})
+            staff_group.insertChild(0,any_staff)
+            weapon_group.addChild(staff_group)
         visible_weapon_kinds = white_weapon_bases.matching_kinds(needle)
+        if needle and (needle in "其他精华弓职业弓亚马逊" or any(
+                needle in alias.casefold() for group in bow_query.ALIASES.values() for alias in group)):
+            visible_weapon_kinds.add("弓")
         for kind in WEAPON_KIND_ORDER:
             if kind not in visible_weapon_kinds:
                 continue
@@ -5559,52 +4949,20 @@ class MainWindow(QMainWindow):
             is_dagger = kind == "匕首"
             is_claw = kind == "爪子"
             if is_bow:
-                bow_group = branch("职业弓（亚马逊）")
-                professional_bases = tuple(
-                    base for base in bow_query.ELITE_BASES
-                    if grade_ok(base)
-                )
-                bow_group.setText(
-                    1,
-                    f"{len(professional_bases)} / 共{len(bases)}类",
-                )
-                for base in professional_bases:
-                    if needle and not any(
-                        needle in alias.casefold()
-                        for alias in base["aliases"]
-                    ):
-                        continue
-                    child = QTreeWidgetItem([base["name"], "亚马逊弓技能"])
-                    child.setData(0, Qt.ItemDataRole.UserRole, {
-                        "kind": "bow_elite",
-                        "base_code": base["code"],
-                    })
-                    child.setToolTip(
-                        0,
-                        "、".join(base["aliases"]),
-                    )
-                    bow_group.addChild(child)
-                professional_codes = {
-                    base["code"] for base in bow_query.ELITE_BASES
-                }
-                remaining_bows = tuple(
-                    base for base in bases
-                    if base["code"] not in professional_codes
-                )
-                if remaining_bows and (
-                    not needle
-                    or any(
-                        needle in alias.casefold()
-                        for base in remaining_bows
-                        for alias in base["aliases"]
-                    )
-                ):
-                    other_bow_node = branch(f"其他（{len(remaining_bows)}）")
-                    other_bow_node.setToolTip(
-                        0,
-                        "、".join(base["name"] for base in remaining_bows),
-                    )
-                    bow_group.addChild(other_bow_node)
+                bow_group = branch("精华弓")
+                for label, professional in (("职业弓（亚马逊）",True),("其他精华弓",False)):
+                    section = branch(label)
+                    for base in bow_query.ELITE_BASES:
+                        code = base["code"]
+                        if not grade_ok(base) or (code in bow_query.AMAZON_SKILL_CODES) != professional:
+                            continue
+                        if needle and needle not in "精华弓" and needle not in label and not any(needle in x.casefold() for x in bow_query.ALIASES[code]):
+                            continue
+                        child = QTreeWidgetItem([base["name"], f'最多{base["max_sockets"]}孔'])
+                        child.setData(0, Qt.ItemDataRole.UserRole, {"kind":"bow_elite","base_code":code})
+                        section.addChild(child)
+                    if section.childCount():
+                        bow_group.addChild(section)
                 if bow_group.childCount():
                     weapon_group.addChild(bow_group)
                 continue
@@ -5657,16 +5015,15 @@ class MainWindow(QMainWindow):
                 kind_node.setText(0, "手杖（技能底材）")
             elif is_scepter:
                 kind_node.setText(0, "权杖")
-                five = QTreeWidgetItem(["权杖（5孔）", "技能底材"])
-                five.setData(0, Qt.ItemDataRole.UserRole, {
-                    "kind": "scepter_skill",
-                })
-                kind_node.addChild(five)
-                three = QTreeWidgetItem(["权杖（3孔）", "通用底材"])
-                three.setData(0, Qt.ItemDataRole.UserRole, {
-                    "kind": "small_scepter",
-                })
-                kind_node.addChild(three)
+                for label,route,rows in (('权杖（5孔）','scepter_skill',scepter_query.BASES),('权杖（3孔）','small_scepter',small_scepter_query.BASES)):
+                    group=branch(label)
+                    node=QTreeWidgetItem(['不限','全部有效底材']);node.setData(0,Qt.ItemDataRole.UserRole,{'kind':route,'base_code':''})
+                    if not grade_filter:group.addChild(node)
+                    for base in rows:
+                        if not grade_ok(base):continue
+                        if needle and needle not in label and not any(needle in alias.casefold() for alias in base['aliases']):continue
+                        node=QTreeWidgetItem([base['name'],base['grade']]);node.setData(0,Qt.ItemDataRole.UserRole,{'kind':route,'base_code':base['code']});group.addChild(node)
+                    if group.childCount():kind_node.addChild(group)
             elif is_dagger:
                 kind_node.setData(0, Qt.ItemDataRole.UserRole, {
                     "kind": "dagger_skill",
@@ -5680,15 +5037,13 @@ class MainWindow(QMainWindow):
                 if excluded:
                     other_dagger = branch(f"其他（{len(excluded)}）")
                     for base in excluded:
-                        child = QTreeWidgetItem([
-                            base["name"],
-                            "最大1孔",
-                        ])
-                        child.setFlags(
-                            child.flags() & ~Qt.ItemFlag.ItemIsSelectable
-                        )
+                        if needle and not any(needle in alias.casefold() for alias in base["aliases"]):
+                            continue
+                        child = QTreeWidgetItem([base["name"], "名称查询 · 最大1孔"])
+                        child.setData(0, Qt.ItemDataRole.UserRole, {"kind":"white_reference", "base_code":base["code"]})
+                        child.setToolTip(0, "、".join(white_reference_query.terms_for_code(base["code"])))
                         other_dagger.addChild(child)
-                    kind_node.addChild(other_dagger)
+                    if other_dagger.childCount():kind_node.addChild(other_dagger)
             elif is_claw:
                 kind_node.setData(0, Qt.ItemDataRole.UserRole, {
                     "kind": "claw_skill",
@@ -5708,6 +5063,10 @@ class MainWindow(QMainWindow):
                     if is_selected
                     else wand_query.BASES
                     if is_wand
+                    else dagger_query.BASES
+                    if is_dagger
+                    else claw_query.BASES
+                    if is_claw
                     else ()
                 )
                 if grade_ok(base)
@@ -5719,26 +5078,21 @@ class MainWindow(QMainWindow):
                 if is_selected
                 else "wand_skill"
                 if is_wand
+                else "dagger_skill"
+                if is_dagger
+                else "claw_skill"
+                if is_claw
                 else ""
             )
-            if is_polearm:
-                unlimited = QTreeWidgetItem([
-                    "不限（全部有效底材）",
-                    "全部有效底材",
-                ])
-                unlimited.setData(
-                    0,
-                    Qt.ItemDataRole.UserRole,
-                    {
-                        "kind": "polearm_elite",
-                        "base_code": "",
-                    },
-                )
-                unlimited.setToolTip(
-                    0,
-                    "在全部有效长柄武器底材中查询",
-                )
-                kind_node.addChild(unlimited)
+            if is_polearm or is_selected or is_wand or is_dagger or is_claw:
+                payload={'kind': detail_kind or 'claw_skill','base_code':''}
+                if is_selected:payload['weapon_kind']=kind
+                unlimited=QTreeWidgetItem(['不限','全部有效底材'])
+                unlimited.setData(0,Qt.ItemDataRole.UserRole,payload)
+                unlimited.setToolTip(0,'在当前白名单全部有效底材中查询')
+                if not grade_filter and detail_bases:kind_node.insertChild(0,unlimited)
+                kind_node.setData(0,Qt.ItemDataRole.UserRole,None)
+                kind_node.setFlags(kind_node.flags() & ~Qt.ItemFlag.ItemIsSelectable)
             for base in detail_bases:
                 if needle and not any(
                     needle in alias.casefold()
@@ -5758,6 +5112,9 @@ class MainWindow(QMainWindow):
                 child.setData(0, Qt.ItemDataRole.UserRole, payload)
                 child.setToolTip(0, "、".join(base["aliases"]))
                 kind_node.addChild(child)
+            if is_dagger:
+                other=next((i for i in range(kind_node.childCount()) if kind_node.child(i).text(0).startswith('其他')),None)
+                if other is not None:kind_node.addChild(kind_node.takeChild(other))
             kind_node.setToolTip(
                 0,
                 (
@@ -5820,11 +5177,10 @@ class MainWindow(QMainWindow):
                             continue
                         child = QTreeWidgetItem([
                             base["name"],
-                            base["grade"],
+                            base["grade"] + " · 名称查询",
                         ])
-                        child.setFlags(
-                            child.flags() & ~Qt.ItemFlag.ItemIsSelectable
-                        )
+                        child.setData(0, Qt.ItemDataRole.UserRole, {"kind":"white_reference", "base_code":base["code"]})
+                        child.setToolTip(0, "、".join(white_reference_query.terms_for_code(base["code"])))
                         other_kind_node.addChild(child)
                     kind_node.addChild(other_kind_node)
         if other_weapon_group.childCount():
@@ -5839,13 +5195,13 @@ class MainWindow(QMainWindow):
             and (not needle or needle in "白色底材 头盔 通用头盔 精华")
         ):
             helmet_group.addChild(helmet_search_node)
-        barbarian_helmet_node = QTreeWidgetItem(["野蛮人头盔（5BO）", "15 类"])
+        barbarian_helmet_node = QTreeWidgetItem(["野蛮人头盔", "15 类"])
         barbarian_helmet_node.setData(0, Qt.ItemDataRole.UserRole, {
             "kind": "barbarian_helmet",
         })
         if not needle or needle in "白色底材 头盔 野蛮人头盔 5bo 5波":
             helmet_group.addChild(barbarian_helmet_node)
-        druid_helmet_node = QTreeWidgetItem(["德鲁伊头盔（试验）", "候选技能11项"])
+        druid_helmet_node = QTreeWidgetItem(["德鲁伊头盔", "职业技能30项"])
         druid_helmet_node.setData(0, Qt.ItemDataRole.UserRole, {
             "kind": "druid_helmet",
         })
@@ -6177,16 +5533,10 @@ class MainWindow(QMainWindow):
             yellow_equipment_node.addChild(node)
         insert_equipment_root(5, yellow_equipment_node)
         crafted_node=branch("橙色手工")
-        crafted_other_node=branch("其他（当前无挂单公式）")
-        for label,slot in (("武器","weapon"),("头盔","helmet"),("副手","offhand"),("胸甲","body"),("腰带","belt"),("手套","gloves"),("鞋子","boots"),("戒指","ring"),("项链","amulet")):
-            if slot=="weapon":
-                node=QTreeWidgetItem(["武器","4类配方"])
-                node.setData(0,Qt.ItemDataRole.UserRole,{"kind":"crafted","slot":"weapon"})
-            else:
-                node=QTreeWidgetItem([label,"手工装备"])
-                node.setData(0,Qt.ItemDataRole.UserRole,{"kind":"crafted","slot":slot})
-            (crafted_other_node if slot in {"offhand","body"} else crafted_node).addChild(node)
-        crafted_node.addChild(crafted_other_node)
+        for slot, label in crafted_rules.SLOTS.items():
+            node = QTreeWidgetItem([label, "手工装备"])
+            node.setData(0, Qt.ItemDataRole.UserRole, {"kind":"crafted", "slot":slot})
+            crafted_node.addChild(node)
         insert_equipment_root(6,crafted_node)
         equipment_root.addChild(charm_node)
         equipment_root.addChild(jewel_node)
@@ -6502,11 +5852,34 @@ class MainWindow(QMainWindow):
             charm_node.setExpanded(False)
             jewel_node.setExpanded(False)
         self.expand_button.setText("收起全部")
+        iterator = QTreeWidgetItemIterator(self.tree)
+        while iterator.value():
+            node = iterator.value()
+            if node.parent() is not None and not node.childCount() and not (node.flags() & Qt.ItemFlag.ItemIsSelectable) and not isinstance(node.data(0,Qt.ItemDataRole.UserRole),dict):
+                if node.text(0).startswith("──"):
+                    node.setToolTip(0,"仅分组标题，不可查询")
+                else:
+                    original = node.text(1)
+                    node.setText(1,"仅参考" + (" · " + original if original else ""))
+                    node.setToolTip(0,"仅参考，此项暂不提供查价")
+                    node.setToolTip(1,"仅参考，此项暂不提供查价")
+                    node.setForeground(0,QBrush(QColor("#777777")))
+                    path=[]; parent=node
+                    while parent is not None:
+                        path.insert(0, parent.text(0)); parent=parent.parent()
+                    node.setData(0,Qt.ItemDataRole.UserRole,{"kind":"reference","label":node.text(0),"path":path})
+                    node.setFlags(node.flags() | Qt.ItemFlag.ItemIsSelectable)
+            iterator += 1
 
-        if previous and not self._select_slug(previous):
-            # The active item may be hidden by the new quality/search filter.
-            # Keep its detail page open instead of jumping to an unrelated item.
-            self.tree.clearSelection()
+        if isinstance(previous_payload, dict):
+            iterator = QTreeWidgetItemIterator(self.tree)
+            while iterator.value():
+                item = iterator.value()
+                if item.data(0, Qt.ItemDataRole.UserRole) == previous_payload:
+                    self.tree.setCurrentItem(item)
+                    break
+                iterator += 1
+        self.tree.blockSignals(previous_signals)
 
     def collapse_or_expand_tree(self) -> None:
         iterator = QTreeWidgetItemIterator(self.tree)
@@ -6561,7 +5934,11 @@ class MainWindow(QMainWindow):
             self.content_stack.addWidget(workspace)
         current = self.content_stack.currentWidget()
         if current is not self.ocr_workspace:
+            if self.queries.busy:
+                self.show_detail_view()
+                current = self.content_stack.currentWidget()
             self._ocr_previous_widget = current
+            self._ocr_previous_heading = (self.detail_title.text(), self.detail_meta.text(), self.footer_status.text())
         self.detail_title.setText("截图识别")
         self.detail_meta.setText(
             "识别装备提示框，检查并可修改词条值后带入查价设置"
@@ -6574,11 +5951,19 @@ class MainWindow(QMainWindow):
         if target is None or self.content_stack.indexOf(target) < 0:
             target = self.detail_page
         self.content_stack.setCurrentWidget(target)
+        if self._ocr_previous_heading:
+            title, meta, footer = self._ocr_previous_heading
+            self.detail_title.setText(title)
+            self.detail_meta.setText(meta)
+            self.footer_status.setText(footer)
         self.search_edit.setFocus()
         self.search_edit.selectAll()
-        self.footer_status.setText("已切换到手动查找")
+        self._ocr_previous_widget = None
+        self._ocr_previous_heading = None
 
     def _select_combo_data(self, combo: QComboBox, value) -> bool:
+        if isinstance(combo, GroupedSkillCombo):
+            return combo.select_data(value)
         index = combo.findData(value)
         if (
             index < 0
@@ -6595,6 +5980,10 @@ class MainWindow(QMainWindow):
         if not isinstance(payload, dict):
             return
         identity = payload.get("identity")
+        quality = getattr(identity, "quality", "")
+        if "手工" in quality and not ocr_query_apply.magic_route(getattr(identity, "base_name", ""), quality):
+            QMessageBox.information(self, "手工装备暂不支持", "目前仅支持手工戒指、项链和符合配方的手套。原查价条件已保留。")
+            return
         variables = payload.get("variables")
         states = payload.get("states")
         candidates = getattr(identity, "candidates", ())
@@ -6603,13 +5992,16 @@ class MainWindow(QMainWindow):
                 getattr(identity, "category", "") == "白装底材"
                 and getattr(identity, "base_name", "")
             ):
-                self._apply_ocr_white_base(identity, payload)
+                if self._apply_ocr_white_base(identity, payload):
+                    self._clear_ocr_tree_selection()
                 return
             if getattr(identity, "category", "") == "通货":
                 if self._apply_ocr_currency(identity, payload):
+                    self._clear_ocr_tree_selection()
                     return
             if payload.get("affixes") is not None:
                 if self._apply_ocr_magic(identity, payload):
+                    self._clear_ocr_tree_selection()
                     return
             QMessageBox.information(
                 self,
@@ -6623,19 +6015,36 @@ class MainWindow(QMainWindow):
         state_overrides = payload.get("state_values") or {}
         if candidate.category.startswith("暗金"):
             slug = candidate.key
+            detail=core.item_detail(slug)
+            try:
+                core.validate_ranges(detail,{}, {"打孔":state_overrides.get("drilled"),"镶嵌":state_overrides.get("inlaid"),"形态":state_overrides.get("form")})
+            except ValueError as exc:
+                QMessageBox.information(self,"请核对OCR状态",str(exc));return
             if not self._select_slug(slug):
                 self.search_edit.clear()
                 self._populate_tree()
-                self._select_slug(slug)
-            if self.current_slug != slug:
-                self.show_item(slug)
-            if variables is not None:
+                if not self._select_slug(slug):
+                    self._clear_ocr_tree_selection()
+            # Re-selecting the same tree item does not emit currentItemChanged.
+            # A new screenshot must not inherit filters from the previous item.
+            self.show_item(slug)
+            if payload.get("confirmed"):
+                for key, text in overrides.items():
+                    if key in self.variable_inputs:
+                        low, high = self.variable_inputs[key]
+                        text = str(text) if text is not None else ""
+                        low.setText(text)
+                        high.setText(text)
+                        applied += bool(text)
+            elif variables is not None:
                 for match in variables.matches:
                     key = core.equipment_query._clean(
                         match.definition.label
                     )
                     value = overrides.get(key)
                     if value is None:
+                        if payload.get("confirmed"):
+                            continue
                         if match.status != "matched" or match.value is None:
                             continue
                         value = match.value
@@ -6649,6 +6058,43 @@ class MainWindow(QMainWindow):
                     low.setText(text)
                     high.setText(text)
                     applied += 1
+            # A recognized OCR choice is routed to the existing manual
+            # mutex selection; a cleared value means no selected option.
+            for match in getattr(variables, "matches", ()):
+                if not getattr(match.definition, "choices", ()):
+                    continue
+                chosen = next((c for c in match.definition.choices
+                               if c.name == match.matched_text), None)
+                if chosen is None:
+                    continue
+                value = ocr_query_apply.field_text(overrides, match.definition.key)
+                if not value and not payload.get("confirmed") and match.status == "matched":
+                    value = str(match.value) if match.value is not None else ""
+                if not value:
+                    continue
+                options = []
+                for combo in self.mutex_combos:
+                    if isinstance(combo, GroupedSkillCombo):
+                        for option in combo.all_data():
+                            if core.equipment_query._clean(option["name"]) == core.equipment_query._clean(chosen.name):
+                                options.append((combo, None, option))
+                        continue
+                    for index in range(combo.count()):
+                        option = combo.itemData(index)
+                        if isinstance(option, dict) and core.equipment_query._clean(option["name"]) == core.equipment_query._clean(chosen.name):
+                            options.append((combo, index, option))
+                if len(options) != 1:
+                    continue
+                combo, index, option = options[0]
+                if isinstance(combo, GroupedSkillCombo):
+                    combo.select_data(option)
+                else:
+                    combo.setCurrentIndex(index)
+                if option["minimum"] != option["maximum"]:
+                    _, low, high = self.mutex_value_inputs[id(combo)]
+                    low.setText(value)
+                    high.setText(value)
+                applied += 1
             if states is not None:
                 for field in states.fields:
                     combo = self.state_combos.get({
@@ -6656,7 +6102,11 @@ class MainWindow(QMainWindow):
                         "drilled": "打孔",
                         "inlaid": "镶嵌",
                     }.get(field.key, ""))
-                    value = state_overrides.get(field.key, field.value)
+                    value = state_overrides.get(field.key, "" if payload.get("confirmed") else field.value)
+                    if field.key == "form" and value == "有形" and combo is not None and combo.findData("有型") >= 0:
+                        value = "有型"
+                    if field.key == "inlaid" and slug == "griffons-eye" and not value:
+                        value = "不限"
                     if combo is not None and self._select_combo_data(
                         combo,
                         value,
@@ -6664,33 +6114,7 @@ class MainWindow(QMainWindow):
                         applied += 1
         elif candidate.category == "套装":
             self.show_set_item(candidate.key)
-            if variables is not None:
-                for match in variables.matches:
-                    for low, high, definition in (
-                        self.set_variable_inputs.values()
-                    ):
-                        if (
-                            core.equipment_query._clean(
-                                definition.get("label") or ""
-                            )
-                            != core.equipment_query._clean(
-                                match.definition.label
-                            )
-                        ):
-                            continue
-                        value = overrides.get(definition.get("key"))
-                        if value is None:
-                            if (
-                                match.status != "matched"
-                                or match.value is None
-                            ):
-                                continue
-                            value = match.value
-                        text = str(int(float(value)))
-                        low.setText(text)
-                        high.setText(text)
-                        applied += 1
-                        break
+            applied += self._fill_ocr_variables(self.set_variable_inputs, variables, payload)
             if states is not None:
                 socket_field = next(
                     (
@@ -6702,7 +6126,7 @@ class MainWindow(QMainWindow):
                 if socket_field is not None:
                     socket_state = state_overrides.get(
                         socket_field.key,
-                        socket_field.value,
+                        "" if payload.get("confirmed") else socket_field.value,
                     )
                     count = re.search(r"\d+", socket_state)
                     socket_value = (
@@ -6720,6 +6144,28 @@ class MainWindow(QMainWindow):
                     ):
                         applied += 1
         elif candidate.category == "符文之语":
+            route = ocr_query_apply.runeword_route(candidate.key)
+            if route:
+                modules = {"weapon": weapon_runeword_query, "shield": shield_runeword_query,
+                           "body_armor": body_armor_runeword_query, "helmet": helmet_runeword_query}
+                recipe = modules[route.runeword_group].item_for(route.runeword_key)
+                base_row = base_info._base_row(getattr(identity,"base_name","")) or {}
+                code = str(base_row.get("code") or "")
+                form = ocr_query_apply.field_text(overrides, "form")
+                socket_text = ocr_query_apply.field_text(overrides, "sockets", "socket_count")
+                count = re.search(r"\d+", socket_text)
+                expected = recipe.get("sockets")
+                try:
+                    if code:
+                        caps.validate_form_selection([code], "white", form)
+                        if isinstance(expected,int) and caps.impossible_socket(code,"white","",expected):
+                            raise ValueError("OCR底材达不到符文之语要求孔数")
+                    elif route.runeword_group == "weapon":
+                        caps.validate_form_selection([r["base_code"] for r in weapon_runeword_query.allowed_base_rows(route.runeword_key)],"white",form)
+                    if count and isinstance(expected,int) and int(count.group()) != expected:
+                        raise ValueError("OCR孔数与符文之语要求孔数矛盾")
+                except ValueError as exc:
+                    QMessageBox.information(self,"请核对OCR状态",str(exc));return
             applied = self._apply_ocr_runeword(
                 candidate,
                 variables,
@@ -6733,36 +6179,74 @@ class MainWindow(QMainWindow):
                 "没有找到对应的查价页面。",
             )
             return
+        if not candidate.category.startswith("暗金"):
+            self._clear_ocr_tree_selection()
+        else:
+            self._ocr_previous_widget = self._ocr_previous_heading = None
         self.footer_status.setText(
             f"OCR 已回填 {candidate.name}：{applied} 项"
         )
+
+    def _clear_ocr_tree_selection(self):
+        previous = self.tree.blockSignals(True)
+        self._nav_payload = None
+        self.tree.setCurrentItem(None)
+        self.tree.clearSelection()
+        self.tree.blockSignals(previous)
+        self._ocr_previous_widget = self._ocr_previous_heading = None
 
     def _apply_ocr_white_base(
         self,
         identity,
         payload: dict,
-    ) -> None:
+    ) -> bool:
         base_name = identity.base_name
         values = payload.get("values") or {}
-        route = ocr_query_apply.white_base_route(
-            base_name,
-            form=str(values.get("form") or ""),
-        )
+        form = ocr_query_apply.field_text(values, "form")
+        if form == "有型":
+            form = "有形"
+        route = ocr_query_apply.white_base_route(base_name, form=form)
         if route is None:
             QMessageBox.information(
-                self,
-                "白装结果已识别",
+                self, "白装结果已识别",
                 f"已识别为“{base_name}”，但这个底材不在现有查价页面中。",
             )
-            return
-        form = str(values.get("form") or "有形")
-        sockets = str(values.get("sockets") or "")
-        ed = str(values.get("enhanced_defense") or values.get("enhanced_damage") or "")
-        edur = str(values.get("enhanced_durability") or "")
-        defense = str(values.get("defense") or "")
-        ar = str(values.get("attack_rating") or "")
-        resistance = str(values.get("all_resistance") or "")
+            return False
+        # These established pages impose form as part of the actual query.
+        # Never enter one on the strength of an empty OCR form (even if only
+        # one of the two body-armor pages supports this particular base).
+        required_form = {
+            "helmet_base": ("有形", "无形"),
+            "character_body_armor": ("有形",),
+            "mercenary_body_armor": ("无形",),
+        }.get(route.mode)
+        if route.mode == "selected_weapon" and route.base_code in selected_weapon_query.NO_ETHEREAL_CODES:
+            required_form = ("有形",)
+        if required_form and form not in required_form:
+            supported = "或".join(required_form)
+            QMessageBox.information(
+                self, "请先确认装备形态",
+                f"“{base_name}”的现有查价页面必须明确形态（该页支持：{supported}）。"
+                "请在截图识别的形态栏核对并选择后重新带入；"
+                "若当前底材与形态没有对应查询页面，请改用手动查找。"
+                "此次未修改原查询条件。",
+            )
+            return False
+        sockets = ocr_query_apply.field_text(values, "sockets")
+        ed = ocr_query_apply.field_text(values, "enhanced_defense", "enhanced_damage")
+        edur = ocr_query_apply.field_text(values, "enhanced_durability")
+        defense = ocr_query_apply.field_text(values, "defense")
+        ar = ocr_query_apply.field_text(values, "attack_rating")
+        resistance = ocr_query_apply.field_text(values, "all_resistance")
         skills = self._ocr_base_skill_levels(payload)
+        reason = caps.impossible_listing(route.base_code,'white','',int(sockets) if sockets.isdigit() else None,form)
+        if not reason and edur and edur != "0" and white_base_attributes.no_durability(route.base_code):
+            reason = "该底材没有增强耐久属性"
+        if not reason and route.mode=='claw_skill' and claw_query.is_low_claw(route.base_code) and skills:
+            reason = '该爪子底材不能天然携带具体技能'
+        if reason:
+            QMessageBox.information(self,'请核对截图条件',reason+'。请修正后重新带入；原查询条件未修改。')
+            return False
         applied = 0
 
         def set_pair(
@@ -6795,6 +6279,7 @@ class MainWindow(QMainWindow):
             self.show_helmet_search()
             select(self.helmet_base_combo, route.base_code)
             select(self.helmet_form_combo, form)
+            if sockets.isdigit():select(self.helmet_socket_combo,int(sockets))
             set_pair(self.helmet_defense_min_edit, self.helmet_defense_max_edit, defense)
             set_pair(self.helmet_ed_min_edit, self.helmet_ed_max_edit, ed)
         elif route.mode == "barbarian_helmet":
@@ -6805,14 +6290,17 @@ class MainWindow(QMainWindow):
             elif sockets == "0":
                 select(self.barbarian_socket_combo, "无孔/任务3孔")
             set_pair(self.barbarian_ed_min_edit, self.barbarian_ed_max_edit, ed)
-            self.barbarian_bc_check.setChecked(self._ocr_skill(skills, "战斗指挥", "BC") > 0)
-            self.barbarian_fi_check.setChecked(self._ocr_skill(skills, "寻找物品", "FI") > 0)
+            bo=next((v for n,v in skills.items() if specific.canonical('barbarian',n)=='战斗命令'),0)
+            self.barbarian_bo_check.setChecked(bo>=3)
+            for name,level in skills.items():
+                key=specific.canonical('barbarian',name)
+                if key and key!='战斗命令' and 1<=level<=3:self.barbarian_skill_editor.add_skill(key,level)
         elif route.mode == "druid_helmet":
             self.show_druid_helmet_search()
             for name, level in skills.items():
-                index = self.druid_skill_combo.findData(name)
-                if index >= 0:
-                    self.druid_skill_combo.setCurrentIndex(index)
+                if level < 3:
+                    continue
+                if self._select_combo_data(self.druid_skill_combo, name):
                     applied += 1
                     break
             select(self.druid_socket_combo, "天然3孔" if sockets == "3" else "无孔/任务3孔" if sockets == "0" else "")
@@ -6863,6 +6351,7 @@ class MainWindow(QMainWindow):
         elif route.mode == "paladin_shield":
             self.show_paladin_shield_search()
             select(self.paladin_shield_base_combo, route.base_code)
+            select(self.paladin_shield_form_combo, form)
             set_pair(self.paladin_resistance_min_edit, self.paladin_resistance_max_edit, resistance)
             set_pair(self.paladin_ed_min_edit, self.paladin_ed_max_edit, ed)
             for value, checkbox in (
@@ -6885,10 +6374,17 @@ class MainWindow(QMainWindow):
             select(self.necro_form_combo, form)
         elif route.mode == "bow_elite":
             self.show_bow_search(route.base_code)
-            self.bow_amazon_skill_check.setChecked(self._ocr_skill(skills, "弓") >= 3)
+            if self.staff_mode:
+                for skill, level in skills.items():
+                    if skill in bow_query.STAFF_NAMES and 1 <= level <= 3:
+                        self.staff_panel.add_skill(skill,level)
+            self.bow_amazon_skill_check.setChecked(
+                route.base_code in bow_query.AMAZON_SKILL_CODES and self._ocr_skill(skills, "弓") >= 3)
             set_pair(self.bow_ed_min_edit, self.bow_ed_max_edit, ed)
             set_pair(self.bow_ar_min_edit, self.bow_ar_max_edit, ar)
-            check_socket(self.bow_socket_checks, sockets)
+            if sockets.isdigit():
+                self._select_combo_data(self.bow_socket_combo, int(sockets))
+            select(self.bow_form_combo, form)
         elif route.mode == "polearm_elite":
             self.show_polearm_search(route.base_code)
             select(self.polearm_form_combo, form)
@@ -6904,45 +6400,41 @@ class MainWindow(QMainWindow):
             check_socket(self.selected_socket_checks, sockets)
         elif route.mode == "wand_skill":
             self.show_wand_search(route.base_code)
+            select(self.wand_form_combo, form)
             poison = self._ocr_skill(skills, "剧毒新星")
             if poison > 0 and self._ocr_skill(skills, "骨矛") == 0:
                 select(self.wand_skill_combo, "剧毒新星")
+                self.wand_skill_1_edit.setText(str(poison))
             else:
                 select(self.wand_skill_combo, "骨矛")
-                self.wand_skill_1_edit.setText(str(self._ocr_skill(skills, "骨矛") or 3))
-                self.wand_skill_2_edit.setText(str(self._ocr_skill(skills, "骨魂") or 3))
+                self.wand_skill_1_edit.setText(str(self._ocr_skill(skills, "骨矛") or ""))
+                self.wand_skill_2_edit.setText(str(self._ocr_skill(skills, "骨魂")))
             self.wand_socket_0_check.setChecked(sockets == "0")
             self.wand_socket_2_check.setChecked(sockets == "2")
         elif route.mode == "scepter_skill":
-            self.show_scepter_search()
-            select(self.scepter_base_combo, route.base_code)
-            hammer = self._ocr_skill(skills, "祝福之锤")
-            fist = self._ocr_skill(skills, "天堂之拳")
-            if fist > 0 and hammer == 0:
-                select(self.scepter_route_combo, "天堂之拳")
-                self.scepter_skill_1_edit.setText(str(fist or 3))
-                self.scepter_skill_2_edit.setText(str(self._ocr_skill(skills, "圣光弹")))
-            else:
-                select(self.scepter_route_combo, "祝福之锤")
-                self.scepter_skill_1_edit.setText(str(hammer or 3))
-                self.scepter_skill_2_edit.setText(str(self._ocr_skill(skills, "专注")))
+            self.show_scepter_search(route.base_code)
+            for name,level in skills.items():
+                key=specific.canonical('paladin',name)
+                if key and 1<=level<=3:self.scepter_skill_editor.add_skill(key,level)
             self.scepter_socket_0_check.setChecked(sockets == "0")
             self.scepter_socket_4_check.setChecked(sockets == "4")
             self.scepter_socket_5_check.setChecked(sockets == "5")
             select(self.scepter_form_combo, form)
         elif route.mode == "small_scepter":
-            self.show_small_scepter_search()
-            select(self.small_scepter_base_combo, route.base_code)
+            self.show_small_scepter_search(route.base_code)
+            for name,level in skills.items():
+                key=specific.canonical('paladin',name)
+                if key and 1<=level<=3:self.small_scepter_skill_editor.add_skill(key,level)
             select(self.small_scepter_form_combo, form)
             check_socket(self.small_scepter_socket_checks, sockets)
             set_pair(self.small_scepter_ed_min_edit, self.small_scepter_ed_max_edit, ed)
             set_pair(self.small_scepter_ar_min_edit, self.small_scepter_ar_max_edit, ar)
             set_pair(self.small_scepter_durability_min_edit, self.small_scepter_durability_max_edit, edur)
         elif route.mode == "dagger_skill":
-            self.show_dagger_search()
-            select(self.dagger_base_combo, route.base_code)
-            self.dagger_abyss_edit.setText(str(self._ocr_skill(skills, "深渊") or 3))
-            self.dagger_chain_edit.setText(str(self._ocr_skill(skills, "瘴气锁链")))
+            self.show_dagger_search(route.base_code)
+            for name,level in skills.items():
+                key=specific.canonical('warlock',name)
+                if key and 1<=level<=3:self.dagger_skill_editor.add_skill(key,level)
             self.dagger_socket_0_check.setChecked(sockets == "0")
             self.dagger_socket_3_check.setChecked(sockets == "3")
             select(self.dagger_form_combo, form)
@@ -6954,6 +6446,7 @@ class MainWindow(QMainWindow):
             select(self.claw_form_combo, form)
             self.claw_socket_0_check.setChecked(sockets == "0")
             self.claw_socket_3_check.setChecked(sockets == "3")
+        white_forms.apply_extras(self,route.mode,ed,ar,edur,defense,route.base_code)
         self.current_mode = {
             "helmet_base": "helmet",
         }.get(route.mode, route.mode)
@@ -6961,6 +6454,7 @@ class MainWindow(QMainWindow):
             f"OCR 已带入白装底材：{base_name}"
             + (f"，{applied} 项" if applied else "")
         )
+        return True
 
     def _ocr_base_skill_levels(self, payload: dict) -> dict[str, int]:
         result = {}
@@ -6969,7 +6463,8 @@ class MainWindow(QMainWindow):
             if not field.label.startswith("底材技能"):
                 continue
             name = field.label.split(" · ", 1)[-1].strip()
-            value = re.search(r"\d+", field.value or "")
+            text = (payload.get("values") or {}).get(field.key, "" if payload.get("confirmed") else field.value)
+            value = re.search(r"\d+", str(text if text is not None else ""))
             if name and value:
                 result[name] = int(value.group(0))
         for key, text in (payload.get("values") or {}).items():
@@ -6978,12 +6473,13 @@ class MainWindow(QMainWindow):
             value = re.search(r"\d+", str(text or ""))
             if value is None:
                 continue
-            suffix = str(key).rsplit(":", 1)[-1]
+            suffix = str(key).split(":",3)[-1] if str(key).startswith("base_skill:staff_skill:") else str(key).rsplit(":", 1)[-1]
             name = {
                 "bc": "战斗指挥 BC",
                 "bo": "战斗命令 BO",
                 "fi": "寻找物品 FI",
                 "speed": "增强速度",
+                "blessed_hammer":"祝福之锤","concentration":"专注","fist_of_heaven":"天堂之拳","holy_bolt":"圣光弹",
             }.get(suffix, suffix)
             result.setdefault(name, int(value.group(0)))
         return result
@@ -7000,11 +6496,33 @@ class MainWindow(QMainWindow):
         combo: QComboBox,
         skills: dict[str, int],
     ) -> None:
-        for name in skills:
-            index = combo.findData(name)
-            if index >= 0:
-                combo.setCurrentIndex(index)
+        for name, level in skills.items():
+            if level < 3:
+                continue
+            if self._select_combo_data(combo, name):
                 return
+
+    @staticmethod
+    def _fill_ocr_variables(mapping, variables, payload):
+        """Confirmed values use the same variable key/label as manual editor."""
+        overrides = payload.get("values") or {}
+        matches = getattr(variables, "matches", ())
+        total = 0
+        for key, (low, high, definition) in mapping.items():
+            label = core.equipment_query._clean(definition.get("label") or "")
+            value = ocr_query_apply.field_text(overrides, key, label)
+            if not value and not payload.get("confirmed"):
+                match = next((m for m in matches
+                              if core.equipment_query._clean(m.definition.label) == label
+                              and m.status == "matched" and m.value is not None), None)
+                if match:
+                    value = str(match.value)
+            if value == "":
+                continue
+            low.setText(value)
+            high.setText(value)
+            total += 1
+        return total
 
     def _apply_ocr_runeword(
         self,
@@ -7020,12 +6538,12 @@ class MainWindow(QMainWindow):
         values = payload.get("values") or {}
         base_row = base_info._base_row(base_name) or {}
         base_code = str(base_row.get("code") or "")
-        form = str(values.get("form") or "有形")
-        ed = str(values.get("enhanced_defense") or values.get("enhanced_damage") or "")
-        edur = str(values.get("enhanced_durability") or "")
-        defense = str(values.get("defense") or "")
-        resistance = str(values.get("all_resistance") or "")
-        ar = str(values.get("attack_rating") or "")
+        form = ocr_query_apply.field_text(values, "form")
+        ed = ocr_query_apply.field_text(values, "enhanced_defense", "enhanced_damage")
+        edur = ocr_query_apply.field_text(values, "enhanced_durability")
+        defense = ocr_query_apply.field_text(values, "defense")
+        resistance = ocr_query_apply.field_text(values, "all_resistance")
+        ar = ocr_query_apply.field_text(values, "attack_rating")
         skills = self._ocr_base_skill_levels(payload)
 
         def pair(low, high, value: str) -> None:
@@ -7034,33 +6552,7 @@ class MainWindow(QMainWindow):
                 high.setText(value)
 
         def fill_variables(mapping) -> int:
-            total = 0
-            if variables is None:
-                return total
-            for low, high, definition in mapping.values():
-                label = core.equipment_query._clean(
-                    definition.get("label") or ""
-                )
-                match = next(
-                    (
-                        row for row in variables.matches
-                        if core.equipment_query._clean(
-                            row.definition.label
-                        ) == label
-                    ),
-                    None,
-                )
-                if match is None:
-                    continue
-                value = (payload.get("values") or {}).get(label)
-                if value is None and match.status == "matched":
-                    value = match.value
-                if value is None:
-                    continue
-                low.setText(str(value))
-                high.setText(str(value))
-                total += 1
-            return total
+            return self._fill_ocr_variables(mapping, variables, payload)
 
         if route.mode == "shield_runeword":
             self.show_shield_runeword(route.runeword_key)
@@ -7072,10 +6564,10 @@ class MainWindow(QMainWindow):
                 base_type = "necro_head"
             elif base_code in ocr_query_apply.WARLOCK_BOOK_CODES:
                 base_type = "warlock_book"
-            elif int(base_row.get("max_sockets") or 0) >= 3:
-                base_type = "general3"
+            elif base_code:
+                base_type = "general3" if int(base_row.get("max_sockets") or 0) >= 3 else "general2"
             else:
-                base_type = "general2"
+                base_type = "不限"
             self._select_combo_data(self.runeword_base_type_combo, base_type)
             self._refresh_runeword_bases()
             self._select_combo_data(self.runeword_base_combo, base_code)
@@ -7093,7 +6585,7 @@ class MainWindow(QMainWindow):
                 if base_code in ocr_query_apply.BARBARIAN_HELMET_CODES
                 else "druid"
                 if base_code in ocr_query_apply.DRUID_HELMET_CODES
-                else "general"
+                else "general" if base_code else "不限"
             )
             self._select_combo_data(
                 self.helmet_runeword_base_type_combo,
@@ -7201,8 +6693,8 @@ class MainWindow(QMainWindow):
                 self.weapon_runeword_base_skill_check.setChecked(
                     amazon >= 3
                 )
-            for name in skills:
-                if name in claw_query.SKILL_NAME_SET:
+            for name, level in skills.items():
+                if name in claw_query.SKILL_NAME_SET and level >= 3:
                     tree = next(
                         (
                             tree_name
@@ -7243,9 +6735,14 @@ class MainWindow(QMainWindow):
             return False
         base = payload.get("base")
         values = payload.get("values") or {}
-        form = str(values.get("form") or "有形")
-        sockets = str(values.get("sockets") or "")
-        defense = str(values.get("defense") or "")
+        form = ocr_query_apply.field_text(values, "form")
+        sockets = ocr_query_apply.field_text(values, "sockets")
+        defense = ocr_query_apply.field_text(values, "defense")
+        quality = 'crafted' if route.mode=='crafted' else 'yellow' if route.mode in {'yellow_accessory','rare_jewel'} else 'blue'
+        reason = caps.impossible_listing(route.base_code,quality,route.slot,int(sockets) if sockets.isdigit() else None,form)
+        if reason:
+            QMessageBox.information(self,'请核对截图条件',reason+'。请修正后重新带入；原查询条件未修改。')
+            return False
         if route.mode == "grand_charm_blue":
             self.show_grand_charm()
         elif route.mode == "small_charm_blue":
@@ -7260,7 +6757,7 @@ class MainWindow(QMainWindow):
             self.show_blue_armor(route.family)
             self._select_combo_data(self.blue_armor_base_combo, route.base_code)
             self._select_combo_data(self.blue_armor_form_combo, form)
-            self._select_combo_data(self.blue_armor_socket_combo, sockets)
+            self._select_combo_data(self.blue_armor_socket_combo, int(sockets) if sockets.isdigit() else None)
             self.blue_armor_defense_min.clear()
             self.blue_armor_defense_max.clear()
             if defense:
@@ -7270,12 +6767,12 @@ class MainWindow(QMainWindow):
             self.show_blue_helmet(route.family)
             self._select_combo_data(self.blue_helmet_base_combo, route.base_code)
             self._select_combo_data(self.blue_helmet_form_combo, form)
-            self._select_combo_data(self.blue_helmet_socket_combo, sockets)
+            self._select_combo_data(self.blue_helmet_socket_combo, int(sockets) if sockets.isdigit() else None)
         elif route.mode == "blue_weapon":
             self.show_blue_weapon(route.weapon_kind)
             self._select_combo_data(self.blue_weapon_base_combo, route.base_code)
             self._select_combo_data(self.blue_weapon_form_combo, form)
-            self._select_combo_data(self.blue_weapon_socket_combo, sockets)
+            self._select_combo_data(self.blue_weapon_socket_combo, int(sockets) if sockets.isdigit() else None)
         elif route.mode in {"yellow_accessory", "crafted"}:
             if route.mode == "crafted":
                 self.show_crafted(route.slot, route.weapon_kind)
@@ -7285,16 +6782,13 @@ class MainWindow(QMainWindow):
                 self.yellow_accessory_base_combo,
                 route.base_code,
             )
-            self._select_combo_data(
-                self.yellow_accessory_form_combo,
-                form,
-            )
-            self._select_combo_data(
-                self.yellow_accessory_socket_combo,
-                sockets,
-            )
+            if route.mode != "crafted":
+                self._select_combo_data(self.yellow_accessory_form_combo, form)
+                self._select_combo_data(self.yellow_accessory_socket_combo, int(sockets) if sockets.isdigit() else None)
         else:
             return False
+        if route.mode in {"blue_helmet", "blue_armor", "blue_weapon", "yellow_accessory", "crafted"}:
+            matches = tuple(m for m in matches if m.definition.key != "sockets")
         applied = self._ocr_add_magic_conditions(
             route.mode,
             matches,
@@ -7302,7 +6796,8 @@ class MainWindow(QMainWindow):
         )
         self.footer_status.setText(
             f"OCR 已带入魔法/亮金装备：{getattr(identity, 'base_name', '')}"
-            f"，{applied} 条词条"
+            + (f"，带入 {applied}/{len(matches)} 条词条" if matches else "，请核对底材和孔数")
+            + ("，其余条件未找到唯一对应项，请核对" if applied < len(matches) else "")
         )
         return True
 
@@ -7409,30 +6904,18 @@ class MainWindow(QMainWindow):
                 self.blue_weapon_add_button,
                 self.blue_weapon_condition_widgets,
                 self._refresh_blue_weapon_options,
-                lambda category: blue_weapon_query.affixes_for_category(
-                    category,
-                    self.current_blue_weapon_category,
-                ),
+                self._blue_options,
                 matches,
                 overrides,
             )
         if mode in {"yellow_accessory", "crafted"}:
-            provider = (
-                crafted_query.affixes_for_category
-                if mode == "crafted"
-                else yellow_accessory_query.affixes_for_category
-            )
             return self._ocr_add_from_page(
                 self.yellow_accessory_category_combo,
                 self.yellow_accessory_affix_combo,
                 self.yellow_accessory_add_button,
                 self.yellow_accessory_condition_widgets,
                 self._refresh_yellow_accessory_options,
-                lambda category: provider(
-                    category,
-                    self.current_yellow_accessory_slot,
-                    self.current_yellow_weapon_category,
-                ),
+                self._yellow_options,
                 matches,
                 overrides,
             )
@@ -7453,72 +6936,77 @@ class MainWindow(QMainWindow):
     ) -> int:
         added = 0
         for match in matches:
-            if match.status != "matched" or match.value is None:
+            if match.status != "pending" and (match.status != "matched" or match.value is None):
                 continue
-            selected = False
+            # Resolve across all categories before committing any condition.
+            ranked = []
             for category_index in range(category_combo.count()):
-                category_combo.setCurrentIndex(category_index)
-                category = category_combo.currentData() or ""
+                category = category_combo.itemData(category_index) or ""
                 if prepare is not None:
+                    category_combo.setCurrentIndex(category_index)
                     prepare(match, category)
-                refresh()
-                candidates = tuple(provider(category))
-                best = None
-                best_index = -1
-                for option_index in range(affix_combo.count()):
-                    key = affix_combo.itemData(option_index)
-                    candidate = next(
-                        (
-                            row for row in candidates
-                            if row.get("key") == key
-                        ),
-                        None,
-                    )
-                    if candidate is None:
-                        continue
-                    score = ocr_query_apply.condition_match_score(
-                        match,
-                        candidate,
-                    )
-                    if best is None or score > best[0]:
-                        best = (score, candidate)
-                        best_index = option_index
-                if best is None or best[0] <= 0:
-                    continue
-                affix_combo.setCurrentIndex(best_index)
-                add_button.click()
-                data = widgets.get(best[1]["key"])
-                if data is None:
-                    continue
-                text = (
-                    overrides.get(match.definition.key)
-                    or match.value_text
-                    or str(match.value)
-                )
-                number = re.search(r"[-+]?\d+(?:\.\d+)?", text)
-                if number is None:
-                    number_text = str(match.value)
-                else:
-                    number_text = number.group(0).lstrip("+")
-                if len(data) == 3 and isinstance(data[1], dict):
-                    component_inputs = data[1]
-                    for component_key, inputs in component_inputs.items():
-                        component_definition = inputs[2]
-                        if ocr_query_apply.condition_match_score(
-                            match,
-                            component_definition,
-                        ) > 0:
-                            inputs[0].setText(number_text)
-                            inputs[1].setText(number_text)
-                            break
-                else:
-                    data[1].setText(number_text)
-                    data[2].setText(number_text)
-                added += 1
-                selected = True
-                break
-            if not selected:
+                for candidate in provider(category):
+                    score = ocr_query_apply.condition_match_score(match, candidate)
+                    if score >= 50:
+                        ranked.append((score, category_index, candidate["key"]))
+            if not ranked:
                 continue
+            top = max(row[0] for row in ranked)
+            winners = {(index, key) for score, index, key in ranked if score == top}
+            if len({key for _, key in winners}) != 1:
+                continue
+            index, key = min(winners)
+            category_combo.setCurrentIndex(index)
+            if prepare is not None:
+                prepare(match, category_combo.currentData() or "")
+            refresh()
+            if affix_combo.property("staffGrouping"):
+                selector = next((g for c,g in (
+                    (self.blue_helmet_affix_combo,self.blue_helmet_skill_tree_combo),
+                    (self.blue_weapon_affix_combo,self.blue_weapon_claw_tree_combo),
+                    (self.yellow_accessory_affix_combo,self.yellow_accessory_claw_tree_combo),
+                ) if c is affix_combo), None)
+                candidate = next((row for row in provider(category_combo.currentData() or "") if row["key"]==key),None)
+                if selector is not None and candidate:
+                    selector.setCurrentIndex(selector.findData(group_for(candidate["label"],key,candidate.get("skill_family",""))))
+                    refresh()
+            option = affix_combo.findData(key)
+            if option < 0:
+                continue
+            affix_combo.setCurrentIndex(option)
+            add_button.click()
+            data = widgets.get(key)
+            if data is None:
+                continue
+            if key in {"amplify_damage", "knockback"}:
+                added += 1
+                continue
+            text = ocr_query_apply.field_text(overrides, match.definition.key)
+            if not text:
+                text = match.value_text or str(match.value)
+            number = re.search(r"[-+]?\d+(?:\.\d+)?", text)
+            if number is None:
+                number_text = str(match.value)
+            else:
+                number_text = number.group(0).lstrip("+")
+            high_text = re.split("[–~]", text)[-1].lstrip("+") if re.search("[–~]", text) else number_text
+            if match.status == "pending":
+                number_text = high_text = ""
+            if len(data) == 3 and isinstance(data[1], dict):
+                component_inputs = data[1]
+                for component_key, inputs in component_inputs.items():
+                    component_definition = inputs[2]
+                    if ocr_query_apply.condition_match_score(
+                        match,
+                        component_definition,
+                    ) >= 50:
+                        inputs[0].setText(number_text)
+                        inputs[1].setText(high_text)
+                        break
+            else:
+                data[1].setText(number_text)
+                data[2].setText(high_text)
+            added += 1
         return added
 
     def _ocr_prepare_grand_charm(self, match, category: str) -> None:
@@ -7578,9 +7066,28 @@ class MainWindow(QMainWindow):
         payload = selected[0].data(0, Qt.ItemDataRole.UserRole)
         if not isinstance(payload, dict):
             return
+        if payload == self._nav_payload:
+            if self.content_stack.currentWidget() is self.ocr_workspace:
+                self.return_to_manual_lookup()
+            return
+        self._nav_payload = dict(payload)
+        self._discard_query()
+        if payload.get("kind") == "white_reference":
+            self.show_white_reference(payload["base_code"])
+            return
+        if payload.get("kind") == "reference":
+            self.current_slug = ""
+            self.current_detail = None
+            self.current_mode = "reference"
+            self.query_button.setEnabled(False)
+            self.detail_title.setText(payload["label"] + " · 仅参考")
+            self.detail_meta.setText("此目录项暂不提供查价，请选择有效装备或底材。")
+            self.footer_status.setText("仅参考，不会提交上一件装备的查询")
+            self.content_stack.setCurrentWidget(self.reference_page)
+            return
         if payload.get("kind") == "equipment":
             slug = payload.get("slug") or ""
-            if not slug or slug == self.current_slug:
+            if not slug:
                 return
             self.current_slug = slug
             self.show_item(slug)
@@ -7623,7 +7130,7 @@ class MainWindow(QMainWindow):
         elif payload.get("kind") == "bow_elite":
             self.current_slug = ""
             self.current_mode = "bow_elite"
-            self.show_bow_search(payload.get("base_code") or "")
+            self.show_bow_search(payload.get("base_code") or "", staff=payload.get("staff",False))
         elif payload.get("kind") == "polearm_elite":
             self.current_slug = ""
             self.current_mode = "polearm_elite"
@@ -7642,15 +7149,15 @@ class MainWindow(QMainWindow):
         elif payload.get("kind") == "scepter_skill":
             self.current_slug = ""
             self.current_mode = "scepter_skill"
-            self.show_scepter_search()
+            self.show_scepter_search(payload.get("base_code") or "")
         elif payload.get("kind") == "small_scepter":
             self.current_slug = ""
             self.current_mode = "small_scepter"
-            self.show_small_scepter_search()
+            self.show_small_scepter_search(payload.get("base_code") or "")
         elif payload.get("kind") == "dagger_skill":
             self.current_slug = ""
             self.current_mode = "dagger_skill"
-            self.show_dagger_search()
+            self.show_dagger_search(payload.get("base_code") or "")
         elif payload.get("kind") == "claw_skill":
             self.current_slug = ""
             self.current_mode = "claw_skill"
@@ -7792,6 +7299,9 @@ class MainWindow(QMainWindow):
                     item.setEnabled(False)
                 current_group = group
             combo.addItem(affix["label"], affix["key"])
+        first = next((i for i in range(combo.count()) if combo.itemData(i) not in (None,"")), -1)
+        if first >= 0:
+            combo.setCurrentIndex(first)
 
     def _refresh_grand_charm_professions(self, *_args) -> None:
         is_skill = (
@@ -7953,6 +7463,8 @@ class MainWindow(QMainWindow):
         self._refresh_grand_charm_add_button()
 
     def show_grand_charm(self) -> None:
+        self._discard_query()
+        self.current_slug = ""
         self.current_detail = None
         self.current_result = None
         self.current_mode = "grand_charm_blue"
@@ -7965,9 +7477,7 @@ class MainWindow(QMainWindow):
         self.grand_charm_profession_combo.setCurrentIndex(0)
         self._refresh_grand_charm_professions()
         self.grand_charm_query_button.setText("开始查价")
-        self.grand_charm_query_button.setEnabled(
-            not (self.worker and self.worker.isRunning())
-        )
+        self._enable_when_idle(self.grand_charm_query_button)
         self.grand_charm_progress_label.setText("")
         self.footer_status.setText("护身符 · 蓝色超大护身符")
         self.content_stack.setCurrentWidget(self.grand_charm_page)
@@ -8116,6 +7626,8 @@ class MainWindow(QMainWindow):
         self._refresh_small_charm_add_button()
 
     def show_small_charm(self) -> None:
+        self._discard_query()
+        self.current_slug = ""
         self.current_detail = None
         self.current_result = None
         self.current_mode = "small_charm_blue"
@@ -8127,9 +7639,7 @@ class MainWindow(QMainWindow):
         self.small_charm_category_combo.setCurrentIndex(0)
         self._refresh_small_charm_options()
         self.small_charm_query_button.setText("开始查价")
-        self.small_charm_query_button.setEnabled(
-            not (self.worker and self.worker.isRunning())
-        )
+        self._enable_when_idle(self.small_charm_query_button)
         self.small_charm_progress_label.setText("")
         self.footer_status.setText("护身符 · 蓝色小型护身符")
         self.content_stack.setCurrentWidget(self.small_charm_page)
@@ -8264,6 +7774,8 @@ class MainWindow(QMainWindow):
         self._refresh_blue_jewel_add_button()
 
     def show_blue_jewel(self) -> None:
+        self._discard_query()
+        self.current_slug = ""
         self.current_detail = None
         self.current_result = None
         self.current_mode = "blue_jewel"
@@ -8275,9 +7787,7 @@ class MainWindow(QMainWindow):
         self.blue_jewel_category_combo.setCurrentIndex(0)
         self._refresh_blue_jewel_options()
         self.blue_jewel_query_button.setText("开始查价")
-        self.blue_jewel_query_button.setEnabled(
-            not (self.worker and self.worker.isRunning())
-        )
+        self._enable_when_idle(self.blue_jewel_query_button)
         self.blue_jewel_progress_label.setText("")
         self.footer_status.setText("珠宝 · 蓝色魔法珠宝")
         self.content_stack.setCurrentWidget(self.blue_jewel_page)
@@ -8372,6 +7882,8 @@ class MainWindow(QMainWindow):
         self._refresh_blue_accessory_add_button()
 
     def show_blue_accessory(self, slot: str) -> None:
+        self._discard_query()
+        self.current_slug = ""
         self.current_detail = None
         self.current_result = None
         self.current_mode = "blue_accessory"
@@ -8395,11 +7907,10 @@ class MainWindow(QMainWindow):
             )
         self.blue_accessory_category_combo.setCurrentIndex(0)
         self.blue_accessory_category_combo.blockSignals(False)
+        self.blue_accessory_note.setText({"ring":"蓝色戒指：最多组合2条合法词缀，可筛法力、施法、抗性等。", "amulet":"蓝色项链：最多组合2条合法词缀，可筛职业/技能树、施法、抗性等。", "gloves":"蓝色手套：最多组合2条合法词缀，可筛攻速、允许的技能树、属性和抗性；以当前词条菜单为准。"}[slot])
         self._refresh_blue_accessory_options()
         self.blue_accessory_query_button.setText("开始查价")
-        self.blue_accessory_query_button.setEnabled(
-            not (self.worker and self.worker.isRunning())
-        )
+        self._enable_when_idle(self.blue_accessory_query_button)
         self.blue_accessory_progress_label.setText("")
         self.footer_status.setText(f"蓝色魔法装备 · {title}")
         self.content_stack.setCurrentWidget(self.blue_accessory_page)
@@ -8491,6 +8002,8 @@ class MainWindow(QMainWindow):
         self._refresh_blue_armor_add_button()
 
     def show_blue_armor(self, family: str) -> None:
+        self._discard_query()
+        self.current_slug = ""
         self.current_detail = None
         self.current_result = None
         self.current_mode = "blue_armor"
@@ -8518,24 +8031,48 @@ class MainWindow(QMainWindow):
             self.blue_armor_category_combo.addItem(category, category)
         self._refresh_blue_armor_options()
         self.blue_armor_query_button.setText("开始查价")
-        self.blue_armor_query_button.setEnabled(
-            not (self.worker and self.worker.isRunning())
-        )
+        self._enable_when_idle(self.blue_armor_query_button)
         self.blue_armor_progress_label.setText("")
         self.footer_status.setText(f"蓝色魔法装备 · {title}")
+        self._refresh_capabilities("blue_armor")
         self.content_stack.setCurrentWidget(self.blue_armor_page)
+
+    @staticmethod
+    def _staff_group_choices(container, group_combo, affix_combo, affixes, active):
+        # Bow/javelin class skill tabs are fixed group affixes, not individual spells.
+        use_groups = active and bool(affixes) and any(
+            row["key"] not in {"bow_staff","javelin_staff"} for row in affixes)
+        container.setVisible(use_groups)
+        affix_combo.setProperty("staffGrouping", use_groups)
+        if not use_groups:
+            return affixes
+        by_group = {}
+        for row in affixes:
+            by_group.setdefault(group_for(row["label"], row["key"], row.get("skill_family","")), []).append(row)
+        groups = tuple(by_group)
+        previous = group_combo.currentData() or ""
+        if tuple(group_combo.itemData(i) for i in range(1, group_combo.count())) != groups:
+            group_combo.blockSignals(True)
+            group_combo.clear()
+            group_combo.addItem("选择技能系…", "")
+            for group in groups:
+                group_combo.addItem(group, group)
+            group_combo.setCurrentIndex(max(0, group_combo.findData(previous)))
+            group_combo.blockSignals(False)
+        tree = group_combo.currentData() or ""
+        return tuple(by_group.get(tree, ()))
 
     def _refresh_blue_helmet_options(self, *_args) -> None:
         category = self.blue_helmet_category_combo.currentData() or ""
-        self.blue_helmet_affix_combo.clear()
-        for affix in blue_helmet_query.affixes_for_category(
-            self.current_blue_helmet_family,
-            category,
-        ):
-            self.blue_helmet_affix_combo.addItem(
-                affix["label"],
-                affix["key"],
-            )
+        combo = self.blue_helmet_affix_combo
+        combo.clear()
+        affixes = blue_helmet_query.affixes_for_category(self.current_blue_helmet_family, category)
+        affixes = self._staff_group_choices(self.blue_helmet_skill_tree_container,
+            self.blue_helmet_skill_tree_combo, combo, affixes, category == "底材技能")
+        if combo.property("staffGrouping"):
+            combo.addItem("选择具体技能…" if affixes else "请先选择技能系…", "")
+        for affix in affixes:
+            combo.addItem(affix["label"], affix["key"])
         self._refresh_blue_helmet_add_button()
 
     def _refresh_blue_helmet_add_button(self, *_args) -> None:
@@ -8609,6 +8146,8 @@ class MainWindow(QMainWindow):
         self._refresh_blue_helmet_add_button()
 
     def show_blue_helmet(self, family: str) -> None:
+        self._discard_query()
+        self.current_slug = ""
         self.current_detail = None
         self.current_result = None
         self.current_mode = "blue_helmet"
@@ -8634,44 +8173,74 @@ class MainWindow(QMainWindow):
             self.blue_helmet_category_combo.addItem(category, category)
         self._refresh_blue_helmet_options()
         self.blue_helmet_query_button.setText("开始查价")
-        self.blue_helmet_query_button.setEnabled(
-            not (self.worker and self.worker.isRunning())
-        )
+        self._enable_when_idle(self.blue_helmet_query_button)
         self.blue_helmet_progress_label.setText("")
         self.footer_status.setText(f"蓝色魔法装备 · {title}")
+        self._refresh_capabilities("blue_helmet")
         self.content_stack.setCurrentWidget(self.blue_helmet_page)
+
+    @staticmethod
+    def _sync_skill_groups(combo, groups, provider):
+        previous = combo.currentData()
+        blocked = combo.blockSignals(True)
+        try:
+            combo.clear()
+            for group in groups:
+                if group in {"技能词条", "底材技能", "配方词条"} and not provider(group):
+                    continue
+                combo.addItem(group, group)
+            combo.setCurrentIndex(max(0, combo.findData(previous)))
+        finally:
+            combo.blockSignals(blocked)
+
+    def _blue_options(self, group):
+        return blue_weapon_query.affixes_for_category(
+            group, self.current_blue_weapon_category, self.blue_weapon_base_combo.currentData() or ""
+        )
+
+    def _blue_base_changed(self, *_args):
+        self._sync_skill_groups(self.blue_weapon_category_combo, blue_weapon_query.STAT_CATEGORIES,
+                                self._blue_options)
+        self._refresh_blue_weapon_options()
+        valid = {row['key'] for group in blue_weapon_query.STAT_CATEGORIES for row in self._blue_options(group)}
+        widgets = getattr(self, 'blue_weapon_condition_widgets', {})
+        removed = [key for key in widgets if key not in valid]
+        labels = [widgets[key][3].get("label",key) for key in removed]
+        for key in removed:
+            self._remove_blue_weapon_condition(key)
+        if labels:
+            self.footer_status.setText('已移除与新底材不兼容的词条：' + '、'.join(labels))
+
+    def _yellow_options(self, group):
+        module = crafted_query if self.current_crafted_mode else yellow_accessory_query
+        return module.affixes_for_category(
+            group, self.current_yellow_accessory_slot, self.current_yellow_weapon_category,
+            self.yellow_accessory_base_combo.currentData() or ""
+        )
+
+    def _yellow_base_changed(self, *_args):
+        module = crafted_query if self.current_crafted_mode else yellow_accessory_query
+        self._sync_skill_groups(self.yellow_accessory_category_combo, module.GROUPS, self._yellow_options)
+        self._refresh_yellow_accessory_options()
+        valid = {row['key'] for group in module.GROUPS for row in self._yellow_options(group)}
+        widgets = getattr(self, 'yellow_accessory_condition_widgets', {})
+        removed = [key for key in widgets if key not in valid]
+        labels = [widgets[key][3].get("label",key) for key in removed]
+        for key in removed:
+            self._remove_yellow_accessory_condition(key)
+        if labels:
+            self.footer_status.setText('已移除与新底材/配方不兼容的词条：' + '、'.join(labels))
 
     def _refresh_blue_weapon_options(self, *_args) -> None:
         category = self.blue_weapon_category_combo.currentData() or ""
-        self.blue_weapon_affix_combo.clear()
-        claw_staff = (
-            category == "底材技能"
-            and self.current_blue_weapon_category == "爪子"
-        )
-        self.blue_weapon_claw_tree_container.setVisible(claw_staff)
-        affixes = blue_weapon_query.affixes_for_category(
-            category,
-            self.current_blue_weapon_category,
-        )
-        if claw_staff:
-            tree = self.blue_weapon_claw_tree_combo.currentData() or ""
-            if not tree:
-                self.blue_weapon_affix_combo.addItem(
-                    "请先选择技能系…",
-                    "",
-                )
-                self._refresh_blue_weapon_add_button()
-                return
-            allowed = {
-                f"claw:{skill}"
-                for skill in claw_query.SKILL_NAMES_BY_TREE.get(tree, ())
-            }
-            affixes = tuple(
-                affix for affix in affixes
-                if affix["key"] in allowed
-            )
+        combo = self.blue_weapon_affix_combo
+        combo.clear()
+        affixes = self._staff_group_choices(self.blue_weapon_claw_tree_container,
+            self.blue_weapon_claw_tree_combo, combo, self._blue_options(category), category == "底材技能")
+        if combo.property("staffGrouping"):
+            combo.addItem("选择具体技能…" if affixes else "请先选择技能系…", "")
         for affix in affixes:
-            self.blue_weapon_affix_combo.addItem(affix["label"], affix["key"])
+            combo.addItem(affix["label"], affix["key"])
         self._refresh_blue_weapon_add_button()
 
     def _refresh_blue_weapon_add_button(self, *_args) -> None:
@@ -8698,6 +8267,8 @@ class MainWindow(QMainWindow):
                 or nonstaff_count < 2
             )
         )
+        if definition.get("kind") in {"skill_tab", "class_skill"}:
+            allowed = allowed and not self._has_random_skill(selected)
         self.blue_weapon_add_button.setEnabled(allowed)
 
     def _clear_blue_weapon_conditions(self) -> None:
@@ -8741,6 +8312,8 @@ class MainWindow(QMainWindow):
         self._refresh_blue_weapon_add_button()
 
     def show_blue_weapon(self, category: str) -> None:
+        self._discard_query()
+        self.current_slug = ""
         self.current_detail = None
         self.current_result = None
         self.current_mode = "blue_weapon"
@@ -8756,72 +8329,43 @@ class MainWindow(QMainWindow):
         self.blue_weapon_socket_combo.setCurrentIndex(0)
         self.blue_weapon_form_combo.setCurrentIndex(0)
         self._clear_blue_weapon_conditions()
-        self.blue_weapon_category_combo.blockSignals(True)
-        self.blue_weapon_category_combo.clear()
-        for affix_category in blue_weapon_query.STAT_CATEGORIES:
-            if (
-                affix_category == "底材技能"
-                and not blue_weapon_query.affixes_for_category(
-                    affix_category,
-                    category,
-                )
-            ):
-                continue
-            self.blue_weapon_category_combo.addItem(
-                affix_category,
-                affix_category,
-            )
         self.blue_weapon_category_combo.setCurrentIndex(0)
-        self.blue_weapon_category_combo.blockSignals(False)
+        self._blue_base_changed()
         self.blue_weapon_claw_tree_combo.blockSignals(True)
         self.blue_weapon_claw_tree_combo.setCurrentIndex(0)
         self.blue_weapon_claw_tree_combo.blockSignals(False)
         self._refresh_blue_weapon_options()
-        self.blue_weapon_query_button.setEnabled(not (self.worker and self.worker.isRunning()))
+        self._enable_when_idle(self.blue_weapon_query_button)
         self.blue_weapon_progress_label.setText("")
         self.footer_status.setText(title)
+        self._refresh_capabilities("blue_weapon")
         self.content_stack.setCurrentWidget(self.blue_weapon_page)
 
     def _refresh_yellow_accessory_options(self, *_args) -> None:
         category = self.yellow_accessory_category_combo.currentData() or ""
-        self.yellow_accessory_affix_combo.clear()
-        claw_staff = (
-            category == "底材技能"
-            and self.current_yellow_accessory_slot == "weapon"
-            and self.current_yellow_weapon_category == "爪子"
-        )
-        self.yellow_accessory_claw_tree_container.setVisible(claw_staff)
-        if self.current_crafted_mode:
-            affixes=crafted_query.affixes_for_category(category,self.current_yellow_accessory_slot,self.current_yellow_weapon_category)
+        combo = self.yellow_accessory_affix_combo
+        combo.clear()
+        affixes = self._staff_group_choices(self.yellow_accessory_claw_tree_container,
+            self.yellow_accessory_claw_tree_combo, combo, self._yellow_options(category), category == "底材技能")
+        if combo.property("staffGrouping"):
+            combo.addItem("选择具体技能…" if affixes else "请先选择技能系…", "")
+            for affix in affixes:
+                combo.addItem(affix["label"], affix["key"])
         else:
-            affixes=yellow_accessory_query.affixes_for_category(category,self.current_yellow_accessory_slot,self.current_yellow_weapon_category)
-        if claw_staff:
-            tree = self.yellow_accessory_claw_tree_combo.currentData() or ""
-            if not tree:
-                self.yellow_accessory_affix_combo.addItem(
-                    "请先选择技能系…",
-                    "",
-                )
-                self._refresh_yellow_accessory_add_button()
-                return
-            allowed = {
-                f"claw:{skill}"
-                for skill in claw_query.SKILL_NAMES_BY_TREE.get(tree, ())
-            }
-            affixes = tuple(
-                affix for affix in affixes
-                if affix["key"] in allowed
-            )
-        self._populate_grouped_affix_combo(
-            self.yellow_accessory_affix_combo,
-            affixes,
-        )
+            self._populate_grouped_affix_combo(combo, affixes)
         self._refresh_yellow_accessory_add_button()
+
+    @staticmethod
+    def _has_random_skill(selected):
+        return any(row[3].get("kind") in {"skill_tab", "class_skill"} for row in selected.values())
 
     def _refresh_yellow_accessory_add_button(self, *_args) -> None:
         key = self.yellow_accessory_affix_combo.currentData() or ""
         selected = getattr(self, "yellow_accessory_condition_widgets", {})
-        self.yellow_accessory_add_button.setEnabled(bool(key) and key not in selected and len(selected) < 6)
+        conflict = (self.yellow_accessory_category_combo.currentData() == "技能词条"
+                    and self._has_random_skill(selected))
+        self.yellow_accessory_add_button.setToolTip("职业全技能和技能树最多选择一项" if conflict else "")
+        self.yellow_accessory_add_button.setEnabled(bool(key) and key not in selected and len(selected) < 6 and not conflict)
 
     def _clear_yellow_accessory_conditions(self) -> None:
         self.yellow_accessory_condition_widgets = {}
@@ -8846,69 +8390,83 @@ class MainWindow(QMainWindow):
         label = QLabel(affix["label"])
         label.setMinimumWidth(230)
         row.addWidget(label)
-        low,high=QLineEdit(),QLineEdit(); low.setValidator(QIntValidator(affix["minimum"],affix["maximum"],low)); high.setValidator(QIntValidator(affix["minimum"],affix["maximum"],high))
-        row.addWidget(low)
-        row.addWidget(QLabel("–"))
-        row.addWidget(high)
+        if affix.get("presence"):
+            low = high = None
+            row.addWidget(QLabel("必备"))
+        else:
+            low,high=QLineEdit(),QLineEdit()
+            for box in (low,high):
+                box.setValidator(QIntValidator(affix["minimum"],affix["maximum"],box))
+            row.addWidget(low)
+            row.addWidget(QLabel("–"))
+            row.addWidget(high)
+            self._set_defense_placeholders(low,high,affix["minimum"],affix["maximum"])
         row.addStretch(1)
-        self._set_defense_placeholders(low,high,affix["minimum"],affix["maximum"])
         self._normalize_line_edits(container)
         self.yellow_accessory_condition_layout.addWidget(container)
         self.yellow_accessory_condition_widgets[key]=(container,low,high,affix)
         self._refresh_yellow_accessory_add_button()
 
     def show_yellow_accessory(self, slot: str, weapon_category: str = "") -> None:
+        self._discard_query()
+        self.current_slug = ""
+        self.current_detail = None
         self.current_crafted_mode = False
         self.current_yellow_accessory_slot=slot; self.current_yellow_weapon_category=weapon_category; self.current_mode="yellow_accessory"
-        self.yellow_accessory_recipe_area.setVisible(False)
+        for idx in range(2, self.yellow_accessory_base_area.layout().count()):
+            self.yellow_accessory_base_area.layout().itemAt(idx).widget().show()
         title=yellow_accessory_query.LABELS[slot] + (f" · {weapon_category}" if weapon_category else "")
         self.detail_title.setText(title); self.detail_meta.setText("黄色亮金装备 · 最多6条稀有词缀")
         self.yellow_accessory_title.setText(title); self._clear_yellow_accessory_conditions()
         self.yellow_accessory_base_area.setVisible(slot not in {"ring","amulet"})
         self.yellow_accessory_base_combo.clear(); self.yellow_accessory_base_combo.addItem("不限","")
+        previous = ""
         for base in yellow_accessory_query.base_options_for(slot,weapon_category):
-            self.yellow_accessory_base_combo.addItem(blue_weapon_query.base_label(base),base["code"])
+            section = base.get("section","")
+            if section and section != previous:
+                self.yellow_accessory_base_combo.insertSeparator(self.yellow_accessory_base_combo.count())
+                previous = section
+            label = blue_weapon_query.base_label(base)
+            self.yellow_accessory_base_combo.addItem(f"{section} · {label}" if section else label, base["code"])
         self.yellow_accessory_socket_combo.setCurrentIndex(0)
         self.yellow_accessory_form_combo.setCurrentIndex(0)
-        self.yellow_accessory_category_combo.clear()
-        for category in yellow_accessory_query.GROUPS:
-            if category=="底材技能" and not yellow_accessory_query.affixes_for_category(category,slot,weapon_category):
-                continue
-            self.yellow_accessory_category_combo.addItem(category,category)
+        self.yellow_accessory_category_combo.setCurrentIndex(0)
+        self._yellow_base_changed()
         self.yellow_accessory_claw_tree_combo.blockSignals(True)
         self.yellow_accessory_claw_tree_combo.setCurrentIndex(0)
         self.yellow_accessory_claw_tree_combo.blockSignals(False)
         self._refresh_yellow_accessory_options()
-        self.yellow_accessory_query_button.setEnabled(not(self.worker and self.worker.isRunning()))
-        self.yellow_accessory_progress_label.setText(""); self.content_stack.setCurrentWidget(self.yellow_accessory_page)
+        self._enable_when_idle(self.yellow_accessory_query_button)
+        self.yellow_accessory_progress_label.setText("")
+        self._refresh_capabilities("yellow_accessory")
+        self.content_stack.setCurrentWidget(self.yellow_accessory_page)
 
     def show_crafted(self, slot: str, weapon_category: str = "") -> None:
-        self.show_yellow_accessory(slot,weapon_category)
-        self.current_crafted_mode=True; self.current_mode="crafted"
-        title=crafted_query.LABELS[slot]+(f" · {weapon_category}" if weapon_category else "")
-        self.detail_title.setText(title); self.yellow_accessory_title.setText(title)
-        self.detail_meta.setText("橙色手工装备 · 固定配方词条 + 最多4条随机词缀")
-        self.yellow_accessory_recipe_area.setVisible(slot=="weapon")
-        self.yellow_accessory_recipe_combo.blockSignals(True);self.yellow_accessory_recipe_combo.clear()
-        if slot=="weapon":
-            for recipe,row in crafted_query.RECIPES.items():
-                self.yellow_accessory_recipe_combo.addItem(recipe,recipe)
-            self.yellow_accessory_recipe_combo.setCurrentIndex(0)
-        self.yellow_accessory_recipe_combo.blockSignals(False)
-        self.yellow_accessory_category_combo.clear()
-        for category in crafted_query.GROUPS:
-            if category=="底材技能" and not crafted_query.affixes_for_category(category,slot,weapon_category):
-                continue
-            self.yellow_accessory_category_combo.addItem(category,category)
-        self._refresh_yellow_accessory_options()
-        if slot=="weapon":self._refresh_crafted_recipe_bases()
-
-    def _refresh_crafted_recipe_bases(self,*_args)->None:
-        if not self.current_crafted_mode or self.current_yellow_accessory_slot!="weapon":return
-        recipe=self.yellow_accessory_recipe_combo.currentData() or ""
-        self.yellow_accessory_base_combo.clear();self.yellow_accessory_base_combo.addItem("不限","")
-        for base in crafted_query.recipe_base_options(recipe):
-            self.yellow_accessory_base_combo.addItem(blue_weapon_query.base_label(base),base["code"])
+        self._discard_query()
+        self.current_slug = ""
+        if slot not in crafted_query.LABELS:
+            raise ValueError("手工查价仅支持戒指、项链和手套。")
+        self.show_yellow_accessory(slot)
+        self.current_crafted_mode = True
+        self.current_mode = "crafted"
+        title = crafted_query.LABELS[slot]
+        self.detail_title.setText(title)
+        self.yellow_accessory_title.setText(title)
+        self.detail_meta.setText("橙色手工装备 · 配方属性与随机词缀")
+        if slot == "gloves":
+            layout = self.yellow_accessory_base_area.layout()
+            for idx in range(2, layout.count()):
+                layout.itemAt(idx).widget().hide()
+            combo = self.yellow_accessory_base_combo
+            combo.blockSignals(True)
+            combo.clear()
+            combo.addItem("不限", "")
+            for code, family in crafted_rules.FAMILY.items():
+                base = yellow_accessory_query.BASE_BY_CODE[slot][code]
+                combo.addItem(f"{family} · {blue_weapon_query.base_label(base)}", code)
+            combo.blockSignals(False)
+        self._yellow_base_changed()
+        self._refresh_capabilities("yellow_accessory")
 
     def _refresh_rare_jewel_options(self, *_args) -> None:
         category = self.rare_jewel_category_combo.currentData() or ""
@@ -9040,6 +8598,8 @@ class MainWindow(QMainWindow):
         self._refresh_rare_jewel_add_button()
 
     def show_rare_jewel(self) -> None:
+        self._discard_query()
+        self.current_slug = ""
         self.current_detail = None
         self.current_result = None
         self.current_mode = "rare_jewel"
@@ -9051,14 +8611,14 @@ class MainWindow(QMainWindow):
         self.rare_jewel_category_combo.setCurrentIndex(0)
         self._refresh_rare_jewel_options()
         self.rare_jewel_query_button.setText("开始查价")
-        self.rare_jewel_query_button.setEnabled(
-            not (self.worker and self.worker.isRunning())
-        )
+        self._enable_when_idle(self.rare_jewel_query_button)
         self.rare_jewel_progress_label.setText("")
         self.footer_status.setText("珠宝 · 黄色亮金珠宝")
         self.content_stack.setCurrentWidget(self.rare_jewel_page)
 
     def show_currency(self, payload: dict) -> None:
+        self._discard_query()
+        self.current_slug = ""
         self.current_detail = None
         self.current_result = None
         item_key = payload.get("item_key") or (
@@ -9078,108 +8638,87 @@ class MainWindow(QMainWindow):
             f"{'关键词：' + item['keyword'] if item['keyword'] else '指定类目'}"
         )
         self.currency_query_button.setText("开始查价")
-        self.currency_query_button.setEnabled(
-            not (self.worker and self.worker.isRunning())
-        )
+        self._enable_when_idle(self.currency_query_button)
         self.currency_progress_label.setText("")
         self.footer_status.setText(f"通货 · {item['card']} · {item['label']}")
         self.content_stack.setCurrentWidget(self.currency_page)
 
     def show_detail_view(self) -> None:
-        if self.current_mode == "blue_jewel":
+        # Leaving a running query to edit is distinct from explicit cancel
+        # (which retains a partial result). Do not let a late result reappear.
+        if self.queries.busy:
+            self._discard_query()
+            self.footer_status.setText("正在结束上一查询，可调整条件")
+        elif self.content_stack.currentWidget() is self.result_page:
+            self._discard_query()
+        if self.current_mode == "white_reference":
+            self.content_stack.setCurrentWidget(self.white_reference_page)
+            self.white_reference_query_button.setText("开始查价")
+            self._enable_when_idle(self.white_reference_query_button)
+        elif self.current_mode == "reference":
+            self.content_stack.setCurrentWidget(self.reference_page)
+        elif self.current_mode == "blue_jewel":
             self.content_stack.setCurrentWidget(self.blue_jewel_page)
             self.blue_jewel_query_button.setText("开始查价")
-            self.blue_jewel_query_button.setEnabled(
-                not (self.worker and self.worker.isRunning())
-            )
+            self._enable_when_idle(self.blue_jewel_query_button)
         elif self.current_mode == "rare_jewel":
             self.content_stack.setCurrentWidget(self.rare_jewel_page)
             self.rare_jewel_query_button.setText("开始查价")
-            self.rare_jewel_query_button.setEnabled(
-                not (self.worker and self.worker.isRunning())
-            )
+            self._enable_when_idle(self.rare_jewel_query_button)
         elif self.current_mode == "blue_accessory":
             self.content_stack.setCurrentWidget(self.blue_accessory_page)
             self.blue_accessory_query_button.setText("开始查价")
-            self.blue_accessory_query_button.setEnabled(
-                not (self.worker and self.worker.isRunning())
-            )
+            self._enable_when_idle(self.blue_accessory_query_button)
         elif self.current_mode == "blue_armor":
             self.content_stack.setCurrentWidget(self.blue_armor_page)
             self.blue_armor_query_button.setText("开始查价")
-            self.blue_armor_query_button.setEnabled(
-                not (self.worker and self.worker.isRunning())
-            )
+            self._enable_when_idle(self.blue_armor_query_button)
         elif self.current_mode == "blue_helmet":
             self.content_stack.setCurrentWidget(self.blue_helmet_page)
             self.blue_helmet_query_button.setText("开始查价")
-            self.blue_helmet_query_button.setEnabled(
-                not (self.worker and self.worker.isRunning())
-            )
+            self._enable_when_idle(self.blue_helmet_query_button)
         elif self.current_mode == "blue_weapon":
             self.content_stack.setCurrentWidget(self.blue_weapon_page)
             self.blue_weapon_query_button.setText("开始查价")
-            self.blue_weapon_query_button.setEnabled(
-                not (self.worker and self.worker.isRunning())
-            )
+            self._enable_when_idle(self.blue_weapon_query_button)
         elif self.current_mode == "yellow_accessory":
             self.content_stack.setCurrentWidget(self.yellow_accessory_page)
-            self.yellow_accessory_query_button.setEnabled(
-                not (self.worker and self.worker.isRunning())
-            )
+            self._enable_when_idle(self.yellow_accessory_query_button)
         elif self.current_mode == "crafted":
             self.content_stack.setCurrentWidget(self.yellow_accessory_page)
-            self.yellow_accessory_query_button.setEnabled(
-                not (self.worker and self.worker.isRunning())
-            )
+            self._enable_when_idle(self.yellow_accessory_query_button)
         elif self.current_mode == "small_charm_blue":
             self.content_stack.setCurrentWidget(self.small_charm_page)
             self.small_charm_query_button.setText("开始查价")
-            self.small_charm_query_button.setEnabled(
-                not (self.worker and self.worker.isRunning())
-            )
+            self._enable_when_idle(self.small_charm_query_button)
         elif self.current_mode == "grand_charm_blue":
             self.content_stack.setCurrentWidget(self.grand_charm_page)
             self.grand_charm_query_button.setText("开始查价")
-            self.grand_charm_query_button.setEnabled(
-                not (self.worker and self.worker.isRunning())
-            )
+            self._enable_when_idle(self.grand_charm_query_button)
         elif self.current_mode == "currency":
             self.content_stack.setCurrentWidget(self.currency_page)
             self.currency_query_button.setText("开始查价")
-            self.currency_query_button.setEnabled(
-                not (self.worker and self.worker.isRunning())
-            )
+            self._enable_when_idle(self.currency_query_button)
         elif self.current_mode == "weapon_runeword":
             self.content_stack.setCurrentWidget(self.weapon_runeword_page)
             self.weapon_runeword_query_button.setText("开始查价")
-            self.weapon_runeword_query_button.setEnabled(
-                not (self.worker and self.worker.isRunning())
-            )
+            self._enable_when_idle(self.weapon_runeword_query_button)
         elif self.current_mode == "body_runeword":
             self.content_stack.setCurrentWidget(self.body_runeword_page)
             self.body_runeword_query_button.setText("开始查价")
-            self.body_runeword_query_button.setEnabled(
-                not (self.worker and self.worker.isRunning())
-            )
+            self._enable_when_idle(self.body_runeword_query_button)
         elif self.current_mode == "helmet_runeword":
             self.content_stack.setCurrentWidget(self.helmet_runeword_page)
             self.helmet_runeword_query_button.setText("开始查价")
-            self.helmet_runeword_query_button.setEnabled(
-                not (self.worker and self.worker.isRunning())
-            )
+            self._enable_when_idle(self.helmet_runeword_query_button)
         elif self.current_mode == "shield_runeword":
             self.content_stack.setCurrentWidget(self.shield_runeword_page)
             self.runeword_query_button.setText("开始查价")
-            self.runeword_query_button.setEnabled(
-                not (self.worker and self.worker.isRunning())
-            )
+            self._enable_when_idle(self.runeword_query_button)
         elif self.current_mode == "set_item":
             self.content_stack.setCurrentWidget(self.set_item_page)
             self.set_query_button.setText("开始查价")
-            self.set_query_button.setEnabled(
-                not (self.worker and self.worker.isRunning())
-            )
+            self._enable_when_idle(self.set_query_button)
         elif self.current_mode == "claw_skill":
             self.content_stack.setCurrentWidget(self.claw_page)
             self.claw_query_button.setText("开始查价")
@@ -9187,103 +8726,74 @@ class MainWindow(QMainWindow):
         elif self.current_mode == "dagger_skill":
             self.content_stack.setCurrentWidget(self.dagger_page)
             self.dagger_query_button.setText("开始查价")
-            self.dagger_query_button.setEnabled(
-                not (self.worker and self.worker.isRunning())
-            )
+            self._enable_when_idle(self.dagger_query_button)
         elif self.current_mode == "small_scepter":
             self.content_stack.setCurrentWidget(self.small_scepter_page)
             self.small_scepter_query_button.setText("开始查价")
-            self.small_scepter_query_button.setEnabled(
-                not (self.worker and self.worker.isRunning())
-            )
+            self._enable_when_idle(self.small_scepter_query_button)
         elif self.current_mode == "scepter_skill":
             self.content_stack.setCurrentWidget(self.scepter_page)
             self.scepter_query_button.setText("开始查价")
-            self.scepter_query_button.setEnabled(
-                not (self.worker and self.worker.isRunning())
-            )
+            self._enable_when_idle(self.scepter_query_button)
         elif self.current_mode == "wand_skill":
             self.content_stack.setCurrentWidget(self.wand_page)
             self.wand_query_button.setText("开始查价")
-            self.wand_query_button.setEnabled(
-                not (self.worker and self.worker.isRunning())
-            )
+            self._enable_when_idle(self.wand_query_button)
         elif self.current_mode == "selected_weapon":
             self.content_stack.setCurrentWidget(self.selected_weapon_page)
             self.selected_query_button.setText("开始查价")
-            self.selected_query_button.setEnabled(
-                not (self.worker and self.worker.isRunning())
-            )
+            self._enable_when_idle(self.selected_query_button)
         elif self.current_mode == "polearm_elite":
             self.content_stack.setCurrentWidget(self.polearm_page)
             self.polearm_query_button.setText("开始查价")
-            self.polearm_query_button.setEnabled(
-                not (self.worker and self.worker.isRunning())
-            )
+            self._enable_when_idle(self.polearm_query_button)
         elif self.current_mode == "bow_elite":
             self.content_stack.setCurrentWidget(self.bow_page)
             self.bow_query_button.setText("开始查价")
-            self.bow_query_button.setEnabled(
-                not (self.worker and self.worker.isRunning())
-            )
+            self._enable_when_idle(self.bow_query_button)
         elif self.current_mode == "necro_head":
             self.content_stack.setCurrentWidget(self.necro_head_page)
             self.necro_query_button.setText("开始查价")
-            self.necro_query_button.setEnabled(
-                not (self.worker and self.worker.isRunning())
-            )
+            self._enable_when_idle(self.necro_query_button)
         elif self.current_mode == "warlock_book":
             self.content_stack.setCurrentWidget(self.warlock_book_page)
             self.warlock_query_button.setText("开始查价")
-            self.warlock_query_button.setEnabled(
-                not (self.worker and self.worker.isRunning())
-            )
+            self._enable_when_idle(self.warlock_query_button)
         elif self.current_mode == "paladin_shield":
             self.content_stack.setCurrentWidget(self.paladin_shield_page)
             self.paladin_query_button.setText("开始查价")
-            self.paladin_query_button.setEnabled(
-                not (self.worker and self.worker.isRunning())
-            )
+            self._enable_when_idle(self.paladin_query_button)
         elif self.current_mode == "monarch_shield":
             self.content_stack.setCurrentWidget(self.monarch_shield_page)
             self.monarch_query_button.setText("开始查价")
-            self.monarch_query_button.setEnabled(
-                not (self.worker and self.worker.isRunning())
-            )
+            self._enable_when_idle(self.monarch_query_button)
         elif self.current_mode == "character_body_armor":
             self.content_stack.setCurrentWidget(self.character_body_page)
             self.character_body_query_button.setText("开始查价")
-            self.character_body_query_button.setEnabled(
-                not (self.worker and self.worker.isRunning())
-            )
+            self._enable_when_idle(self.character_body_query_button)
         elif self.current_mode == "mercenary_body_armor":
             self.content_stack.setCurrentWidget(self.body_armor_page)
             self.body_query_button.setText("开始查价")
-            self.body_query_button.setEnabled(
-                not (self.worker and self.worker.isRunning())
-            )
+            self._enable_when_idle(self.body_query_button)
         elif self.current_mode == "druid_helmet":
             self.content_stack.setCurrentWidget(self.druid_helmet_page)
             self.druid_query_button.setText("开始查价")
-            self.druid_query_button.setEnabled(
-                not (self.worker and self.worker.isRunning())
-            )
+            self._enable_when_idle(self.druid_query_button)
         elif self.current_mode == "barbarian_helmet":
             self.content_stack.setCurrentWidget(self.barbarian_helmet_page)
             self.barbarian_query_button.setText("开始查价")
-            self.barbarian_query_button.setEnabled(
-                not (self.worker and self.worker.isRunning())
-            )
+            self._enable_when_idle(self.barbarian_query_button)
         elif self.current_mode == "helmet":
             self.content_stack.setCurrentWidget(self.helmet_page)
             self.helmet_query_button.setText("开始查价")
-            self.helmet_query_button.setEnabled(
-                not (self.worker and self.worker.isRunning())
-            )
+            self._enable_when_idle(self.helmet_query_button)
         else:
             self.content_stack.setCurrentWidget(self.detail_page)
             self.query_button.setText("开始查价")
-            self.query_button.setEnabled(bool(self.current_slug))
+            if self.current_slug:
+                self._enable_when_idle(self.query_button)
+            else:
+                self.query_button.setEnabled(False)
 
     def _refresh_helmet_bounds(self, *_args) -> None:
         if not hasattr(self, "helmet_bounds_label"):
@@ -9313,6 +8823,14 @@ class MainWindow(QMainWindow):
         maximum_edit.setPlaceholderText(str(maximum))
         minimum_edit.setProperty("default_value", str(minimum))
         maximum_edit.setProperty("default_value", str(maximum))
+
+    def _refresh_griffon_bounds(self, *_args):
+        mode = self.state_combos["镶嵌"].currentData()
+        for var in self.current_detail["variable"]:
+            key = var["key"]
+            if key in core.griffon.FIELDS:
+                limits = core.griffon.bounds(key, var["minimum"], var["maximum"], mode)
+                self._set_defense_placeholders(*self.variable_inputs[key], *limits)
 
     def _refresh_implicit_defense_bounds(self, *_args) -> None:
         detail = self.current_detail or {}
@@ -9391,15 +8909,6 @@ class MainWindow(QMainWindow):
             maximum,
         )
 
-    def _refresh_bow_skill_input(self, *_args) -> None:
-        if not hasattr(self, "bow_amazon_skill_check"):
-            return
-        code = self.bow_base_combo.currentData() or ""
-        enabled = code in bow_query.AMAZON_SKILL_CODES
-        self.bow_amazon_skill_check.setEnabled(enabled)
-        if not enabled:
-            self.bow_amazon_skill_check.setChecked(False)
-
     def _refresh_selected_weapon_inputs(self, *_args) -> None:
         if not hasattr(self, "selected_base_combo"):
             return
@@ -9408,24 +8917,32 @@ class MainWindow(QMainWindow):
             self.selected_weapon_kind == "长矛"
             and code in selected_weapon_query.AMAZON_SPEAR_CODES
         )
+        self.selected_amazon_skill_check.setVisible(amazon_enabled)
         self.selected_amazon_skill_check.setEnabled(amazon_enabled)
         if not amazon_enabled:
             self.selected_amazon_skill_check.setChecked(False)
-        if code in selected_weapon_query.NO_ETHEREAL_CODES:
-            self.selected_form_combo.setCurrentIndex(
-                self.selected_form_combo.findData("有形")
-            )
-            self.selected_form_combo.setEnabled(False)
-        else:
-            self.selected_form_combo.setEnabled(True)
+        no_eth = code in selected_weapon_query.NO_ETHEREAL_CODES
+        i = self.selected_form_combo.findData('无形')
+        if i >= 0:self.selected_form_combo.model().item(i).setEnabled(not no_eth)
+        if no_eth:
+            self.selected_form_combo.setCurrentIndex(self.selected_form_combo.findData('有形'))
+        self.selected_form_combo.setEnabled(True)
+        if self.current_mode == "selected_weapon":
+            n=len(selected_weapon_query.BY_KIND[self.selected_weapon_kind])
+            alias={"ame":" · 别名：女杰长枪 / 女族长之长矛","amd":" · 别名：女杰长矛 / 女族长之矛"}.get(code,"")
+            self.detail_meta.setText(f"白色武器 · {n}种精选底材 · 形态/孔数/ED/AR/DUR"+alias)
 
     def _refresh_claw_query_button(self) -> None:
         if not hasattr(self, "claw_query_button"):
             return
-        self.claw_query_button.setEnabled(
-            not (self.worker and self.worker.isRunning())
-            and bool(self.claw_skill_editor.rows)
-        )
+        low = claw_query.is_low_claw(self.claw_base_combo.currentData() or '')
+        if low and self.claw_skill_editor.rows:
+            self.claw_skill_editor.clear_conditions()
+        self.claw_skill_editor.setVisible(not low)
+        self.claw_skill_editor.setEnabled(not low)
+        self.claw_skill_label.setVisible(not low)
+        self.claw_skill_label.setText('技能词条（1–3条）')
+        self.claw_query_button.setEnabled(self._can_start_query() and (low or bool(self.claw_skill_editor.rows)))
 
     def _refresh_wand_route(self, *_args) -> None:
         if not hasattr(self, "wand_skill_1_edit"):
@@ -9467,8 +8984,96 @@ class MainWindow(QMainWindow):
             self.scepter_skill_1_edit.setText("3")
             self.scepter_skill_2_edit.setText("0")
             self.scepter_socket_5_check.setVisible(True)
+        self.scepter_skill_2_label.hide();self.scepter_skill_2_edit.hide()
+        white_forms.reset(self,'scepter')
+        white_forms.refresh(self,'scepter')
+
+    def _install_capability_controls(self):
+        self._capability_choices = {}
+        self._capability_check_labels = {}
+        for prefix in ("blue_armor","blue_helmet","blue_weapon","yellow_accessory","polearm","selected","wand","small_scepter","claw","dagger","scepter","body","character_body","paladin_shield"):
+            combo = getattr(self,prefix + "_base_combo",None)
+            if combo is not None:
+                combo.currentIndexChanged.connect(lambda _index,p=prefix:self._refresh_capabilities(p))
+
+    def _cap_codes(self, prefix):
+        if prefix == "bow":
+            return (self.bow_base_code,) if self.bow_base_code else tuple(bow_query.STAFFS if self.staff_mode else bow_query.ELITE_BY_CODE)
+        combo = getattr(self,prefix + "_base_combo")
+        selected = combo.currentData()
+        if isinstance(selected,str) and selected:
+            if prefix == "claw" and selected == claw_query.FAST_BASE_CODE:
+                return tuple(claw_query.PRIORITY_CODES)
+            return (selected,)
+        return tuple(combo.itemData(i) for i in range(combo.count()) if isinstance(combo.itemData(i),str) and combo.itemData(i) in caps.ROWS)
+
+    def _restrict_capability_combo(self, combo, allowed, fallback_index=0):
+        original = self._capability_choices.setdefault(combo,tuple((combo.itemText(i),combo.itemData(i)) for i in range(combo.count())))
+        choices = tuple((label,value) for label,value in original if allowed(value))
+        if choices == tuple((combo.itemText(i),combo.itemData(i)) for i in range(combo.count())):
+            return
+        previous = combo.currentData()
+        blocked = combo.blockSignals(True)
+        combo.clear()
+        for label,value in choices: combo.addItem(label,value)
+        index = combo.findData(previous)
+        combo.setCurrentIndex(index if index >= 0 else fallback_index)
+        combo.blockSignals(blocked)
+
+    def _refresh_capabilities(self,prefix):
+        if not hasattr(self,"_capability_choices"): return
+        codes = self._cap_codes(prefix)
+        quality = "crafted" if prefix == "yellow_accessory" and self.current_crafted_mode else "yellow" if prefix == "yellow_accessory" else "blue" if prefix.startswith("blue_") else "white"
+        slot = self.current_yellow_accessory_slot if prefix == "yellow_accessory" else ""
+        cap = caps.union_socket_cap(codes,quality,slot)
+        sockets = getattr(self,prefix + "_socket_combo",None)
+        if sockets is not None:
+            self._restrict_capability_combo(sockets,lambda value:not isinstance(value,int) or cap is None or value <= cap)
+            sockets.setToolTip("底材许可上限：" + (str(cap)+"孔" if cap is not None else "未确认"))
+            label = getattr(self,prefix+"_socket_label",None)
+            if label is not None:
+                # Non-socketable gear has no user-selectable socket condition.
+                visible = cap != 0 and quality != "crafted"
+                sockets.setVisible(visible);label.setVisible(visible)
+                if not visible:sockets.setCurrentIndex(0)
+        checks = getattr(self,prefix + "_socket_checks",None)
+        if checks is None:
+            checks = [getattr(self,prefix+f"_socket_{n}_check",None) for n in range(7)]
+        for n,checkbox in enumerate(checks):
+            if checkbox is None:continue
+            original=self._capability_check_labels.setdefault(checkbox,checkbox.text())
+            if n==0 and cap is not None and "任务" in original:
+                import re
+                task=re.search(r"任务(\d+)孔",original)
+                checkbox.setText(f"0孔（底材上限{cap}孔）" if task and int(task.group(1))>cap else original)
+            valid = cap is None or n <= cap
+            if not valid:checkbox.setChecked(False)
+            checkbox.setEnabled(valid)
+            if prefix != "scepter":checkbox.setVisible(valid)
+        form = getattr(self,prefix + "_form_combo",None)
+        if form is not None and prefix in {"blue_armor","blue_helmet","blue_weapon","yellow_accessory"}:
+            allow = caps.union_allows_ethereal(codes,quality)
+            if prefix in {"blue_weapon","yellow_accessory"}:
+                category = self.current_blue_weapon_category if prefix=="blue_weapon" else self.current_yellow_weapon_category
+                if category in {"弓","十字弓"}:allow=False
+            self._restrict_capability_combo(form,lambda value:value != "无形" or allow)
+        white_forms.refresh(self,prefix)
+
+    def _reset_static_editor(self, page):
+        for widget, value in self._static_editor_defaults.get(page, ()):
+            if isinstance(widget, QLineEdit):
+                widget.setText(value)
+            elif isinstance(widget, QCheckBox):
+                widget.setChecked(value)
+            else:
+                self._select_combo_data(widget,value)
 
     def show_helmet_search(self) -> None:
+        self._discard_query()
+        white_forms.reset_extras(self,'helmet')
+        self.current_slug = ""
+        self.current_mode = "helmet"
+        self._reset_static_editor(self.helmet_page)
         self.current_detail = None
         self.current_result = None
         self.query_button.setEnabled(False)
@@ -9479,30 +9084,50 @@ class MainWindow(QMainWindow):
         self.footer_status.setText("白色底材 · 精华通用头盔查询")
         self.content_stack.setCurrentWidget(self.helmet_page)
         self._refresh_helmet_bounds()
+        self.helmet_socket_combo.setCurrentIndex(0)
 
     def show_barbarian_helmet_search(self) -> None:
+        self._discard_query()
+        white_forms.reset_extras(self,'barbarian')
+        self.barbarian_base_combo.setCurrentIndex(0)
+        self.current_slug = ""
+        self.current_mode = "barbarian_helmet"
+        self.barbarian_skill_editor.clear_conditions()
+        self._reset_static_editor(self.barbarian_helmet_page)
         self.current_detail = None
         self.current_result = None
         self.query_button.setEnabled(False)
-        self.detail_title.setText("野蛮人头盔 · 5BO底材")
+        self.detail_title.setText("野蛮人头盔 · 技能底材")
         self.detail_meta.setText(
-            "白色底材 · 基础3BO · 当前无孔或天然3孔"
+            "白色底材 · 可选基础3BO及其他技能 · 当前无孔或天然3孔"
         )
-        self.footer_status.setText("白色底材 · 野蛮人5BO头盔查询")
+        self.footer_status.setText("白色底材 · 野蛮人头盔技能查询")
         self.content_stack.setCurrentWidget(self.barbarian_helmet_page)
+        self.barbarian_skill_editor.clear_conditions()
 
     def show_druid_helmet_search(self) -> None:
+        self._discard_query()
+        white_forms.reset_extras(self,'druid')
+        self.druid_base_combo.setCurrentIndex(0)
+        self.current_slug = ""
+        self.current_mode = "druid_helmet"
+        self._reset_static_editor(self.druid_helmet_page)
         self.current_detail = None
         self.current_result = None
         self.query_button.setEnabled(False)
-        self.detail_title.setText("德鲁伊头盔 · 候选技能试验版")
+        self.detail_title.setText("德鲁伊头盔 · 职业+3技能")
         self.detail_meta.setText(
-            "白色底材 · 当前候选来自 DD373 已观察 +3 技能，尚未补全 staffmod 表"
+            "白色底材 · 完整职业技能，历史样本仅作参考"
         )
         self.footer_status.setText("白色底材 · 德鲁伊头盔候选技能查询")
         self.content_stack.setCurrentWidget(self.druid_helmet_page)
 
     def show_body_armor_search(self) -> None:
+        self._discard_query()
+        white_forms.reset_extras(self,'body')
+        self.current_slug = ""
+        self.current_mode = "mercenary_body_armor"
+        self._reset_static_editor(self.body_armor_page)
         self.current_detail = None
         self.current_result = None
         self.query_button.setEnabled(False)
@@ -9517,9 +9142,16 @@ class MainWindow(QMainWindow):
             self.body_socket_4_check,
         ):
             checkbox.setChecked(False)
+        self._refresh_capabilities("body")
         self.content_stack.setCurrentWidget(self.body_armor_page)
+        white_forms.reset(self,'body')
+        white_forms.refresh(self,'body')
 
     def show_character_body_search(self) -> None:
+        self._discard_query()
+        self.current_slug = ""
+        self.current_mode = "character_body_armor"
+        self._reset_static_editor(self.character_body_page)
         self.current_detail = None
         self.current_result = None
         self.query_button.setEnabled(False)
@@ -9534,9 +9166,17 @@ class MainWindow(QMainWindow):
             self.character_body_socket_4_check,
         ):
             checkbox.setChecked(False)
+        self._refresh_capabilities("character_body")
         self.content_stack.setCurrentWidget(self.character_body_page)
+        white_forms.reset(self,'character_body')
+        white_forms.refresh(self,'character_body')
 
     def show_monarch_shield_search(self) -> None:
+        self._discard_query()
+        white_forms.reset_extras(self,'monarch')
+        self.current_slug = ""
+        self.current_mode = "monarch_shield"
+        self._reset_static_editor(self.monarch_shield_page)
         self.current_detail = None
         self.current_result = None
         self.query_button.setEnabled(False)
@@ -9553,8 +9193,15 @@ class MainWindow(QMainWindow):
             checkbox.setChecked(False)
         self.content_stack.setCurrentWidget(self.monarch_shield_page)
         self._refresh_monarch_bounds()
+        white_forms.reset(self,'monarch')
+        white_forms.refresh(self,'monarch')
 
     def show_paladin_shield_search(self) -> None:
+        self._discard_query()
+        white_forms.reset_extras(self,'paladin_shield')
+        self.current_slug = ""
+        self.current_mode = "paladin_shield"
+        self._reset_static_editor(self.paladin_shield_page)
         self.current_detail = None
         self.current_result = None
         self.query_button.setEnabled(False)
@@ -9569,13 +9216,22 @@ class MainWindow(QMainWindow):
             self.paladin_socket_4_check,
         ):
             checkbox.setChecked(False)
+        self._refresh_capabilities("paladin_shield")
         self.content_stack.setCurrentWidget(self.paladin_shield_page)
+        white_forms.reset(self,'paladin_shield')
+        white_forms.refresh(self,'paladin_shield')
 
     def show_warlock_book_search(self) -> None:
+        self._discard_query()
+        white_forms.reset_extras(self,'warlock')
+        self.warlock_base_combo.setCurrentIndex(0)
+        self.current_slug = ""
+        self.current_mode = "warlock_book"
+        self._reset_static_editor(self.warlock_book_page)
         self.current_detail = None
         self.current_result = None
         self.query_button.setEnabled(False)
-        self.detail_title.setText("术士书 · 核心技能试验版")
+        self.detail_title.setText("术士书 · 职业+3技能")
         self.detail_meta.setText(
             "白色底材 · 15种书类底材 · 核心+3技能 · 最多2孔"
         )
@@ -9583,36 +9239,55 @@ class MainWindow(QMainWindow):
         self.content_stack.setCurrentWidget(self.warlock_book_page)
 
     def show_necro_head_search(self) -> None:
+        self._discard_query()
+        white_forms.reset_extras(self,'necro')
+        self.necro_base_combo.setCurrentIndex(0)
+        self.current_slug = ""
+        self.current_mode = "necro_head"
+        self._reset_static_editor(self.necro_head_page)
         self.current_detail = None
         self.current_result = None
         self.query_button.setEnabled(False)
-        self.detail_title.setText("死灵首级 · 核心技能试验版")
+        self.detail_title.setText("死灵首级 · 职业+3技能")
         self.detail_meta.setText(
-            "白色底材 · 12种核心技能候选 · 法球类副手 · 最多2孔"
+            "白色底材 · 30项职业技能 · 最多2孔"
         )
         self.footer_status.setText("白色底材 · 死灵首级核心技能查询")
         self.content_stack.setCurrentWidget(self.necro_head_page)
 
-    def show_bow_search(self, base_code: str = "") -> None:
-        self.current_detail = None
-        self.current_result = None
+    def show_bow_search(self, base_code: str = "", *, staff=False) -> None:
+        self._discard_query()
+        self.current_slug = ""
+        self.current_detail = self.current_result = None
+        self.current_mode = "bow_elite"
         self.query_button.setEnabled(False)
-        self.detail_title.setText("精华弓底材")
-        self.detail_meta.setText(
-            "白色武器 · 女杰/女族长弓与大院长/仕女长之弓"
-        )
-        self.footer_status.setText("白色武器 · 精华弓底材查询")
-        if base_code:
-            index = self.bow_base_combo.findData(base_code)
-            if index >= 0:
-                self.bow_base_combo.setCurrentIndex(index)
-        else:
-            self.bow_base_combo.setCurrentIndex(0)
-        for checkbox in self.bow_socket_checks:
-            checkbox.setChecked(False)
+        self.staff_mode = staff or base_code in bow_query.STAFFS
+        self.bow_base_code = base_code
+        self.staff_panel.clear_conditions()
+        self.staff_panel.setVisible(self.staff_mode)
+        self.bow_amazon_skill_check.setChecked(False)
+        self.bow_amazon_skill_check.setVisible(base_code in bow_query.AMAZON_SKILL_CODES)
+        for edit in (self.bow_ar_min_edit,self.bow_ar_max_edit,self.bow_ed_min_edit,self.bow_ed_max_edit):
+            edit.clear()
+        title = "双手法杖" if self.staff_mode else "精华弓"
+        bases = bow_query.STAFFS if self.staff_mode else bow_query.ELITE_BY_CODE
+        name = bases[base_code]["name"] if base_code else "不限"
+        self.detail_title.setText(f"{title} · {name}")
+        self.detail_meta.setText("白色武器"+{"amb":" · 别名：女杰之弓 / 女族长之弓（女族长）","amc":" · 别名：大院长之弓 / 主母之弓（大院长）"}.get(base_code,""))
+        self.bow_intro.setText(f"底材 · {name}" + ("   最多添加 3 个技能，按等级精确匹配" if self.staff_mode else ""))
+        self.footer_status.setText(title+"底材查询")
+        self.bow_socket_combo.setCurrentIndex(0)
+        self._refresh_capabilities("bow")
         self.content_stack.setCurrentWidget(self.bow_page)
+        white_forms.reset_extras(self,'bow')
+        self.bow_form_combo.setCurrentIndex(0)
+        white_forms.refresh(self,'bow')
 
     def show_polearm_search(self, base_code: str = "") -> None:
+        self._discard_query()
+        self.current_slug = ""
+        self.current_mode = "polearm_elite"
+        self._reset_static_editor(self.polearm_page)
         self.current_detail = None
         self.current_result = None
         self.query_button.setEnabled(False)
@@ -9629,13 +9304,23 @@ class MainWindow(QMainWindow):
             self.polearm_base_combo.setCurrentIndex(0)
         for checkbox in self.polearm_socket_checks:
             checkbox.setChecked(False)
+        self._refresh_capabilities("polearm")
+        self.polearm_base_combo.setEnabled(not bool(base_code))
+        self.polearm_base_combo.setToolTip('已由左侧具体底材确定；选左侧分类可更换' if base_code else '')
         self.content_stack.setCurrentWidget(self.polearm_page)
+        white_forms.reset(self,'polearm')
+        white_forms.refresh(self,'polearm')
+        white_forms.reset_extras(self,'polearm')
 
     def show_selected_weapon_search(
         self,
         weapon_kind: str,
         base_code: str = "",
     ) -> None:
+        self._discard_query()
+        self.current_slug = ""
+        self.current_mode = "selected_weapon"
+        self._reset_static_editor(self.selected_weapon_page)
         self.current_detail = None
         self.current_result = None
         self.selected_weapon_kind = weapon_kind
@@ -9643,7 +9328,7 @@ class MainWindow(QMainWindow):
         self.detail_title.setText(f"{weapon_kind} · 精选武器底材")
         selected = selected_weapon_query.BY_KIND[weapon_kind]
         self.detail_meta.setText(
-            f"白色武器 · {len(selected)}种精选底材 · 形态/孔数/ED/AR"
+            f"白色武器 · {len(selected)}种精选底材 · 形态/孔数/ED/AR/DUR" + {"ame":" · 别名：女杰长枪 / 女族长之长矛","amd":" · 别名：女杰长矛 / 女族长之矛"}.get(base_code,"")
         )
         self.footer_status.setText(f"白色武器 · 精选{weapon_kind}查询")
 
@@ -9676,9 +9361,18 @@ class MainWindow(QMainWindow):
         for checkbox in self.selected_socket_checks:
             checkbox.setChecked(False)
         self._refresh_selected_weapon_inputs()
+        self._refresh_capabilities("selected")
+        self.selected_base_combo.setEnabled(not bool(base_code))
+        self.selected_base_combo.setToolTip('已由左侧具体底材确定；选左侧分类可更换' if base_code else '')
         self.content_stack.setCurrentWidget(self.selected_weapon_page)
+        white_forms.reset(self,'selected')
+        white_forms.refresh(self,'selected')
+        white_forms.reset_extras(self,'selected')
 
     def show_wand_search(self, base_code: str = "") -> None:
+        self._discard_query()
+        self.current_slug = ""
+        self.current_mode = "wand_skill"
         self.current_detail = None
         self.current_result = None
         self.query_button.setEnabled(False)
@@ -9694,23 +9388,48 @@ class MainWindow(QMainWindow):
         )
         self.wand_skill_combo.setCurrentIndex(0)
         self._refresh_wand_route()
+        self._refresh_capabilities("wand")
+        self.wand_base_combo.setEnabled(not bool(base_code))
+        self.wand_base_combo.setToolTip('已由左侧具体底材确定；选左侧分类可更换' if base_code else '')
         self.content_stack.setCurrentWidget(self.wand_page)
+        white_forms.reset(self,'wand')
+        white_forms.refresh(self,'wand')
+        white_forms.reset_extras(self,'wand')
+        self.wand_form_combo.setCurrentIndex(0)
+        white_forms.refresh(self,'wand')
 
-    def show_scepter_search(self) -> None:
+    def show_scepter_search(self, base_code: str = "") -> None:
+        self._discard_query()
+        self.current_slug = ""
+        self.current_mode = "scepter_skill"
+        self._reset_static_editor(self.scepter_page)
+        self.scepter_base_combo.setCurrentIndex(max(0,self.scepter_base_combo.findData(base_code)))
+        self.scepter_base_combo.setEnabled(not bool(base_code))
         self.current_detail = None
         self.current_result = None
         self.query_button.setEnabled(False)
-        self.detail_title.setText("权杖 · 祝福之锤/天堂之拳")
+        self.detail_title.setText("权杖 · 自定义技能")
         self.detail_meta.setText(
-            "白色武器 · 仅战争权杖/神圣权杖/使者杖 · 简化技能与孔数查询"
+            "白色武器 · 仅战争权杖/神圣权杖/使者杖 · 三系技能与孔数查询"
         )
         self.footer_status.setText("白色武器 · 权杖技能底材查询")
-        self.scepter_route_combo.setCurrentIndex(0)
+        self.scepter_route_combo.setCurrentIndex(self.scepter_route_combo.findData("自定义技能"))
         self.scepter_form_combo.setCurrentIndex(0)
         self._refresh_scepter_route()
+        self._refresh_capabilities("scepter")
         self.content_stack.setCurrentWidget(self.scepter_page)
+        white_forms.reset(self,'scepter')
+        white_forms.refresh(self,'scepter')
+        white_forms.reset_extras(self,'scepter')
+        self.scepter_skill_editor.clear_conditions()
 
-    def show_small_scepter_search(self) -> None:
+    def show_small_scepter_search(self, base_code: str = "") -> None:
+        self._discard_query()
+        self.current_slug = ""
+        self.current_mode = "small_scepter"
+        self._reset_static_editor(self.small_scepter_page)
+        self.small_scepter_base_combo.setCurrentIndex(max(0,self.small_scepter_base_combo.findData(base_code)))
+        self.small_scepter_base_combo.setEnabled(not bool(base_code))
         self.current_detail = None
         self.current_result = None
         self.query_button.setEnabled(False)
@@ -9719,30 +9438,50 @@ class MainWindow(QMainWindow):
             "白色武器 · 大权杖/圣水礼杖/炽天使杖 · 通用底材属性"
         )
         self.footer_status.setText("白色武器 · 最大3孔权杖查询")
-        self.small_scepter_base_combo.setCurrentIndex(0)
         self.small_scepter_form_combo.setCurrentIndex(0)
         for checkbox in self.small_scepter_socket_checks:
             checkbox.setChecked(False)
+        self._refresh_capabilities("small_scepter")
         self.content_stack.setCurrentWidget(self.small_scepter_page)
+        white_forms.reset(self,'small_scepter')
+        white_forms.refresh(self,'small_scepter')
+        self.small_scepter_skill_editor.clear_conditions()
 
-    def show_dagger_search(self) -> None:
+    def show_dagger_search(self, base_code: str = "") -> None:
+        self._discard_query()
+        self.current_slug = ""
+        self.current_mode = "dagger_skill"
+        self._reset_static_editor(self.dagger_page)
         self.current_detail = None
         self.current_result = None
         self.query_button.setEnabled(False)
-        self.detail_title.setText("匕首 · +3深渊技能底材")
+        self.detail_title.setText("匕首 · 自定义技能底材")
         self.detail_meta.setText(
             "白色武器 · 6种最大3孔匕首 · 0/3孔 · 技能与形态筛选"
         )
         self.footer_status.setText("白色武器 · 匕首技能底材查询")
-        self.dagger_base_combo.setCurrentIndex(0)
+        idx = self.dagger_base_combo.findData(base_code)
+        self.dagger_base_combo.setCurrentIndex(max(0,idx))
+        self.dagger_base_combo.setEnabled(not bool(base_code))
+        self.dagger_base_combo.setToolTip("由具体底材入口确定；选择分类可更换" if base_code else "")
         self.dagger_abyss_edit.setText("3")
         self.dagger_chain_edit.setText("0")
         self.dagger_form_combo.setCurrentIndex(0)
         self.dagger_socket_0_check.setChecked(False)
         self.dagger_socket_3_check.setChecked(False)
+        self._refresh_capabilities("dagger")
         self.content_stack.setCurrentWidget(self.dagger_page)
+        white_forms.reset(self,'dagger')
+        white_forms.refresh(self,'dagger')
+        white_forms.reset_extras(self,'dagger')
+        self.dagger_skill_editor.clear_conditions()
 
     def show_claw_search(self, base_code: str = "") -> None:
+        self._discard_query()
+        self.current_slug = ""
+        self.current_mode = "claw_skill"
+        self._reset_static_editor(self.claw_page)
+        self.claw_skill_editor.clear_conditions()
         self.current_detail = None
         self.current_result = None
         for index in range(self.realm_combo.count()):
@@ -9762,12 +9501,18 @@ class MainWindow(QMainWindow):
         self.footer_status.setText("白色武器 · 爪子多技能词条查询")
         index = self.claw_base_combo.findData(base_code)
         self.claw_base_combo.setCurrentIndex(index if index >= 0 else 0)
+        self.claw_base_combo.setEnabled(not bool(base_code))
+        self.claw_base_combo.setToolTip("左侧具体底材已锁定；选择不限可更换" if base_code else "")
         self.claw_form_combo.setCurrentIndex(0)
         self.claw_socket_0_check.setChecked(False)
         self.claw_socket_3_check.setChecked(False)
         self.claw_progress_label.setText("")
+        self._refresh_capabilities("claw")
         self.content_stack.setCurrentWidget(self.claw_page)
         self._refresh_claw_query_button()
+        white_forms.reset(self,'claw')
+        white_forms.refresh(self,'claw')
+        white_forms.reset_extras(self,'claw')
 
     def _clear_set_variable_rows(self) -> None:
         while self.set_variable_layout.count():
@@ -9782,6 +9527,8 @@ class MainWindow(QMainWindow):
                         child.widget().deleteLater()
 
     def show_set_item(self, item_key: str) -> None:
+        self._discard_query()
+        self.current_slug = ""
         self.current_detail = None
         self.current_result = None
         self.current_mode = "set_item"
@@ -9935,11 +9682,7 @@ class MainWindow(QMainWindow):
             skills = class_offhand_query.FAMILIES[
                 "warlock_book"
             ]["candidate_names"]
-        self.runeword_skill_combo.clear()
-        self.runeword_skill_combo.addItem("不限", "不限")
-        for skill in skills:
-            self.runeword_skill_combo.addItem(skill, skill)
-        self.runeword_skill_combo.setEnabled(bool(skills))
+        self.runeword_skill_combo.set_choices([(skill, skill, group_for(skill,family_hint="necromancer" if selected_type=="necro_head" else "warlock")) for skill in skills])
         self.runeword_skill_container.setVisible(
             runeword["key"] == "splendor"
             and selected_type in {"necro_head", "warlock_book"}
@@ -9974,6 +9717,8 @@ class MainWindow(QMainWindow):
                         child.widget().deleteLater()
 
     def show_shield_runeword(self, runeword_key: str) -> None:
+        self._discard_query()
+        self.current_slug = ""
         self.current_detail = None
         self.current_result = None
         self.current_mode = "shield_runeword"
@@ -10069,16 +9814,13 @@ class MainWindow(QMainWindow):
             )
         self.helmet_runeword_base_combo.blockSignals(False)
 
-        self.helmet_runeword_skill_combo.clear()
-        self.helmet_runeword_skill_combo.addItem("不限", "不限")
         if selected_type == "barbarian":
             skills = helmet_runeword_query.BARBARIAN_SKILLS
         elif selected_type == "druid":
             skills = helmet_runeword_query.DRUID_SKILLS
         else:
             skills = ()
-        for skill in skills:
-            self.helmet_runeword_skill_combo.addItem(skill, skill)
+        self.helmet_runeword_skill_combo.set_choices([(skill, skill, group_for(skill,family_hint=selected_type)) for skill in skills])
         self.helmet_runeword_skill_container.setVisible(bool(skills))
         self._refresh_helmet_runeword_defense()
 
@@ -10110,6 +9852,8 @@ class MainWindow(QMainWindow):
                         child.widget().deleteLater()
 
     def show_helmet_runeword(self, runeword_key: str) -> None:
+        self._discard_query()
+        self.current_slug = ""
         self.current_detail = None
         self.current_result = None
         self.current_mode = "helmet_runeword"
@@ -10204,6 +9948,8 @@ class MainWindow(QMainWindow):
                         child.widget().deleteLater()
 
     def show_body_runeword(self, runeword_key: str) -> None:
+        self._discard_query()
+        self.current_slug = ""
         self.current_detail = None
         self.current_result = None
         self.current_mode = "body_runeword"
@@ -10296,6 +10042,19 @@ class MainWindow(QMainWindow):
                 base["base_code"],
             )
         self.weapon_runeword_base_combo.blockSignals(False)
+        self._on_runeword_base_change()
+
+    def _on_runeword_base_change(self, *_args):
+        code = self.weapon_runeword_base_combo.currentData()
+        if hasattr(self,"_capability_choices"):
+            allowed = weapon_runeword_query.allowed_base_rows(self.current_weapon_runeword_key,self.weapon_runeword_kind_combo.currentData() or "不限",code or "")
+            can_eth = caps.union_allows_ethereal([base["base_code"] for base in allowed],"white")
+            self._restrict_capability_combo(self.weapon_runeword_form_combo,lambda value:value!="无形" or can_eth)
+        supported = rules.item_type(claw_query.ALL_BASES.get(code, {})) != "h2h"
+        self.weapon_runeword_claw_skill_container.setEnabled(supported)
+        if not supported:
+            self.weapon_runeword_claw_tree_combo.setCurrentIndex(0)
+            self.weapon_runeword_claw_skill_combo.setCurrentIndex(0)
 
     def _refresh_weapon_runeword_claw_skills(self, *_args) -> None:
         self.weapon_runeword_claw_skill_combo.blockSignals(True)
@@ -10319,6 +10078,8 @@ class MainWindow(QMainWindow):
                         child.widget().deleteLater()
 
     def show_weapon_runeword(self, runeword_key: str) -> None:
+        self._discard_query()
+        self.current_slug = ""
         self.current_detail = None
         self.current_result = None
         self.current_mode = "weapon_runeword"
@@ -10422,6 +10183,7 @@ class MainWindow(QMainWindow):
         self.content_stack.setCurrentWidget(self.weapon_runeword_page)
 
     def show_item(self, slug: str) -> None:
+        self._discard_query()
         self.current_slug = slug
         self.current_mode = "equipment"
         detail = core.item_detail(slug)
@@ -10429,7 +10191,7 @@ class MainWindow(QMainWindow):
         self.current_result = None
         self._clear_detail()
         self.content_stack.setCurrentWidget(self.detail_page)
-        self.query_button.setEnabled(True)
+        self._enable_when_idle(self.query_button)
         self.query_button.setText("开始查价")
 
         self.detail_title.setText(detail["name"])
@@ -10445,6 +10207,7 @@ class MainWindow(QMainWindow):
         )
 
         fixed_box, fixed_layout = self._new_block("fixedBlock")
+        fixed_title=QLabel("固定词条");fixed_title.setObjectName("panelSubTitle");fixed_layout.addWidget(fixed_title)
         if detail["fixed"]:
             text = QLabel("\n".join("• " + value for value in detail["fixed"]))
             text.setWordWrap(True)
@@ -10461,6 +10224,7 @@ class MainWindow(QMainWindow):
         variable_outer.addLayout(variable_layout)
         variable_layout.setContentsMargins(12, 9, 12, 9)
         variable_layout.setSpacing(5)
+        var_title=QLabel("可变词条");var_title.setObjectName("panelSubTitle");variable_layout.addWidget(var_title)
         counted_variables = [row for row in detail["variable"] if row["counted"]]
         if not detail["variable"]:
             variable_layout.addWidget(QLabel("无可变词条"))
@@ -10512,8 +10276,19 @@ class MainWindow(QMainWindow):
 
         if detail["groups"]:
             mutex_box, mutex_layout = self._new_block("mutexBlock")
+            mutex_title=QLabel("互斥词条");mutex_title.setObjectName("panelSubTitle");mutex_layout.addWidget(mutex_title)
             for row_index, group in enumerate(detail["groups"]):
-                combo = QComboBox()
+                grouped = any(option.get("group") for option in group["options"])
+                if grouped:
+                    tree_combo = QComboBox()
+                    row_layout = QHBoxLayout()
+                    row_layout.addWidget(QLabel("技能系"))
+                    row_layout.addWidget(tree_combo, 1)
+                    row_layout.addWidget(QLabel("具体技能"))
+                    combo = GroupedSkillCombo(tree_combo)
+                    all_choices = []
+                else:
+                    combo = QComboBox()
                 option_summary = " / ".join(
                     option.get("display") or option.get("name") or ""
                     for option in group["options"]
@@ -10526,10 +10301,9 @@ class MainWindow(QMainWindow):
                 ]
                 if len(visible_options) > 8:
                     option_summary = f"{len(visible_options)} 个可选技能"
-                combo.addItem(
-                    f"组 {row_index + 1} · 不限（{option_summary}）",
-                    None,
-                )
+                unlimited = (f"组 {row_index + 1} · 不限（{option_summary}）", None)
+                if not grouped:
+                    combo.addItem(*unlimited)
                 selected_index = 0
                 current_group = ""
                 for option in group["options"]:
@@ -10538,7 +10312,7 @@ class MainWindow(QMainWindow):
                     if option_name == "任意":
                         continue
                     option_group = option.get("group") or ""
-                    if option_group and option_group != current_group:
+                    if not grouped and option_group and option_group != current_group:
                         combo.addItem(f"── {option_group} ──", None)
                         combo.model().item(combo.count() - 1).setEnabled(False)
                         current_group = option_group
@@ -10551,15 +10325,20 @@ class MainWindow(QMainWindow):
                             label = f"{display}（{minimum}–{maximum}）"
                     else:
                         label = display
-                    combo.addItem(label, {
-                        "name": option_name,
-                        "minimum": minimum,
-                        "maximum": maximum,
-                    })
-                    if option["default"]:
-                        selected_index = combo.count() - 1
-                combo.setCurrentIndex(selected_index)
-                mutex_layout.addWidget(combo)
+                    value = {"name": option_name, "minimum": minimum, "maximum": maximum}
+                    if grouped:
+                        all_choices.append((label, value, option_group or "其他选项"))
+                    else:
+                        combo.addItem(label, value)
+                        if option["default"]:
+                            selected_index = combo.count() - 1
+                if grouped:
+                    combo.set_choices(all_choices, unlimited)
+                    row_layout.addWidget(combo, 2)
+                    mutex_layout.addLayout(row_layout)
+                else:
+                    combo.setCurrentIndex(selected_index)
+                    mutex_layout.addWidget(combo)
 
                 value_container = QWidget()
                 value_row = QHBoxLayout(value_container)
@@ -10588,13 +10367,18 @@ class MainWindow(QMainWindow):
 
         if detail["states"]:
             state_box, state_layout = self._new_block("stateBlock")
+            state_title=QLabel("装备状态");state_title.setObjectName("panelSubTitle");state_layout.addWidget(state_title)
             state_row = QHBoxLayout()
             state_row.setSpacing(8)
             for state in detail["states"]:
                 key = state.get("key") or "状态"
                 state_row.addWidget(QLabel(key))
                 combo = QComboBox()
-                if key == "打孔" and detail.get("socket_locked"):
+                if key == "镶嵌" and detail.get("slug") == "griffons-eye":
+                    for option in ("未镶嵌", "已镶嵌", "不限"):
+                        combo.addItem(option, option)
+                    combo.currentIndexChanged.connect(self._refresh_griffon_bounds)
+                elif key == "打孔" and detail.get("socket_locked"):
                     combo.addItem("由装备自带孔位", "")
                     combo.setEnabled(False)
                 elif key == "打孔":
@@ -10614,6 +10398,9 @@ class MainWindow(QMainWindow):
                 self.state_combos["形态"].currentIndexChanged.connect(
                     self._refresh_implicit_defense_bounds
                 )
+            if not detail.get("socket_locked") and {"打孔","镶嵌"} <= self.state_combos.keys():
+                self.state_combos["打孔"].currentIndexChanged.connect(lambda *_:self._sync_socket_states("打孔"))
+                self.state_combos["镶嵌"].currentIndexChanged.connect(lambda *_:self._sync_socket_states("镶嵌"))
             state_layout.addLayout(state_row)
             self.detail_layout.addWidget(state_box)
             self._refresh_implicit_defense_bounds()
@@ -10621,27 +10408,23 @@ class MainWindow(QMainWindow):
         fetch_box, fetch_layout = self._new_block("stateBlock")
         words = " / ".join(detail["search"]) or "未配置检索词"
         fetch = QLabel(f"检索词：{words}")
+        if detail.get("slug") == "rainbow-facet":
+            def refresh_terms(*_):
+                selected = tuple((c.currentData() or {}).get("name") for c in self.mutex_combos)
+                terms = core._preferred_search_terms("rainbow-facet", selected)
+                fetch.setText("检索词：" + (" / ".join(terms) if terms else words))
+            for c in self.mutex_combos:
+                c.currentIndexChanged.connect(refresh_terms)
+            refresh_terms()
         fetch.setObjectName("meta")
         fetch.setWordWrap(True)
         fetch_layout.addWidget(fetch)
         self.detail_layout.addWidget(fetch_box)
         self.detail_layout.addStretch(1)
         self._normalize_line_edits(self.detail_fields)
+        for combo in self.detail_fields.findChildren(QComboBox):quality_forms._combo(combo,220)
 
-        for table in self.result_tables.values():
-            table.setRowCount(0)
-            self.result_tabs.setTabText(
-                self.result_tabs.indexOf(table),
-                {
-                    "matched": "匹配",
-                    "outside": "区间外",
-                    "unknown": "信息不足",
-                    "over": "超范围",
-                    "unrecognised": "未识别",
-                    "blind": "未鉴定/盲盒",
-                    "bundle": "套餐/搭售",
-                }[next(key for key, value in self.result_tables.items() if value is table)],
-            )
+        self.results.reset()
         self.progress_label.setText("")
         self.footer_status.setText(
             f"已加载 {len(core.ITEMS)} 件暗金物品"
@@ -10704,9 +10487,8 @@ class MainWindow(QMainWindow):
         )
         process = QProcess(self)
         process.setProcessChannelMode(QProcess.ProcessChannelMode.MergedChannels)
-        process.finished.connect(
-            lambda exit_code, _status: self._verification_finished(exit_code, cookie_file)
-        )
+        # A QObject receiver disconnects automatically when the window is destroyed.
+        process.finished.connect(self._verification_process_done)
         process.errorOccurred.connect(
             lambda error: _verification_log(f"process error {error}")
         )
@@ -10759,6 +10541,9 @@ class MainWindow(QMainWindow):
             "正在读取已经关闭的 Edge 验证会话，请稍候…"
         )
 
+    def _verification_process_done(self, exit_code: int, _status) -> None:
+        self._verification_finished(exit_code, core.LOCAL_RUNTIME / "dd373-cookies-normal.txt")
+
     def _verification_finished(self, exit_code: int, cookie_file: Path) -> None:
         self.verification_process = None
         self.verify_button.setEnabled(True)
@@ -10786,6 +10571,22 @@ class MainWindow(QMainWindow):
                 f"cookies={cookie_file.is_file()}"
             )
 
+    @staticmethod
+    def _read_interval(name, low, high):
+        try:
+            return int(low), int(high)
+        except (TypeError, ValueError) as exc:
+            raise ValueError(f"「{name}」请填写整数范围") from exc
+
+    def _sync_socket_states(self,changed):
+        drilled=self.state_combos.get("打孔");inlaid=self.state_combos.get("镶嵌")
+        if drilled is None or inlaid is None or not caps.contradictory_states(drilled.currentData(),inlaid.currentData()):return
+        other=inlaid if changed=="打孔" else drilled
+        index=other.findData("")
+        if index<0:index=other.findData("不限")
+        if index>=0:other.setCurrentIndex(index)
+        self.footer_status.setText("已清除与所选孔/镶嵌状态矛盾的另一条件，请核对。")
+
     def _collect_settings(self) -> core.QuerySettings:
         ranges: dict[str, tuple[float, float]] = {}
         for variable in (self.current_detail or {}).get("variable") or []:
@@ -10797,34 +10598,10 @@ class MainWindow(QMainWindow):
             # The range shown in a placeholder is informational. Only an
             # explicitly entered bound turns that field into a filter.
             if low_text or high_text:
-                low = float(low_text or low_input.property("default_value"))
-                high = float(high_text or high_input.property("default_value"))
-                if variable.get("implicit"):
-                    form_combo = self.state_combos.get("形态")
-                    form = (
-                        form_combo.currentData()
-                        if form_combo is not None
-                        else ""
-                    )
-                    if form == "有型":
-                        form = "有形"
-                    allowed = (
-                        (self.current_detail or {})
-                        .get("defense_bounds", {})
-                        .get(form or "不限")
-                    )
-                    if low > high:
-                        raise ValueError("防御范围的低值不能大于高值。")
-                    if (
-                        isinstance(allowed, list)
-                        and len(allowed) == 2
-                        and (low < allowed[0] or high > allowed[1])
-                    ):
-                        raise ValueError(
-                            "防御范围超出当前形态允许值："
-                            f"{allowed[0]}–{allowed[1]}。"
-                        )
-                ranges[variable["key"]] = (low, high)
+                key = variable["key"]
+                ranges[key] = self._read_interval(
+                    key, low_text or low_input.property("default_value"),
+                    high_text or high_input.property("default_value"))
 
         states = {}
         for key, combo in self.state_combos.items():
@@ -10857,11 +10634,9 @@ class MainWindow(QMainWindow):
             low_text = low_input.text().strip()
             high_text = high_input.text().strip()
             if low_text or high_text:
-                ranges[key] = (
-                    float(low_text or minimum),
-                    float(high_text or maximum),
-                )
+                ranges[key] = self._read_interval(key, low_text or minimum, high_text or maximum)
 
+        core.validate_ranges(self.current_detail, ranges, states)
         return core.QuerySettings(
             source=self.source_mode,
             max_pages=None,
@@ -10875,8 +10650,104 @@ class MainWindow(QMainWindow):
             cookie_header=self.cookie_header(),
         )
 
+    def _new_query_button(self):
+        button = QPushButton("开始查价")
+        self._query_buttons.append(button)
+        return button
+
+    @staticmethod
+    def _settings_realm(settings):
+        return tuple(getattr(settings, key, "") or "" for key in ("season", "version", "mode"))
+
+    def _selected_realm(self):
+        realm = self.realm_combo.currentData() or {}
+        return tuple(realm.get(key, "") for key in ("season", "version", "mode"))
+
+    def _task_matches_realm(self, task):
+        if task is None:
+            return False
+        return self._settings_realm(task.settings) == self._selected_realm()
+
+    def _task_is_current(self):
+        return (self.worker is not None
+                and getattr(self.worker, "ui_epoch", None) == self._query_epoch
+                and self._task_matches_realm(self.worker)
+                and not self.queries.discarded)
+
+    def _dispatch_query_callback(self, handler, *args):
+        if self._task_is_current():
+            handler(*args)
+
+    def _realm_changed(self, *_args):
+        # Invalidate all results and reports from the old realm, including
+        # already queued partial/final callbacks and a pending retry.
+        if self.content_stack.currentWidget() is self.result_page:
+            self.show_detail_view()
+        else:
+            self._discard_query()
+            if self.queries.busy and self.content_stack.currentWidget() is not self.ocr_workspace:
+                self.show_detail_view()
+        label = self.realm_combo.currentText()
+        if self.queries.busy:
+            self.footer_status.setText(f"已切换区服：{label}；正在结束旧查询，可点击开始查价排队")
+        else:
+            self.footer_status.setText(f"已切换区服：{label}；旧结果已清除")
+
+    def _can_start_query(self):
+        return (self._pending_query is None
+                and (not self.queries.busy or self.queries.discarded)
+                and not self._close_after_query)
+
+    def _enable_when_idle(self, button):
+        button.setEnabled(self._can_start_query())
+        if self.queries.busy:
+            self._waiting_buttons.add(button)
+
+    def _launch_query(self, task, button, cancel, progress, heading, message):
+        if not self._can_start_query() or not self._task_matches_realm(task):
+            return
+        task.ui_epoch = self._query_epoch
+        if self.queries.busy:
+            # Freeze the new settings at click time, but do not overlap the
+            # network requests of the discarded worker and its replacement.
+            self._pending_query = (task, button, cancel, progress, heading, message)
+            button.setEnabled(False)
+            self._waiting_buttons.add(button)
+            progress.setText("已排队，等待旧查询结束…")
+            self.footer_status.setText("已排队新查询 · 旧查询停止后将从第一页开始")
+            return
+        self.worker = task
+        self._start_result_worker(button, cancel, progress, heading, message)
+
+    def _start_result_worker(self, button, cancel, progress, heading, message):
+        self._active_cancel = cancel
+        self._active_progress = progress
+        self._waiting_buttons.update(b for b in self._query_buttons if b.isEnabled())
+        self._waiting_buttons.add(button)
+        for waiting in self._waiting_buttons:
+            waiting.setEnabled(False)
+        cancel.setEnabled(True)
+        self.result_cancel_button.setEnabled(True)
+        self.result_cancel_button.show()
+        self._yellow_background_pending = False
+        self._yellow_partial_result = None
+        self.current_result = self._report_result = self._report_settings = None
+        self.report_button.setEnabled(False)
+        self.results.reset()
+        self.result_meta.setToolTip("")
+        self.content_stack.setCurrentWidget(self.result_page)
+        self.result_heading.setText(heading + " · " + " / ".join(self._settings_realm(self.worker.settings)))
+        self._active_progress.setText(message)
+        self.result_meta.setText(message)
+        self.queries.start(self.worker)
+
+    def _query_progress(self, text):
+        self._active_progress.setText(text)
+        if self._yellow_partial_result is None:
+            self.result_meta.setText(text)
+
     def start_query(self) -> None:
-        if not self.current_slug or (self.worker and self.worker.isRunning()):
+        if not self.current_slug or not self._can_start_query():
             return
         self.current_mode = "equipment"
         try:
@@ -10885,25 +10756,17 @@ class MainWindow(QMainWindow):
             QMessageBox.warning(self, "输入有误", str(exc))
             return
 
-        self.query_button.setEnabled(False)
-        self.cancel_button.setEnabled(True)
-        self.progress_label.setText("准备查价…")
-        self.content_stack.setCurrentWidget(self.result_page)
-        self.result_heading.setText(f"{self.current_detail['name']} · 挂单结果")
-        self.result_meta.setText("正在抓取并整理挂单，请稍候…")
-        for table in self.result_tables.values():
-            table.setRowCount(0)
-        self.worker = QueryWorker(self.current_slug, settings)
-        self.worker.progress.connect(self.progress_label.setText)
-        self.worker.completed.connect(self._query_finished)
-        self.worker.failed.connect(self._query_failed)
-        self.worker.finished.connect(self._worker_stopped)
-        self.worker.start()
+        self._launch_query(
+            QueryTask(core.run_query, settings, slug=self.current_slug),
+            self.query_button, self.cancel_button, self.progress_label,
+            f"{self.current_detail['name']} · 挂单结果", '准备查价…',
+        )
 
     def start_helmet_query(self) -> None:
-        if self.worker and self.worker.isRunning():
+        if not self._can_start_query():
             return
         try:
+            armor_extra = white_forms.extra_settings(self,'helmet')
             defense = self._parse_optional_defense(
                 self.helmet_defense_min_edit,
                 self.helmet_defense_max_edit,
@@ -10933,6 +10796,7 @@ class MainWindow(QMainWindow):
         realm = self.realm_combo.currentData() or {}
         settings = helmet_query.HelmetQuerySettings(
             source=self.source_mode,
+            sockets=self.helmet_socket_combo.currentData(),
             form=form,
             base_code=base_code,
             defense=defense,
@@ -10941,29 +10805,21 @@ class MainWindow(QMainWindow):
             mode=realm.get("mode", ""),
             version=realm.get("version", ""),
             cookie_header=self.cookie_header(),
+            **armor_extra,
             max_pages=None,
         )
         self.current_mode = "helmet"
-        self.current_result = None
-        self.helmet_query_button.setEnabled(False)
-        self.helmet_cancel_button.setEnabled(True)
-        self.helmet_progress_label.setText("准备扫描精华头盔挂单…")
-        self.content_stack.setCurrentWidget(self.result_page)
-        self.result_heading.setText("精华通用头盔 · 挂单结果")
-        self.result_meta.setText("正在抓取并整理挂单，请稍候…")
-        for table in self.result_tables.values():
-            table.setRowCount(0)
-        self.worker = HelmetQueryWorker(settings)
-        self.worker.progress.connect(self.helmet_progress_label.setText)
-        self.worker.completed.connect(self._helmet_query_finished)
-        self.worker.failed.connect(self._query_failed)
-        self.worker.finished.connect(self._worker_stopped)
-        self.worker.start()
+        self._launch_query(
+            QueryTask(helmet_query.run_query, settings),
+            self.helmet_query_button, self.helmet_cancel_button, self.helmet_progress_label,
+            '精华通用头盔 · 挂单结果', '准备扫描精华头盔挂单…',
+        )
 
     def start_barbarian_helmet_query(self) -> None:
-        if self.worker and self.worker.isRunning():
+        if not self._can_start_query():
             return
         try:
+            armor_extra = white_forms.extra_settings(self,'barbarian')
             enhanced_defense = self._parse_optional_defense(
                 self.barbarian_ed_min_edit,
                 self.barbarian_ed_max_edit,
@@ -10972,41 +10828,38 @@ class MainWindow(QMainWindow):
         except (TypeError, ValueError) as exc:
             QMessageBox.warning(self, "底材 ED 范围有误", str(exc))
             return
+        try:
+            conditions=self.barbarian_skill_editor.conditions()
+        except (ValueError,TypeError) as exc:
+            QMessageBox.warning(self,'技能等级有误',str(exc));return
         realm = self.realm_combo.currentData() or {}
         settings = barbarian_helm_query.BarbarianHelmetQuerySettings(
             source=self.source_mode,
             form=self.barbarian_form_combo.currentData() or "不限",
             socket_mode=self.barbarian_socket_combo.currentData() or "不限",
-            require_bc=self.barbarian_bc_check.isChecked(),
-            require_fi=self.barbarian_fi_check.isChecked(),
+            require_bo=self.barbarian_bo_check.isChecked(),
+            skill_conditions=conditions,
             enhanced_defense=enhanced_defense,
             season=realm.get("season", ""),
             mode=realm.get("mode", ""),
             version=realm.get("version", ""),
             cookie_header=self.cookie_header(),
+            **armor_extra,
+            base_code=self.barbarian_base_combo.currentData() or "",
             max_pages=None,
         )
         self.current_mode = "barbarian_helmet"
-        self.current_result = None
-        self.barbarian_query_button.setEnabled(False)
-        self.barbarian_cancel_button.setEnabled(True)
-        self.barbarian_progress_label.setText("准备扫描野蛮人头盔挂单…")
-        self.content_stack.setCurrentWidget(self.result_page)
-        self.result_heading.setText("野蛮人头盔 · 5BO底材挂单")
-        self.result_meta.setText("正在抓取并整理挂单，请稍候…")
-        for table in self.result_tables.values():
-            table.setRowCount(0)
-        self.worker = BarbarianHelmetQueryWorker(settings)
-        self.worker.progress.connect(self.barbarian_progress_label.setText)
-        self.worker.completed.connect(self._barbarian_query_finished)
-        self.worker.failed.connect(self._query_failed)
-        self.worker.finished.connect(self._worker_stopped)
-        self.worker.start()
+        self._launch_query(
+            QueryTask(barbarian_helm_query.run_query, settings),
+            self.barbarian_query_button, self.barbarian_cancel_button, self.barbarian_progress_label,
+            '野蛮人头盔 · 技能底材挂单', '准备扫描野蛮人头盔挂单…',
+        )
 
     def start_druid_helmet_query(self) -> None:
-        if self.worker and self.worker.isRunning():
+        if not self._can_start_query():
             return
         try:
+            armor_extra = white_forms.extra_settings(self,'druid')
             enhanced_defense = self._parse_optional_defense(
                 self.druid_ed_min_edit,
                 self.druid_ed_max_edit,
@@ -11026,29 +10879,22 @@ class MainWindow(QMainWindow):
             mode=realm.get("mode", ""),
             version=realm.get("version", ""),
             cookie_header=self.cookie_header(),
+            **armor_extra,
+            base_code=self.druid_base_combo.currentData() or "",
             max_pages=None,
         )
         self.current_mode = "druid_helmet"
-        self.current_result = None
-        self.druid_query_button.setEnabled(False)
-        self.druid_cancel_button.setEnabled(True)
-        self.druid_progress_label.setText("准备扫描德鲁伊头盔挂单…")
-        self.content_stack.setCurrentWidget(self.result_page)
-        self.result_heading.setText("德鲁伊头盔 · 候选技能挂单")
-        self.result_meta.setText("正在抓取并整理挂单，请稍候…")
-        for table in self.result_tables.values():
-            table.setRowCount(0)
-        self.worker = DruidHelmetQueryWorker(settings)
-        self.worker.progress.connect(self.druid_progress_label.setText)
-        self.worker.completed.connect(self._druid_query_finished)
-        self.worker.failed.connect(self._query_failed)
-        self.worker.finished.connect(self._worker_stopped)
-        self.worker.start()
+        self._launch_query(
+            QueryTask(druid_helm_query.run_query, settings),
+            self.druid_query_button, self.druid_cancel_button, self.druid_progress_label,
+            '德鲁伊头盔 · 候选技能挂单', '准备扫描德鲁伊头盔挂单…',
+        )
 
     def start_body_armor_query(self) -> None:
-        if self.worker and self.worker.isRunning():
+        if not self._can_start_query():
             return
         try:
+            armor_extra = white_forms.extra_settings(self,'body')
             defense = self._parse_optional_defense(
                 self.body_defense_min_edit,
                 self.body_defense_max_edit,
@@ -11061,13 +10907,7 @@ class MainWindow(QMainWindow):
         except (TypeError, ValueError) as exc:
             QMessageBox.warning(self, "防御范围有误", str(exc))
             return
-        sockets = []
-        if self.body_socket_0_check.isChecked():
-            sockets.append(0)
-        if self.body_socket_4_check.isChecked():
-            sockets.append(4)
-        if self.body_socket_3_check.isChecked():
-            sockets.append(3)
+        sockets = white_forms.values(self,'body')
         if not sockets:
             QMessageBox.warning(self, "孔数未选择", "至少选择一个孔数。")
             return
@@ -11089,6 +10929,7 @@ class MainWindow(QMainWindow):
                 return
         realm = self.realm_combo.currentData() or {}
         settings = body_armor_query.BodyArmorQuerySettings(
+            socket_unrestricted=(self.white_socket_combos['body'][0].currentData() is None),
             source=self.source_mode,
             strength_mode=self.body_strength_combo.currentData() or "不超过200",
             sockets=tuple(sockets),
@@ -11099,27 +10940,18 @@ class MainWindow(QMainWindow):
             mode=realm.get("mode", ""),
             version=realm.get("version", ""),
             cookie_header=self.cookie_header(),
+            **armor_extra,
             max_pages=None,
         )
         self.current_mode = "mercenary_body_armor"
-        self.current_result = None
-        self.body_query_button.setEnabled(False)
-        self.body_cancel_button.setEnabled(True)
-        self.body_progress_label.setText("准备扫描佣兵胸甲挂单…")
-        self.content_stack.setCurrentWidget(self.result_page)
-        self.result_heading.setText("佣兵胸甲 · 无形精华挂单")
-        self.result_meta.setText("正在抓取并整理挂单，请稍候…")
-        for table in self.result_tables.values():
-            table.setRowCount(0)
-        self.worker = BodyArmorQueryWorker(settings)
-        self.worker.progress.connect(self.body_progress_label.setText)
-        self.worker.completed.connect(self._body_armor_query_finished)
-        self.worker.failed.connect(self._query_failed)
-        self.worker.finished.connect(self._worker_stopped)
-        self.worker.start()
+        self._launch_query(
+            QueryTask(body_armor_query.run_query, settings),
+            self.body_query_button, self.body_cancel_button, self.body_progress_label,
+            '佣兵胸甲 · 无形精华挂单', '准备扫描佣兵胸甲挂单…',
+        )
 
     def start_character_body_query(self) -> None:
-        if self.worker and self.worker.isRunning():
+        if not self._can_start_query():
             return
         try:
             defense = self._parse_optional_defense(
@@ -11139,13 +10971,7 @@ class MainWindow(QMainWindow):
         except (TypeError, ValueError) as exc:
             QMessageBox.warning(self, "范围有误", str(exc))
             return
-        sockets = []
-        if self.character_body_socket_0_check.isChecked():
-            sockets.append(0)
-        if self.character_body_socket_3_check.isChecked():
-            sockets.append(3)
-        if self.character_body_socket_4_check.isChecked():
-            sockets.append(4)
+        sockets = white_forms.values(self,'character_body')
         if not sockets:
             QMessageBox.warning(self, "孔数未选择", "至少选择一个孔数。")
             return
@@ -11167,6 +10993,7 @@ class MainWindow(QMainWindow):
                 return
         realm = self.realm_combo.currentData() or {}
         settings = character_body_armor_query.CharacterBodyArmorQuerySettings(
+            socket_unrestricted=(self.white_socket_combos['character_body'][0].currentData() is None),
             source=self.source_mode,
             sockets=tuple(sockets),
             defense=defense,
@@ -11180,26 +11007,17 @@ class MainWindow(QMainWindow):
             max_pages=None,
         )
         self.current_mode = "character_body_armor"
-        self.current_result = None
-        self.character_body_query_button.setEnabled(False)
-        self.character_body_cancel_button.setEnabled(True)
-        self.character_body_progress_label.setText("准备扫描角色胸甲挂单…")
-        self.content_stack.setCurrentWidget(self.result_page)
-        self.result_heading.setText("角色胸甲 · 有形挂单")
-        self.result_meta.setText("正在抓取并整理挂单，请稍候…")
-        for table in self.result_tables.values():
-            table.setRowCount(0)
-        self.worker = CharacterBodyArmorQueryWorker(settings)
-        self.worker.progress.connect(self.character_body_progress_label.setText)
-        self.worker.completed.connect(self._character_body_query_finished)
-        self.worker.failed.connect(self._query_failed)
-        self.worker.finished.connect(self._worker_stopped)
-        self.worker.start()
+        self._launch_query(
+            QueryTask(character_body_armor_query.run_query, settings),
+            self.character_body_query_button, self.character_body_cancel_button, self.character_body_progress_label,
+            '角色胸甲 · 有形挂单', '准备扫描角色胸甲挂单…',
+        )
 
     def start_monarch_shield_query(self) -> None:
-        if self.worker and self.worker.isRunning():
+        if not self._can_start_query():
             return
         try:
+            armor_extra = white_forms.extra_settings(self,'monarch')
             defense = self._parse_optional_defense(
                 self.monarch_defense_min_edit,
                 self.monarch_defense_max_edit,
@@ -11212,13 +11030,7 @@ class MainWindow(QMainWindow):
         except (TypeError, ValueError) as exc:
             QMessageBox.warning(self, "防御范围有误", str(exc))
             return
-        sockets = []
-        if self.monarch_socket_0_check.isChecked():
-            sockets.append(0)
-        if self.monarch_socket_3_check.isChecked():
-            sockets.append(3)
-        if self.monarch_socket_4_check.isChecked():
-            sockets.append(4)
+        sockets = white_forms.values(self,'monarch')
         if not sockets:
             QMessageBox.warning(self, "孔数未选择", "至少选择一个孔数。")
             return
@@ -11238,6 +11050,7 @@ class MainWindow(QMainWindow):
                 return
         realm = self.realm_combo.currentData() or {}
         settings = offhand_shield_query.MonarchShieldQuerySettings(
+            socket_unrestricted=(self.white_socket_combos['monarch'][0].currentData() is None),
             source=self.source_mode,
             form=form,
             sockets=tuple(sockets),
@@ -11247,29 +11060,21 @@ class MainWindow(QMainWindow):
             mode=realm.get("mode", ""),
             version=realm.get("version", ""),
             cookie_header=self.cookie_header(),
+            **armor_extra,
             max_pages=None,
         )
         self.current_mode = "monarch_shield"
-        self.current_result = None
-        self.monarch_query_button.setEnabled(False)
-        self.monarch_cancel_button.setEnabled(True)
-        self.monarch_progress_label.setText("准备扫描统治者大盾挂单…")
-        self.content_stack.setCurrentWidget(self.result_page)
-        self.result_heading.setText("统治者大盾 · 挂单结果")
-        self.result_meta.setText("正在抓取并整理挂单，请稍候…")
-        for table in self.result_tables.values():
-            table.setRowCount(0)
-        self.worker = MonarchShieldQueryWorker(settings)
-        self.worker.progress.connect(self.monarch_progress_label.setText)
-        self.worker.completed.connect(self._monarch_query_finished)
-        self.worker.failed.connect(self._query_failed)
-        self.worker.finished.connect(self._worker_stopped)
-        self.worker.start()
+        self._launch_query(
+            QueryTask(offhand_shield_query.run_monarch_query, settings),
+            self.monarch_query_button, self.monarch_cancel_button, self.monarch_progress_label,
+            '统治者大盾 · 挂单结果', '准备扫描统治者大盾挂单…',
+        )
 
     def start_paladin_shield_query(self) -> None:
-        if self.worker and self.worker.isRunning():
+        if not self._can_start_query():
             return
         try:
+            armor_extra = white_forms.extra_settings(self,'paladin_shield')
             resistance = self._parse_optional_defense(
                 self.paladin_resistance_min_edit,
                 self.paladin_resistance_max_edit,
@@ -11283,13 +11088,7 @@ class MainWindow(QMainWindow):
         except (TypeError, ValueError) as exc:
             QMessageBox.warning(self, "全抗范围有误", str(exc))
             return
-        sockets = []
-        if self.paladin_socket_0_check.isChecked():
-            sockets.append(0)
-        if self.paladin_socket_3_check.isChecked():
-            sockets.append(3)
-        if self.paladin_socket_4_check.isChecked():
-            sockets.append(4)
+        sockets = white_forms.values(self,'paladin_shield')
         if not sockets:
             QMessageBox.warning(self, "孔数未选择", "至少选择一个孔数。")
             return
@@ -11304,6 +11103,7 @@ class MainWindow(QMainWindow):
             return
         realm = self.realm_combo.currentData() or {}
         settings = offhand_shield_query.PaladinShieldQuerySettings(
+            socket_unrestricted=(self.white_socket_combos['paladin_shield'][0].currentData() is None),
             source=self.source_mode,
             form=self.paladin_shield_form_combo.currentData() or "不限",
             sockets=tuple(sockets),
@@ -11314,24 +11114,15 @@ class MainWindow(QMainWindow):
             mode=realm.get("mode", ""),
             version=realm.get("version", ""),
             cookie_header=self.cookie_header(),
+            **armor_extra,
             max_pages=None,
         )
         self.current_mode = "paladin_shield"
-        self.current_result = None
-        self.paladin_query_button.setEnabled(False)
-        self.paladin_cancel_button.setEnabled(True)
-        self.paladin_progress_label.setText("准备扫描精华圣骑士盾挂单…")
-        self.content_stack.setCurrentWidget(self.result_page)
-        self.result_heading.setText("圣骑士盾 · 精华挂单")
-        self.result_meta.setText("正在抓取并整理挂单，请稍候…")
-        for table in self.result_tables.values():
-            table.setRowCount(0)
-        self.worker = PaladinShieldQueryWorker(settings)
-        self.worker.progress.connect(self.paladin_progress_label.setText)
-        self.worker.completed.connect(self._paladin_query_finished)
-        self.worker.failed.connect(self._query_failed)
-        self.worker.finished.connect(self._worker_stopped)
-        self.worker.start()
+        self._launch_query(
+            QueryTask(offhand_shield_query.run_paladin_query, settings),
+            self.paladin_query_button, self.paladin_cancel_button, self.paladin_progress_label,
+            '圣骑士盾 · 精华挂单', '准备扫描精华圣骑士盾挂单…',
+        )
 
     def start_warlock_book_query(self) -> None:
         self._start_class_offhand_query(
@@ -11369,8 +11160,13 @@ class MainWindow(QMainWindow):
         progress_label: QLabel,
         heading: str,
     ) -> None:
-        if self.worker and self.worker.isRunning():
+        if self.queries.busy:
             return
+        prefix = 'warlock' if family=='warlock_book' else 'necro'
+        try:
+            armor_extra = white_forms.extra_settings(self,prefix)
+        except (TypeError,ValueError) as exc:
+            QMessageBox.warning(self,'防具属性范围有误',str(exc));return
         realm = self.realm_combo.currentData() or {}
         settings = class_offhand_query.ClassOffhandQuerySettings(
             family=family,
@@ -11383,27 +11179,23 @@ class MainWindow(QMainWindow):
             version=realm.get("version", ""),
             cookie_header=self.cookie_header(),
             max_pages=None,
+            **armor_extra,
+            base_code=getattr(self,prefix+"_base_combo").currentData() or "",
         )
         self.current_mode = family
-        self.current_result = None
-        button.setEnabled(False)
-        cancel_button.setEnabled(True)
-        progress_label.setText("准备扫描职业专属副手挂单…")
-        self.content_stack.setCurrentWidget(self.result_page)
-        self.result_heading.setText(heading)
-        self.result_meta.setText("正在抓取并整理挂单，请稍候…")
-        for table in self.result_tables.values():
-            table.setRowCount(0)
-        self.worker = ClassOffhandQueryWorker(settings)
-        self.worker.progress.connect(progress_label.setText)
-        self.worker.completed.connect(self._class_offhand_query_finished)
-        self.worker.failed.connect(self._query_failed)
-        self.worker.finished.connect(self._worker_stopped)
-        self.worker.start()
+        self._launch_query(
+            QueryTask(class_offhand_query.run_query, settings),
+            button, cancel_button, progress_label,
+            heading, '准备扫描职业专属副手挂单…',
+        )
 
     def start_bow_query(self) -> None:
-        if self.worker and self.worker.isRunning():
+        if not self._can_start_query():
             return
+        try:
+            extra = white_forms.extra_settings(self,'bow')
+        except (TypeError, ValueError) as exc:
+            QMessageBox.warning(self,'属性范围有误',str(exc));return
         try:
             enhanced_damage = self._parse_optional_defense(
                 self.bow_ed_min_edit,
@@ -11418,18 +11210,21 @@ class MainWindow(QMainWindow):
         except (TypeError, ValueError) as exc:
             QMessageBox.warning(self, "属性范围有误", str(exc))
             return
-        sockets = tuple(
-            value
-            for value, checkbox in enumerate(self.bow_socket_checks)
-            if checkbox.isChecked()
-        )
-        if not sockets:
-            QMessageBox.warning(self, "孔数未选择", "至少选择一个孔数。")
-            return
+        count = self.bow_socket_combo.currentData()
+        sockets = tuple(self.bow_socket_combo.itemData(i) for i in range(self.bow_socket_combo.count()) if isinstance(self.bow_socket_combo.itemData(i),int)) if count is None else (count,)
         realm = self.realm_combo.currentData() or {}
+        try:
+            skills = self.staff_panel.conditions() if self.staff_mode else ()
+        except ValueError as exc:
+            QMessageBox.warning(self,"技能等级有误",str(exc))
+            return
         settings = bow_query.BowQuerySettings(
+            socket_unrestricted=(self.bow_socket_combo.currentData() is None),
+            **extra,
+            form=self.bow_form_combo.currentData() or "不限",
+            staff=self.staff_mode, skill_conditions=skills,
             source=self.source_mode,
-            base_code=self.bow_base_combo.currentData() or "",
+            base_code=self.bow_base_code,
             require_amazon_skill_3=self.bow_amazon_skill_check.isChecked(),
             enhanced_damage=enhanced_damage,
             attack_rating=attack_rating,
@@ -11441,25 +11236,19 @@ class MainWindow(QMainWindow):
             max_pages=None,
         )
         self.current_mode = "bow_elite"
-        self.current_result = None
-        self.bow_query_button.setEnabled(False)
-        self.bow_cancel_button.setEnabled(True)
-        self.bow_progress_label.setText("准备扫描精华弓挂单…")
-        self.content_stack.setCurrentWidget(self.result_page)
-        self.result_heading.setText("精华弓 · 挂单结果")
-        self.result_meta.setText("正在抓取并整理挂单，请稍候…")
-        for table in self.result_tables.values():
-            table.setRowCount(0)
-        self.worker = BowQueryWorker(settings)
-        self.worker.progress.connect(self.bow_progress_label.setText)
-        self.worker.completed.connect(self._bow_query_finished)
-        self.worker.failed.connect(self._query_failed)
-        self.worker.finished.connect(self._worker_stopped)
-        self.worker.start()
+        self._launch_query(
+            QueryTask(bow_query.run_query, settings),
+            self.bow_query_button, self.bow_cancel_button, self.bow_progress_label,
+            ('双手法杖' if self.staff_mode else '精华弓') + ' · 挂单结果', '准备扫描底材挂单…',
+        )
 
     def start_polearm_query(self) -> None:
-        if self.worker and self.worker.isRunning():
+        if not self._can_start_query():
             return
+        try:
+            extra = white_forms.extra_settings(self,'polearm')
+        except (TypeError, ValueError) as exc:
+            QMessageBox.warning(self,'属性范围有误',str(exc));return
         try:
             enhanced_damage = self._parse_optional_defense(
                 self.polearm_ed_min_edit,
@@ -11474,16 +11263,14 @@ class MainWindow(QMainWindow):
         except (TypeError, ValueError) as exc:
             QMessageBox.warning(self, "属性范围有误", str(exc))
             return
-        sockets = tuple(
-            value
-            for value, checkbox in enumerate(self.polearm_socket_checks)
-            if checkbox.isChecked()
-        )
+        sockets = white_forms.values(self,'polearm')
         if not sockets:
             QMessageBox.warning(self, "孔数未选择", "至少选择一个孔数。")
             return
         realm = self.realm_combo.currentData() or {}
         settings = polearm_query.PolearmQuerySettings(
+            socket_unrestricted=(self.white_socket_combos['polearm'][0].currentData() is None),
+            **extra,
             source=self.source_mode,
             base_code=self.polearm_base_combo.currentData() or "",
             form=self.polearm_form_combo.currentData() or "不限",
@@ -11497,25 +11284,39 @@ class MainWindow(QMainWindow):
             max_pages=None,
         )
         self.current_mode = "polearm_elite"
-        self.current_result = None
-        self.polearm_query_button.setEnabled(False)
-        self.polearm_cancel_button.setEnabled(True)
-        self.polearm_progress_label.setText("准备扫描长柄武器挂单…")
-        self.content_stack.setCurrentWidget(self.result_page)
-        self.result_heading.setText("长柄武器 · 挂单结果")
-        self.result_meta.setText("正在抓取并整理挂单，请稍候…")
-        for table in self.result_tables.values():
-            table.setRowCount(0)
-        self.worker = PolearmQueryWorker(settings)
-        self.worker.progress.connect(self.polearm_progress_label.setText)
-        self.worker.completed.connect(self._polearm_query_finished)
-        self.worker.failed.connect(self._query_failed)
-        self.worker.finished.connect(self._worker_stopped)
-        self.worker.start()
+        self._launch_query(
+            QueryTask(polearm_query.run_query, settings),
+            self.polearm_query_button, self.polearm_cancel_button, self.polearm_progress_label,
+            '长柄武器 · 挂单结果', '准备扫描长柄武器挂单…',
+        )
+
+    def show_white_reference(self, code):
+        base=white_reference_query.ALL[code]
+        self.current_slug=""
+        self.current_detail=None
+        self.current_mode="white_reference"
+        self.white_reference_code=code
+        self.detail_title.setText(base["name"] + " · 白色底材")
+        self.detail_meta.setText(base["weapon_kind"] + " · " + base["grade"] + " · 名称查询")
+        self.white_reference_terms.setText("查询关键词（逐词检索）：" + "、".join(white_reference_query.terms_for_code(code)))
+        self.white_reference_progress_label.clear()
+        self.footer_status.setText("白色底材 · 名称查询")
+        self.content_stack.setCurrentWidget(self.white_reference_page)
+        self._enable_when_idle(self.white_reference_query_button)
+
+    def start_white_reference_query(self):
+        if self.current_mode!="white_reference" or not self._can_start_query():return
+        realm=self.realm_combo.currentData() or {}
+        settings=white_reference_query.WhiteReferenceSettings(base_code=self.white_reference_code,source=self.source_mode,season=realm.get("season",""),mode=realm.get("mode",""),version=realm.get("version",""),cookie_header=self.cookie_header())
+        self._launch_query(QueryTask(white_reference_query.run_query,settings),self.white_reference_query_button,self.white_reference_cancel_button,self.white_reference_progress_label,white_reference_query.ALL[settings.base_code]["name"]+" · 白色底材挂单","准备按名称查询…")
 
     def start_selected_weapon_query(self) -> None:
-        if self.worker and self.worker.isRunning():
+        if not self._can_start_query():
             return
+        try:
+            extra = white_forms.extra_settings(self,'selected')
+        except (TypeError, ValueError) as exc:
+            QMessageBox.warning(self,'属性范围有误',str(exc));return
         try:
             enhanced_damage = self._parse_optional_defense(
                 self.selected_ed_min_edit,
@@ -11530,16 +11331,14 @@ class MainWindow(QMainWindow):
         except (TypeError, ValueError) as exc:
             QMessageBox.warning(self, "属性范围有误", str(exc))
             return
-        sockets = tuple(
-            value
-            for value, checkbox in enumerate(self.selected_socket_checks)
-            if checkbox.isChecked()
-        )
+        sockets = white_forms.values(self,'selected')
         if not sockets:
             QMessageBox.warning(self, "孔数未选择", "至少选择一个孔数。")
             return
         realm = self.realm_combo.currentData() or {}
         settings = selected_weapon_query.SelectedWeaponQuerySettings(
+            socket_unrestricted=(self.white_socket_combos['selected'][0].currentData() is None),
+            **extra,
             source=self.source_mode,
             weapon_kind=self.selected_weapon_kind,
             base_code=self.selected_base_combo.currentData() or "",
@@ -11555,27 +11354,19 @@ class MainWindow(QMainWindow):
             max_pages=None,
         )
         self.current_mode = "selected_weapon"
-        self.current_result = None
-        self.selected_query_button.setEnabled(False)
-        self.selected_cancel_button.setEnabled(True)
-        self.selected_progress_label.setText("准备扫描精选武器挂单…")
-        self.content_stack.setCurrentWidget(self.result_page)
-        self.result_heading.setText(
-            f"{self.selected_weapon_kind} · 精选武器挂单"
+        self._launch_query(
+            QueryTask(selected_weapon_query.run_query, settings),
+            self.selected_query_button, self.selected_cancel_button, self.selected_progress_label,
+            f'{self.selected_weapon_kind} · 精选武器挂单', '准备扫描精选武器挂单…',
         )
-        self.result_meta.setText("正在抓取并整理挂单，请稍候…")
-        for table in self.result_tables.values():
-            table.setRowCount(0)
-        self.worker = SelectedWeaponQueryWorker(settings)
-        self.worker.progress.connect(self.selected_progress_label.setText)
-        self.worker.completed.connect(self._selected_weapon_query_finished)
-        self.worker.failed.connect(self._query_failed)
-        self.worker.finished.connect(self._worker_stopped)
-        self.worker.start()
 
     def start_wand_query(self) -> None:
-        if self.worker and self.worker.isRunning():
+        if not self._can_start_query():
             return
+        try:
+            extra = white_forms.extra_settings(self,'wand')
+        except (TypeError, ValueError) as exc:
+            QMessageBox.warning(self,'属性范围有误',str(exc));return
         route = self.wand_skill_combo.currentData() or "骨矛"
         try:
             primary_level = int(self.wand_skill_1_edit.text() or "0")
@@ -11594,16 +11385,15 @@ class MainWindow(QMainWindow):
                 "核心技能等级至少为+1。",
             )
             return
-        sockets = []
-        if self.wand_socket_0_check.isChecked():
-            sockets.append(0)
-        if self.wand_socket_2_check.isChecked():
-            sockets.append(2)
+        sockets = white_forms.values(self,'wand')
         if not sockets:
             QMessageBox.warning(self, "孔数未选择", "至少选择一个孔数。")
             return
         realm = self.realm_combo.currentData() or {}
         settings = wand_query.WandQuerySettings(
+            socket_unrestricted=(self.white_socket_combos['wand'][0].currentData() is None),
+            **extra,
+            form=self.wand_form_combo.currentData() or "不限",
             source=self.source_mode,
             base_code=self.wand_base_combo.currentData() or "",
             primary_skill=route,
@@ -11617,62 +11407,34 @@ class MainWindow(QMainWindow):
             max_pages=None,
         )
         self.current_mode = "wand_skill"
-        self.current_result = None
-        self.wand_query_button.setEnabled(False)
-        self.wand_cancel_button.setEnabled(True)
-        self.wand_progress_label.setText("准备扫描手杖挂单…")
-        self.content_stack.setCurrentWidget(self.result_page)
-        self.result_heading.setText("手杖 · 核心技能挂单")
-        self.result_meta.setText("正在抓取并整理挂单，请稍候…")
-        for table in self.result_tables.values():
-            table.setRowCount(0)
-        self.worker = WandQueryWorker(settings)
-        self.worker.progress.connect(self.wand_progress_label.setText)
-        self.worker.completed.connect(self._wand_query_finished)
-        self.worker.failed.connect(self._query_failed)
-        self.worker.finished.connect(self._worker_stopped)
-        self.worker.start()
+        self._launch_query(
+            QueryTask(wand_query.run_query, settings),
+            self.wand_query_button, self.wand_cancel_button, self.wand_progress_label,
+            '手杖 · 核心技能挂单', '准备扫描手杖挂单…',
+        )
 
     def start_scepter_query(self) -> None:
-        if self.worker and self.worker.isRunning():
+        if not self._can_start_query():
             return
-        route = self.scepter_route_combo.currentData() or "祝福之锤"
         try:
-            skill_1 = int(self.scepter_skill_1_edit.text() or "0")
-            skill_2 = int(self.scepter_skill_2_edit.text() or "0")
-        except ValueError:
-            QMessageBox.warning(
-                self,
-                "技能等级有误",
-                "技能等级必须是0–3的整数。",
-            )
-            return
-        if skill_1 < 1:
-            QMessageBox.warning(
-                self,
-                "核心技能等级有误",
-                "核心技能等级至少为+1。",
-            )
-            return
-        sockets = []
-        if self.scepter_socket_0_check.isChecked():
-            sockets.append(0)
-        if self.scepter_socket_4_check.isChecked():
-            sockets.append(4)
-        if self.scepter_socket_5_check.isVisible() and self.scepter_socket_5_check.isChecked():
-            sockets.append(5)
+            extra = white_forms.extra_settings(self,'scepter')
+        except (TypeError, ValueError) as exc:
+            QMessageBox.warning(self,'属性范围有误',str(exc));return
+        try:
+            conditions=self.scepter_skill_editor.conditions()
+        except (ValueError,TypeError) as exc:
+            QMessageBox.warning(self,'技能等级有误',str(exc));return
+        sockets = white_forms.values(self,'scepter')
         if not sockets:
             QMessageBox.warning(self, "孔数未选择", "至少选择一个孔数。")
             return
         realm = self.realm_combo.currentData() or {}
         settings = scepter_query.ScepterQuerySettings(
+            socket_unrestricted=(self.white_socket_combos['scepter'][0].currentData() is None),
+            **extra,
+            skill_conditions=conditions,
             source=self.source_mode,
             base_code=self.scepter_base_combo.currentData() or "",
-            route=route,
-            blessing_hammer=skill_1 if route == "祝福之锤" else 3,
-            focus=skill_2 if route == "祝福之锤" else 0,
-            fist_of_heavens=skill_1 if route == "天堂之拳" else 3,
-            holy_bolt=skill_2 if route == "天堂之拳" else 0,
             sockets=tuple(sockets),
             form=self.scepter_form_combo.currentData() or "不限",
             season=realm.get("season", ""),
@@ -11682,26 +11444,17 @@ class MainWindow(QMainWindow):
             max_pages=None,
         )
         self.current_mode = "scepter_skill"
-        self.current_result = None
-        self.scepter_query_button.setEnabled(False)
-        self.scepter_cancel_button.setEnabled(True)
-        self.scepter_progress_label.setText("准备扫描权杖挂单…")
-        self.content_stack.setCurrentWidget(self.result_page)
-        self.result_heading.setText(f"权杖 · {route}挂单")
-        self.result_meta.setText("正在抓取并整理挂单，请稍候…")
-        for table in self.result_tables.values():
-            table.setRowCount(0)
-        self.worker = ScepterQueryWorker(settings)
-        self.worker.progress.connect(self.scepter_progress_label.setText)
-        self.worker.completed.connect(self._scepter_query_finished)
-        self.worker.failed.connect(self._query_failed)
-        self.worker.finished.connect(self._worker_stopped)
-        self.worker.start()
+        self._launch_query(
+            QueryTask(scepter_query.run_query, settings),
+            self.scepter_query_button, self.scepter_cancel_button, self.scepter_progress_label,
+            '权杖 · 自定义技能挂单', '准备扫描权杖挂单…',
+        )
 
     def start_small_scepter_query(self) -> None:
-        if self.worker and self.worker.isRunning():
+        if not self._can_start_query():
             return
         try:
+            conditions=self.small_scepter_skill_editor.conditions()
             enhanced_damage = self._parse_optional_defense(
                 self.small_scepter_ed_min_edit,
                 self.small_scepter_ed_max_edit,
@@ -11720,16 +11473,14 @@ class MainWindow(QMainWindow):
         except (TypeError, ValueError) as exc:
             QMessageBox.warning(self, "属性范围有误", str(exc))
             return
-        sockets = tuple(
-            value
-            for value, checkbox in enumerate(self.small_scepter_socket_checks)
-            if checkbox.isChecked()
-        )
+        sockets = white_forms.values(self,'small_scepter')
         if not sockets:
             QMessageBox.warning(self, "孔数未选择", "至少选择一个孔数。")
             return
         realm = self.realm_combo.currentData() or {}
         settings = small_scepter_query.SmallScepterQuerySettings(
+            socket_unrestricted=(self.white_socket_combos['small_scepter'][0].currentData() is None),
+            skill_conditions=conditions,
             source=self.source_mode,
             base_code=self.small_scepter_base_combo.currentData() or "",
             sockets=sockets,
@@ -11744,58 +11495,34 @@ class MainWindow(QMainWindow):
             max_pages=None,
         )
         self.current_mode = "small_scepter"
-        self.current_result = None
-        self.small_scepter_query_button.setEnabled(False)
-        self.small_scepter_cancel_button.setEnabled(True)
-        self.small_scepter_progress_label.setText("准备扫描3孔权杖…")
-        self.content_stack.setCurrentWidget(self.result_page)
-        self.result_heading.setText("权杖 · 最大3孔挂单")
-        self.result_meta.setText("正在抓取并整理挂单，请稍候…")
-        for table in self.result_tables.values():
-            table.setRowCount(0)
-        self.worker = SmallScepterQueryWorker(settings)
-        self.worker.progress.connect(
-            self.small_scepter_progress_label.setText
+        self._launch_query(
+            QueryTask(small_scepter_query.run_query, settings),
+            self.small_scepter_query_button, self.small_scepter_cancel_button, self.small_scepter_progress_label,
+            '权杖 · 最大3孔挂单', '准备扫描3孔权杖…',
         )
-        self.worker.completed.connect(self._small_scepter_query_finished)
-        self.worker.failed.connect(self._query_failed)
-        self.worker.finished.connect(self._worker_stopped)
-        self.worker.start()
 
     def start_dagger_query(self) -> None:
-        if self.worker and self.worker.isRunning():
+        if not self._can_start_query():
             return
         try:
-            abyss_level = int(self.dagger_abyss_edit.text() or "0")
-            chain_level = int(self.dagger_chain_edit.text() or "0")
-        except ValueError:
-            QMessageBox.warning(
-                self,
-                "技能等级有误",
-                "深渊等级必须是0–3的整数。",
-            )
-            return
-        if abyss_level < 1:
-            QMessageBox.warning(
-                self,
-                "核心技能等级有误",
-                "深渊等级至少为+1。",
-            )
-            return
-        sockets = []
-        if self.dagger_socket_0_check.isChecked():
-            sockets.append(0)
-        if self.dagger_socket_3_check.isChecked():
-            sockets.append(3)
+            extra = white_forms.extra_settings(self,'dagger')
+        except (TypeError, ValueError) as exc:
+            QMessageBox.warning(self,'属性范围有误',str(exc));return
+        try:
+            conditions=self.dagger_skill_editor.conditions()
+        except (ValueError,TypeError) as exc:
+            QMessageBox.warning(self,'技能等级有误',str(exc));return
+        sockets = white_forms.values(self,'dagger')
         if not sockets:
             QMessageBox.warning(self, "孔数未选择", "至少选择一个孔数。")
             return
         realm = self.realm_combo.currentData() or {}
         settings = dagger_query.DaggerQuerySettings(
+            socket_unrestricted=(self.white_socket_combos['dagger'][0].currentData() is None),
+            **extra,
+            skill_conditions=conditions,
             source=self.source_mode,
             base_code=self.dagger_base_combo.currentData() or "",
-            abyss_level=abyss_level,
-            miasma_chains_level=chain_level,
             sockets=tuple(sockets),
             form=self.dagger_form_combo.currentData() or "不限",
             season=realm.get("season", ""),
@@ -11805,47 +11532,39 @@ class MainWindow(QMainWindow):
             max_pages=None,
         )
         self.current_mode = "dagger_skill"
-        self.current_result = None
-        self.dagger_query_button.setEnabled(False)
-        self.dagger_cancel_button.setEnabled(True)
-        self.dagger_progress_label.setText("准备扫描匕首挂单…")
-        self.content_stack.setCurrentWidget(self.result_page)
-        self.result_heading.setText("匕首 · +3深渊挂单")
-        self.result_meta.setText("正在抓取并整理挂单，请稍候…")
-        for table in self.result_tables.values():
-            table.setRowCount(0)
-        self.worker = DaggerQueryWorker(settings)
-        self.worker.progress.connect(self.dagger_progress_label.setText)
-        self.worker.completed.connect(self._dagger_query_finished)
-        self.worker.failed.connect(self._query_failed)
-        self.worker.finished.connect(self._worker_stopped)
-        self.worker.start()
+        self._launch_query(
+            QueryTask(dagger_query.run_query, settings),
+            self.dagger_query_button, self.dagger_cancel_button, self.dagger_progress_label,
+            '匕首 · 自定义技能挂单', '准备扫描匕首挂单…',
+        )
 
     def start_claw_query(self) -> None:
-        if self.worker and self.worker.isRunning():
+        if not self._can_start_query():
             return
+        try:
+            extra = white_forms.extra_settings(self,'claw')
+        except (TypeError, ValueError) as exc:
+            QMessageBox.warning(self,'属性范围有误',str(exc));return
         try:
             conditions = self.claw_skill_editor.conditions()
         except (TypeError, ValueError) as exc:
             QMessageBox.warning(self, "技能条件有误", str(exc))
             return
-        if not conditions:
+        if not conditions and not claw_query.is_low_claw(self.claw_base_combo.currentData() or ""):
             QMessageBox.warning(
                 self,
                 "未选择技能",
                 "至少选择1条技能词条。",
             )
             return
-        sockets = []
-        if self.claw_socket_0_check.isChecked():
-            sockets.append(0)
-        if self.claw_socket_3_check.isChecked():
-            sockets.append(3)
+        sockets = white_forms.values(self,'claw')
         if not sockets:
             QMessageBox.warning(self, "孔数未选择", "至少选择一个孔数。")
             return
         realm = self.realm_combo.currentData() or {}
         settings = claw_query.ClawQuerySettings(
+            socket_unrestricted=(self.white_socket_combos['claw'][0].currentData() is None),
+            **extra,
             source=self.source_mode,
             base_code=self.claw_base_combo.currentData() or "",
             skill_conditions=conditions,
@@ -11858,24 +11577,14 @@ class MainWindow(QMainWindow):
             max_pages=None,
         )
         self.current_mode = "claw_skill"
-        self.current_result = None
-        self.claw_query_button.setEnabled(False)
-        self.claw_cancel_button.setEnabled(True)
-        self.claw_progress_label.setText("准备扫描爪子挂单…")
-        self.content_stack.setCurrentWidget(self.result_page)
-        self.result_heading.setText("爪子 · 自定义技能挂单")
-        self.result_meta.setText("正在抓取并整理挂单，请稍候…")
-        for table in self.result_tables.values():
-            table.setRowCount(0)
-        self.worker = ClawQueryWorker(settings)
-        self.worker.progress.connect(self.claw_progress_label.setText)
-        self.worker.completed.connect(self._claw_query_finished)
-        self.worker.failed.connect(self._query_failed)
-        self.worker.finished.connect(self._worker_stopped)
-        self.worker.start()
+        self._launch_query(
+            QueryTask(claw_query.run_query, settings),
+            self.claw_query_button, self.claw_cancel_button, self.claw_progress_label,
+            '爪子 · 自定义技能挂单', '准备扫描爪子挂单…',
+        )
 
     def start_set_query(self) -> None:
-        if self.worker and self.worker.isRunning():
+        if not self._can_start_query():
             return
         item = set_query.item_for(self.current_set_key)
         ranges = {}
@@ -11920,24 +11629,14 @@ class MainWindow(QMainWindow):
             max_pages=None,
         )
         self.current_mode = "set_item"
-        self.current_result = None
-        self.set_query_button.setEnabled(False)
-        self.set_cancel_button.setEnabled(True)
-        self.set_progress_label.setText("准备扫描套装挂单…")
-        self.content_stack.setCurrentWidget(self.result_page)
-        self.result_heading.setText(f"{item['name']} · 挂单结果")
-        self.result_meta.setText("正在抓取并整理挂单，请稍候…")
-        for table in self.result_tables.values():
-            table.setRowCount(0)
-        self.worker = SetQueryWorker(settings)
-        self.worker.progress.connect(self.set_progress_label.setText)
-        self.worker.completed.connect(self._set_query_finished)
-        self.worker.failed.connect(self._query_failed)
-        self.worker.finished.connect(self._worker_stopped)
-        self.worker.start()
+        self._launch_query(
+            QueryTask(set_query.run_query, settings),
+            self.set_query_button, self.set_cancel_button, self.set_progress_label,
+            f"{item['name']} · 挂单结果", '准备扫描套装挂单…',
+        )
 
     def start_shield_runeword_query(self) -> None:
-        if self.worker and self.worker.isRunning():
+        if not self._can_start_query():
             return
         runeword = shield_runeword_query.item_for(
             self.current_runeword_key
@@ -12008,24 +11707,14 @@ class MainWindow(QMainWindow):
             max_pages=None,
         )
         self.current_mode = "shield_runeword"
-        self.current_result = None
-        self.runeword_query_button.setEnabled(False)
-        self.runeword_cancel_button.setEnabled(True)
-        self.runeword_progress_label.setText("准备扫描盾牌符文之语…")
-        self.content_stack.setCurrentWidget(self.result_page)
-        self.result_heading.setText(f"{runeword['name']}盾 · 挂单结果")
-        self.result_meta.setText("正在抓取并整理挂单，请稍候…")
-        for table in self.result_tables.values():
-            table.setRowCount(0)
-        self.worker = ShieldRunewordQueryWorker(settings)
-        self.worker.progress.connect(self.runeword_progress_label.setText)
-        self.worker.completed.connect(self._shield_runeword_query_finished)
-        self.worker.failed.connect(self._query_failed)
-        self.worker.finished.connect(self._worker_stopped)
-        self.worker.start()
+        self._launch_query(
+            QueryTask(shield_runeword_query.run_query, settings),
+            self.runeword_query_button, self.runeword_cancel_button, self.runeword_progress_label,
+            f"{runeword['name']}盾 · 挂单结果", '准备扫描盾牌符文之语…',
+        )
 
     def start_helmet_runeword_query(self) -> None:
-        if self.worker and self.worker.isRunning():
+        if not self._can_start_query():
             return
         runeword = helmet_runeword_query.item_for(
             self.current_helmet_runeword_key
@@ -12086,28 +11775,14 @@ class MainWindow(QMainWindow):
             max_pages=None,
         )
         self.current_mode = "helmet_runeword"
-        self.current_result = None
-        self.helmet_runeword_query_button.setEnabled(False)
-        self.helmet_runeword_cancel_button.setEnabled(True)
-        self.helmet_runeword_progress_label.setText("准备扫描头盔符文之语…")
-        self.content_stack.setCurrentWidget(self.result_page)
-        self.result_heading.setText(f"{runeword['name']}头 · 挂单结果")
-        self.result_meta.setText("正在抓取并整理挂单，请稍候…")
-        for table in self.result_tables.values():
-            table.setRowCount(0)
-        self.worker = HelmetRunewordQueryWorker(settings)
-        self.worker.progress.connect(
-            self.helmet_runeword_progress_label.setText
+        self._launch_query(
+            QueryTask(helmet_runeword_query.run_query, settings),
+            self.helmet_runeword_query_button, self.helmet_runeword_cancel_button, self.helmet_runeword_progress_label,
+            f"{runeword['name']}头 · 挂单结果", '准备扫描头盔符文之语…',
         )
-        self.worker.completed.connect(
-            self._helmet_runeword_query_finished
-        )
-        self.worker.failed.connect(self._query_failed)
-        self.worker.finished.connect(self._worker_stopped)
-        self.worker.start()
 
     def start_body_armor_runeword_query(self) -> None:
-        if self.worker and self.worker.isRunning():
+        if not self._can_start_query():
             return
         runeword = body_armor_runeword_query.item_for(
             self.current_body_runeword_key
@@ -12163,32 +11838,14 @@ class MainWindow(QMainWindow):
             max_pages=None,
         )
         self.current_mode = "body_runeword"
-        self.current_result = None
-        self.body_runeword_query_button.setEnabled(False)
-        self.body_runeword_cancel_button.setEnabled(True)
-        self.body_runeword_progress_label.setText(
-            "准备扫描胸甲符文之语…"
+        self._launch_query(
+            QueryTask(body_armor_runeword_query.run_query, settings),
+            self.body_runeword_query_button, self.body_runeword_cancel_button, self.body_runeword_progress_label,
+            f"{runeword['name']}胸甲 · 挂单结果", '准备扫描胸甲符文之语…',
         )
-        self.content_stack.setCurrentWidget(self.result_page)
-        self.result_heading.setText(
-            f"{runeword['name']}胸甲 · 挂单结果"
-        )
-        self.result_meta.setText("正在抓取并整理挂单，请稍候…")
-        for table in self.result_tables.values():
-            table.setRowCount(0)
-        self.worker = BodyArmorRunewordQueryWorker(settings)
-        self.worker.progress.connect(
-            self.body_runeword_progress_label.setText
-        )
-        self.worker.completed.connect(
-            self._body_runeword_query_finished
-        )
-        self.worker.failed.connect(self._query_failed)
-        self.worker.finished.connect(self._worker_stopped)
-        self.worker.start()
 
     def start_weapon_runeword_query(self) -> None:
-        if self.worker and self.worker.isRunning():
+        if not self._can_start_query():
             return
         runeword = weapon_runeword_query.item_for(
             self.current_weapon_runeword_key
@@ -12266,32 +11923,14 @@ class MainWindow(QMainWindow):
             max_pages=None,
         )
         self.current_mode = "weapon_runeword"
-        self.current_result = None
-        self.weapon_runeword_query_button.setEnabled(False)
-        self.weapon_runeword_cancel_button.setEnabled(True)
-        self.weapon_runeword_progress_label.setText(
-            "准备扫描武器符文之语…"
+        self._launch_query(
+            QueryTask(weapon_runeword_query.run_query, settings),
+            self.weapon_runeword_query_button, self.weapon_runeword_cancel_button, self.weapon_runeword_progress_label,
+            f"{runeword['name']}武器 · 挂单结果", '准备扫描武器符文之语…',
         )
-        self.content_stack.setCurrentWidget(self.result_page)
-        self.result_heading.setText(
-            f"{runeword['name']}武器 · 挂单结果"
-        )
-        self.result_meta.setText("正在抓取并整理挂单，请稍候…")
-        for table in self.result_tables.values():
-            table.setRowCount(0)
-        self.worker = WeaponRunewordQueryWorker(settings)
-        self.worker.progress.connect(
-            self.weapon_runeword_progress_label.setText
-        )
-        self.worker.completed.connect(
-            self._weapon_runeword_query_finished
-        )
-        self.worker.failed.connect(self._query_failed)
-        self.worker.finished.connect(self._worker_stopped)
-        self.worker.start()
 
     def start_currency_query(self) -> None:
-        if self.worker and self.worker.isRunning():
+        if not self._can_start_query():
             return
         item = currency_query.item_for(self.current_currency_key)
         realm = self.realm_combo.currentData() or {}
@@ -12305,26 +11944,14 @@ class MainWindow(QMainWindow):
             max_pages=None,
         )
         self.current_mode = "currency"
-        self.current_result = None
-        self.currency_query_button.setEnabled(False)
-        self.currency_cancel_button.setEnabled(True)
-        self.currency_progress_label.setText("准备扫描通货挂单…")
-        self.content_stack.setCurrentWidget(self.result_page)
-        self.result_heading.setText(f"{item['label']} · 挂单结果")
-        self.result_meta.setText("正在抓取并整理挂单，请稍候…")
-        for table in self.result_tables.values():
-            table.setRowCount(0)
-        self.worker = CurrencyQueryWorker(settings)
-        self.worker.progress.connect(
-            self.currency_progress_label.setText
+        self._launch_query(
+            QueryTask(currency_query.run_query, settings),
+            self.currency_query_button, self.currency_cancel_button, self.currency_progress_label,
+            f"{item['label']} · 挂单结果", '准备扫描通货挂单…',
         )
-        self.worker.completed.connect(self._currency_query_finished)
-        self.worker.failed.connect(self._query_failed)
-        self.worker.finished.connect(self._worker_stopped)
-        self.worker.start()
 
     def start_grand_charm_query(self) -> None:
-        if self.worker and self.worker.isRunning():
+        if not self._can_start_query():
             return
         try:
             conditions = []
@@ -12402,30 +12029,14 @@ class MainWindow(QMainWindow):
             max_pages=None,
         )
         self.current_mode = "grand_charm_blue"
-        self.current_result = None
-        self.grand_charm_query_button.setEnabled(False)
-        self.grand_charm_cancel_button.setEnabled(True)
-        self.grand_charm_progress_label.setText(
-            "准备扫描蓝色超大护身符…"
+        self._launch_query(
+            QueryTask(grand_charm_query.run_query, settings),
+            self.grand_charm_query_button, self.grand_charm_cancel_button, self.grand_charm_progress_label,
+            '蓝色超大护身符 · 挂单结果', '准备扫描蓝色超大护身符…',
         )
-        self.content_stack.setCurrentWidget(self.result_page)
-        self.result_heading.setText("蓝色超大护身符 · 挂单结果")
-        self.result_meta.setText("正在抓取并整理挂单，请稍候…")
-        for table in self.result_tables.values():
-            table.setRowCount(0)
-        self.worker = GrandCharmQueryWorker(settings)
-        self.worker.progress.connect(
-            self.grand_charm_progress_label.setText
-        )
-        self.worker.completed.connect(
-            self._grand_charm_query_finished
-        )
-        self.worker.failed.connect(self._query_failed)
-        self.worker.finished.connect(self._worker_stopped)
-        self.worker.start()
 
     def start_small_charm_query(self) -> None:
-        if self.worker and self.worker.isRunning():
+        if not self._can_start_query():
             return
         try:
             conditions = []
@@ -12503,30 +12114,14 @@ class MainWindow(QMainWindow):
             max_pages=None,
         )
         self.current_mode = "small_charm_blue"
-        self.current_result = None
-        self.small_charm_query_button.setEnabled(False)
-        self.small_charm_cancel_button.setEnabled(True)
-        self.small_charm_progress_label.setText(
-            "准备扫描蓝色小型护身符…"
+        self._launch_query(
+            QueryTask(small_charm_query.run_query, settings),
+            self.small_charm_query_button, self.small_charm_cancel_button, self.small_charm_progress_label,
+            '蓝色小型护身符 · 挂单结果', '准备扫描蓝色小型护身符…',
         )
-        self.content_stack.setCurrentWidget(self.result_page)
-        self.result_heading.setText("蓝色小型护身符 · 挂单结果")
-        self.result_meta.setText("正在抓取并整理挂单，请稍候…")
-        for table in self.result_tables.values():
-            table.setRowCount(0)
-        self.worker = SmallCharmQueryWorker(settings)
-        self.worker.progress.connect(
-            self.small_charm_progress_label.setText
-        )
-        self.worker.completed.connect(
-            self._small_charm_query_finished
-        )
-        self.worker.failed.connect(self._query_failed)
-        self.worker.finished.connect(self._worker_stopped)
-        self.worker.start()
 
     def start_blue_jewel_query(self) -> None:
-        if self.worker and self.worker.isRunning():
+        if not self._can_start_query():
             return
         try:
             conditions = []
@@ -12604,30 +12199,14 @@ class MainWindow(QMainWindow):
             max_pages=None,
         )
         self.current_mode = "blue_jewel"
-        self.current_result = None
-        self.blue_jewel_query_button.setEnabled(False)
-        self.blue_jewel_cancel_button.setEnabled(True)
-        self.blue_jewel_progress_label.setText(
-            "准备扫描蓝色魔法珠宝…"
+        self._launch_query(
+            QueryTask(blue_jewel_query.run_query, settings),
+            self.blue_jewel_query_button, self.blue_jewel_cancel_button, self.blue_jewel_progress_label,
+            '蓝色魔法珠宝 · 挂单结果', '准备扫描蓝色魔法珠宝…',
         )
-        self.content_stack.setCurrentWidget(self.result_page)
-        self.result_heading.setText("蓝色魔法珠宝 · 挂单结果")
-        self.result_meta.setText("正在抓取并整理挂单，请稍候…")
-        for table in self.result_tables.values():
-            table.setRowCount(0)
-        self.worker = BlueJewelQueryWorker(settings)
-        self.worker.progress.connect(
-            self.blue_jewel_progress_label.setText
-        )
-        self.worker.completed.connect(
-            self._blue_jewel_query_finished
-        )
-        self.worker.failed.connect(self._query_failed)
-        self.worker.finished.connect(self._worker_stopped)
-        self.worker.start()
 
     def start_rare_jewel_query(self) -> None:
-        if self.worker and self.worker.isRunning():
+        if not self._can_start_query():
             return
         try:
             conditions = []
@@ -12707,30 +12286,14 @@ class MainWindow(QMainWindow):
             max_pages=None,
         )
         self.current_mode = "rare_jewel"
-        self.current_result = None
-        self.rare_jewel_query_button.setEnabled(False)
-        self.rare_jewel_cancel_button.setEnabled(True)
-        self.rare_jewel_progress_label.setText(
-            "准备扫描黄色亮金珠宝…"
+        self._launch_query(
+            QueryTask(rare_jewel_query.run_query, settings),
+            self.rare_jewel_query_button, self.rare_jewel_cancel_button, self.rare_jewel_progress_label,
+            '黄色亮金珠宝 · 挂单结果', '准备扫描黄色亮金珠宝…',
         )
-        self.content_stack.setCurrentWidget(self.result_page)
-        self.result_heading.setText("黄色亮金珠宝 · 挂单结果")
-        self.result_meta.setText("正在抓取并整理挂单，请稍候…")
-        for table in self.result_tables.values():
-            table.setRowCount(0)
-        self.worker = RareJewelQueryWorker(settings)
-        self.worker.progress.connect(
-            self.rare_jewel_progress_label.setText
-        )
-        self.worker.completed.connect(
-            self._rare_jewel_query_finished
-        )
-        self.worker.failed.connect(self._query_failed)
-        self.worker.finished.connect(self._worker_stopped)
-        self.worker.start()
 
     def start_blue_accessory_query(self) -> None:
-        if self.worker and self.worker.isRunning():
+        if not self._can_start_query():
             return
         try:
             conditions = []
@@ -12786,30 +12349,14 @@ class MainWindow(QMainWindow):
         )
         title = blue_accessory_query.slot_label(settings.slot)
         self.current_mode = "blue_accessory"
-        self.current_result = None
-        self.blue_accessory_query_button.setEnabled(False)
-        self.blue_accessory_cancel_button.setEnabled(True)
-        self.blue_accessory_progress_label.setText(
-            f"准备扫描{title}…"
+        self._launch_query(
+            QueryTask(blue_accessory_query.run_query, settings),
+            self.blue_accessory_query_button, self.blue_accessory_cancel_button, self.blue_accessory_progress_label,
+            f'{title} · 挂单结果', f'准备扫描{title}…',
         )
-        self.content_stack.setCurrentWidget(self.result_page)
-        self.result_heading.setText(f"{title} · 挂单结果")
-        self.result_meta.setText("正在抓取并整理挂单，请稍候…")
-        for table in self.result_tables.values():
-            table.setRowCount(0)
-        self.worker = BlueAccessoryQueryWorker(settings)
-        self.worker.progress.connect(
-            self.blue_accessory_progress_label.setText
-        )
-        self.worker.completed.connect(
-            self._blue_accessory_query_finished
-        )
-        self.worker.failed.connect(self._query_failed)
-        self.worker.finished.connect(self._worker_stopped)
-        self.worker.start()
 
     def start_blue_armor_query(self) -> None:
-        if self.worker and self.worker.isRunning():
+        if not self._can_start_query():
             return
         try:
             conditions = []
@@ -12871,26 +12418,14 @@ class MainWindow(QMainWindow):
         )
         title = blue_armor_query.family_label(settings.family)
         self.current_mode = "blue_armor"
-        self.current_result = None
-        self.blue_armor_query_button.setEnabled(False)
-        self.blue_armor_cancel_button.setEnabled(True)
-        self.blue_armor_progress_label.setText(f"准备扫描{title}…")
-        self.content_stack.setCurrentWidget(self.result_page)
-        self.result_heading.setText(f"{title} · 挂单结果")
-        self.result_meta.setText("正在抓取并整理挂单，请稍候…")
-        for table in self.result_tables.values():
-            table.setRowCount(0)
-        self.worker = BlueArmorQueryWorker(settings)
-        self.worker.progress.connect(
-            self.blue_armor_progress_label.setText
+        self._launch_query(
+            QueryTask(blue_armor_query.run_query, settings),
+            self.blue_armor_query_button, self.blue_armor_cancel_button, self.blue_armor_progress_label,
+            f'{title} · 挂单结果', f'准备扫描{title}…',
         )
-        self.worker.completed.connect(self._blue_armor_query_finished)
-        self.worker.failed.connect(self._query_failed)
-        self.worker.finished.connect(self._worker_stopped)
-        self.worker.start()
 
     def start_blue_helmet_query(self) -> None:
-        if self.worker and self.worker.isRunning():
+        if not self._can_start_query():
             return
         try:
             conditions = []
@@ -12938,26 +12473,14 @@ class MainWindow(QMainWindow):
         )
         title = blue_helmet_query.family_label(settings.family)
         self.current_mode = "blue_helmet"
-        self.current_result = None
-        self.blue_helmet_query_button.setEnabled(False)
-        self.blue_helmet_cancel_button.setEnabled(True)
-        self.blue_helmet_progress_label.setText(f"准备扫描{title}…")
-        self.content_stack.setCurrentWidget(self.result_page)
-        self.result_heading.setText(f"{title} · 挂单结果")
-        self.result_meta.setText("正在抓取并整理挂单，请稍候…")
-        for table in self.result_tables.values():
-            table.setRowCount(0)
-        self.worker = BlueHelmetQueryWorker(settings)
-        self.worker.progress.connect(
-            self.blue_helmet_progress_label.setText
+        self._launch_query(
+            QueryTask(blue_helmet_query.run_query, settings),
+            self.blue_helmet_query_button, self.blue_helmet_cancel_button, self.blue_helmet_progress_label,
+            f'{title} · 挂单结果', f'准备扫描{title}…',
         )
-        self.worker.completed.connect(self._blue_helmet_query_finished)
-        self.worker.failed.connect(self._query_failed)
-        self.worker.finished.connect(self._worker_stopped)
-        self.worker.start()
 
     def start_blue_weapon_query(self) -> None:
-        if self.worker and self.worker.isRunning():
+        if not self._can_start_query():
             return
         try:
             conditions = []
@@ -12985,29 +12508,29 @@ class MainWindow(QMainWindow):
             cookie_header=self.cookie_header(),
             max_pages=None,
         )
+        try:
+            blue_weapon_query.evaluate_rows([], settings)
+        except ValueError as exc:
+            QMessageBox.warning(self, "查询条件有误", str(exc))
+            return
         self.current_mode = "blue_weapon"
-        self.current_result = None
-        self.blue_weapon_query_button.setEnabled(False)
-        self.blue_weapon_cancel_button.setEnabled(True)
-        self.blue_weapon_progress_label.setText("准备扫描蓝色武器…")
-        self.content_stack.setCurrentWidget(self.result_page)
-        self.result_heading.setText(f"蓝色魔法武器 · {settings.category} · 挂单结果")
-        self.result_meta.setText("正在抓取并整理挂单，请稍候…")
-        for table in self.result_tables.values():
-            table.setRowCount(0)
-        self.worker = BlueWeaponQueryWorker(settings)
-        self.worker.progress.connect(self.blue_weapon_progress_label.setText)
-        self.worker.completed.connect(self._blue_weapon_query_finished)
-        self.worker.failed.connect(self._query_failed)
-        self.worker.finished.connect(self._worker_stopped)
-        self.worker.start()
+        self._launch_query(
+            QueryTask(blue_weapon_query.run_query, settings),
+            self.blue_weapon_query_button, self.blue_weapon_cancel_button, self.blue_weapon_progress_label,
+            f'蓝色魔法武器 · {settings.category} · 挂单结果', '准备扫描蓝色武器…',
+        )
 
     def start_yellow_accessory_query(self) -> None:
-        if self.worker and self.worker.isRunning(): return
+        if not self._can_start_query(): return
         try:
             conditions=[]
             for key,w in self.yellow_accessory_condition_widgets.items():
-                affix=w[3]; low=int(w[1].text().strip() or affix["minimum"]); high=int(w[2].text().strip() or affix["maximum"])
+                affix=w[3]
+                if affix.get("presence"):
+                    low = high = 1
+                else:
+                    low=int(w[1].text().strip() or affix["minimum"])
+                    high=int(w[2].text().strip() or affix["maximum"])
                 if low>high: raise ValueError(f"{affix['label']}低值不能大于高值。")
                 if self.current_crafted_mode:conditions.append(crafted_query.CraftedCondition(key,low,high))
                 else:conditions.append(yellow_accessory_query.YellowAccessoryCondition(key,low,high))
@@ -13015,557 +12538,137 @@ class MainWindow(QMainWindow):
             QMessageBox.warning(self,"词条范围有误",str(exc)); return
         realm=self.realm_combo.currentData() or {}
         if self.current_crafted_mode:
-            settings=crafted_query.CraftedSettings(slot=self.current_yellow_accessory_slot,recipe=self.yellow_accessory_recipe_combo.currentData() or "",weapon_category=self.current_yellow_weapon_category,base_code=self.yellow_accessory_base_combo.currentData() or "",form=self.yellow_accessory_form_combo.currentData() or "",sockets=self.yellow_accessory_socket_combo.currentData(),source=self.source_mode,conditions=tuple(conditions),season=realm.get("season",""),mode=realm.get("mode",""),version=realm.get("version",""),cookie_header=self.cookie_header())
+            settings=crafted_query.CraftedSettings(slot=self.current_yellow_accessory_slot,base_code=self.yellow_accessory_base_combo.currentData() or "",form=self.yellow_accessory_form_combo.currentData() or "",sockets=self.yellow_accessory_socket_combo.currentData(),source=self.source_mode,conditions=tuple(conditions),season=realm.get("season",""),mode=realm.get("mode",""),version=realm.get("version",""),cookie_header=self.cookie_header())
             title=crafted_query.LABELS[settings.slot]
         else:
             settings=yellow_accessory_query.YellowAccessorySettings(slot=self.current_yellow_accessory_slot,weapon_category=self.current_yellow_weapon_category,base_code=self.yellow_accessory_base_combo.currentData() or "",form=self.yellow_accessory_form_combo.currentData() or "",sockets=self.yellow_accessory_socket_combo.currentData(),source=self.source_mode,conditions=tuple(conditions),season=realm.get("season",""),mode=realm.get("mode",""),version=realm.get("version",""),cookie_header=self.cookie_header())
             title=yellow_accessory_query.LABELS[settings.slot]
-        self.current_mode="crafted" if self.current_crafted_mode else "yellow_accessory"; self.current_result=None
-        self._yellow_background_pending=False; self._yellow_partial_result=None
-        self.yellow_accessory_query_button.setEnabled(False); self.yellow_accessory_cancel_button.setEnabled(True); self.yellow_accessory_progress_label.setText(f"准备扫描{title}…")
-        self.content_stack.setCurrentWidget(self.result_page); self.result_heading.setText(f"{title} · 挂单结果"); self.result_meta.setText("正在抓取并整理挂单，请稍候…")
-        for table in self.result_tables.values(): table.setRowCount(0)
-        self.worker = (
-            CraftedQueryWorker(settings)
-            if self.current_crafted_mode
-            else YellowAccessoryQueryWorker(settings)
+        try:
+            module = crafted_query if self.current_crafted_mode else yellow_accessory_query
+            module.evaluate_rows([], settings)
+        except ValueError as exc:
+            QMessageBox.warning(self, "查询条件有误", str(exc))
+            return
+        self.current_mode = "crafted" if self.current_crafted_mode else "yellow_accessory"
+        self._launch_query(
+            (QueryTask(crafted_query.run_query, settings) if self.current_crafted_mode
+             else QueryTask(yellow_accessory_query.run_query_batched, settings, batched=True)),
+            self.yellow_accessory_query_button, self.yellow_accessory_cancel_button, self.yellow_accessory_progress_label,
+            f'{title} · 挂单结果', f'准备扫描{title}…',
         )
-        self.worker.progress.connect(self.yellow_accessory_progress_label.setText)
-        self.worker.completed.connect(
-            self._crafted_query_finished
-            if self.current_crafted_mode
-            else self._yellow_accessory_query_finished
-        )
-        self.worker.failed.connect(self._query_failed)
-        self.worker.finished.connect(self._worker_stopped)
-        if not self.current_crafted_mode:
-            self.worker.partial.connect(self._yellow_accessory_query_partial)
-            self.worker.notice.connect(self._yellow_accessory_fetch_notice)
-        self.worker.start()
 
     def cancel_query(self) -> None:
-        if self.worker and self.worker.isRunning():
-            self.worker.requestInterruption()
-            self.progress_label.setText("正在取消…")
-            self.helmet_progress_label.setText("正在取消…")
-            self.barbarian_progress_label.setText("正在取消…")
-            self.druid_progress_label.setText("正在取消…")
-            self.body_progress_label.setText("正在取消…")
-            self.character_body_progress_label.setText("正在取消…")
-            self.monarch_progress_label.setText("正在取消…")
-            self.paladin_progress_label.setText("正在取消…")
-            self.warlock_progress_label.setText("正在取消…")
-            self.necro_progress_label.setText("正在取消…")
-            self.bow_progress_label.setText("正在取消…")
-            self.polearm_progress_label.setText("正在取消…")
-            self.selected_progress_label.setText("正在取消…")
-            self.wand_progress_label.setText("正在取消…")
-            self.scepter_progress_label.setText("正在取消…")
-            self.small_scepter_progress_label.setText("正在取消…")
-            self.dagger_progress_label.setText("正在取消…")
-            self.claw_progress_label.setText("正在取消…")
-            self.set_progress_label.setText("正在取消…")
-            self.runeword_progress_label.setText("正在取消…")
-            self.helmet_runeword_progress_label.setText("正在取消…")
-            self.body_runeword_progress_label.setText("正在取消…")
-            self.weapon_runeword_progress_label.setText("正在取消…")
-            self.currency_progress_label.setText("正在取消…")
-            self.grand_charm_progress_label.setText("正在取消…")
-            self.small_charm_progress_label.setText("正在取消…")
-            self.blue_jewel_progress_label.setText("正在取消…")
-            self.rare_jewel_progress_label.setText("正在取消…")
-            self.blue_accessory_progress_label.setText("正在取消…")
-            self.blue_armor_progress_label.setText("正在取消…")
-            self.blue_helmet_progress_label.setText("正在取消…")
-            self.blue_weapon_progress_label.setText("正在取消…")
-            self.yellow_accessory_progress_label.setText("正在取消…")
+        if self.queries.cancel():
+            self._active_cancel.setEnabled(False)
+            self.result_cancel_button.setEnabled(False)
+            self._active_progress.setText("正在取消…")
+            self.result_meta.setText("正在取消…")
+
+    def _discard_query(self):
+        self._query_epoch += 1
+        if self._pending_query is not None:
+            self._pending_query[3].clear()
+        self._pending_query = None
+        active_progress = getattr(self, "_active_progress", None)
+        if active_progress is not None:
+            active_progress.clear()
+        self.current_result = self._report_result = self._report_settings = None
+        self.report_button.setEnabled(False)
+        self.results.reset()
+        self.result_meta.clear()
+        self.result_meta.setToolTip("")
+        self._yellow_background_pending = False
+        self._yellow_partial_result = None
+        # Navigating to another base (even within the same family) invalidates
+        # queued batches as well as the final response.
+        if self.queries.busy:
+            self.queries.cancel(discard=True)
+            self._yellow_background_pending = False
+            self._yellow_partial_result = None
+            self.current_result = None
+            self.report_button.setEnabled(False)
+            self._active_cancel.setEnabled(False)
+            self._active_progress.clear()
+            self.result_cancel_button.hide()
+
+    def closeEvent(self, event):
+        if self.queries.busy:
+            self._close_after_query = True
+            self._discard_query()
+            self.footer_status.setText("正在结束查询，完成后将自动关闭…")
+            event.ignore()
+            return
+        super().closeEvent(event)
 
     def _worker_stopped(self) -> None:
-        self.query_button.setEnabled(True)
-        self.cancel_button.setEnabled(False)
-        self.helmet_query_button.setEnabled(True)
-        self.helmet_cancel_button.setEnabled(False)
-        self.barbarian_query_button.setEnabled(True)
-        self.barbarian_cancel_button.setEnabled(False)
-        self.druid_query_button.setEnabled(True)
-        self.druid_cancel_button.setEnabled(False)
-        self.body_query_button.setEnabled(True)
-        self.body_cancel_button.setEnabled(False)
-        self.character_body_query_button.setEnabled(True)
-        self.character_body_cancel_button.setEnabled(False)
-        self.monarch_query_button.setEnabled(True)
-        self.monarch_cancel_button.setEnabled(False)
-        self.paladin_query_button.setEnabled(True)
-        self.paladin_cancel_button.setEnabled(False)
-        self.warlock_query_button.setEnabled(True)
-        self.warlock_cancel_button.setEnabled(False)
-        self.necro_query_button.setEnabled(True)
-        self.necro_cancel_button.setEnabled(False)
-        self.bow_query_button.setEnabled(True)
-        self.bow_cancel_button.setEnabled(False)
-        self.polearm_query_button.setEnabled(True)
-        self.polearm_cancel_button.setEnabled(False)
-        self.selected_query_button.setEnabled(True)
-        self.selected_cancel_button.setEnabled(False)
-        self.wand_query_button.setEnabled(True)
-        self.wand_cancel_button.setEnabled(False)
-        self.scepter_query_button.setEnabled(True)
-        self.scepter_cancel_button.setEnabled(False)
-        self.small_scepter_query_button.setEnabled(True)
-        self.small_scepter_cancel_button.setEnabled(False)
-        self.dagger_query_button.setEnabled(True)
-        self.dagger_cancel_button.setEnabled(False)
-        self.claw_cancel_button.setEnabled(False)
+        self.result_cancel_button.hide()
+        self._active_cancel.setEnabled(False)
+        for button in self._waiting_buttons:
+            button.setEnabled(button is not self.query_button or self.current_mode == "equipment")
+        self._waiting_buttons.clear()
         self._refresh_claw_query_button()
-        self.set_query_button.setEnabled(True)
-        self.set_cancel_button.setEnabled(False)
-        self.runeword_query_button.setEnabled(True)
-        self.runeword_cancel_button.setEnabled(False)
-        self.helmet_runeword_query_button.setEnabled(True)
-        self.helmet_runeword_cancel_button.setEnabled(False)
-        self.body_runeword_query_button.setEnabled(True)
-        self.body_runeword_cancel_button.setEnabled(False)
-        self.weapon_runeword_query_button.setEnabled(True)
-        self.weapon_runeword_cancel_button.setEnabled(False)
-        self.currency_query_button.setEnabled(True)
-        self.currency_cancel_button.setEnabled(False)
-        self.grand_charm_query_button.setEnabled(True)
-        self.grand_charm_cancel_button.setEnabled(False)
-        self.small_charm_query_button.setEnabled(True)
-        self.small_charm_cancel_button.setEnabled(False)
-        self.blue_jewel_query_button.setEnabled(True)
-        self.blue_jewel_cancel_button.setEnabled(False)
-        self.rare_jewel_query_button.setEnabled(True)
-        self.rare_jewel_cancel_button.setEnabled(False)
-        self.blue_accessory_query_button.setEnabled(True)
-        self.blue_accessory_cancel_button.setEnabled(False)
-        self.blue_armor_query_button.setEnabled(True)
-        self.blue_armor_cancel_button.setEnabled(False)
-        self.blue_helmet_query_button.setEnabled(True)
-        self.blue_helmet_cancel_button.setEnabled(False)
-        self.blue_weapon_query_button.setEnabled(True)
-        self.blue_weapon_cancel_button.setEnabled(False)
-        self.yellow_accessory_query_button.setEnabled(True)
-        self.yellow_accessory_cancel_button.setEnabled(False)
+        if not self.queries.discarded and self.worker is not None:
+            self.footer_status.setText(
+                f"{self.footer_status.text()} · 耗时 {self.worker.elapsed_seconds:.1f} 秒")
+        if self._close_after_query:
+            self._pending_query = None
+            self._close_after_query = False
+            QTimer.singleShot(0, self.close)
+            return
+        pending, self._pending_query = self._pending_query, None
+        if pending is not None:
+            task = pending[0]
+            if getattr(task, "ui_epoch", None) == self._query_epoch and self._task_matches_realm(task):
+                self._launch_query(*pending)
+                return
+        if self.queries.discarded and any(text in self.footer_status.text() for text in ("正在结束旧查询", "正在结束上一查询", "等待旧查询结束")):
+            self.footer_status.setText(f"旧查询已结束 · 当前区服：{self.realm_combo.currentText()} · 可以开始查价")
+
+    def _query_cancelled(self, result=None):
+        self._yellow_background_pending = False
+        partial = self._yellow_partial_result
+        if partial is not None:
+            self.current_result = dict(partial, cancelled=True, verification_required=False)
+            self._report_result = self.current_result
+            message = "已取消 · 保留首批结果"
+        else:
+            self.current_result = dict(result or {}, cancelled=True, verification_required=False)
+            message = "已取消"
+        self._active_progress.setText(message)
+        self.result_meta.setText(message)
+        self.footer_status.setText(message)
 
     def _query_failed(self, details: str) -> None:
-        self.progress_label.setText("查价失败")
-        self.result_meta.setText("查价失败")
+        self._yellow_background_pending = False
+        message = "查价失败" if self._yellow_partial_result is None else "查价失败 · 保留首批结果"
+        self._active_progress.setText(message)
+        self.result_meta.setText(message)
+        self.footer_status.setText(message)
         short = details.strip().splitlines()[-1] if details.strip() else "未知错误"
         log_path = _append_runtime_log("query-error.log", details)
-        QMessageBox.critical(
-            self,
-            "查价失败",
-            f"{short}\n\n详细信息已写入：\n{log_path}",
-        )
-        print(details)
+        QMessageBox.critical(self, "查价失败", f"{short}\n\n详细信息已写入：\n{log_path}")
 
-    def _query_finished(self, slug: str, result: dict) -> None:
-        if slug != self.current_slug:
+    def _schedule_query_verification(self):
+        task = self.worker
+        def verify_if_current():
+            if self.worker is task and self._task_is_current() and self.current_result is not None:
+                self.open_verification_dialog()
+        QTimer.singleShot(0, verify_if_current)
+
+    def _query_finished(self, result: dict) -> None:
+        if self.worker.batched and self._yellow_background_pending and not result.get("cancelled"):
+            self._yellow_accessory_query_finished(result)
+            return
+        if result.get("cancelled"):
+            self._query_cancelled(result)
             return
         self.current_result = result
-        if result.get("fetch_errors"):
-            self.progress_label.setText("联机抓取受限")
-        else:
-            self.progress_label.setText(
-                f"候选 {result['pool_size']} 条"
-                + (" · 已取消" if result.get("cancelled") else "")
-            )
-        self._render_result(result)
-        if result.get("verification_required"):
-            QTimer.singleShot(0, self.open_verification_dialog)
-
-    def _helmet_query_finished(self, result: dict) -> None:
-        self.current_result = result
-        if result.get("fetch_errors"):
-            self.helmet_progress_label.setText("联机抓取受限")
-        else:
-            self.helmet_progress_label.setText(
-                f"候选 {result['pool_size']} 条"
-                + (" · 已取消" if result.get("cancelled") else "")
-            )
-        self._render_result(result)
-        if result.get("verification_required"):
-            QTimer.singleShot(0, self.open_verification_dialog)
-
-    def _barbarian_query_finished(self, result: dict) -> None:
-        self.current_result = result
-        if result.get("fetch_errors"):
-            self.barbarian_progress_label.setText("联机抓取受限")
-        else:
-            self.barbarian_progress_label.setText(
-                f"候选 {result['pool_size']} 条"
-                + (" · 已取消" if result.get("cancelled") else "")
-            )
-        self._render_result(result)
-        if result.get("verification_required"):
-            QTimer.singleShot(0, self.open_verification_dialog)
-
-    def _druid_query_finished(self, result: dict) -> None:
-        self.current_result = result
-        if result.get("fetch_errors"):
-            self.druid_progress_label.setText("联机抓取受限")
-        else:
-            self.druid_progress_label.setText(
-                f"候选 {result['pool_size']} 条"
-                + (" · 已取消" if result.get("cancelled") else "")
-            )
-        self._render_result(result)
-        if result.get("verification_required"):
-            QTimer.singleShot(0, self.open_verification_dialog)
-
-    def _body_armor_query_finished(self, result: dict) -> None:
-        self.current_result = result
-        if result.get("fetch_errors"):
-            self.body_progress_label.setText("联机抓取受限")
-        else:
-            self.body_progress_label.setText(
-                f"候选 {result['pool_size']} 条"
-                + (" · 已取消" if result.get("cancelled") else "")
-            )
-        self._render_result(result)
-        if result.get("verification_required"):
-            QTimer.singleShot(0, self.open_verification_dialog)
-
-    def _character_body_query_finished(self, result: dict) -> None:
-        self.current_result = result
-        if result.get("fetch_errors"):
-            self.character_body_progress_label.setText("联机抓取受限")
-        else:
-            self.character_body_progress_label.setText(
-                f"候选 {result['pool_size']} 条"
-                + (" · 已取消" if result.get("cancelled") else "")
-            )
-        self._render_result(result)
-        if result.get("verification_required"):
-            QTimer.singleShot(0, self.open_verification_dialog)
-
-    def _monarch_query_finished(self, result: dict) -> None:
-        self.current_result = result
-        if result.get("fetch_errors"):
-            self.monarch_progress_label.setText("联机抓取受限")
-        else:
-            self.monarch_progress_label.setText(
-                f"候选 {result['pool_size']} 条"
-                + (" · 已取消" if result.get("cancelled") else "")
-            )
-        self._render_result(result)
-        if result.get("verification_required"):
-            QTimer.singleShot(0, self.open_verification_dialog)
-
-    def _paladin_query_finished(self, result: dict) -> None:
-        self.current_result = result
-        if result.get("fetch_errors"):
-            self.paladin_progress_label.setText("联机抓取受限")
-        else:
-            self.paladin_progress_label.setText(
-                f"候选 {result['pool_size']} 条"
-                + (" · 已取消" if result.get("cancelled") else "")
-            )
-        self._render_result(result)
-        if result.get("verification_required"):
-            QTimer.singleShot(0, self.open_verification_dialog)
-
-    def _class_offhand_query_finished(self, result: dict) -> None:
-        self.current_result = result
-        label = (
-            self.warlock_progress_label
-            if result.get("name", "").startswith("术士书")
-            else self.necro_progress_label
-        )
-        if result.get("fetch_errors"):
-            label.setText("联机抓取受限")
-        else:
-            label.setText(
-                f"候选 {result['pool_size']} 条"
-                + (" · 已取消" if result.get("cancelled") else "")
-            )
-        self._render_result(result)
-        if result.get("verification_required"):
-            QTimer.singleShot(0, self.open_verification_dialog)
-
-    def _bow_query_finished(self, result: dict) -> None:
-        self.current_result = result
-        if result.get("fetch_errors"):
-            self.bow_progress_label.setText("联机抓取受限")
-        else:
-            self.bow_progress_label.setText(
-                f"候选 {result['pool_size']} 条"
-                + (" · 已取消" if result.get("cancelled") else "")
-            )
-        self._render_result(result)
-        if result.get("verification_required"):
-            QTimer.singleShot(0, self.open_verification_dialog)
-
-    def _polearm_query_finished(self, result: dict) -> None:
-        self.current_result = result
-        if result.get("fetch_errors"):
-            self.polearm_progress_label.setText("联机抓取受限")
-        else:
-            self.polearm_progress_label.setText(
-                f"候选 {result['pool_size']} 条"
-                + (" · 已取消" if result.get("cancelled") else "")
-            )
-        self._render_result(result)
-        if result.get("verification_required"):
-            QTimer.singleShot(0, self.open_verification_dialog)
-
-    def _selected_weapon_query_finished(self, result: dict) -> None:
-        self.current_result = result
-        if result.get("fetch_errors"):
-            self.selected_progress_label.setText("联机抓取受限")
-        else:
-            self.selected_progress_label.setText(
-                f"候选 {result['pool_size']} 条"
-                + (" · 已取消" if result.get("cancelled") else "")
-            )
-        self._render_result(result)
-        if result.get("verification_required"):
-            QTimer.singleShot(0, self.open_verification_dialog)
-
-    def _wand_query_finished(self, result: dict) -> None:
-        self.current_result = result
-        if result.get("fetch_errors"):
-            self.wand_progress_label.setText("联机抓取受限")
-        else:
-            self.wand_progress_label.setText(
-                f"候选 {result['pool_size']} 条"
-                + (" · 已取消" if result.get("cancelled") else "")
-            )
-        self._render_result(result)
-        if result.get("verification_required"):
-            QTimer.singleShot(0, self.open_verification_dialog)
-
-    def _scepter_query_finished(self, result: dict) -> None:
-        self.current_result = result
-        if result.get("fetch_errors"):
-            self.scepter_progress_label.setText("联机抓取受限")
-        else:
-            self.scepter_progress_label.setText(
-                f"候选 {result['pool_size']} 条"
-                + (" · 已取消" if result.get("cancelled") else "")
-            )
-        self._render_result(result)
-        if result.get("verification_required"):
-            QTimer.singleShot(0, self.open_verification_dialog)
-
-    def _small_scepter_query_finished(self, result: dict) -> None:
-        self.current_result = result
-        if result.get("fetch_errors"):
-            self.small_scepter_progress_label.setText("联机抓取受限")
-        else:
-            self.small_scepter_progress_label.setText(
-                f"候选 {result['pool_size']} 条"
-                + (" · 已取消" if result.get("cancelled") else "")
-            )
-        self._render_result(result)
-        if result.get("verification_required"):
-            QTimer.singleShot(0, self.open_verification_dialog)
-
-    def _dagger_query_finished(self, result: dict) -> None:
-        self.current_result = result
-        if result.get("fetch_errors"):
-            self.dagger_progress_label.setText("联机抓取受限")
-        else:
-            self.dagger_progress_label.setText(
-                f"候选 {result['pool_size']} 条"
-                + (" · 已取消" if result.get("cancelled") else "")
-            )
-        self._render_result(result)
-        if result.get("verification_required"):
-            QTimer.singleShot(0, self.open_verification_dialog)
-
-    def _claw_query_finished(self, result: dict) -> None:
-        self.current_result = result
-        if result.get("fetch_errors"):
-            self.claw_progress_label.setText("联机抓取受限")
-        else:
-            self.claw_progress_label.setText(
-                f"候选 {result['pool_size']} 条"
-                + (" · 已取消" if result.get("cancelled") else "")
-            )
-        self._render_result(result)
-        if result.get("verification_required"):
-            QTimer.singleShot(0, self.open_verification_dialog)
-
-    def _set_query_finished(self, result: dict) -> None:
-        self.current_result = result
-        if result.get("fetch_errors"):
-            self.set_progress_label.setText("联机抓取受限")
-        else:
-            self.set_progress_label.setText(
-                f"候选 {result['pool_size']} 条"
-                + (" · 已取消" if result.get("cancelled") else "")
-            )
-        self._render_result(result)
-        if result.get("verification_required"):
-            QTimer.singleShot(0, self.open_verification_dialog)
-
-    def _shield_runeword_query_finished(self, result: dict) -> None:
-        self.current_result = result
-        if result.get("fetch_errors"):
-            self.runeword_progress_label.setText("联机抓取受限")
-        else:
-            self.runeword_progress_label.setText(
-                f"候选 {result['pool_size']} 条"
-                + (" · 已取消" if result.get("cancelled") else "")
-            )
-        self._render_result(result)
-        if result.get("verification_required"):
-            QTimer.singleShot(0, self.open_verification_dialog)
-
-    def _helmet_runeword_query_finished(self, result: dict) -> None:
-        self.current_result = result
-        if result.get("fetch_errors"):
-            self.helmet_runeword_progress_label.setText("联机抓取受限")
-        else:
-            self.helmet_runeword_progress_label.setText(
-                f"候选 {result['pool_size']} 条"
-                + (" · 已取消" if result.get("cancelled") else "")
-            )
-        self._render_result(result)
-        if result.get("verification_required"):
-            QTimer.singleShot(0, self.open_verification_dialog)
-
-    def _body_runeword_query_finished(self, result: dict) -> None:
-        self.current_result = result
-        if result.get("fetch_errors"):
-            self.body_runeword_progress_label.setText("联机抓取受限")
-        else:
-            self.body_runeword_progress_label.setText(
-                f"候选 {result['pool_size']} 条"
-                + (" · 已取消" if result.get("cancelled") else "")
-            )
-        self._render_result(result)
-        if result.get("verification_required"):
-            QTimer.singleShot(0, self.open_verification_dialog)
-
-    def _weapon_runeword_query_finished(self, result: dict) -> None:
-        self.current_result = result
-        if result.get("fetch_errors"):
-            self.weapon_runeword_progress_label.setText("联机抓取受限")
-        else:
-            self.weapon_runeword_progress_label.setText(
-                f"候选 {result['pool_size']} 条"
-                + (" · 已取消" if result.get("cancelled") else "")
-            )
-        self._render_result(result)
-        if result.get("verification_required"):
-            QTimer.singleShot(0, self.open_verification_dialog)
-
-    def _currency_query_finished(self, result: dict) -> None:
-        self.current_result = result
-        if result.get("fetch_errors"):
-            self.currency_progress_label.setText("联机抓取受限")
-        else:
-            self.currency_progress_label.setText(
-                f"候选 {result['pool_size']} 条"
-                + (" · 已取消" if result.get("cancelled") else "")
-            )
-        self._render_result(result)
-        if result.get("verification_required"):
-            QTimer.singleShot(0, self.open_verification_dialog)
-
-    def _grand_charm_query_finished(self, result: dict) -> None:
-        self.current_result = result
-        if result.get("fetch_errors"):
-            self.grand_charm_progress_label.setText("联机抓取受限")
-        else:
-            self.grand_charm_progress_label.setText(
-                f"候选 {result['pool_size']} 条"
-                + (" · 已取消" if result.get("cancelled") else "")
-            )
-        self._render_result(result)
-        if result.get("verification_required"):
-            QTimer.singleShot(0, self.open_verification_dialog)
-
-    def _small_charm_query_finished(self, result: dict) -> None:
-        self.current_result = result
-        if result.get("fetch_errors"):
-            self.small_charm_progress_label.setText("联机抓取受限")
-        else:
-            self.small_charm_progress_label.setText(
-                f"候选 {result['pool_size']} 条"
-                + (" · 已取消" if result.get("cancelled") else "")
-            )
-        self._render_result(result)
-        if result.get("verification_required"):
-            QTimer.singleShot(0, self.open_verification_dialog)
-
-    def _blue_jewel_query_finished(self, result: dict) -> None:
-        self.current_result = result
-        if result.get("fetch_errors"):
-            self.blue_jewel_progress_label.setText("联机抓取受限")
-        else:
-            self.blue_jewel_progress_label.setText(
-                f"候选 {result['pool_size']} 条"
-                + (" · 已取消" if result.get("cancelled") else "")
-            )
-        self._render_result(result)
-        if result.get("verification_required"):
-            QTimer.singleShot(0, self.open_verification_dialog)
-
-    def _rare_jewel_query_finished(self, result: dict) -> None:
-        self.current_result = result
-        if result.get("fetch_errors"):
-            self.rare_jewel_progress_label.setText("联机抓取受限")
-        else:
-            self.rare_jewel_progress_label.setText(
-                f"候选 {result['pool_size']} 条"
-                + (" · 已取消" if result.get("cancelled") else "")
-            )
-        self._render_result(result)
-        if result.get("verification_required"):
-            QTimer.singleShot(0, self.open_verification_dialog)
-
-    def _blue_accessory_query_finished(self, result: dict) -> None:
-        self.current_result = result
-        if result.get("fetch_errors"):
-            self.blue_accessory_progress_label.setText("联机抓取受限")
-        else:
-            self.blue_accessory_progress_label.setText(
-                f"候选 {result['pool_size']} 条"
-                + (" · 已取消" if result.get("cancelled") else "")
-            )
-        self._render_result(result)
-        if result.get("verification_required"):
-            QTimer.singleShot(0, self.open_verification_dialog)
-
-    def _blue_armor_query_finished(self, result: dict) -> None:
-        self.current_result = result
-        if result.get("fetch_errors"):
-            self.blue_armor_progress_label.setText("联机抓取受限")
-        else:
-            self.blue_armor_progress_label.setText(
-                f"候选 {result['pool_size']} 条"
-                + (" · 已取消" if result.get("cancelled") else "")
-            )
-        self._render_result(result)
-        if result.get("verification_required"):
-            QTimer.singleShot(0, self.open_verification_dialog)
-
-    def _blue_helmet_query_finished(self, result: dict) -> None:
-        self.current_result = result
-        if result.get("fetch_errors"):
-            self.blue_helmet_progress_label.setText("联机抓取受限")
-        else:
-            self.blue_helmet_progress_label.setText(
-                f"候选 {result['pool_size']} 条"
-                + (" · 已取消" if result.get("cancelled") else "")
-            )
-        self._render_result(result)
-        if result.get("verification_required"):
-            QTimer.singleShot(0, self.open_verification_dialog)
-
-    def _blue_weapon_query_finished(self, result: dict) -> None:
-        self.current_result = result
-        self.blue_weapon_progress_label.setText(
+        self._active_progress.setText(
             "联机抓取受限" if result.get("fetch_errors")
-            else f"候选 {result['pool_size']} 条"
-        )
+            else f"候选 {result.get('pool_size', 0)} 条")
         self._render_result(result)
         if result.get("verification_required"):
-            QTimer.singleShot(0, self.open_verification_dialog)
+            self._schedule_query_verification()
 
     def _yellow_accessory_fetch_notice(self, info: dict) -> None:
         self._yellow_background_pending = True
@@ -13604,6 +12707,8 @@ class MainWindow(QMainWindow):
         if self._yellow_background_pending:
             partial = self._yellow_partial_result
             if batch.get("complete"):
+                task = self.worker
+                epoch = self._query_epoch
                 answer = QMessageBox.question(
                     self,
                     "后台分析完成",
@@ -13615,6 +12720,8 @@ class MainWindow(QMainWindow):
                     | QMessageBox.StandardButton.No,
                     QMessageBox.StandardButton.Yes,
                 )
+                if self.worker is not task or self._query_epoch != epoch or (getattr(task, "ui_epoch", None) is not None and not self._task_is_current()):
+                    return
                 if answer == QMessageBox.StandardButton.Yes:
                     self.current_result = result
                     self._render_result(result)
@@ -13650,1153 +12757,58 @@ class MainWindow(QMainWindow):
             )
             self._render_result(result)
         if result.get("verification_required"):
-            QTimer.singleShot(0, self.open_verification_dialog)
-
-    def _crafted_query_finished(self, result: dict) -> None:
-        self.current_result=result
-        self.yellow_accessory_progress_label.setText("联机抓取受限" if result.get("fetch_errors") else f"候选 {result['pool_size']} 条")
-        self._render_result(result)
-        if result.get("verification_required"):QTimer.singleShot(0,self.open_verification_dialog)
+            self._schedule_query_verification()
 
     # ------------------------------------------------------------------ result
 
-    def _render_row(self, table: QTableWidget, row: dict) -> None:
-        values = row.get("values") or {}
-        mutex = " / ".join(row.get("mutex") or [])
-        comparison = row.get("comparison") or {}
-        derived_bits = []
-        for key, value in (row.get("derived") or {}).items():
-            if not value or key in {"珠减抗", "珠加伤"}:
-                continue
-            if key in {"形态", "打孔", "镶嵌", "镶嵌物"}:
-                derived_bits.append(str(value))
-            else:
-                derived_bits.append(f"{key}={value}")
-        derived = " / ".join(derived_bits)
-        bits = []
-        if row.get("module") in {"yellow_accessory","crafted"}:
-            module=crafted_query if row.get("module")=="crafted" else yellow_accessory_query
-            bits.append(module.LABELS[row.get("slot") or "ring"])
-            if row.get("base"): bits.append(f"底材：{row['base']}（{row.get('base_grade') or '未知'}）")
-            if row.get("form") and row.get("slot") not in {"ring","amulet"}: bits.append(f"形态：{row['form']}")
-            if row.get("sockets") is not None:
-                text=f"孔数：{row['sockets']}"
-                if row.get("task_sockets") is not None:text+=f"（任务可赌{row['task_sockets']}孔）"
-                bits.append(text)
-            values=row.get("values") or {}
-            if values:
-                labels={r["key"]:r["label"] for r in yellow_accessory_query.AFFIXES}
-                if row.get("module") == "crafted":
-                    labels.update({r["key"]:r["label"] for r in crafted_query.EXTRA_AFFIXES})
-                bits.append("词条：" + " / ".join(f"{labels.get(k,k)}={v}" for k,v in values.items()))
-            for k,v in (row.get("skills") or {}).items():
-                if k in blue_accessory_query.SKILL_BY_KEY: bits.append(f"技能树：{blue_accessory_query.SKILL_BY_KEY[k]['label']} +{v}")
-            for k,v in (row.get("classes") or {}).items():
-                if k in blue_accessory_query.CLASS_BY_KEY: bits.append(f"职业全技能：{blue_accessory_query.CLASS_BY_KEY[k]['label']} +{v}")
-            for k,v in (row.get("staff") or {}).items():
-                bits.append(f"底材技能：{k.upper()} +{v}")
-        elif row.get("module") == "blue_weapon":
-            bits.append(f"蓝色魔法武器 · {row.get('category') or ''}")
-            if row.get("base"):
-                bits.append(f"底材：{row['base']}（{row.get('base_grade') or '未知'}）")
-            if row.get("sockets") is not None:
-                text = f"孔数：{row['sockets']}"
-                if row.get("task_sockets") is not None:
-                    text += f"（任务可赌{row['task_sockets']}孔）"
-                bits.append(text)
-            values = row.get("values") or {}
-            if values:
-                labels = {item["key"]: item["label"] for item in blue_weapon_query.AFFIXES}
-                bits.append("词条：" + " / ".join(f"{labels.get(k, k)}={v}" for k, v in values.items()))
-            for key, value in (row.get("skills") or {}).items():
-                if key in blue_accessory_query.SKILL_BY_KEY:
-                    bits.append(f"技能树：{blue_accessory_query.SKILL_BY_KEY[key]['label']} +{value}")
-            for key, value in (row.get("classes") or {}).items():
-                if key in blue_accessory_query.CLASS_BY_KEY:
-                    bits.append(f"职业全技能：{blue_accessory_query.CLASS_BY_KEY[key]['label']} +{value}")
-            for key, value in (row.get("staff") or {}).items():
-                try:
-                    label = blue_weapon_query.affix_definition(key)["label"]
-                except ValueError:
-                    label = key.upper()
-                bits.append(f"底材技能：{label} +{value}")
-        elif row.get("module") == "blue_helmet":
-            bits.append(
-                blue_helmet_query.family_label(
-                    row.get("family") or "circlet"
-                )
-            )
-            if row.get("base"):
-                bits.append(
-                    f"底材：{row['base']}（{row.get('base_grade') or '未知'}）"
-                )
-            if row.get("sockets") is not None:
-                socket_text = f"孔数：{row['sockets']}"
-                if row.get("task_sockets") is not None:
-                    socket_text += (
-                        f"（任务可赌{row['task_sockets']}孔）"
-                    )
-                bits.append(socket_text)
-            values = row.get("values") or {}
-            if values:
-                labels = {
-                    item["key"]: item["label"]
-                    for item in blue_helmet_query.AFFIXES
-                }
-                bits.append("词条：" + " / ".join(
-                    f"{labels.get(key, key)}={value}"
-                    for key, value in values.items()
-                ))
-            for key, value in (row.get("skills") or {}).items():
-                skill = blue_accessory_query.SKILL_BY_KEY[key]
-                bits.append(
-                    f"技能树：{skill['label']}"
-                    + (f" +{value}" if value is not None else "")
-                )
-            for key, value in (row.get("classes") or {}).items():
-                skill = blue_accessory_query.CLASS_BY_KEY[key]
-                bits.append(
-                    f"职业全技能：{skill['label']}"
-                    + (f" +{value}" if value is not None else "")
-                )
-            for key, value in (row.get("staff") or {}).items():
-                try:
-                    definition = blue_helmet_query.affix_definition(
-                        key, row.get("family") or "barbarian"
-                    )
-                    label = definition["label"]
-                except ValueError:
-                    label = key
-                bits.append(f"底材技能：{label} +{value}")
-        elif row.get("module") == "blue_armor":
-            bits.append(
-                blue_armor_query.family_label(
-                    row.get("family") or "body"
-                )
-            )
-            if row.get("base"):
-                bits.append(
-                    f"底材：{row['base']}（{row.get('base_grade') or '未知'}）"
-                )
-            if row.get("sockets") is not None:
-                bits.append(f"孔数：{row['sockets']}")
-            if row.get("defense") is not None:
-                bits.append(f"防御：{row['defense']}")
-            values = row.get("values") or {}
-            if values:
-                labels = {
-                    item["key"]: item["label"]
-                    for item in blue_armor_query.AFFIXES
-                }
-                bits.append("词条：" + " / ".join(
-                    f"{labels.get(key, key)}={value}"
-                    for key, value in values.items()
-                ))
-        elif row.get("module") == "blue_accessory":
-            bits.append(
-                blue_accessory_query.slot_label(row.get("slot") or "ring")
-            )
-            values = row.get("values") or {}
-            if values:
-                labels = {
-                    item["key"]: item["label"]
-                    for item in blue_accessory_query.AFFIXES
-                }
-                bits.append("词条：" + " / ".join(
-                    f"{labels.get(key, key)}={value}"
-                    for key, value in values.items()
-                ))
-            for key, value in (row.get("skills") or {}).items():
-                skill = blue_accessory_query.SKILL_BY_KEY[key]
-                bits.append(
-                    f"技能树：{skill['label']}"
-                    + (f" +{value}" if value is not None else "")
-                )
-            for key, value in (row.get("classes") or {}).items():
-                skill = blue_accessory_query.CLASS_BY_KEY[key]
-                bits.append(
-                    f"职业全技能：{skill['label']}"
-                    + (f" +{value}" if value is not None else "")
-                )
-            if not bits[1:]:
-                bits.append("词条：未识别")
-        elif row.get("module") == "blue_jewel":
-            bits.append("蓝色魔法珠宝")
-            values = row.get("values") or {}
-            if values:
-                labels = {
-                    item["key"]: item["label"]
-                    for item in (
-                        *blue_jewel_query.AFFIXES,
-                        *blue_jewel_query.EXTRA_COMPONENTS.values(),
-                    )
-                }
-                bits.append("词条：" + " / ".join(
-                    f"{labels.get(key, key)}={value}"
-                    for key, value in values.items()
-                ))
-            else:
-                bits.append("词条：未识别")
-        elif row.get("module") == "rare_jewel":
-            bits.append("黄色亮金珠宝")
-            values = row.get("values") or {}
-            if values:
-                labels = {
-                    item["key"]: item["label"]
-                    for item in (
-                        *rare_jewel_query.AFFIXES,
-                        *rare_jewel_query.EXTRA_COMPONENTS.values(),
-                    )
-                }
-                bits.append("词条：" + " / ".join(
-                    f"{labels.get(key, key)}={value}"
-                    for key, value in values.items()
-                ))
-            else:
-                bits.append("词条：未识别")
-        elif row.get("module") == "small_charm":
-            bits.append("蓝色小型护身符")
-            values = row.get("values") or {}
-            if values:
-                labels = {
-                    item["key"]: item["label"]
-                    for item in small_charm_query.SUFFIXES
-                }
-                bits.append("词条：" + " / ".join(
-                    f"{labels.get(key, key)}={value}"
-                    for key, value in values.items()
-                ))
-            else:
-                bits.append("词条：未识别")
-        elif row.get("module") == "grand_charm":
-            bits.append("蓝色超大护身符")
-            if row.get("skill_tab"):
-                bits.append(f"技能板：{row['skill_tab']}")
-            else:
-                bits.append("技能板：未识别")
-            if row.get("suffixes"):
-                labels = {
-                    item["key"]: item["label"]
-                    for item in grand_charm_query.SUFFIXES
-                }
-                bits.append("后缀：" + " / ".join(
-                    f"{labels.get(key, key)}={value}"
-                    for key, value in row["suffixes"].items()
-                ))
-            else:
-                bits.append("后缀：未识别")
-        elif row.get("module") == "currency":
-            bits.append(f"通货：{row['label']}")
-            bits.append(f"分类：{row['card']}")
-            if row.get("quantity") is not None:
-                bits.append(f"数量：{row['quantity']}")
-            if row.get("unit_price"):
-                bits.append(f"单价：{row['unit_price']}元")
-            if row.get("ratio_text"):
-                bits.append(f"比例：{row['ratio_text']}")
-            if row.get("stock") is not None:
-                bits.append(f"库存：{row['stock']}")
-            if row.get("ship_eta"):
-                bits.append(f"发货：{row['ship_eta']}")
-            if row.get("variant"):
-                bits.append(f"平台分类：{row['variant']}")
-        elif row.get("module") == "character_body_armor":
-            bits.append(f"底材：{row['base']}（{row['base_grade']}）")
-            if row.get("defense") is not None:
-                source = row.get("defense_source")
-                source_note = {
-                    "derived": "（由ED推导）",
-                    "suspected_ed_typo": "（疑似最终防御写成ED）",
-                    "contextual": "（按上下文识别）",
-                }.get(source, "")
-                bits.append(f"最终防御：{row['defense']}{source_note}")
-            if row.get("enhanced_defense") is not None:
-                note = (
-                    "（由满防御推定）"
-                    if row.get("enhanced_defense_source")
-                    == "inferred_from_max_defense"
-                    else ""
-                )
-                bits.append(
-                    f"强化防御：{row['enhanced_defense']}%{note}"
-                )
-            if row.get("enhanced_durability") is not None:
-                bits.append(
-                    f"增强耐久：{row['enhanced_durability']}%"
-                )
-            socket_labels = {
-                "natural4": "天然4孔",
-                "natural3": "天然3孔",
-                "empty": "当前无孔",
-                "implicit_empty": "无孔（未特别标注）",
-                "task4": "任务4孔",
-                "task3": "任务3孔",
-            }
-            if row.get("socket_state") in socket_labels:
-                bits.append(socket_labels[row["socket_state"]])
-            if row.get("required_strength") is not None:
-                bits.append(f"力量需求：{row['required_strength']}")
-            bits.append(f"形态：{row.get('form') or '未写'}")
-        elif row.get("module") == "paladin_shield":
-            bits.append(f"底材：{row['base']}（精华）")
-            if row.get("all_resistance") is not None:
-                bits.append(f"全抗：{row['all_resistance']}")
-            elif row.get("all_resistance_source") == "mention_without_value":
-                bits.append("全抗：提到但无数值")
-            if row.get("enhanced_defense") is not None:
-                bits.append(f"强化防御：{row['enhanced_defense']}%")
-            if row.get("socket_state") == "natural4":
-                bits.append("天然4孔")
-            elif row.get("socket_state") == "natural3":
-                bits.append("天然3孔")
-            elif row.get("socket_state") == "task4":
-                bits.append("无孔/任务4孔")
-            elif row.get("socket_state") == "implicit_empty":
-                bits.append("无孔（未特别标注）")
-            elif row.get("socket_state") in {"empty", "natural0"}:
-                bits.append("当前无孔")
-            if row.get("required_strength") is not None:
-                bits.append(f"力量需求：{row['required_strength']}")
-            bits.append(f"形态：{row.get('form') or '未写'}")
-        elif row.get("module") == "monarch_shield":
-            bits.append("底材：统治者大盾（精华）")
-            if row.get("defense") is not None:
-                source_note = (
-                    "（由ED推导）"
-                    if row.get("defense_source") == "derived"
-                    else ""
-                )
-                bits.append(f"最终防御：{row['defense']}{source_note}")
-            if row.get("enhanced_defense") is not None:
-                bits.append(f"强化防御：{row['enhanced_defense']}%")
-            if row.get("socket_state") == "natural4":
-                bits.append("天然4孔")
-            elif row.get("socket_state") == "natural3":
-                bits.append("天然3孔")
-            elif row.get("socket_state") == "task4":
-                bits.append("无孔/任务4孔")
-            elif row.get("socket_state") == "implicit_empty":
-                bits.append("无孔（未特别标注）")
-            elif row.get("socket_state") in {"empty", "natural0"}:
-                bits.append("当前无孔")
-            if row.get("required_strength") is not None:
-                bits.append(f"力量需求：{row['required_strength']}")
-            bits.append(f"形态：{row.get('form') or '未写'}")
-        elif row.get("module") in {"warlock_book", "necro_head"}:
-            bits.append(f"底材：{row['base']}")
-            if row.get("base_grade"):
-                bits.append(row["base_grade"])
-            if row.get("primary_candidates"):
-                bits.append(
-                    "核心+3技能：" + " / ".join(row["primary_candidates"])
-                )
-            if row.get("other_plus3_skills"):
-                bits.append(
-                    "其他+3技能：" + " / ".join(row["other_plus3_skills"])
-                )
-            socket_labels = {
-                "natural2": "天然2孔",
-                "task2": "无孔/任务2孔",
-                "empty": "当前无孔",
-                "unknown": "孔数未写",
-            }
-            if row.get("socket_state") in socket_labels:
-                bits.append(socket_labels[row["socket_state"]])
-            if row.get("required_strength") is not None:
-                bits.append(f"力量需求：{row['required_strength']}")
-            bits.append(f"形态：{row.get('form') or '未写'}")
-        elif row.get("module") == "white_bow":
-            bits.append(f"底材：{row['base']}（{row['base_grade']}）")
-            if row.get("amazon_skill_base"):
-                skill = row.get("amazon_skill_level")
-                bits.append(
-                    f"亚马逊弓技能：+{skill}" if skill is not None
-                    else "亚马逊弓技能底材"
-                )
-            else:
-                bits.append("普通精华弓底材")
-            if row.get("enhanced_damage") is not None:
-                bits.append(f"强化伤害：{row['enhanced_damage']}%")
-            if row.get("attack_rating") is not None:
-                bits.append(f"准确：{row['attack_rating']}")
-            socket_labels = {
-                "empty": "当前无孔",
-                "natural4": "天然4孔",
-                "natural5": "天然5孔",
-                "natural6": "天然6孔",
-                "task4": "无孔/任务4孔",
-                "task5": "无孔/任务5孔",
-                "task6": "无孔/任务6孔",
-                "unknown": "孔数未写",
-            }
-            if row.get("socket_state") in socket_labels:
-                bits.append(socket_labels[row["socket_state"]])
-            if row.get("required_strength") is not None:
-                bits.append(f"力量需求：{row['required_strength']}")
-            if row.get("required_dexterity") is not None:
-                bits.append(f"敏捷需求：{row['required_dexterity']}")
-            if row.get("form") and row["form"] != "未写":
-                bits.append(f"形态：{row['form']}")
-        elif row.get("module") == "white_polearm":
-            bits.append(f"底材：{row['base']}（{row['base_grade']}）")
-            if row.get("enhanced_damage") is not None:
-                bits.append(f"强化伤害：{row['enhanced_damage']}%")
-            if row.get("attack_rating") is not None:
-                bits.append(f"准确：{row['attack_rating']}")
-            socket_labels = {
-                "empty": "当前无孔",
-                "natural1": "天然1孔",
-                "natural2": "天然2孔",
-                "natural3": "天然3孔",
-                "natural4": "天然4孔",
-                "natural5": "天然5孔",
-                "natural6": "天然6孔",
-                "task1": "无孔/任务1孔",
-                "task2": "无孔/任务2孔",
-                "task3": "无孔/任务3孔",
-                "task4": "无孔/任务4孔",
-                "task5": "无孔/任务5孔",
-                "task6": "无孔/任务6孔",
-                "unknown": "孔数未写",
-            }
-            if row.get("socket_state") in socket_labels:
-                bits.append(socket_labels[row["socket_state"]])
-            if row.get("required_strength") is not None:
-                bits.append(f"力量需求：{row['required_strength']}")
-            if row.get("required_dexterity") is not None:
-                bits.append(f"敏捷需求：{row['required_dexterity']}")
-            bits.append(f"形态：{row.get('form') or '未写'}")
-        elif row.get("module") == "selected_weapon":
-            bits.append(
-                f"底材：{row['base']}（{row['base_grade']}）"
-            )
-            if row.get("amazon_skill_base"):
-                skill = row.get("amazon_skill_level")
-                bits.append(
-                    f"亚马逊长矛/标枪技能：+{skill}"
-                    if skill is not None
-                    else "亚马逊长矛/标枪技能底材"
-                )
-            if row.get("enhanced_damage") is not None:
-                bits.append(f"强化伤害：{row['enhanced_damage']}%")
-            if row.get("attack_rating") is not None:
-                bits.append(f"准确：{row['attack_rating']}")
-            socket_labels = {
-                "empty": "当前无孔",
-                "natural1": "天然1孔",
-                "natural2": "天然2孔",
-                "natural3": "天然3孔",
-                "natural4": "天然4孔",
-                "natural5": "天然5孔",
-                "natural6": "天然6孔",
-                "task1": "无孔/任务1孔",
-                "task2": "无孔/任务2孔",
-                "task3": "无孔/任务3孔",
-                "task4": "无孔/任务4孔",
-                "task5": "无孔/任务5孔",
-                "task6": "无孔/任务6孔",
-                "unknown": "孔数未写",
-            }
-            if row.get("socket_state") in socket_labels:
-                bits.append(socket_labels[row["socket_state"]])
-            if row.get("required_strength") is not None:
-                bits.append(f"力量需求：{row['required_strength']}")
-            if row.get("required_dexterity") is not None:
-                bits.append(f"敏捷需求：{row['required_dexterity']}")
-            bits.append(f"形态：{row.get('form') or '未写'}")
-        elif row.get("module") == "white_wand":
-            bits.append(f"底材：{row['base']}（{row['base_grade']}）")
-            if row.get("skill_levels"):
-                bits.append("技能：" + " / ".join(
-                    f"+{level}{skill}"
-                    for skill, level in row["skill_levels"].items()
-                ))
-            if row.get("value_hint"):
-                bits.append(row["value_hint"])
-            socket_labels = {
-                "empty": "无孔/任务2孔",
-                "task2": "无孔/任务2孔",
-                "natural2": "天然2孔",
-                "unknown": "孔数未写",
-            }
-            if row.get("socket_state") in socket_labels:
-                bits.append(socket_labels[row["socket_state"]])
-        elif row.get("module") == "white_scepter":
-            bits.append(f"底材：{row['base']}（{row['base_grade']}）")
-            levels = row.get("skill_levels") or {}
-            if levels:
-                bits.append("技能：" + " / ".join(
-                    f"+{value}{name}"
-                    for name, value in levels.items()
-                ))
-            socket_labels = {
-                "empty": "当前无孔",
-                "task4": "无孔/任务4孔",
-                "task5": "无孔/任务5孔",
-                "natural4": "天然4孔",
-                "natural5": "天然5孔",
-                "unknown": "孔数未写",
-            }
-            if row.get("socket_state") in socket_labels:
-                bits.append(socket_labels[row["socket_state"]])
-            bits.append(f"形态：{row.get('form') or '未写'}")
-        elif row.get("module") == "small_scepter":
-            bits.append(f"底材：{row['base']}（{row['base_grade']}）")
-            if row.get("enhanced_damage") is not None:
-                bits.append(f"强化伤害：{row['enhanced_damage']}%")
-            if row.get("attack_rating") is not None:
-                bits.append(f"准确：{row['attack_rating']}")
-            if row.get("enhanced_durability") is not None:
-                bits.append(f"增强耐久：{row['enhanced_durability']}%")
-            socket_labels = {
-                "empty": "当前无孔",
-                "natural1": "天然1孔",
-                "natural2": "天然2孔",
-                "natural3": "天然3孔",
-                "task1": "无孔/任务1孔",
-                "task2": "无孔/任务2孔",
-                "task3": "无孔/任务3孔",
-                "unknown": "孔数未写",
-            }
-            if row.get("socket_state") in socket_labels:
-                bits.append(socket_labels[row["socket_state"]])
-            bits.append(f"形态：{row.get('form') or '未写'}")
-        elif row.get("module") == "white_claw":
-            bits.append(f"底材：{row['base']}（{row['base_grade'] or '未写'}）")
-            levels = row.get("skill_levels") or {}
-            if levels:
-                bits.append("技能：" + " / ".join(
-                    f"+{value}{name}"
-                    for name, value in levels.items()
-                ))
-            conditions = row.get("skill_conditions") or []
-            if conditions:
-                bits.append("筛选要求：" + " / ".join(
-                    f"+{condition['minimum']}{condition['name']}"
-                    for condition in conditions
-                ))
-            socket_labels = {
-                "empty": "无孔/任务3孔",
-                "task3": "无孔/任务3孔",
-                "natural3": "天然3孔",
-                "unknown": "孔数未写",
-            }
-            if row.get("socket_state") in socket_labels:
-                bits.append(socket_labels[row["socket_state"]])
-            bits.append(f"形态：{row.get('form') or '未写'}")
-        elif row.get("module") == "helmet_runeword":
-            bits.append(f"符文之语：{row['runeword']}头")
-            bits.append(f"底材：{row.get('base') or '未写'}")
-            if row.get("base_grade"):
-                bits.append(row["base_grade"])
-            if row.get("defense") is not None:
-                bits.append(f"防御：{row['defense']}")
-            if row.get("enhanced_defense") is not None:
-                bits.append(f"底材ED：{row['enhanced_defense']}%")
-            if row.get("enhanced_durability") is not None:
-                bits.append(f"增强耐久：{row['enhanced_durability']}%")
-            if row.get("skills"):
-                bits.append("底材技能：" + " / ".join(
-                    f"+{value}{name}"
-                    for name, value in row["skills"].items()
-                ))
-            values = row.get("values") or {}
-            if values:
-                runeword = helmet_runeword_query.item_for(
-                    row["runeword_key"]
-                )
-                labels = {
-                    variable["key"]: variable["label"]
-                    for variable in runeword["variables"]
-                }
-                bits.append("变量：" + " / ".join(
-                    f"{labels.get(key, key)}={value}"
-                    for key, value in values.items()
-                ))
-            bits.append(f"形态：{row.get('form') or '未写'}")
-        elif row.get("module") == "body_armor_runeword":
-            bits.append(
-                f"符文之语：{row['runeword']}胸甲"
-                + (
-                    "（DD373搜索匹配）"
-                    if row.get("runeword_source") == "dd373_search"
-                    else "（变量特征匹配）"
-                    if row.get("runeword_source") == "variable_signature"
-                    else ""
-                )
-            )
-            bits.append(f"底材：{row.get('base') or '未写'}")
-            if row.get("base_grade"):
-                bits.append(row["base_grade"])
-            if row.get("defense") is not None:
-                bits.append(f"防御：{row['defense']}")
-            if row.get("base_enhanced_defense") is not None:
-                bits.append(
-                    f"底材ED：{row['base_enhanced_defense']}%"
-                )
-            if row.get("base_enhanced_durability") is not None:
-                bits.append(
-                    f"增强耐久：{row['base_enhanced_durability']}%"
-                )
-            values = row.get("values") or {}
-            if values:
-                runeword = body_armor_runeword_query.item_for(
-                    row["runeword_key"]
-                )
-                labels = {
-                    variable["key"]: variable["label"]
-                    for variable in runeword["variables"]
-                }
-                bits.append("变量：" + " / ".join(
-                    f"{labels.get(key, key)}={value}"
-                    for key, value in values.items()
-                ))
-            bits.append(f"形态：{row.get('form') or '未写'}")
-        elif row.get("module") == "weapon_runeword":
-            bits.append(
-                f"符文之语：{row['runeword']}武器"
-            )
-            bits.append(f"底材：{row.get('base') or '未写'}")
-            if row.get("weapon_kind"):
-                bits.append(f"{row['weapon_kind']} · {row.get('base_grade')}")
-            if row.get("base_enhanced_damage") is not None:
-                bits.append(
-                    f"底材ED：{row['base_enhanced_damage']}%"
-                )
-            if row.get("base_attack_rating") is not None:
-                bits.append(f"底材AR：{row['base_attack_rating']}")
-            if row.get("base_enhanced_durability") is not None:
-                bits.append(
-                    f"增强耐久：{row['base_enhanced_durability']}%"
-                )
-            if row.get("base_skill_level") is not None:
-                bits.append(
-                    f"底材弓技能：+{row['base_skill_level']}"
-                )
-            if row.get("claw_skills"):
-                bits.append("爪类技能：" + " / ".join(
-                    f"+{value}{name}"
-                    for name, value in row["claw_skills"].items()
-                ))
-            values = row.get("values") or {}
-            if values:
-                runeword = weapon_runeword_query.item_for(
-                    row["runeword_key"]
-                )
-                labels = {
-                    variable["key"]: variable["label"]
-                    for variable in runeword["variables"]
-                }
-                bits.append("变量：" + " / ".join(
-                    f"{labels.get(key, key)}={value}"
-                    for key, value in values.items()
-                ))
-            bits.append(f"形态：{row.get('form') or '未写'}")
-        elif row.get("module") == "shield_runeword":
-            bits.append(
-                f"符文之语：{row['runeword']}盾"
-                + (
-                    "（DD373搜索匹配）"
-                    if row.get("runeword_source") == "dd373_search"
-                    else "（变量特征匹配）"
-                    if row.get("runeword_source") == "variable_signature"
-                    else ""
-                )
-            )
-            bits.append(f"底材：{row.get('base') or '未写'}")
-            if row.get("base_grade"):
-                bits.append(row["base_grade"])
-            if row.get("defense") is not None:
-                bits.append(f"防御：{row['defense']}")
-            if row.get("base_all_resistance") is not None:
-                bits.append(f"底材全抗：{row['base_all_resistance']}")
-            if row.get("skills"):
-                bits.append("+3技能：" + " / ".join(row["skills"]))
-            values = row.get("values") or {}
-            if values:
-                runeword = shield_runeword_query.item_for(
-                    row["runeword_key"]
-                )
-                labels = {
-                    variable["key"]: variable["label"]
-                    for variable in runeword["variables"]
-                }
-                bits.append("变量：" + " / ".join(
-                    f"{labels.get(key, key)}={value}"
-                    for key, value in values.items()
-                ))
-            bits.append(f"形态：{row.get('form') or '未写'}")
-        elif row.get("module") == "set_item":
-            bits.append(f"套装：{row.get('set_name') or '未写'}")
-            if row.get("item_name"):
-                bits.append(f"目标：{row['item_name']}")
-            if row.get("matched_items"):
-                names = [
-                    set_query.ITEM_BY_KEY[key]["name"]
-                    for key in row["matched_items"]
-                    if key in set_query.ITEM_BY_KEY
-                ]
-                if names:
-                    bits.append("标题包含：" + " / ".join(names))
-            values = row.get("values") or {}
-            if values:
-                item = set_query.ITEM_BY_KEY.get(row.get("item_key") or "")
-                labels = {
-                    variable["key"]: variable["label"]
-                    for variable in (item or {}).get("variables", [])
-                }
-                bits.append("变量：" + " / ".join(
-                    f"{labels.get(key, key)}={value}"
-                    for key, value in values.items()
-                ))
-            if row.get("socket_state") not in {None, "none", "unknown"}:
-                bits.append(
-                    "当前无孔"
-                    if row["socket_state"] == "0"
-                    else "1孔/已打孔"
-                )
-            bits.append(f"形态：{row.get('form') or '未写'}")
-        elif row.get("module") == "white_dagger":
-            bits.append(f"底材：{row['base']}（{row['base_grade']}）")
-            levels = row.get("skill_levels") or {}
-            if levels:
-                bits.append("技能：" + " / ".join(
-                    f"+{value}{name}"
-                    for name, value in levels.items()
-                ))
-            socket_labels = {
-                "empty": "无孔/任务3孔",
-                "task3": "无孔/任务3孔",
-                "natural3": "天然3孔",
-                "unknown": "孔数未写",
-            }
-            if row.get("socket_state") in socket_labels:
-                bits.append(socket_labels[row["socket_state"]])
-            bits.append(f"形态：{row.get('form') or '未写'}")
-        elif row.get("module") == "mercenary_body_armor":
-            bits.append(f"底材：{row['base']}")
-            if row.get("defense") is not None:
-                source = row.get("defense_source")
-                source_note = {
-                    "derived": "（由ED推导）",
-                    "suspected_ed_typo": "（疑似最终防御写成ED）",
-                    "contextual": "（按上下文识别）",
-                }.get(source, "")
-                bits.append(f"最终防御：{row['defense']}{source_note}")
-            if row.get("enhanced_defense") is not None:
-                bits.append(f"强化防御：{row['enhanced_defense']}%")
-            if row.get("socket_state") == "natural4":
-                bits.append("天然4孔")
-            elif row.get("socket_state") in {"empty", "task4"}:
-                bits.append(
-                    "无孔/任务4孔"
-                    if row.get("socket_state") == "task4"
-                    else "当前无孔"
-                )
-            elif row.get("socket_state") == "implicit_empty":
-                bits.append("无孔（未特别标注）")
-            elif row.get("socket_state") == "natural3":
-                bits.append("天然3孔")
-            elif row.get("socket_state") == "task3":
-                bits.append("任务3孔")
-            if row.get("required_strength") is not None:
-                bits.append(f"无形力量：{row['required_strength']}")
-            if row.get("strength_over_200"):
-                bits.append("力量超过200")
-            bits.append("形态：无形")
-        elif row.get("module") == "druid_helmet":
-            bits.append(f"底材：{row['base']}")
-            if row.get("base_grade"):
-                bits.append(row["base_grade"])
-            if row.get("enhanced_defense") is not None:
-                bits.append(f"强化防御：{row['enhanced_defense']}%")
-            if row.get("primary_candidates"):
-                bits.append(
-                    "+3技能：" + " / ".join(row["primary_candidates"])
-                )
-            else:
-                bits.append("+3候选技能：无")
-            if row.get("other_plus3_skills"):
-                bits.append(
-                    "未纳入候选的+3技能："
-                    + " / ".join(row["other_plus3_skills"])
-                )
-            if row.get("socket_state") == "natural3":
-                bits.append("天然3孔")
-            elif row.get("socket_state") == "task3":
-                bits.append("任务3孔")
-            elif row.get("socket_state") == "empty":
-                bits.append("无孔/可任务3孔")
-            elif row.get("sockets") is not None:
-                bits.append(f"当前{row['sockets']}孔")
-            form = row.get("form") or "未写"
-            bits.append(f"形态：{form}")
-            if row.get("required_strength") is not None:
-                bits.append(f"力量需求：{row['required_strength']}")
-        elif row.get("module") == "barbarian_helmet":
-            bits.append(f"底材：{row['base']}")
-            if row.get("base_grade"):
-                bits.append(row["base_grade"])
-            if row.get("enhanced_defense") is not None:
-                bits.append(f"强化防御：{row['enhanced_defense']}%")
-            bo_label = f"{row.get('bo')}BO" if row.get("bo") else "BO未知"
-            if row.get("bo_source") == "5BO简称":
-                bo_label += "（由5BO底材推定3BO）"
-            bits.append(bo_label)
-            if row.get("socket_state") == "natural3":
-                bits.append("天然3孔")
-            elif row.get("socket_state") == "socketable3":
-                bits.append("无孔/任务可3孔")
-            elif row.get("sockets") is not None:
-                bits.append(f"当前{row['sockets']}孔")
-            bits.append(f"BC：{row['bc']}" if row.get("bc") else "BC：无")
-            bits.append(f"FI：{row['fi']}" if row.get("fi") else "FI：无")
-            if row.get("other_skills"):
-                bits.append("其他技能：" + " / ".join(row["other_skills"]))
-            if row.get("ethereal"):
-                bits.append("形态：无形")
-            if row.get("required_strength") is not None:
-                bits.append(f"力量需求：{row['required_strength']}")
-        elif row.get("base"):
-            bits.append(f"底材：{row['base']}")
-            form = row.get("effective_form") or row.get("form") or "未写"
-            bits.append(f"形态：{form}")
-            if row.get("defense") is not None:
-                source = row.get("defense_source")
-                source_note = "（由ED推导）" if source == "derived" else ""
-                bits.append(f"最终防御：{row['defense']}{source_note}")
-            if row.get("enhanced_defense") is not None:
-                bits.append(f"强化防御：{row['enhanced_defense']}%")
-            if row.get("sockets") is not None:
-                bits.append(f"当前孔数：{row['sockets']}")
-            elif row.get("task_sockets") is not None:
-                bits.append(f"任务可打：{row['task_sockets']}孔")
-            elif row.get("task_socket_mentioned"):
-                bits.append("任务可打孔")
-            if row.get("required_strength") is not None:
-                bits.append(f"力量需求：{row['required_strength']}")
-        if row.get("form") and row.get("module") in {
-            "blue_weapon", "blue_helmet", "blue_armor",
-        }:
-            bits.append(f"形态：{row['form']}")
-        if values and row.get("module") not in {
-            "blue_weapon", "blue_helmet", "blue_armor", "blue_accessory", "blue_jewel",
-            "yellow_accessory",
-            "crafted",
-            "rare_jewel", "small_charm",
-        }:
-            labels = row.get("value_labels") or {}
-            bits.append(" · ".join(
-                f"{labels.get(key, key)}={value}"
-                for key, value in values.items()
-            ))
-        if mutex:
-            bits.append(f"互斥：{mutex}")
-        if derived:
-            bits.append(derived)
-        final_values = row.get("final_values") or {}
-        if final_values:
-            bits.append("挂单最终值：" + " · ".join(
-                f"{key}={value}"
-                for key, value in final_values.items()
-            ))
-        if row.get("overflow"):
-            bits.append("未反推：" + ", ".join(row["overflow"]))
-        if row.get("qualitative"):
-            bits.append("标记：" + " / ".join(row["qualitative"]))
-        if row.get("jewel"):
-            jewel = row["jewel"]
-            system = jewel.get("system") or ""
-            age = "新" if jewel.get("is_new") else "老"
-            count = jewel.get("count") or 1
-            bits.append(
-                f"珠宝：{system}{age}珠×{count}"
-                f"（减抗 {jewel['reduced']} / 加伤 {jewel['added']}）"
-            )
-            if count > 1:
-                bits.append("多孔镶嵌，不做单品反推")
-            elif not jewel.get("plausible"):
-                bits.append("珠宝数值异常，不做反推")
-        if row.get("reason"):
-            bits.append(row["reason"])
-        if row.get("conflicts"):
-            bits.append(
-                "冲突：" + "；".join(
-                    f"{key}={values}"
-                    for key, values in row["conflicts"].items()
-                )
-            )
-        if comparison.get("expected_fields"):
-            bits.append(
-                f"字段 {comparison.get('observed_fields', 0)}"
-                f"/{comparison.get('expected_fields', 0)}"
-            )
+    _describe_row = staticmethod(result_format.describe_row)
 
-        table.insertRow(table.rowCount())
-        status = {
-            "matched": "匹配",
-            "outside": "区间外",
-            "unknown": "信息不足",
-            "over": "超范围",
-            "unrecognised": "未识别",
-            "blind": "盲盒",
-            "bundle": "套餐/搭售",
-        }.get(row.get("group"), "")
-        if (
-            row.get("module") == "barbarian_helmet"
-            and row.get("group") == "matched"
-        ):
-            status = (
-                "匹配 · 天然3孔"
-                if row.get("socket_state") == "natural3"
-                else "匹配 · 无孔/任务3孔"
-            )
-        if row.get("module") == "druid_helmet" and row.get("group") == "matched":
-            status = (
-                "匹配 · 天然3孔"
-                if row.get("socket_state") == "natural3"
-                else "匹配 · 无孔/任务3孔"
-            )
-        if (
-            row.get("module") == "mercenary_body_armor"
-            and row.get("group") == "matched"
-        ):
-            status = {
-                "natural4": "匹配 · 4孔",
-                "empty": "匹配 · 无孔",
-                "implicit_empty": "匹配 · 无孔",
-                "task4": "匹配 · 任务4孔",
-                "natural3": "匹配 · 3孔",
-                "task3": "匹配 · 任务3孔",
-            }.get(row.get("socket_state"), "匹配")
-        if (
-            row.get("module") == "character_body_armor"
-            and row.get("group") == "matched"
-        ):
-            status = {
-                "natural4": "匹配 · 4孔",
-                "natural3": "匹配 · 3孔",
-                "empty": "匹配 · 无孔",
-                "implicit_empty": "匹配 · 无孔",
-                "task4": "匹配 · 任务4孔",
-                "task3": "匹配 · 任务3孔",
-            }.get(row.get("socket_state"), "匹配")
-        if row.get("module") in {"warlock_book", "necro_head"} and row.get("group") == "matched":
-            status = {
-                "natural2": "匹配 · 天然2孔",
-                "task2": "匹配 · 任务2孔",
-                "empty": "匹配 · 无孔",
-                "unknown": "匹配 · 孔数未写",
-            }.get(row.get("socket_state"), "匹配")
-        if row.get("module") == "white_bow" and row.get("group") == "matched":
-            status = {
-                "empty": "匹配 · 无孔",
-                "natural4": "匹配 · 4孔",
-                "natural5": "匹配 · 5孔",
-                "natural6": "匹配 · 6孔",
-                "task4": "匹配 · 任务4孔",
-                "task5": "匹配 · 任务5孔",
-                "task6": "匹配 · 任务6孔",
-                "unknown": "匹配 · 孔数未写",
-            }.get(row.get("socket_state"), "匹配")
-        if row.get("module") == "white_polearm" and row.get("group") == "matched":
-            status = (
-                "匹配 · 当前无孔"
-                if row.get("socket_state") == "empty"
-                or str(row.get("socket_state", "")).startswith("task")
-                else f"匹配 · {row.get('sockets')}孔"
-            )
-        if row.get("module") == "selected_weapon" and row.get("group") == "matched":
-            status = (
-                "匹配 · 当前无孔"
-                if row.get("socket_state") == "empty"
-                or str(row.get("socket_state", "")).startswith("task")
-                else f"匹配 · {row.get('sockets')}孔"
-            )
-        if row.get("module") == "white_wand" and row.get("group") == "matched":
-            status = (
-                "匹配 · 0孔/任务2孔"
-                if row.get("socket_state") in {"empty", "task2"}
-                else "匹配 · 2孔"
-            )
-        if row.get("module") == "white_scepter" and row.get("group") == "matched":
-            status = {
-                "empty": "匹配 · 0孔",
-                "task4": "匹配 · 任务4孔",
-                "task5": "匹配 · 任务5孔",
-                "natural4": "匹配 · 4孔",
-                "natural5": "匹配 · 5孔",
-            }.get(row.get("socket_state"), "匹配")
-        if row.get("module") == "small_scepter" and row.get("group") == "matched":
-            status = (
-                "匹配 · 当前无孔"
-                if row.get("socket_state") == "empty"
-                or str(row.get("socket_state", "")).startswith("task")
-                else f"匹配 · {row.get('sockets')}孔"
-            )
-        if row.get("module") == "white_dagger" and row.get("group") == "matched":
-            status = (
-                "匹配 · 0孔/任务3孔"
-                if row.get("socket_state") in {"empty", "task3"}
-                else "匹配 · 3孔"
-            )
-        if row.get("module") == "white_claw" and row.get("group") == "matched":
-            status = (
-                "匹配 · 0孔/任务3孔"
-                if row.get("socket_state") in {"empty", "task3"}
-                else "匹配 · 3孔"
-            )
-        if row.get("module") == "set_item" and row.get("group") == "matched":
-            status = "匹配 · 整套" if row.get("item_key", "").endswith(
-                "_full"
-            ) else "匹配 · 散件"
-        if row.get("module") == "shield_runeword" and row.get("group") == "matched":
-            status = (
-                f"匹配 · {row['base']}"
-                if row.get("base") and row["base"] != "未写底材"
-                else "匹配"
-            )
-        if row.get("module") == "helmet_runeword" and row.get("group") == "matched":
-            status = "匹配 · 头盔"
-        if row.get("module") == "body_armor_runeword" and row.get("group") == "matched":
-            status = (
-                f"匹配 · {row['base']}"
-                if row.get("base") and row["base"] != "未写底材"
-                else "匹配 · 胸甲"
-            )
-        if row.get("module") == "weapon_runeword" and row.get("group") == "matched":
-            status = (
-                f"匹配 · {row['base']}"
-                if row.get("base") and row["base"] != "未写底材"
-                else "匹配 · 武器"
-            )
-        if row.get("module") == "currency" and row.get("group") == "matched":
-            status = "匹配 · 通货"
-        if row.get("module") == "grand_charm" and row.get("group") == "matched":
-            status = (
-                f"匹配 · {row['skill_tab']}"
-                if row.get("skill_tab")
-                else "匹配 · 蓝色超大护身符"
-            )
-        if row.get("module") == "small_charm" and row.get("group") == "matched":
-            status = "匹配 · 蓝色小型护身符"
-        if row.get("module") == "blue_jewel" and row.get("group") == "matched":
-            status = "匹配 · 蓝色魔法珠宝"
-        if row.get("module") == "blue_accessory" and row.get("group") == "matched":
-            status = "匹配 · " + blue_accessory_query.slot_label(
-                row.get("slot") or "ring"
-            )
-        if row.get("module") == "blue_armor" and row.get("group") == "matched":
-            status = "匹配 · " + blue_armor_query.family_label(
-                row.get("family") or "body"
-            )
-        if row.get("module") == "blue_helmet" and row.get("group") == "matched":
-            status = "匹配 · " + blue_helmet_query.family_label(
-                row.get("family") or "circlet"
-            )
-        if row.get("module") == "blue_weapon" and row.get("group") == "matched":
-            status = "匹配 · " + (row.get("category") or "武器")
-        if row.get("module") == "yellow_accessory" and row.get("group") == "matched":
-            status = "匹配 · " + yellow_accessory_query.LABELS[row.get("slot") or "ring"]
-        if row.get("module") == "crafted" and row.get("group") == "matched":
-            status = "匹配 · " + crafted_query.LABELS[row.get("slot") or "ring"]
-        if row.get("module") == "rare_jewel" and row.get("group") == "matched":
-            status = "匹配 · 黄色亮金珠宝"
-        if (
-            row.get("module") in {"monarch_shield", "paladin_shield"}
-            and row.get("group") == "matched"
-        ):
-            status = {
-                "natural4": "匹配 · 4孔",
-                "natural3": "匹配 · 3孔",
-                "empty": "匹配 · 无孔",
-                "natural0": "匹配 · 无孔",
-                "implicit_empty": "匹配 · 无孔",
-                "task4": "匹配 · 任务4孔",
-            }.get(row.get("socket_state"), "匹配")
-        if row.get("group") == "matched":
-            comparison_status = {
-                "same_values": "匹配 · 同值",
-                "complete": "匹配 · 完整",
-                "partial": "匹配 · 部分",
-                "identity_only": "匹配 · 仅物品",
-            }.get(comparison.get("quality"))
-            if comparison_status and row.get("module") not in {
-                "barbarian_helmet", "druid_helmet",
-                "mercenary_body_armor", "character_body_armor",
-                "monarch_shield", "paladin_shield",
-                "warlock_book", "necro_head",
-                "white_bow", "white_polearm", "selected_weapon",
-                "white_wand", "white_scepter", "small_scepter",
-                "white_dagger", "white_claw", "set_item",
-                "shield_runeword", "helmet_runeword",
-                "body_armor_runeword", "weapon_runeword",
-                "currency",
-                "grand_charm",
-                "small_charm",
-                "blue_jewel", "rare_jewel",
-                "blue_accessory",
-                "blue_armor",
-                "blue_helmet",
-                "blue_weapon",
-                "yellow_accessory",
-                "crafted",
-            }:
-                status = comparison_status
-        elif row.get("group") == "over" and row.get("overflow"):
-            status = "超范围 · 最终值"
-        cells = [
-            row.get("price") or "—",
-            " · ".join(bits) or "—",
-            status,
-            row.get("title") or "",
-            row.get("shop_number") or "",
-        ]
-        for column, value in enumerate(cells):
-            item = QTableWidgetItem(str(value))
-            if column == 3:
-                item.setData(Qt.ItemDataRole.UserRole, row.get("url") or "")
-            if column in (0, 1):
-                item.setTextAlignment(Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignVCenter)
-            table.setItem(table.rowCount() - 1, column, item)
+    def export_query_report(self) -> None:
+        result = self.current_result
+        if not result or result is not self._report_result:
+            QMessageBox.information(self, "反馈异常", "请等待当前查询完成后再导出。")
+            return
+        group, row = self.results.selected()
+        note, ok = QInputDialog.getText(
+            self, "反馈异常", ("导出所选挂单" if row else "仅导出查询概况") +
+            "。请描述问题或预期结果（可留空，请勿填写联系方式）。")
+        if not ok:
+            return
+        try:
+            content = query_report.make_report(result, self._report_settings, group, row, note)
+            preview = QMessageBox(self)
+            preview.setWindowTitle("确认保存诊断报告")
+            preview.setText("仅保存到本机。请展开详细信息核对标题和备注，分享前删除私人信息。")
+            preview.setDetailedText(content)
+            preview.setStandardButtons(QMessageBox.StandardButton.Save | QMessageBox.StandardButton.Cancel)
+            preview.setDefaultButton(QMessageBox.StandardButton.Cancel)
+            if preview.exec() != QMessageBox.StandardButton.Save:
+                return
+            name = datetime.now().strftime("D2R-report-%Y%m%d-%H%M%S.json")
+            path, _ = QFileDialog.getSaveFileName(self, "保存诊断报告", name, "JSON (*.json)")
+            if path:
+                Path(path).write_text(content, encoding="utf-8")
+                self.footer_status.setText("诊断报告已保存到本机，未上传。")
+        except (OSError, TypeError, ValueError) as exc:
+            QMessageBox.warning(self, "报告保存失败", str(exc))
 
     def _render_result(self, result: dict) -> None:
-        labels = {
-            "matched": "匹配",
-            "outside": "区间外",
-            "unknown": "信息不足",
-            "over": "超范围",
-            "unrecognised": "未识别",
-            "blind": "未鉴定/盲盒",
-            "bundle": "套餐/搭售",
-        }
-        self.result_heading.setText(f"{result['name']} · 挂单结果")
-        standardization = result.get("standardization") or {}
-        counts = standardization.get("counts") or {}
-        standard_text = ""
-        if counts:
-            standard_text = (
-                f" · 已结构化 {standardization.get('structured', 0)}"
-                f"/{result['pool_size']} 条 · 冲突 {counts.get('conflict', 0)}"
-            )
-        self.result_meta.setText(
-            f"候选 {result['pool_size']} 条 · {result['route']}{standard_text}"
-        )
-        for key, table in self.result_tables.items():
-            table.setRowCount(0)
-            rows = result["groups"].get(key) or []
-            for row in rows:
-                self._render_row(table, row)
-            index = self.result_tabs.indexOf(table)
-            self.result_tabs.setTabText(index, f"{labels[key]}（{len(rows)}）")
-
+        keep = self._report_result is not None and self._report_result is self._yellow_partial_result
+        self._report_result = result
+        self._report_settings = getattr(self.worker, "settings", None)
+        self.report_button.setEnabled(True)
+        realm = self._settings_realm(self._report_settings)
+        self.result_heading.setText(result["name"] + (" · " + " / ".join(realm) if all(realm) else ""))
+        labels, criteria = self._result_criteria()
+        self.result_meta.setText(result_view.summary(result) + ("\n" + criteria if criteria else ""))
+        stats = result.get("standardization") or {}
+        self.result_meta.setToolTip(
+            f"{result['route']} · 已结构化 {stats.get('structured', 0)} 条"
+            f" · 冲突 {(stats.get('counts') or {}).get('conflict', 0)} 条"
+            + ("\n" + str((result.get("search_plan") or {}).get("coverage") or "") if result.get("search_plan") else ""))
+        self.results.display(result["groups"], labels, keep=keep)
         errors = result.get("fetch_errors") or []
-        message = (
-            f"{result['route']} · 抓取候选 {result['pool_size']} 条 · "
-            f"匹配 {len(result['groups']['matched'])} 条 · "
-            f"信息不足 {len(result['groups']['unknown'])} 条 · "
-            f"未识别 {len(result['groups']['unrecognised'])} 条"
-        )
+        message = str(result["route"])
         if errors:
             log_path = _append_runtime_log(
                 "fetch-error.log",
@@ -14807,16 +12819,13 @@ class MainWindow(QMainWindow):
                 print("FETCH:", error)
         self.footer_status.setText(message)
 
+    def _result_criteria(self):
+        return result_criteria.criteria(self._report_settings)
+
     def open_selected_listing(self, *_args) -> None:
-        table = self.result_tabs.currentWidget()
-        if not isinstance(table, QTableWidget) or table.currentRow() < 0:
-            return
-        cell = table.item(table.currentRow(), 3)
-        if cell is None:
-            return
-        url = cell.data(Qt.ItemDataRole.UserRole)
-        if url:
-            QDesktopServices.openUrl(QUrl(url))
+        _, row = self.results.selected()
+        if row and row.get("url"):
+            QDesktopServices.openUrl(QUrl(row["url"]))
 
 
 def run() -> int:

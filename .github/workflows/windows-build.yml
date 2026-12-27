@@ -1,0 +1,56 @@
+name: Windows x64 build and smoke test
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - 'v0.2.*'
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-2022
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          architecture: 'x64'
+      - name: Create build environment
+        shell: pwsh
+        run: |
+          python -m venv (Join-Path (Split-Path -Parent $PWD.Path) ".venv-d2rprice")
+          if ($LASTEXITCODE -ne 0) { throw "venv failed" }
+          $python = Join-Path (Split-Path -Parent $PWD.Path) ".venv-d2rprice\Scripts\python.exe"
+          & $python -m pip install -r requirements-build.txt
+          if ($LASTEXITCODE -ne 0) { throw "dependency installation failed" }
+      - name: Build portable Windows release
+        shell: pwsh
+        run: |
+          .\release.ps1
+          if (-not (Test-Path -LiteralPath 'dist\D2RPriceDesktop\D2RPriceDesktop.exe')) { throw "EXE not found" }
+      - name: Start frozen application offline
+        shell: pwsh
+        run: |
+          $env:QT_QPA_PLATFORM = "offscreen"
+          $env:D2R_PRICE_DISABLE_STARTUP_VERIFY = "1"
+          $env:D2R_PRICE_USER_DATA = Join-Path $env:RUNNER_TEMP "d2r-smoke-data"
+          $report = Join-Path $env:RUNNER_TEMP "d2r-frozen-smoke.json"
+          $exe = Join-Path $PWD.Path "dist\D2RPriceDesktop\D2RPriceDesktop.exe"
+          $p = Start-Process -FilePath $exe -ArgumentList ('--smoke-test "' + $report + '"') -PassThru
+          if (-not $p.WaitForExit(240000)) { $p.Kill(); throw "Smoke test timed out" }
+          if ($p.ExitCode -ne 0 -or -not (Test-Path -LiteralPath $report)) { throw "Frozen app startup failed" }
+          $result = Get-Content -LiteralPath $report -Raw | ConvertFrom-Json
+          if (-not $result.ok -or -not $result.frozen -or $result.validation_error) { throw "Frozen smoke result failed" }
+          Write-Host "Frozen smoke passed."
+      - name: Upload portable build
+        uses: actions/upload-artifact@v4
+        with:
+          name: D2RPriceDesktop-Windows-x64
+          path: |
+            dist/*-portable-x64.zip
+            dist/*-portable-x64.zip.sha256
+          if-no-files-found: error

@@ -10,6 +10,7 @@ from __future__ import annotations
 import json
 import re
 import statistics
+import griffon
 import sys
 import urllib.request
 from collections import Counter
@@ -28,6 +29,7 @@ from app_paths import (
     ensure_user_data_dirs,
 )
 import base_info
+import item_capabilities as caps
 
 if str(SOURCE_ROOT) not in sys.path:
     sys.path.insert(0, str(SOURCE_ROOT))
@@ -68,68 +70,7 @@ BLIND_WORDS = (
 # Common seller wording shared by many unique items. Explicit database
 # writings still take priority; these only fill gaps so each item does not need
 # to repeat the same `MF` / `LL` / `闪电伤害吸收` aliases manually.
-DEFAULT_AFFIX_WRITINGS = {
-    "冰霜技能伤害": ("冰伤", "冰技能伤害", "冰冻伤害", "冰头", "CD", "CSD"),
-    "闪电技能伤害": ("电伤", "电技能伤害", "LD"),
-    "火焰技能伤害": ("火伤", "火技能伤害", "FD"),
-    "毒素技能伤害": ("毒伤", "毒素伤害", "毒技能伤害", "PD"),
-    "魔法技能伤害": ("魔法",),
-    "所有抗性": ("全抗", "RES"),
-    "闪电抗性": ("电抗", "抗电", "LR"),
-    "火焰抗性": ("火抗", "抗火", "FR"),
-    "冰霜抗性": ("冰抗", "抗冰", "CR"),
-    "毒素抗性": ("毒抗", "抗毒", "PR"),
-    "魔法抗性": ("魔抗", "抗魔", "MR"),
-    "-敌人的魔法抗性": ("魔法抗性", "魔抗", "MR"),
-    "-敌人的火焰抗性": ("火焰抗性", "火抗", "FR"),
-    "击中时偷取法力": ("LM", "吸蓝", "偷蓝"),
-    "击中时偷取生命": ("LL", "吸血", "偷血"),
-    "额外几率获得魔法物品": ("MF", "打宝", "寻魔"),
-    "怪物额外掉落金币": ("EG", "打钱", "金币"),
-    "每次消灭恢复的法力": ("EK", "回蓝"),
-    "每次消灭恢复的生命": ("LK", "回血"),
-    "更快速施法": ("FCR", "施法"),
-    "更快速打击回复": ("FHR", "打击回复", "打击恢复"),
-    "提高攻击速度": ("IAS", "攻速"),
-    "强化伤害": ("ED", "EF", "增伤"),
-    "伤害强化": ("ED", "EF", "增伤"),
-    "闪电伤害吸收": ("电吸", "吸电", "电吸收"),
-    "火焰伤害吸收": ("火吸", "吸火", "火吸收"),
-    "冰霜伤害吸收": ("冰吸", "吸冰", "冰吸收"),
-    "所有属性": ("全属",),
-    "至旋风斩(仅限野蛮人)": ("旋风", "旋风斩"),
-    "至刀剑精通(仅限野蛮人)": ("利刃", "刀剑精通"),
-}
-
-# Some properties only appear as mutually-exclusive options. Keep their
-# player-facing abbreviations in the same alias table instead of duplicating
-# wording in the database.
-EXTRA_AFFIX_WRITINGS = {
-    "呐喊技能(仅限野蛮人)": ("战吼", "BO"),
-    "精通类技能(仅限野蛮人)": ("专精", "武器精通"),
-    "战斗技能(仅限野蛮人)": ("战斗", "战斗技能"),
-    "至极地冰暴": ("极地风暴", "极地冰暴"),
-    "击中时偷取生命": ("吸",),
-    "-敌人的火焰抗性": (
-        "敌人的火焰抗性", "火焰抗性", "火抗", "抗火", "减火抗",
-    ),
-    "-敌人的冰霜抗性": (
-        "敌人的冰霜抗性", "冰霜抗性", "冰抗", "抗冰", "寒抗", "减冰抗",
-    ),
-    "-敌人的闪电抗性": (
-        "敌人的闪电抗性", "闪电抗性", "电抗", "抗电", "雷抗", "减电抗",
-    ),
-    "-敌人的毒素抗性": (
-        "敌人的毒素抗性", "毒素抗性", "毒抗", "抗毒", "减毒抗",
-    ),
-    "-敌人的魔法抗性": (
-        "敌人的魔法抗性", "魔法抗性", "魔抗", "抗魔", "减魔抗",
-    ),
-    "-敌人的物理伤害抗性": (
-        "敌人的物理伤害抗性", "物理伤害抗性", "物理抗性",
-        "物抗", "物理抗", "减物抗",
-    ),
-}
+from affix_registry import DEFAULT_AFFIX_WRITINGS, EXTRA_AFFIX_WRITINGS, aliases as affix_aliases
 
 SUNDER_RESISTANCE_FIELDS = {
     "renewed-black-cleft": (
@@ -533,6 +474,14 @@ FORM_INCAPABLE_SLOTS = frozenset({
 NO_ETHEREAL_BASES = frozenset({"相位之刃"})
 
 
+def _item_base_code(item):
+    return (base_info.base_row((item.get("base") or {}).get("cn") or "") or {}).get("code","")
+
+
+def _item_slot_key(item):
+    return {"戒指":"ring", "项链":"amulet", "手套":"gloves", "鞋子":"boots", "靴子":"boots", "腰带":"belt"}.get(item.get("slot"), "")
+
+
 def _natural_item_form(item: dict) -> str | None:
     """Return a form fixed by the unique item definition, if any."""
     for entry in item.get("affixes") or []:
@@ -547,6 +496,7 @@ def _natural_item_form(item: dict) -> str | None:
 def _supports_form_state(item: dict) -> bool:
     return (
         item.get("slot") not in FORM_INCAPABLE_SLOTS
+        and caps.allows_ethereal(_item_base_code(item),"unique")
         and _natural_item_form(item) is None
     )
 
@@ -1103,21 +1053,14 @@ def item_detail(slug: str) -> dict:
         ),
         None,
     )
-    socket_capacity = (
-        int(socket_variable["maximum"])
-        if socket_variable is not None
-        else 1
-        if any(
-            state.get("key") == "打孔"
-            for state in item.get("states") or []
-        )
-        else 0
-    )
-    socket_locked = socket_capacity > 1
-    states = [
-        state for state in item.get("states") or []
-        if state.get("key") != "形态" or _supports_form_state(item)
-    ]
+    fixed_sockets = max((int(m.group(1)) for text in fixed if (m := re.search(r"镶孔\s*[（(]?\s*(\d+)",text))), default=0)
+    natural_sockets = int(socket_variable["maximum"]) if socket_variable is not None else fixed_sockets
+    absolute_cap = caps.socket_cap(_item_base_code(item),slot=_item_slot_key(item))
+    socket_capacity = natural_sockets if natural_sockets else (0 if absolute_cap == 0 else 1 if any(state.get("key")=="打孔" for state in item.get("states") or []) else 0)
+    socket_locked = bool(natural_sockets)
+    states = [state for state in item.get("states") or []
+              if (state.get("key") != "形态" or _supports_form_state(item))
+              and not (state.get("key") in {"打孔","镶嵌"} and socket_capacity == 0)]
     return {
         "slug": slug,
         "name": item.get("display_name") or names.get("cn") or slug,
@@ -1145,6 +1088,9 @@ def item_detail(slug: str) -> dict:
         "has_samples": (SAMPLE_DIR / f"{slug}.json").is_file(),
         "socket_capacity": socket_capacity,
         "socket_locked": socket_locked,
+        "fixed_sockets": fixed_sockets,
+        "base_code": _item_base_code(item),
+        "natural_form": _natural_item_form(item) or ("有型" if not caps.allows_ethereal(_item_base_code(item),"unique") else None),
         "implicit_defense": implicit_defense is not None,
         "defense_bounds": (
             {
@@ -1194,10 +1140,7 @@ def _config_for(item: dict):
 
     def writings_for(field: dict) -> tuple[str, ...]:
         name = equipment_query._clean(field["text"])
-        writings = list(field["writings"])
-        writings.extend(DEFAULT_AFFIX_WRITINGS.get(name, ()))
-        writings.extend(EXTRA_AFFIX_WRITINGS.get(name, ()))
-        return tuple(dict.fromkeys(writings))
+        return affix_aliases(name, field["writings"])
 
     config.affixes = [
         ParsedAffix(
@@ -1327,6 +1270,7 @@ def _missing_mutex_fields(detail: dict, mutex_values: dict[str, int]) -> list[st
 def _extract_final_defense(title: str) -> int | None:
     patterns = (
         r"(?:成品)?(?:防御|防)\s*[：:]\s*(\d{1,4})",
+        r"(?<![\d强])(?<!强化)(?:成品)?防御\s*(\d{1,4})(?![\d%％])",
         r"(?<!\d)(\d{1,4})\s*(?:点)?(?:防御|防)(?![御光环强化度])",
     )
     for pattern in patterns:
@@ -1517,6 +1461,11 @@ _JEWEL_COUNT = {
     "一": 1, "二": 2, "三": 3, "四": 4, "五": 5,
     "六": 6, "七": 7, "八": 8, "九": 9,
 }
+def _direction_words(text):
+    return re.sub(r"(减|加)\s*(\d{1,2})\s*(加|减)\s*(\d{1,2})(?=\s*[新老]?[毒冰电火]?[珠猪])",
+                  lambda m: m[0].replace("减", "-").replace("加", "+"), text)
+
+
 _JEWEL_PATTERNS = (
     re.compile(
         r"[-－](\d{1,2})\s*\+\s*(\d{1,2})"
@@ -1668,6 +1617,9 @@ def _torch_profession_label(mutex: tuple[str, ...]) -> str:
 
 
 def _preferred_search_terms(slug: str, mutex: tuple[str, ...]) -> tuple[str, ...] | None:
+    if slug == "rainbow-facet":
+        keywords = {"闪电":"电", "火焰":"火", "毒素":"毒", "冰霜":"冰"}
+        return tuple(keywords[name] for name in mutex if name in keywords) or None
     if slug != "hellfire-torch":
         return None
     class_name = _torch_profession_label(mutex)
@@ -1901,6 +1853,7 @@ def _standardize_listing(
     *,
     detail: dict | None = None,
     config=None,
+    final_mode=False,
 ) -> dict:
     """Convert one raw listing into the desktop program's canonical schema."""
     item = DB[slug]
@@ -2090,8 +2043,8 @@ def _standardize_listing(
         parser_title,
         config,
     )
-    jewel_info = _parse_single_jewel(title)
-    parser_title = _mask_jewel_descriptions(parser_title)
+    jewel_info = _parse_single_jewel(_direction_words(title))
+    parser_title = _mask_jewel_descriptions(_direction_words(parser_title))
     parsed = parse_title(
         parser_title,
         config.affixes,
@@ -2299,6 +2252,18 @@ def _standardize_listing(
                 parsed_values["防御"] = defense
             else:
                 residual_overflow["防御"] = defense
+    alternatives = parsed.alternatives
+    hint = ""
+    if slug == "griffons-eye":
+        source = _mask_jewel_descriptions(_direction_words(title))
+        alternatives, hint = griffon.resolve(source, jewel_info, parsed_values, final_values,
+                                             residual_overflow, parsed.conflicts, config.affixes, final_mode)
+        if final_mode and not derived["镶嵌"] and (
+                any(final_values.get(v["key"], 0) > v["maximum"]
+                    for v in detail["variable"] if v["key"] in griffon.FIELDS)
+                or (alternatives and all(r.get(griffon.RES,0)>20 or r.get(griffon.DMG,0)>15 for r in alternatives))):
+            derived["镶嵌"] = "已镶嵌"
+            hint += " 电系数值超过原生上限，推定已镶嵌"
     values = _ordered_values(parsed_values, config)
     missing_fields = [
         info.name
@@ -2353,8 +2318,10 @@ def _standardize_listing(
             else "镶嵌信息不足以可靠反推，保留挂单中的最终数值"
         )
     elif final_values:
-        notes.append("已按单颗珠宝反推，并保留挂单中的原始终值")
-    return StandardizedListing(
+        notes.append("已保留挂单终值")
+    if hint:
+        notes.append(hint)
+    row = StandardizedListing(
         slug=slug,
         title=title,
         price=price,
@@ -2374,6 +2341,12 @@ def _standardize_listing(
         missing_fields=missing_fields,
         notes=notes,
     ).as_row()
+    if alternatives:
+        row["alternatives"] = alternatives
+        row["confidence"] = "partial"
+        if not hint:
+            row["notes"].append("词条区间重叠，存在多种数值组合")
+    return row
 
 
 def _is_blind(title: str) -> bool:
@@ -2651,6 +2624,51 @@ def _load_sample(item: dict) -> list[dict]:
     return equipment_query.load_samples(item["slug"], SAMPLE_DIR)
 
 
+def validate_ranges(detail: dict, ranges: dict, states: dict) -> None:
+    """Same bounds for manual entry, OCR, and direct calls before any I/O."""
+    drilled,inlaid,form = states.get("打孔"),states.get("镶嵌"),states.get("形态")
+    if detail.get("socket_capacity") == 0 and (drilled=="已打孔" or inlaid=="已镶嵌" or re.fullmatch(r"[1-9]孔",drilled or "")):
+        raise ValueError("当前装备不可打孔或镶嵌")
+    number = re.fullmatch(r"(\d+)孔", drilled or "")
+    if number and int(number.group(1)) > detail.get("socket_capacity",1):
+        raise ValueError("孔数超过该装备孔位上限")
+    if detail.get("fixed_sockets") and (number and int(number.group(1)) != detail["fixed_sockets"] or drilled == "未打孔"):
+        raise ValueError("孔数与该装备固定天然孔数矛盾")
+    if not detail.get("socket_locked") and caps.contradictory_states(drilled,inlaid):
+        raise ValueError("未打孔与已镶嵌不能同时作为条件")
+    natural = detail.get("natural_form")
+    if natural and form in {"有形","有型","无形"} and (form=="无形") != (natural=="无形"):
+        raise ValueError("所选形态与装备固定形态矛盾")
+    limits = {v["key"]: (v["minimum"], v["maximum"])
+              for v in detail["variable"] if v["counted"]}
+    for group in detail["groups"]:
+        for option in group["options"]:
+            limits[equipment_query._clean(option["name"])] = (
+                option["minimum"], option["maximum"])
+    if detail.get("implicit_defense"):
+        form = states.get("形态") or "不限"
+        if form == "有型":
+            form = "有形"
+        bounds = detail.get("defense_bounds", {}).get(form)
+        if bounds:
+            limits["防御"] = bounds
+    for key, pair in ranges.items():
+        if key not in limits:
+            raise ValueError(f"当前装备没有可筛选的词条「{key}」")
+        if not isinstance(pair, (tuple, list)) or len(pair) != 2 or not all(
+            type(v) is int or (type(v) is float and v.is_integer()) for v in pair
+        ):
+            raise ValueError(f"「{key}」请填写整数范围")
+        low, high = pair
+        minimum, maximum = limits[key]
+        if detail.get("slug") == "griffons-eye":
+            minimum, maximum = griffon.bounds(key, minimum, maximum, states.get("镶嵌"))
+        if not (minimum <= low <= maximum and minimum <= high <= maximum):
+            raise ValueError(f"「{key}」允许范围为 {minimum}–{maximum}")
+        if low > high:
+            raise ValueError(f"「{key}」下限不能大于上限（{low:g} > {high:g}）")
+
+
 def run_query(
     slug: str,
     settings: QuerySettings,
@@ -2659,6 +2677,7 @@ def run_query(
 ) -> dict:
     item = DB[slug]
     detail = item_detail(slug)
+    validate_ranges(detail, settings.ranges or {}, settings.states or {})
     config = _config_for(item)
     verification_required = False
     verification_url = ""
@@ -2696,15 +2715,17 @@ def run_query(
     ranges = settings.ranges or {}
     mine = settings.mine or {}
     state_filters = {
-        key: value for key, value in (settings.states or {}).items() if value
+        key: value for key, value in (settings.states or {}).items() if value and value != "不限"
     }
     mutex_filters = [
         value for value in settings.mutex
         if value and value != "任意"
     ]
 
+    option_groups = [{o["name"] for o in group["options"]} for group in detail["groups"]]
     groups: dict[str, list[dict]] = {
         "matched": [],
+        "possible": [],
         "outside": [],
         "unknown": [],
         "unrecognised": [],
@@ -2721,6 +2742,7 @@ def run_query(
             raw_row,
             detail=detail,
             config=config,
+            final_mode=slug == "griffons-eye" and (settings.states or {}).get("镶嵌") in ("已镶嵌", "不限"),
         )
         row["comparison"] = _comparison_quality(row, config, mine)
         if row["sale_scope"] == "bundle":
@@ -2737,6 +2759,26 @@ def run_query(
             row["reason"] = "；".join(row["notes"])
             groups["unrecognised"].append(row)
             continue
+        drilled = row["derived"].get("打孔")
+        inlaid = row["derived"].get("镶嵌")
+        count_match = re.fullmatch(r"(\d+)孔",drilled or "")
+        count = int(count_match.group(1)) if count_match else None
+        # Fixed or variable natural holes are distinct from additional drilling.
+        cause = caps.impossible_listing(detail.get("base_code",""),"unique",_item_slot_key(item),count,
+                    template_parse.detect_ethereal(_mask_item_names(item,row["title"])),
+                    None if detail.get("socket_locked") else drilled,inlaid)
+        if count is not None and count>detail.get("socket_capacity",1):
+            cause = cause or "标题孔数超过该暗金装备孔位上限"
+        fixed_count = detail.get("fixed_sockets")
+        if fixed_count and (count is not None and count != fixed_count or drilled == "未打孔"):
+            cause = cause or "标题孔数与固定天然孔数矛盾"
+        explicit_form = template_parse.detect_ethereal(_mask_item_names(item,row["title"]))
+        natural_form = detail.get("natural_form")
+        if explicit_form and natural_form and (explicit_form=="无形") != (natural_form=="无形"):
+            cause = cause or "标题形态与该装备固定形态矛盾"
+        if cause:
+            row["group"]="unknown";row["reason"]=cause
+            groups["unknown"].append(row);continue
         if row["conflicts"]:
             row["group"] = "unknown"
             row["reason"] = "；".join(row["notes"])
@@ -2748,71 +2790,60 @@ def run_query(
             groups["over"].append(row)
             continue
 
-        state_unknown = False
-        state_conflict = False
+        # A known mismatch is decisive even if another requested field is missing.
+        missing = []
+        outside = []
         for key, wanted in state_filters.items():
             actual = row["derived"].get(key)
-            inferred = False
+            if slug == "griffons-eye" and key == "镶嵌" and wanted == "未镶嵌" and actual is None:
+                continue
             if key == "形态" and wanted == "有型" and actual is None:
-                masked_title = _mask_item_names(item, row["title"])
-                if not template_parse.has_form_mention(masked_title):
-                    passed = True
-                    inferred = True
-                else:
-                    passed = False
-            elif wanted == "已打孔" and actual and actual.endswith("孔"):
-                passed = actual != "未打孔"
+                if not template_parse.has_form_mention(_mask_item_names(item, row["title"])):
+                    continue  # preserve the existing default for unmarked tangible items
+            if actual is None:
+                missing.append(key)
+            elif wanted == "已打孔" and actual.endswith("孔") and actual != "未打孔":
+                continue
+            elif actual != wanted:
+                outside.append(f"{key}为{actual}，要求{wanted}")
+
+        for wanted in mutex_filters:
+            if wanted in row["mutex"]:
+                continue
+            alternatives = next((names for names in option_groups if wanted in names), set())
+            observed = [value for value in row["mutex"] if value in alternatives]
+            if observed:
+                outside.append(f"要求{wanted}，识别为{observed[0]}")
             else:
-                passed = actual == wanted
-            if actual is None and not inferred:
-                state_unknown = True
-            elif not passed:
-                state_conflict = True
-        if state_conflict:
-            row["group"] = "outside"
-            groups["outside"].append(row)
-            continue
-        if state_unknown:
-            row["group"] = "unknown"
-            groups["unknown"].append(row)
-            continue
+                missing.append(wanted)
 
-        if mutex_filters:
-            if not row["mutex"]:
-                row["group"] = "unknown"
-                groups["unknown"].append(row)
+        choices = row.get("alternatives") or []
+        variants = [{**row["mutex_values"], **row["values"], **opt} for opt in (choices or [{}])]
+        def fits(variant):
+            return all(name not in variant or low <= variant[name] <= high
+                       for name, (low, high) in ranges.items())
+        viable = [v for v in variants if fits(v)]
+        if not viable:
+            for name, (low, high) in ranges.items():
+                if all(name in v and not low <= v[name] <= high for v in variants):
+                    outside.append(f"{name}={variants[0][name]}，要求 {low:g}–{high:g}")
+            if not outside:
+                outside.append("没有同一组候选能同时满足全部条件")
+        else:
+            missing.extend(name for name in ranges if all(name not in v for v in viable))
+        if choices and not (outside or missing):
+            certain = len(viable) == len(variants) and all(
+                all(name in v for name in ranges) for v in variants)
+            row["reason"] = "；".join(row["notes"])
+            if not certain or not ranges:
+                row["group"] = "possible"
+                groups["possible"].append(row)
                 continue
-            if not all(value in row["mutex"] for value in mutex_filters):
-                row["group"] = "outside"
-                groups["outside"].append(row)
-                continue
-
-        missing = []
-        overflow = []
-        outside = []
-        for name, (low, high) in ranges.items():
-            value = row["values"].get(name)
-            if value is None:
-                value = (row.get("mutex_values") or {}).get(name)
-            if value is None:
-                if name in row["overflow"]:
-                    overflow.append(name)
-                else:
-                    missing.append(name)
-                continue
-            if value < low or value > high:
-                outside.append(name)
-        if overflow:
-            row["group"] = "over"
-            groups["over"].append(row)
-            continue
-        if missing:
-            row["group"] = "unknown"
-            groups["unknown"].append(row)
-            continue
-        if outside:
-            row["group"] = "outside"
-            groups["outside"].append(row)
+        if outside or missing:
+            group = "outside" if outside else "unknown"
+            row["group"] = group
+            row["reason"] = "；".join(outside) if outside else "缺少：" + "、".join(missing)
+            groups[group].append(row)
             continue
 
         counted_keys = set(config.counted_keys())
@@ -2821,6 +2852,7 @@ def run_query(
         has_tradeable_fields = bool(counted_keys or detail["groups"])
         has_observation = bool(
             row["values"]
+            or choices
             or row["mutex"]
             or row.get("mutex_values")
             or row["jewel"]
@@ -2838,6 +2870,17 @@ def run_query(
     for rows in groups.values():
         rows.sort(key=lambda row: float(row.get("price") or 0))
 
+    prices = {"未标镶嵌": [], "镶嵌": []}
+    for row in groups["matched"]:
+        if row.get("alternatives"):
+            continue
+        embedded = row.get("jewel") or row["derived"].get("镶嵌") == "已镶嵌"
+        price = float(row["price"] or 0)
+        if price > 0:
+            prices["镶嵌" if embedded else "未标镶嵌"].append(price)
+    summary = {k: {"count": len(v), "median": statistics.median(v)}
+               for k, v in prices.items() if v}
+
     confidence_counts = Counter(
         row.get("confidence") or "empty"
         for rows in groups.values()
@@ -2848,6 +2891,7 @@ def run_query(
         "name": detail["name"],
         "route": route,
         "pool_size": len(raw),
+        "price_summary": summary,
         "fetch_errors": fetch_errors,
         "groups": groups,
         "standardization": {

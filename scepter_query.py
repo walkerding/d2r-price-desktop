@@ -1,5 +1,8 @@
 """Simplified Paladin-scepter query for Hammer and Fist bases."""
 from __future__ import annotations
+import socket_evidence as socket_info
+import white_search_plan as search_plan
+import white_specific_skills as specific
 
 import json
 import re
@@ -106,7 +109,9 @@ def _matched_bases(title: str) -> list[str]:
     identity = ASSOCIATION_SPLIT.split(title, maxsplit=1)[0].casefold()
     candidates = []
     for code, base in ALL_SCEPTERS.items():
-        for alias in base["aliases"]:
+        for alias in base['aliases']:
+            if code=='scp' and alias.casefold() in {'权杖','權杖','scepter','sceptre'}:
+                continue  # class noun is not evidence of scp subtype
             start = identity.find(alias.casefold())
             if start >= 0:
                 candidates.append((start, -len(alias), code))
@@ -124,29 +129,8 @@ def _matched_bases(title: str) -> list[str]:
     return selected
 
 
-def skill_levels(title: str) -> dict[str, int]:
-    levels = {}
-    for match in re.finditer(
-        rf"(?<!\d)[+＋]?\s*([0-3一二三])\s*(?:至|到)?\s*"
-        rf"({SKILL_PATTERN})",
-        title,
-        re.I,
-    ):
-        level = _number(match.group(1))
-        skill = ALIAS_TO_SKILL[match.group(2).casefold()]
-        levels[skill] = max(level, levels.get(skill, 0))
-    for match in re.finditer(
-        rf"({SKILL_PATTERN})\s*[+＋]?\s*([0-3一二三])(?!\d)",
-        title,
-        re.I,
-    ):
-        prefix = title[:match.start(1)]
-        if re.search(r"[+＋]?\s*[0-3一二三]\s*(?:至|到)?\s*$", prefix):
-            continue
-        level = _number(match.group(2))
-        skill = ALIAS_TO_SKILL[match.group(1).casefold()]
-        levels[skill] = max(level, levels.get(skill, 0))
-    return levels
+def skill_levels(title: str) -> dict[str,int]:
+    return specific.levels('paladin',title)
 
 
 def _socket_state(title: str) -> tuple[str, int | None]:
@@ -211,6 +195,8 @@ def standardize_listing(raw: dict) -> dict:
         "reason": reason,
         "base": base["name"] if base else "未写底材",
         "base_code": base["code"] if base else "",
+        'base_evidence':'exact' if base else 'platform_category' if '权杖' in labels else 'unknown',
+        'base_note': '' if base else '平台类别已确认，具体底材型号未写；底材白名单/最大孔能力待核' if '权杖' in labels else '具体底材型号未写',
         "base_grade": base["grade"] if base else "",
         "base_max_sockets": base["base_max_sockets"] if base else None,
         "form": form,
@@ -237,30 +223,45 @@ class ScepterQuerySettings:
     version: str = ""
     cookie_header: str = ""
     max_pages: int | None = None
+    enhanced_damage: tuple[int,int] | None = None
+    attack_rating: tuple[int,int] | None = None
+    enhanced_durability: tuple[int,int] | None = None
+    skill_conditions: tuple[tuple[str,int], ...] | None = None
+    search_mode: str = 'fast'
+    socket_unrestricted: bool | None = None
 
 
 def evaluate_rows(
     raw_rows: list[dict],
     settings: ScepterQuerySettings,
 ) -> dict:
-    if settings.route not in {"祝福之锤", "天堂之拳"}:
+    import white_base_attributes as optional_attributes
+    optional_attributes.validate(settings,('enhanced_damage', 'attack_rating', 'enhanced_durability'))
+    import item_capabilities as capabilities
+    capability_family_codes = list(BASE_BY_CODE)
+    capability_codes = capabilities.query_codes(getattr(settings, "base_code", ""), capability_family_codes)
+    settings = capabilities.checked_settings(settings, capability_codes, 'white', 'weapon')
+    if settings.skill_conditions is None and settings.route not in {"祝福之锤", "天堂之拳"}:
         raise ValueError("未知的权杖路线。")
     if settings.base_code and settings.base_code not in BASE_BY_CODE:
         raise ValueError("未知的最大5孔权杖底材。")
-    for label, value in (
-        ("祝福之锤", settings.blessing_hammer),
-        ("专注", settings.focus),
-        ("天堂之拳", settings.fist_of_heavens),
-        ("圣光弹", settings.holy_bolt),
-    ):
-        if not 0 <= value <= 3:
-            raise ValueError(f"{label}技能等级必须在0–3之间。")
-    if settings.route == "祝福之锤" and settings.blessing_hammer == 0:
-        raise ValueError("祝福之锤路线要求祝福之锤至少1级。")
-    if settings.route == "天堂之拳" and settings.fist_of_heavens == 0:
-        raise ValueError("天堂之拳路线要求天堂之拳至少1级。")
+    if settings.skill_conditions is not None:
+        specific.validate('paladin',settings.skill_conditions)
+    else:
+        for label, value in (
+            ("祝福之锤", settings.blessing_hammer),
+            ("专注", settings.focus),
+            ("天堂之拳", settings.fist_of_heavens),
+            ("圣光弹", settings.holy_bolt),
+        ):
+            if not 0 <= value <= 3:
+                raise ValueError(f"{label}技能等级必须在0–3之间。")
+        if settings.route == "祝福之锤" and settings.blessing_hammer == 0:
+            raise ValueError("祝福之锤路线要求祝福之锤至少1级。")
+        if settings.route == "天堂之拳" and settings.fist_of_heavens == 0:
+            raise ValueError("天堂之拳路线要求天堂之拳至少1级。")
     allowed_sockets = (
-        {0, 4} if settings.route == "祝福之锤" else {0, 4, 5}
+        {0, 4} if settings.skill_conditions is None and settings.route == "祝福之锤" else {0, 4, 5}
     )
     if not settings.sockets:
         raise ValueError("至少选择一个孔数。")
@@ -280,46 +281,61 @@ def evaluate_rows(
     }
     for raw in raw_rows:
         row = standardize_listing(raw)
+        socket_info.enrich(row,raw,'category')
+        socket_info.check_weapon_category(row,raw,'权杖')
+        if (row.get('category')=='unrecognised' and not row.get('base_code') and not raw.get('dd373_labels')
+                and ("缺少DD373标签确认" in row.get('reason','') or "没有命中3种最大3孔权杖" in row.get('reason',''))
+                and search_plan.skill_terms(settings) and set(row.get('skill_levels',{})) & set(search_plan._selected(settings))):
+            row['category']='unknown';row['reason']='目标技能已识别，但没有平台类别标签或具体底材，商品身份待核'
+
+        optional_attributes.populate(row,('enhanced_damage', 'attack_rating', 'enhanced_durability'))
+        capabilities.flag_impossible_row(row, 'category', capability_family_codes, 'white', 'weapon')
         if row["category"] != "candidate":
             row["group"] = row["category"]
             groups[row["category"]].append(row)
             continue
+        if settings.base_code and not row['base_code']:
+            row['group']='unknown';row['reason']='没有写具体底材，无法确认指定型号';groups['unknown'].append(row);continue
         if settings.base_code and row["base_code"] != settings.base_code:
             row["group"] = "outside"
             row["reason"] = "不是当前指定的权杖底材"
             groups["outside"].append(row)
             continue
-        levels = row["skill_levels"]
-        core_skill = (
-            "祝福之锤" if settings.route == "祝福之锤" else "天堂之拳"
-        )
-        core_required = (
-            settings.blessing_hammer
-            if settings.route == "祝福之锤"
-            else settings.fist_of_heavens
-        )
-        if levels.get(core_skill, 0) < core_required:
-            row["group"] = "outside"
-            row["reason"] = (
-                f"{core_skill}等级低于+{core_required}"
+        if settings.skill_conditions is not None:
+            group,reason=specific.match(row['skill_levels'],settings.skill_conditions)
+            if group!='matched':row['group']=group;row['reason']=reason;groups[group].append(row);continue
+        else:
+            levels = row["skill_levels"]
+            core_skill = (
+                "祝福之锤" if settings.route == "祝福之锤" else "天堂之拳"
             )
-            groups["outside"].append(row)
-            continue
-        bonus_skill = (
-            "专注" if settings.route == "祝福之锤" else "圣光弹"
-        )
-        bonus_required = (
-            settings.focus
-            if settings.route == "祝福之锤"
-            else settings.holy_bolt
-        )
-        if levels.get(bonus_skill, 0) < bonus_required:
-            row["group"] = "outside"
-            row["reason"] = (
-                f"{bonus_skill}等级低于+{bonus_required}"
+            core_required = (
+                settings.blessing_hammer
+                if settings.route == "祝福之锤"
+                else settings.fist_of_heavens
             )
-            groups["outside"].append(row)
-            continue
+            if levels.get(core_skill, 0) < core_required:
+                row["group"] = "outside"
+                row["reason"] = (
+                    f"{core_skill}等级低于+{core_required}"
+                )
+                groups["outside"].append(row)
+                continue
+            bonus_skill = (
+                "专注" if settings.route == "祝福之锤" else "圣光弹"
+            )
+            bonus_required = (
+                settings.focus
+                if settings.route == "祝福之锤"
+                else settings.holy_bolt
+            )
+            if levels.get(bonus_skill, 0) < bonus_required:
+                row["group"] = "outside"
+                row["reason"] = (
+                    f"{bonus_skill}等级低于+{bonus_required}"
+                )
+                groups["outside"].append(row)
+                continue
         if settings.form == "有形" and row["form"] == "无形":
             row["group"] = "outside"
             row["reason"] = "标题为无形，不符合有形筛选"
@@ -330,28 +346,34 @@ def evaluate_rows(
             row["reason"] = "没有明确写无形，不符合无形筛选"
             groups["outside"].append(row)
             continue
+        if settings.socket_unrestricted is False and row.get('socket_evidence') in {'unknown','drilled_unknown'}:
+            row['group']='unknown';row['reason']='孔数未注明，实际孔数待核';groups['unknown'].append(row);continue
         if row["socket_state"] in {"invalid", "ambiguous"}:
             row["group"] = "outside"
             row["reason"] = "当前孔数无效或存在冲突"
             groups["outside"].append(row)
             continue
-        if row["socket_state"] == "unknown":
+        if row["socket_state"] == "unknown" and not socket_info.passes_unknown(row,settings):
             row["group"] = "unknown"
             row["reason"] = "没有写当前孔数"
             groups["unknown"].append(row)
             continue
-        socket_group = (
-            0 if row["socket_state"] == "empty"
-            or row["socket_state"].startswith("task")
-            else row["sockets"]
-        )
+        socket_group=socket_info.group_count(row,settings,(0 if row['socket_state'] == 'empty' or row['socket_state'].startswith('task') else row['sockets']))
         row["socket_group"] = socket_group
-        if socket_group not in settings.sockets:
+        if socket_group not in settings.sockets and not socket_info.passes_unknown(row,settings):
             row["group"] = "outside"
             row["reason"] = f"当前孔数 {socket_group} 不在选择范围"
             groups["outside"].append(row)
             continue
         row["group"] = "matched"
+        group, reason = optional_attributes.classify(row, settings, ('enhanced_damage', 'attack_rating', 'enhanced_durability'))
+        if group != 'matched':
+            row['group']=group;row['reason']=reason
+            groups[group].append(row);continue
+        if not row['base_code'] and not settings.base_code and row.get('base_evidence')=='platform_category':
+            if row.get('socket_current') not in {4,5} and row.get('socket_task') not in {4,5}:
+                row['group']='unknown';row['reason']='仅确认权杖类别，最大5孔白名单资格待核';groups['unknown'].append(row);continue
+            row['base_note']='平台类别及至少4孔能力已确认，具体型号未写'
         groups["matched"].append(row)
     for rows in groups.values():
         rows.sort(key=lambda row: (
@@ -359,8 +381,8 @@ def evaluate_rows(
             float(row.get("price") or 0),
         ))
     return {
-        "name": f"权杖 · {settings.route}",
-        "route": f"DD373 白色底材 · 武器 · 权杖 · {settings.route}",
+        "name": "权杖 · 技能底材" if settings.skill_conditions is not None else f"权杖 · {settings.route}",
+        "route": "DD373 白色底材 · 武器 · 权杖 · 自定义技能" if settings.skill_conditions is not None else f"DD373 白色底材 · 武器 · 权杖 · {settings.route}",
         "pool_size": len(raw_rows),
         "groups": groups,
         "fetch_errors": [],
@@ -424,7 +446,7 @@ def fetch_pool(
         form=settings.form,
         sockets=settings.sockets,
     )
-    for term in terms:
+    for term in search_plan.terms(settings,terms):
         page = 1
         while settings.max_pages is None or page <= settings.max_pages:
             if cancelled and cancelled():
@@ -473,6 +495,11 @@ def run_query(
     progress: Callable[[str], None] | None = None,
     cancelled: Callable[[], bool] | None = None,
 ) -> dict:
+    import item_capabilities as capabilities
+    capability_family_codes = list(BASE_BY_CODE)
+    capability_codes = capabilities.query_codes(getattr(settings, "base_code", ""), capability_family_codes)
+    settings = capabilities.checked_settings(settings, capability_codes, 'white', 'weapon')
+    evaluate_rows([], settings)
     raw, errors, verification, verification_url = fetch_pool(
         settings,
         progress,
@@ -482,4 +509,6 @@ def run_query(
     result["fetch_errors"] = errors
     result["verification_required"] = verification
     result["verification_url"] = verification_url
+    if settings.source != 'sample':result['search_plan']=search_plan.describe(settings)
+    result['cancelled']=bool(cancelled and cancelled())
     return result

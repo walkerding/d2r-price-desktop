@@ -1,5 +1,9 @@
 """Blue magic weapon query across all DD373 weapon kinds."""
 from __future__ import annotations
+import market_skill_aliases as market
+import socket_evidence as socket_info
+
+import affix_rules as rules
 
 import json
 import re
@@ -117,6 +121,7 @@ ORB_SKILLS = (
     ("冰封球", ("冰封球",)),
     ("冰冷精通", ("冰冷精通", "冰系精通", "冰支配")),
 )
+ORB_SKILLS=market.merge_rows("sorceress",ORB_SKILLS)
 ORB_STAFF_DEFS = tuple({
     "key": f"orb:{label}",
     "label": label,
@@ -163,7 +168,7 @@ AMAZON_SPEAR_BASES = tuple(
 )
 for _base in AMAZON_SPEAR_BASES:
     ALL_BY_CODE.setdefault(_base["code"], _base)
-    TYPE_BY_CODE.setdefault(_base["code"], "标枪")
+    TYPE_BY_CODE.setdefault(_base["code"], "长矛")
     ALIASES.setdefault(
         _base["code"],
         tuple(dict.fromkeys((*_base["aliases"], *_base["aliases"]))),
@@ -289,53 +294,19 @@ def _stat_values(title: str) -> dict[str, int]:
     return result
 
 
-def _orb_staff_values(title: str) -> dict[str, int]:
-    result = {}
-    for row in ORB_STAFF_DEFS:
-        aliases = "|".join(map(re.escape, row["aliases"]))
-        match = re.search(
-            rf"(?<!\d)([1-3])\s*(?:级)?\s*(?:{aliases})"
-            rf"(?!系|技能|板)",
-            title,
-            re.I,
-        )
-        if not match:
-            match = re.search(
-                rf"(?:{aliases})\s*[:：+]?\s*([1-3])(?!\d)",
-                title,
-                re.I,
-            )
-        if match:
-            result[row["key"]] = int(match.group(1))
-    return result
+def _orb_staff_values(title: str, definitions=ORB_STAFF_DEFS) -> dict[str,int]:
+    return market.levels({r['key']:tuple(dict.fromkeys((r['label'],*r['aliases']))) for r in definitions},title)
 
 
-def _claw_staff_values(title: str) -> dict[str, int]:
-    result = {}
-    for alias, name in claw_query.SKILL_ALIASES.items():
-        escaped = re.escape(alias)
-        match = re.search(
-            rf"(?<!\d)([1-3])\s*(?:级)?\s*{escaped}"
-            rf"(?!系|技能|板)",
-            title,
-            re.I,
-        )
-        if not match:
-            match = re.search(
-                rf"{escaped}\s*[:：+]?\s*([1-3])(?!\d)",
-                title,
-                re.I,
-            )
-        if match:
-            result[f"claw:{name}"] = int(match.group(1))
-    return result
+def _claw_staff_values(title: str) -> dict[str,int]:
+    return {f'claw:{n}':v for n,v in market.levels(claw_query.SKILL_ALIASES_BY_NAME,title).items()}
 
 
 def _amazon_staff_values(title: str, category: str) -> dict[str, int]:
     result={}
     if category=="弓":
         row=AMAZON_STAFF_BY_KEY["bow_staff"]
-    elif category=="标枪":
+    elif category in {"标枪", "长矛"}:
         row=AMAZON_STAFF_BY_KEY["javelin_staff"]
     else:
         return result
@@ -345,7 +316,40 @@ def _amazon_staff_values(title: str, category: str) -> dict[str, int]:
     return result
 
 
+def _extra_staff():
+    import item_affixes
+    result = {}
+    for category in ("法杖", "手杖", "权杖", "匕首"):
+        rows = item_affixes._specific_skill_definitions({}, "weapon", category)
+        result[category] = tuple({
+            "key": d.key.split(":", 2)[-1], "label": d.label, "aliases": d.aliases,
+            "kind": "staff_skill", "minimum": 1, "maximum": 3,
+            "skill_family":{"手杖":"necromancer","权杖":"paladin","匕首":"warlock"}.get(category,""),
+        } for d in rows)
+    return result
+
+
+EXTRA_STAFF = _extra_staff()
+EXTRA_BY_KEY = {r["key"]: r for rows in EXTRA_STAFF.values() for r in rows}
+
+
+def staff_options(category, kind):
+    if kind and kind not in rules.TYPES.get(category, "").split():
+        return ()
+    if category == "法球":
+        return ORB_STAFF_DEFS
+    if category == "爪子" and kind != "h2h":
+        return CLAW_STAFF_DEFS
+    if category == "弓" and kind in ("", "abow"):
+        return (AMAZON_STAFF_BY_KEY["bow_staff"],)
+    if category in ("标枪", "长矛") and kind in ("", "ajav", "aspe"):
+        return (AMAZON_STAFF_BY_KEY["javelin_staff"],)
+    return EXTRA_STAFF.get(category, ())
+
+
 def affix_definition(key: str) -> dict:
+    if key in EXTRA_BY_KEY:
+        return EXTRA_BY_KEY[key]
     if key in ORB_STAFF_BY_KEY:
         return ORB_STAFF_BY_KEY[key]
     if key in CLAW_STAFF_BY_KEY:
@@ -375,24 +379,16 @@ def affix_definition(key: str) -> dict:
 def affixes_for_category(
     category: str,
     weapon_category: str = "",
+    base_code: str = "",
 ) -> tuple[dict, ...]:
+    kind = rules.item_type(ALL_BY_CODE.get(base_code, {}))
     if category == "底材技能":
-        if weapon_category == "法球":
-            return ORB_STAFF_DEFS
-        if weapon_category == "爪子":
-            return CLAW_STAFF_DEFS
-        if weapon_category in {"弓","标枪"}:
-            return AMAZON_STAFF_DEFS
-        return ()
+        return staff_options(weapon_category, kind)
     if category == "技能词条":
-        return tuple({
-            **row,
-            "kind": "skill_tab",
-            "minimum": 1,
-            "maximum": 3,
-        } for row in blue_accessory_query.SKILL_TABS) + tuple(
-            blue_accessory_query.CLASS_BY_KEY.values()
-        ) + (affix_definition("bo"),)
+        pool = rules.allowed("weapon", weapon_category, kind)
+        return tuple(affix_definition(k) for k in (
+            *blue_accessory_query.SKILL_BY_KEY, *blue_accessory_query.CLASS_BY_KEY
+        ) if k in pool)
     return tuple(
         {**row, "kind": "stat"}
         for key in STAT_KEYS.get(category, ())
@@ -408,10 +404,7 @@ def base_options(category: str) -> tuple[dict, ...]:
     if category=="弓":
         bases=tuple(sorted(bases,key=lambda b:(b["code"] not in AMAZON_BOW_CODES,GRADE_ORDER.get(b["grade"],9),b["name"])))
     elif category=="标枪":
-        amazon_spears=tuple(base for base in TYPE_BASES["长矛"] if base["code"] in AMAZON_SPEAR_CODES)
-        merged={base["code"]:base for base in (*bases,*amazon_spears)}
-        bases=tuple(merged.values())
-        bases=tuple(sorted(bases,key=lambda b:(b["code"] not in AMAZON_JAVELIN_ALL_CODES,GRADE_ORDER.get(b["grade"],9),b["name"])))
+        bases=tuple(sorted(bases,key=lambda b:(b["code"] not in AMAZON_JAVELIN_CODES,GRADE_ORDER.get(b["grade"],9),b["name"])))
     return bases
 
 
@@ -431,27 +424,22 @@ def standardize_listing(raw: dict, category: str) -> dict:
     base_code = matches[0] if len(matches) == 1 else ""
     base = ALL_BY_CODE.get(base_code, {})
     base_type = TYPE_BY_CODE.get(base_code, "")
-    staff = blue_helmet_query._staff_values(title, "barbarian")
+    staff = _orb_staff_values(title, EXTRA_STAFF.get(category, ()))
     if category == "法球":
         staff.update(_orb_staff_values(title))
-        skill_title = re.sub(ORB_ALIAS_PATTERN, " ", title, flags=re.I)
+        skill_title=market.mask({r["key"]:tuple(dict.fromkeys((r["label"],*r["aliases"]))) for r in ORB_STAFF_DEFS},title)
     elif category == "爪子":
         staff.update(_claw_staff_values(title))
-        skill_title = re.sub(CLAW_ALIAS_PATTERN, " ", title, flags=re.I)
-    elif category in {"弓","标枪"}:
+        skill_title=market.mask(claw_query.SKILL_ALIASES_BY_NAME,title)
+    elif category in {"弓","标枪","长矛"}:
         staff.update(_amazon_staff_values(title,category))
         skill_title=title
     else:
         skill_title = title
     skills = blue_accessory_query._skill_hits(skill_title)
     classes = blue_accessory_query._class_hits(title)
-    if category == "战吼武器":
-        total = re.search(r"(?<!\d)([4-6])\s*(?:BO|波头|波)", title, re.I)
-        if total:
-            staff["bo"] = 3
-            skills.setdefault("barbarian_warcries", int(total.group(1)) - 3)
-        if staff.get("bo") == 3:
-            classes.setdefault("barbarian", 2)
+    if category == "战吼武器" and re.search(r"(?<!\d)3\s*BO(?![A-Za-z])", title, re.I):
+        skills.setdefault("barbarian_warcries", 3)
     total_skill = re.search(
         r"(?<!\d)([4-6])\s*(?:标枪|陷阱|火系|冰系|电系|闪电)",
         title,
@@ -468,6 +456,9 @@ def standardize_listing(raw: dict, category: str) -> dict:
                 skills.get("assassin_traps") or 0,
                 min(3, level),
             )
+    kind = rules.item_type(base)
+    skills, classes = rules.filter_hits(skills, classes, rules.allowed("weapon", category, kind), 3)
+    staff = {r["key"]: staff[r["key"]] for r in staff_options(category, kind) if r["key"] in staff}
     sockets, task_sockets = _socket_info(title)
     values = _stat_values(title)
     reason = ""
@@ -481,7 +472,6 @@ def standardize_listing(raw: dict, category: str) -> dict:
         category != "战吼武器"
         and base_type
         and base_type != category
-        and not (category == "标枪" and base_type == "长矛")
     ):
         result = "unrecognised", f"底材属于{base_type}，不属于{category}"
     elif not values and not skills and not classes and not staff and sockets is None:
@@ -524,6 +514,10 @@ class BlueWeaponQuerySettings:
 
 
 def evaluate_rows(raw_rows: list[dict], settings: BlueWeaponQuerySettings) -> dict:
+    import item_capabilities as capabilities
+    capability_family_codes = list([b["code"] for b in base_options(settings.category)])
+    capability_codes = capabilities.query_codes(getattr(settings, "base_code", ""), capability_family_codes)
+    settings = capabilities.checked_settings(settings, capability_codes, 'blue', 'weapon')
     if settings.category not in CATEGORY_ORDER:
         raise ValueError("未知蓝色武器子类。")
     if len(settings.conditions) > 3:
@@ -533,6 +527,10 @@ def evaluate_rows(raw_rows: list[dict], settings: BlueWeaponQuerySettings) -> di
     staff_count = 0
     for condition in settings.conditions:
         definition = affix_definition(condition.key)
+        if definition["kind"] != "stat":
+            group = "底材技能" if definition["kind"] == "staff_skill" else "技能词条"
+            if condition.key not in {r["key"] for r in affixes_for_category(group, settings.category, settings.base_code)}:
+                raise ValueError("所选武器不能出现该技能。")
         if condition.key in seen:
             raise ValueError(f"词条重复：{definition['label']}")
         seen.add(condition.key)
@@ -553,6 +551,10 @@ def evaluate_rows(raw_rows: list[dict], settings: BlueWeaponQuerySettings) -> di
     groups = {"matched": [], "outside": [], "unknown": [], "unrecognised": [], "blind": [], "bundle": [], "over": []}
     for raw in raw_rows:
         row = standardize_listing(raw, settings.category)
+        socket_info.enrich(row,raw,'category_group')
+        if capabilities.union_socket_cap(capability_family_codes,'blue','weapon')==0:
+            socket_info.non_socketable(row)
+        capabilities.flag_impossible_row(row, 'category_group', capability_family_codes, 'blue', 'weapon')
         if row["category_group"] != "candidate":
             row["group"] = row["category_group"]
             groups[row["group"]].append(row)
@@ -672,6 +674,11 @@ def fetch_pool(settings, progress=None, cancelled=None):
 
 
 def run_query(settings, progress=None, cancelled=None):
+    import item_capabilities as capabilities
+    capability_family_codes = list([b["code"] for b in base_options(settings.category)])
+    capability_codes = capabilities.query_codes(getattr(settings, "base_code", ""), capability_family_codes)
+    settings = capabilities.checked_settings(settings, capability_codes, 'blue', 'weapon')
+    evaluate_rows([], settings)
     raw, errors, verification, url = fetch_pool(settings, progress, cancelled)
     result = evaluate_rows(raw, settings)
     result["fetch_errors"] = errors

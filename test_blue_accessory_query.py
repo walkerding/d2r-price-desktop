@@ -42,7 +42,6 @@ class BlueAccessoryQueryTests(unittest.TestCase):
             barbarian,
             [
                 "野蛮人全职业技能",
-                "战斗技能（野蛮人）",
                 "支配技能（野蛮人）",
                 "战吼技能（野蛮人）",
             ],

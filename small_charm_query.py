@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import json
 import re
+import charm_poison
 import urllib.request
 from dataclasses import dataclass
 from pathlib import Path
@@ -49,8 +50,7 @@ AFFIX_BY_KEY = {
 AFFIX_GROUPS = {
     "基础属性": ("life", "mana", "strength", "dexterity"),
     "伤害类": (
-        "max_damage_ar", "min_damage", "fire_damage",
-        "cold_damage", "lightning_damage", "poison_damage",
+        "max_damage_ar", "min_damage", "poison_damage",
     ),
     "其他属性": (
         "fhr", "frw", "gold_find", "magic_find",
@@ -112,7 +112,7 @@ def _labelled_number(title: str, aliases: tuple[str, ...]) -> int | None:
 def _values(title: str) -> dict[str, int]:
     values = {}
     for row in SUFFIXES:
-        value = _labelled_number(
+        value = charm_poison.total(title, listing=True) if row["key"] == "poison_damage" else _labelled_number(
             title,
             tuple(row.get("aliases") or (row["label"],)),
         )
@@ -307,6 +307,10 @@ def search_terms(settings: SmallCharmQuerySettings) -> tuple[str | None, ...]:
         ),
     )
     definition = affix_definition(condition.key)
+    if condition.key == "poison_damage":
+        if condition.minimum == condition.maximum and condition.minimum >= 100:
+            return (str(condition.minimum),)
+        return ("毒", "PSN", "PD") + (("451",) if condition.maximum == 451 else ())
     if definition.get("search_terms"):
         return tuple(definition["search_terms"])
     if PRIMARY_SEARCH_TERMS.get(definition["key"]):

@@ -1,5 +1,6 @@
 """Special random-skill pools for unique items."""
 from __future__ import annotations
+import market_skill_aliases as market
 
 import re
 
@@ -33,6 +34,7 @@ ORMUS_SKILLS = (
     ("暴风雪", ("暴风雪",)),
     ("冰棱甲", ("冰棱甲", "寒冰甲")),
 )
+ORMUS_SKILLS=market.merge_rows("sorceress",ORMUS_SKILLS)
 ORMUS_SKILL_NAMES = frozenset(name for name, _aliases in ORMUS_SKILLS)
 ORMUS_EXCLUDED_SKILLS = (
     "火焰精通",
@@ -102,37 +104,19 @@ def ormus_skill_group() -> dict:
     }
 
 
-def _ormus_skill_matches(title: str) -> tuple[list[tuple[int, int, str]], list[str]]:
-    searchable = title
-    for excluded in ORMUS_EXCLUDED_SKILLS:
-        searchable = searchable.replace(excluded, "\0" * len(excluded))
-    candidates: list[tuple[int, int, int, str]] = []
-    for name, aliases in ORMUS_SKILLS:
-        for alias in aliases:
-            escaped = re.escape(alias)
-            patterns = (
-                rf"(?<!\d)(?:[+＋]\s*)?3\s*(?:级)?\s*{escaped}",
-                rf"{escaped}\s*[：:]?\s*[+＋]?\s*3(?!\d)",
-            )
-            for pattern in patterns:
-                for match in re.finditer(pattern, searchable, re.I):
-                    candidates.append((
-                        match.start(),
-                        -len(alias),
-                        match.end(),
-                        name,
-                    ))
-
-    selected: list[tuple[int, int, str]] = []
-    occupied: list[tuple[int, int]] = []
-    for start, _negative_length, end, name in sorted(candidates):
-        if any(start < used_end and end > used_start for used_start, used_end in occupied):
-            continue
-        selected.append((start, end, name))
-        occupied.append((start, end))
-
-    names = list(dict.fromkeys(name for _start, _end, name in selected))
-    return selected, names
+def _ormus_skill_matches(title: str) -> tuple[list[tuple[int,int,str]],list[str]]:
+    searchable=title
+    for excluded in ORMUS_EXCLUDED_SKILLS:searchable=searchable.replace(excluded,'\0'*len(excluded))
+    matches=[(lo,hi,n) for lo,hi,n,v in market.spans(dict(ORMUS_SKILLS),searchable) if v==3]
+    # Historical Ormus listing convention: when an explicit separate valid
+    # lightning damage roll is present, "+3闪电技能伤害" has been accepted as
+    # the +3 Lightning selection. Do not extend this exception to plain
+    # "3闪电伤害", percentages, other qualities, or other skills.
+    if not matches and re.search(r"(?<![0-9])1[0-5]\s*%?\s*电伤",searchable):
+        legacy=re.search(r"[+＋]\s*3\s*闪电技能伤害(?![0-9%％])",searchable)
+        if legacy:
+            matches=[(legacy.start(),legacy.end(),"闪电")]
+    return matches,list(dict.fromkeys(n for _,_,n in matches))
 
 
 def ormus_random_skill(title: str) -> str | None:

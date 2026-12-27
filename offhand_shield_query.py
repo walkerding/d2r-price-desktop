@@ -1,5 +1,6 @@
 """Cross-base query engines for useful white shield bases."""
 from __future__ import annotations
+import socket_evidence as socket_info
 
 import json
 import re
@@ -381,6 +382,8 @@ class MonarchShieldQuerySettings:
     version: str = ""
     cookie_header: str = ""
     max_pages: int | None = None
+    enhanced_durability: tuple[int, int] | None = None
+    socket_unrestricted: bool | None = None
 
 
 @dataclass(frozen=True)
@@ -396,6 +399,9 @@ class PaladinShieldQuerySettings:
     version: str = ""
     cookie_header: str = ""
     max_pages: int | None = None
+    defense: tuple[int, int] | None = None
+    enhanced_durability: tuple[int, int] | None = None
+    socket_unrestricted: bool | None = None
 
 
 def _empty_groups() -> dict[str, list[dict]]:
@@ -468,6 +474,10 @@ def evaluate_monarch_rows(
     raw_rows: list[dict],
     settings: MonarchShieldQuerySettings,
 ) -> dict:
+    import item_capabilities as capabilities
+    capability_family_codes = list([MONARCH_BASE["code"]])
+    capability_codes = capabilities.query_codes(getattr(settings, "base_code", ""), capability_family_codes)
+    settings = capabilities.checked_settings(settings, capability_codes, 'white', 'offhand')
     _validate_common(settings.form, settings.sockets)
     if settings.defense:
         if settings.defense[0] > settings.defense[1]:
@@ -486,6 +496,8 @@ def evaluate_monarch_rows(
     considered = []
     for raw in raw_rows:
         row = standardize_monarch_listing(raw)
+        socket_info.enrich(row,raw,'category')
+        capabilities.flag_impossible_row(row, 'category', capability_family_codes, 'white', 'offhand')
         if not _match_aliases(
             row["title"],
             {"uit": MONARCH_ALIASES},
@@ -506,15 +518,15 @@ def evaluate_monarch_rows(
             row["reason"] = "没有明确写无形"
             groups["unknown"].append(row)
             continue
+        if settings.socket_unrestricted is False and row.get('socket_evidence') in {'unknown','drilled_unknown'}:
+            row['group']='unknown';row['reason']='孔数未注明，实际孔数待核';groups['unknown'].append(row);continue
         if row["socket_state"] in {"invalid", "ambiguous"}:
             row["group"] = "outside"
             row["reason"] = "当前孔数不是可筛选的0、3或4孔"
             groups["outside"].append(row)
             continue
-        socket_group = 0 if row["socket_state"] in {
-            "empty", "implicit_empty", "task4",
-        } else row["sockets"]
-        if socket_group not in settings.sockets:
+        socket_group=socket_info.group_count(row,settings,(0 if row['socket_state'] in {'empty', 'implicit_empty', 'task4'} else row['sockets']))
+        if socket_group not in settings.sockets and not socket_info.passes_unknown(row,settings):
             row["group"] = "outside"
             row["reason"] = f"当前孔状态不在筛选范围：{socket_group}孔"
             groups["outside"].append(row)
@@ -555,6 +567,8 @@ def evaluate_monarch_rows(
                 continue
         row["group"] = "matched"
         groups["matched"].append(row)
+    import white_armor_attributes as armor_attrs
+    armor_attrs.apply(groups, settings, ('enhanced_durability',), [MONARCH_BASE], derive=False)
     return _finish_result(
         "统治者大盾 · 通用精华盾",
         "DD373 白色底材 · 副手",
@@ -567,6 +581,10 @@ def evaluate_paladin_rows(
     raw_rows: list[dict],
     settings: PaladinShieldQuerySettings,
 ) -> dict:
+    import item_capabilities as capabilities
+    capability_family_codes = list(ELITE_PALADIN_BY_CODE)
+    capability_codes = capabilities.query_codes(getattr(settings, "base_code", ""), capability_family_codes)
+    settings = capabilities.checked_settings(settings, capability_codes, 'white', 'offhand')
     _validate_common(settings.form, settings.sockets)
     if settings.base_code and settings.base_code not in ELITE_PALADIN_BY_CODE:
         raise ValueError("未知精华圣骑士盾底材。")
@@ -583,6 +601,8 @@ def evaluate_paladin_rows(
     selected_rows = []
     for raw in raw_rows:
         row = standardize_paladin_listing(raw)
+        socket_info.enrich(row,raw,'category')
+        capabilities.flag_impossible_row(row, 'category', capability_family_codes, 'white', 'offhand')
         if not _match_aliases(row["title"], PALADIN_ALIASES):
             continue
         if settings.base_code and row["base_code"] != settings.base_code:
@@ -608,15 +628,15 @@ def evaluate_paladin_rows(
             row["reason"] = "没有明确写无形"
             groups["unknown"].append(row)
             continue
+        if settings.socket_unrestricted is False and row.get('socket_evidence') in {'unknown','drilled_unknown'}:
+            row['group']='unknown';row['reason']='孔数未注明，实际孔数待核';groups['unknown'].append(row);continue
         if row["socket_state"] in {"invalid", "ambiguous"}:
             row["group"] = "outside"
             row["reason"] = "当前孔数不是可筛选的0、3或4孔"
             groups["outside"].append(row)
             continue
-        socket_group = 0 if row["socket_state"] in {
-            "empty", "implicit_empty", "task4",
-        } else row["sockets"]
-        if socket_group not in settings.sockets:
+        socket_group=socket_info.group_count(row,settings,(0 if row['socket_state'] in {'empty', 'implicit_empty', 'task4'} else row['sockets']))
+        if socket_group not in settings.sockets and not socket_info.passes_unknown(row,settings):
             row["group"] = "outside"
             row["reason"] = f"当前孔状态不在筛选范围：{socket_group}孔"
             groups["outside"].append(row)
@@ -661,6 +681,8 @@ def evaluate_paladin_rows(
                 continue
         row["group"] = "matched"
         groups["matched"].append(row)
+    import white_armor_attributes as armor_attrs
+    armor_attrs.apply(groups, settings, ('defense', 'enhanced_durability'), list(ELITE_PALADIN_BY_CODE.values()), derive=True)
     return _finish_result(
         "圣骑士盾 · 精华",
         "DD373 白色底材 · 副手",
@@ -773,6 +795,7 @@ def run_monarch_query(
     progress: Callable[[str], None] | None = None,
     cancelled: Callable[[], bool] | None = None,
 ) -> dict:
+    evaluate_monarch_rows([], settings)
     raw, errors, verification, verification_url = fetch_monarch_pool(
         settings,
         progress,
@@ -790,6 +813,7 @@ def run_paladin_query(
     progress: Callable[[str], None] | None = None,
     cancelled: Callable[[], bool] | None = None,
 ) -> dict:
+    evaluate_paladin_rows([], settings)
     raw, errors, verification, verification_url = fetch_paladin_pool(
         settings,
         progress,

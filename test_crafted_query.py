@@ -1,4 +1,5 @@
 # -*- coding: utf-8 -*-
+import os
 import json
 import unittest
 from pathlib import Path
@@ -11,24 +12,16 @@ def listing(title):
 
 
 class CraftedQueryTests(unittest.TestCase):
-    def test_blood_belt_fixed_and_random_mods(self):
-        row=query.standardize_listing(listing("手工腰带 24FHR 3吸血 10OW 40生命"),"belt")
-        self.assertEqual(row["values"]["fhr"],24)
-        self.assertEqual(row["values"]["life_steal"],3)
-        self.assertEqual(row["values"]["open_wounds"],10)
-        self.assertEqual(row["values"]["life"],40)
-        result=query.evaluate_rows([listing("手工腰带 24FHR 3吸血 10OW 40生命")],query.CraftedSettings(slot="belt",conditions=(query.CraftedCondition("life_steal",3,3),query.CraftedCondition("open_wounds",10,10),query.CraftedCondition("fhr",20,24))))
-        self.assertEqual(len(result["groups"]["matched"]),1)
+    def test_retired_slots(self):
+        for slot in ("weapon", "helmet", "body", "offhand", "boots", "belt"):
+            with self.assertRaises(ValueError):
+                query.evaluate_rows([], query.CraftedSettings(slot=slot))
 
-    def test_caster_boots_and_crafted_helmet(self):
-        boots=query.standardize_listing(listing("手工鞋 20高跑 40法力 5%最大法力 9回蓝 35电抗"),"boots")
-        self.assertEqual(boots["values"]["frw"],20)
-        self.assertEqual(boots["values"]["mana"],40)
-        self.assertEqual(boots["values"]["max_mana_percent"],5)
-        self.assertEqual(boots["values"]["mana_regen"],9)
-        helmet=query.standardize_listing(listing("手工头盔 10FHR 3吸血 10DS 15生命 2孔"),"helmet")
-        self.assertEqual(helmet["values"]["deadly_strike"],10)
-        self.assertEqual(helmet["sockets"],2)
+    def test_gloves(self):
+        for text, key, value in (("击退手套", "knockback", 1), ("10CB手套", "crushing_blow", 10)):
+            result = query.evaluate_rows([listing(text)], query.CraftedSettings(
+                slot="gloves", conditions=(query.CraftedCondition(key, value, value),)))
+            self.assertTrue(result["groups"]["matched"])
 
     def test_ring_min_max_and_amulet_skill_tiers(self):
         ring=query.standardize_listing(listing("手工戒指 10施法 4最大伤害 3最小伤害 20生命"),"ring")
@@ -64,6 +57,12 @@ class CraftedQueryTests(unittest.TestCase):
         )
         self.assertEqual(len(result["groups"]["matched"]),1)
 
+    def test_generated_structure(self):
+        rows = [listing(f"手工手套 20IAS {n}火抗 {d}敏捷") for n in range(10,30) for d in range(5,10)]
+        result=query.evaluate_rows(rows,query.CraftedSettings(slot="gloves",source="sample"))
+        self.assertEqual(result["standardization"]["structured"],len(rows))
+
+    @unittest.skipUnless(os.environ.get("D2R_LEGACY_TESTS") == "1", "Archived market snapshots are optional")
     def test_sample_structure_gloves(self):
         rows=json.loads((Path(__file__).resolve().parent/"runtime"/"charm-research"/"crafted-equipment-survey-nonseason.json").read_text(encoding="utf-8"))["parts"]["手套"]
         result=query.evaluate_rows(rows,query.CraftedSettings(slot="gloves",source="sample"))

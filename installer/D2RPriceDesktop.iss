@@ -1,5 +1,5 @@
 #define MyAppName "D2R 国服查价器"
-#define MyAppVersion "0.1.38"
+#define MyAppVersion "0.2.7"
 #define MyAppPublisher "D2R Price Desktop"
 #define MyAppExeName "D2RPriceDesktop.exe"
 
@@ -23,10 +23,10 @@ SolidCompression=yes
 WizardStyle=modern
 CloseApplications=yes
 RestartApplications=no
-VersionInfoVersion=0.1.38.0
+VersionInfoVersion=0.2.7.0
 VersionInfoDescription={#MyAppName} 安装程序
 VersionInfoProductName={#MyAppName}
-VersionInfoProductVersion={#MyAppVersion}
+VersionInfoProductVersion=0.2.7.0
 
 [Languages]
 Name: "chinesesimp"; MessagesFile: "compiler:Languages\ChineseSimplified.isl"

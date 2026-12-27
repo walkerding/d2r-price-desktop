@@ -14,6 +14,10 @@ import item_identity
 FONT_PATH = Path(r"C:\Windows\Fonts\msyh.ttc")
 
 
+if not FONT_PATH.is_file():
+    FONT_PATH = Path("/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc")
+
+
 def d2r_tooltip_image() -> Image.Image:
     image = Image.new("RGB", (1000, 720), (8, 8, 8))
     draw = ImageDraw.Draw(image)
@@ -171,6 +175,8 @@ class OCRTextTests(unittest.TestCase):
             / "fixtures"
             / "mystery-runeword.png"
         )
+        if not path.is_file():
+            self.skipTest("Private real OCR fixture not distributed")
         result = ocr_text.recognize_image(path)
         title = next(
             line for line in result.lines

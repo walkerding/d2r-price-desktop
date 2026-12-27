@@ -1,0 +1,126 @@
+{
+  "test_ui.py::DesktopUiTests::test_barbarian_helmet_entry_and_sample_query": [
+    "runtime/base-research/helmet-chest-market.json"
+  ],
+  "test_ui.py::DesktopUiTests::test_blue_small_charm_mf_and_all_resistance_query": [
+    "runtime/charm-research/small-charm-market-nonseason.json"
+  ],
+  "test_ui.py::DesktopUiTests::test_body_armor_runeword_sample_query_renders": [
+    "runtime/runeword-research/body-armor-runeword-market-nonseason.json"
+  ],
+  "test_ui.py::DesktopUiTests::test_character_body_armor_entry_and_sample_query": [
+    "runtime/base-research/body-armor-market.json",
+    "runtime/base-research/character-mage-plate.json"
+  ],
+  "test_ui.py::DesktopUiTests::test_class_offhand_entries_query_sample_data": [
+    "runtime/base-research/offhand-class-market.json",
+    "runtime/base-research/necro-class-offhand-market.json"
+  ],
+  "test_ui.py::DesktopUiTests::test_claw_entry_builds_one_to_three_skill_conditions": [
+    "runtime/base-research/claw-market-nonseason.json"
+  ],
+  "test_ui.py::DesktopUiTests::test_dagger_entry_queries_abyss_sample": [
+    "runtime/base-research/dagger-market.json"
+  ],
+  "test_ui.py::DesktopUiTests::test_druid_helmet_entry_and_provisional_sample_query": [
+    "runtime/base-research/druid-helmet-pool.json"
+  ],
+  "test_ui.py::DesktopUiTests::test_helmet_sample_query_renders_cross_base_rows": [
+    "runtime/base-research/helmet-chest-market.json"
+  ],
+  "test_ui.py::DesktopUiTests::test_mercenary_body_armor_entry_and_defaults": [
+    "runtime/base-research/body-armor-market.json"
+  ],
+  "test_ui.py::DesktopUiTests::test_monarch_and_paladin_shield_entries_query_sample_data": [
+    "runtime/base-research/offhand-shield-market.json"
+  ],
+  "test_ui.py::DesktopUiTests::test_polearm_entry_queries_sample_market": [
+    "runtime/base-research/elite-polearm-market.json"
+  ],
+  "test_ui.py::DesktopUiTests::test_scepter_routes_switch_defaults_and_sockets": [
+    "runtime/base-research/paladin-scepter-market.json"
+  ],
+  "test_ui.py::DesktopUiTests::test_selected_weapon_whitelist_and_phase_blade_form_lock": [
+    "runtime/base-research/selected-weapon-market.json"
+  ],
+  "test_ui.py::DesktopUiTests::test_set_query_uses_ice_lightning_fire_order": [
+    "runtime/set-research/set-market-season.json"
+  ],
+  "test_ui.py::DesktopUiTests::test_small_scepter_entry_exposes_generic_attributes": [
+    "runtime/base-research/paladin-scepter-market.json"
+  ],
+  "test_ui.py::DesktopUiTests::test_weapon_runeword_tree_and_sample_query": [
+    "runtime/runeword-research/weapon-runeword-market-nonseason.json"
+  ],
+  "test_blue_accessory_query.py::BlueAccessoryQueryTests::test_saved_samples_are_highly_structured": [
+    "runtime/charm-research/blue-ring-market-nonseason.json",
+    "runtime/charm-research/blue-amulet-market-nonseason.json",
+    "runtime/charm-research/blue-gloves-market-nonseason.json"
+  ],
+  "test_blue_armor_query.py::BlueArmorQueryTests::test_saved_samples_are_structured": [
+    "runtime/charm-research/blue-body-armor-market-nonseason.json",
+    "runtime/charm-research/blue-shield-market-nonseason.json"
+  ],
+  "test_blue_helmet_query.py::BlueHelmetQueryTests::test_saved_sample_is_structured": [
+    "runtime/charm-research/blue-helmet-market-nonseason.json"
+  ],
+  "test_blue_jewel_query.py::BlueJewelQueryTests::test_saved_nonseason_sample_has_high_recognition": [
+    "runtime/charm-research/blue-jewel-market-nonseason.json"
+  ],
+  "test_blue_weapon_query.py::BlueWeaponQueryTests::test_saved_sample_is_structured": [
+    "runtime/charm-research/blue-weapon-market-nonseason.json"
+  ],
+  "test_body_armor_runeword_query.py::BodyArmorRunewordTests::test_saved_nonseason_sample_runs_for_all_items": [
+    "runtime/runeword-research/body-armor-runeword-market-nonseason.json"
+  ],
+  "test_class_offhand_query.py::ClassOffhandQueryTests::test_sample_queries_exercise_both_families": [
+    "runtime/base-research/offhand-class-market.json",
+    "runtime/base-research/necro-class-offhand-market.json"
+  ],
+  "test_claw_query.py::ClawQueryTests::test_saved_nonseason_sample_contains_trap_claws": [
+    "runtime/base-research/claw-market-nonseason.json"
+  ],
+  "test_claw_query.py::ClawQueryTests::test_saved_nonseason_sample_runs_through_the_multiskill_flow": [
+    "runtime/base-research/claw-market-nonseason.json"
+  ],
+  "test_dagger_query.py::DaggerQueryTests::test_sample_market_groups_are_stable": [
+    "runtime/base-research/dagger-market.json"
+  ],
+  "test_grand_charm_query.py::GrandCharmQueryTests::test_saved_nonseason_sample_has_high_recognition": [
+    "runtime/charm-research/grand-charm-market-nonseason.json"
+  ],
+  "test_helmet_runeword_query.py::HelmetRunewordTests::test_saved_nonseason_sample_runs_for_all_items": [
+    "runtime/runeword-research/helmet-runeword-market-nonseason.json"
+  ],
+  "test_offhand_shield_query.py::OffhandShieldQueryTests::test_combined_sample_pool_is_scoped_to_the_active_shield_module": [
+    "runtime/base-research/offhand-shield-market.json"
+  ],
+  "test_polearm_query.py::PolearmQueryTests::test_sample_market_groups_are_stable": [
+    "runtime/base-research/elite-polearm-market.json"
+  ],
+  "test_rare_jewel_query.py::RareJewelQueryTests::test_saved_market_sample_has_high_recognition": [
+    "runtime/charm-research/rare-jewel-market-nonseason.json"
+  ],
+  "test_scepter_query.py::ScepterQueryTests::test_sample_routes_are_stable": [
+    "runtime/base-research/paladin-scepter-market.json"
+  ],
+  "test_selected_weapon_query.py::SelectedWeaponQueryTests::test_sample_market_family_counts": [
+    "runtime/base-research/selected-weapon-market.json"
+  ],
+  "test_set_query.py::SetQueryTests::test_saved_market_sample_runs_for_every_target": [
+    "runtime/set-research/set-market-season.json"
+  ],
+  "test_shield_runeword_query.py::ShieldRunewordTests::test_saved_market_sample_runs_for_all_five": [
+    "runtime/runeword-research/shield-runeword-market-nonseason.json"
+  ],
+  "test_small_charm_query.py::SmallCharmQueryTests::test_saved_nonseason_sample_has_high_recognition": [
+    "runtime/charm-research/small-charm-market-nonseason.json"
+  ],
+  "test_wand_query.py::WandQueryTests::test_sample_does_not_guess_without_base_or_label": [
+    "runtime/base-research/wand-market.json",
+    "runtime/base-research/wand-base-market.json"
+  ],
+  "test_weapon_runeword_query.py::WeaponRunewordTests::test_saved_nonseason_sample_runs_for_all_items": [
+    "runtime/runeword-research/weapon-runeword-market-nonseason.json"
+  ]
+}

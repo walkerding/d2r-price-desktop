@@ -104,8 +104,7 @@ AFFIX_GROUPS = {
     ),
     "其他词条": (
         "magic_find", "gold_find", "damage_to_mana", "mana_after_kill",
-        "requirements_reduction", "fire_damage",
-        "cold_damage", "lightning_damage", "poison_damage",
+        "requirements_reduction",
     ),
 }
 PRIMARY_SEARCH_TERMS = {
@@ -153,13 +152,12 @@ STAT_HINT = re.compile(
     r"最小伤|最小|\bMIN\b|准确率|准确|命中|\bAR\b|生命|法力|"
     r"精力|能量|力量|敏捷|全抗|所有抗性|四抗|抗性|防御|"
     r"打击恢复|打回|\bFHR\b|\bMF\b|打宝|金币|打钱|"
-    r"伤害转化为法力|需求降低|恶魔|不死|亡灵|火焰伤害|"
-    r"冰冷伤害|冰霜伤害|闪电伤害|电系伤害|毒素伤害",
+    r"伤害转化为法力|需求降低|恶魔|不死|亡灵",
     re.I,
 )
 PLAIN_DAMAGE = re.compile(
     r"(?<!\d)(\d{1,3})\s*[%％]?\s*满?\s*"
-    r"(?:提升|增加)?(?:强化|增强)?伤害(?:珠|珠宝)?"
+    r"(?:提升|增加)?(?:强化|增强)?伤害(?!\s*(?:火|冰|电|毒|元素))(?:珠|珠宝)?"
 )
 
 

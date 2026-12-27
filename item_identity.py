@@ -42,7 +42,7 @@ OCR_TRANSLATION = str.maketrans({
     "殭": "僵",
     "屍": "尸",
     "輕": "轻",
-    "鏈": "链",
+    "帶": "带",
     "盜": "盗",
     "帳": "帐",
     "環": "环",
@@ -51,15 +51,7 @@ OCR_TRANSLATION = str.maketrans({
     "斧": "斧",
     "袍": "袍",
 })
-BASE_ALIAS_OVERRIDES = {
-    "项链": ("项链", "护符", "项链★", "Amulet"),
-    "女族长标枪": ("女杰标枪", "女傑標槍", "女士标枪"),
-    "轻板甲靴": ("轻铠靴", "輕鎧靴", "轻型铠靴"),
-    "邪身头骨": ("僵尸头颅", "殭屍頭顱", "僵尸头骨"),
-    "链甲手套": ("锁链手套", "鎖鏈手套", "锁子甲手套"),
-    "重腰带": ("重扣带", "重腰帶"),
-    "巨战腰带": ("巨战腰带", "戰爭腰帶", "战争腰带"),
-}
+BASE_ALIAS_OVERRIDES = item_affixes.BASE_ALIAS_OVERRIDES
 ENTITY_ALIAS_OVERRIDES = {
     "运气守护": ("运气手", "运气手套", "運氣守護"),
     "黄金裹腰": ("金织带", "金色包袱", "Goldwrap"),
@@ -449,6 +441,7 @@ def _find_base(
 ) -> tuple[_Base | None, int | None, float, str]:
     candidates = []
     for index, line in enumerate(lines):
+        line = re.sub(r"[|｜]\s*[普扩精][轻中重]?\s*$", "", line)
         for base in BASES:
             score, alias = _best_text_match(line, base.aliases)
             if score >= 0.72:
@@ -457,7 +450,11 @@ def _find_base(
         return None, None, 0.0, ""
     score, _negative_index, base, index, alias = max(
         candidates,
-        key=lambda item: (item[0], item[1]),
+        # A display-only entity name must not displace an indexed upgrade family.
+        key=lambda item: (
+            item[0], item[1],
+            bool(item[2].codes) and _compact(item[2].name) == _compact(item[4]),
+        ),
     )
     return base, index, score, alias
 
@@ -468,6 +465,11 @@ def _title_quality_color(
     base_index: int,
 ) -> str:
     quality_colors = {"blue", "yellow", "orange"}
+    if base_index < len(colors) and colors[base_index] in quality_colors:
+        # Corroborate the base colour with a title, ignoring numbers and prices.
+        for i in range(max(0, base_index - 3), base_index):
+            if colors[i] == colors[base_index] and len(_compact(lines[i])) >= 3 and not re.search(r"\d", lines[i]):
+                return colors[i]
     for index in range(min(base_index - 1, len(lines) - 1), -1, -1):
         compact = _compact(lines[index])
         if len(compact) < 2 or "dd373" in compact:

@@ -10,7 +10,7 @@
     {"key":"fcr","label":"施法速度","ranges":{"ring":[0,10],"amulet":[0,10]},"aliases":["快速施法","施法速度","FCR","FRC","施法"]},
     {"key":"attack_rating","label":"命中率","ranges":{"ring":[0,1500],"amulet":[0,300]},"aliases":["攻击准确率","准确率","准确","命中","AR"]},
     {"key":"life","label":"生命","ranges":{"ring":[0,40],"amulet":[0,100]},"aliases":["生命"]},
-    {"key":"mana","label":"法力","ranges":{"ring":[0,120],"amulet":[0,120]},"aliases":["法力","Mana"]},
+    {"key":"mana","label":"法力","ranges":{"ring":[0,90],"amulet":[0,90]},"aliases":["法力","Mana"]},
     {"key":"energy","label":"精力","ranges":{"ring":[0,20],"amulet":[0,30]},"aliases":["精力","能量","ENR"]},
     {"key":"strength","label":"力量","ranges":{"ring":[0,20],"amulet":[0,30]},"aliases":["力量","STR"]},
     {"key":"dexterity","label":"敏捷","ranges":{"ring":[0,20],"amulet":[0,30]},"aliases":["敏捷","DEX"]},
@@ -25,11 +25,6 @@
     {"key":"mana_steal","label":"法力偷取","ranges":{"ring":[0,8],"amulet":[0,8]},"aliases":["法力偷取","吸蓝","LM"]},
     {"key":"replenish_life","label":"生命恢复","ranges":{"ring":[0,15],"amulet":[0,15]},"aliases":["补充生命","生命恢复","回血"]},
     {"key":"poison_length_reduction","label":"毒素时间降低","ranges":{"ring":[0,75],"amulet":[0,75]},"aliases":["中毒时间缩短","毒素时间降低","毒缩","PLR"]},
-    {"key":"fire_damage","label":"火焰伤害","ranges":{"ring":[0,100],"amulet":[0,100]},"aliases":["火焰伤害","火伤"]},
-    {"key":"cold_damage","label":"冰冷伤害","ranges":{"ring":[0,100],"amulet":[0,100]},"aliases":["冰冷伤害","冰伤"]},
-    {"key":"lightning_damage","label":"闪电伤害","ranges":{"ring":[0,200],"amulet":[0,200]},"aliases":["闪电伤害","电伤"]},
-    {"key":"poison_damage","label":"毒素伤害","ranges":{"ring":[0,500],"amulet":[0,500]},"aliases":["毒素伤害","毒伤"]}
-    ,
     {"key":"fcr","label":"施法速度","ranges":{"helmet":[0,20],"weapon":[0,20]},"aliases":["快速施法","施法速度","FCR","FRC","施法"]},
     {"key":"ias","label":"攻击速度","ranges":{"weapon":[0,40],"gloves":[0,20],"helmet":[0,20]},"aliases":["攻击速度","攻速","提速","IAS"]},
     {"key":"frw","label":"高跑","ranges":{"helmet":[0,30],"boots":[0,30]},"aliases":["高速跑步","高跑","跑速","FRW"]},
@@ -58,7 +53,7 @@
     {"key":"magic_damage_reduction","label":"魔法伤害降低","ranges":{"helmet":[0,10],"offhand":[0,10],"body":[0,10],"belt":[0,10],"gloves":[0,10],"boots":[0,10]},"aliases":["魔法伤害降低","法术伤害降低","MDR"]},
     {"key":"requirements_reduction","label":"需求降低","ranges":{"helmet":[0,40],"weapon":[0,40],"offhand":[0,40],"body":[0,40],"belt":[0,40],"gloves":[0,40],"boots":[0,40]},"aliases":["降低需求","需求降低","减需","需求"]},
     {"key":"poison_length_reduction","label":"毒素时间降低","ranges":{"helmet":[0,75],"weapon":[0,75],"offhand":[0,75],"body":[0,75],"belt":[0,75],"gloves":[0,75],"boots":[0,75]},"aliases":["中毒时间缩短","毒素时间降低","毒缩","PLR"]},
-    {"key":"amplify_damage","label":"命中释放伤害加深","ranges":{"weapon":[0,100]},"aliases":["命中释放伤害加深","击中释放伤害加深","伤害加深","加深伤害","AMP"]},
+    {"key":"amplify_damage","label":"命中释放伤害加深","presence":true,"ranges":{"weapon":[1,1]},"aliases":["命中释放伤害加深","击中释放伤害加深","伤害加深","加深伤害","AMP"]},
     {"key":"max_damage","label":"最大伤害","ranges":{"ring":[0,14],"amulet":[0,14],"weapon":[0,50],"gloves":[0,10]},"aliases":["最大伤害","最大","MAX"]},
     {"key":"min_damage","label":"最小伤害","ranges":{"ring":[0,20],"amulet":[0,20],"weapon":[0,20],"gloves":[0,10]},"aliases":["最小伤害","最小","MIN"]}
   ]

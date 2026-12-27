@@ -54,12 +54,7 @@ def _normalize(text: str) -> str:
 BASE_ROWS = tuple(
     _load_json(BASE_INDEX_PATH).get("items", ())
 )
-BASE_BY_ALIAS = {
-    _normalize(alias): row
-    for row in BASE_ROWS
-    for alias in (row.get("name"), *(row.get("names") or ()))
-    if alias
-}
+BASE_BY_ALIAS = item_affixes.base_name_index(BASE_ROWS, _normalize)
 
 
 def _base_row(base_name: str) -> dict | None:

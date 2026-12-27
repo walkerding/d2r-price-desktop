@@ -1,5 +1,8 @@
 """Blue magic circlet and general helmet query."""
 from __future__ import annotations
+import socket_evidence as socket_info
+
+import affix_rules as rules
 
 import json
 import re
@@ -116,7 +119,7 @@ for _family in ("barbarian", "druid"):
     STAT_GROUPS[_family] = STAT_GROUPS["general"]
 CATEGORY_ORDER = {
     "circlet": ("技能树", "职业全技能", *STAT_GROUPS["circlet"]),
-    "general": tuple(STAT_GROUPS["general"]),
+    "general": ("职业技能", *STAT_GROUPS["general"]),
     "barbarian": (
         "职业技能", "底材技能", *STAT_GROUPS["barbarian"],
     ),
@@ -125,6 +128,7 @@ CATEGORY_ORDER = {
     ),
 }
 CLASS_SKILL_KEYS = {
+    "general": tuple(sorted(rules.HELM)),
     "barbarian": (
         "barbarian",
         "barbarian_combat",
@@ -138,6 +142,7 @@ CLASS_SKILL_KEYS = {
         "druid_elemental",
     ),
 }
+import white_specific_skills as specific
 STAFF_SKILLS = {
     "barbarian": (
         {
@@ -158,7 +163,8 @@ STAFF_SKILLS = {
             "minimum": 0,
             "maximum": 3,
         },
-    ),
+    )+tuple({"key":f"staff:{name}", "label":name, "minimum":0, "maximum":3}
+           for name in specific.names("barbarian") if name not in {"战斗命令","战斗指挥","寻找物品"}),
     "druid": tuple({
         "key": f"staff:{name}",
         "label": name,
@@ -418,8 +424,13 @@ def _staff_values(title: str, family: str) -> dict[str, int]:
             if value is not None:
                 result[key] = value
     elif family == "druid":
-        for name in druid_helm_query.plus3_skills(title):
-            result[f"staff:{name}"] = 3
+        for name,value in specific.levels("druid",title).items():
+            result[f"staff:{name}"] = value
+    if family == "barbarian":
+        for name,value in specific.levels("barbarian",title).items():
+            key={"战斗命令":"bo","战斗指挥":"bc","寻找物品":"fi"}.get(name,f"staff:{name}")
+            if key not in result or key not in {"bo","bc","fi"}:
+                result[key]=value
     return result
 
 
@@ -427,10 +438,10 @@ def affix_definition(key: str, family: str) -> dict:
     if family in STAFF_SKILLS:
         for row in STAFF_SKILLS[family]:
             if row["key"] == key:
-                return {**row, "kind": "staff_skill"}
+                return {**row, "kind": "staff_skill", "skill_family":family}
     if key in blue_accessory_query.SKILL_BY_KEY:
         allowed = (
-            family == "circlet"
+            (family == "circlet" and key in rules.CIRCLET)
             or (
                 family in CLASS_SKILL_KEYS
                 and key in CLASS_SKILL_KEYS[family]
@@ -459,7 +470,7 @@ def affix_definition(key: str, family: str) -> dict:
 
 def affixes_for_category(family: str, category: str) -> tuple[dict, ...]:
     if category == "底材技能":
-        return tuple(STAFF_SKILLS.get(family, ()))
+        return tuple({**row,"skill_family":family} for row in STAFF_SKILLS.get(family, ()))
     if category == "职业技能":
         if family not in CLASS_SKILL_KEYS:
             return ()
@@ -483,7 +494,7 @@ def affixes_for_category(family: str, category: str) -> tuple[dict, ...]:
             "kind": "skill_tab",
             "minimum": 1,
             "maximum": 3,
-        } for row in blue_accessory_query.SKILL_TABS)
+        } for row in blue_accessory_query.SKILL_TABS if row["key"] in rules.CIRCLET)
     if category == "职业全技能":
         if family != "circlet":
             return ()
@@ -511,9 +522,12 @@ def standardize_listing(raw: dict, family: str) -> dict:
     sockets, task_sockets, socket_source = _socket_info(title)
     values = _stat_values(title, family)
     if family == "circlet":
-        skills = blue_accessory_query._skill_hits(title)
+        skills = {k:v for k,v in blue_accessory_query._skill_hits(title).items() if k in rules.CIRCLET}
         classes = blue_accessory_query._class_hits(title)
         staff = {}
+    elif family == "general":
+        skills = _family_skill_hits(title, family)
+        classes, staff = {}, {}
     elif family in {"barbarian", "druid"}:
         skill_title = title
         if family == "barbarian":
@@ -645,6 +659,10 @@ def evaluate_rows(
     raw_rows: list[dict],
     settings: BlueHelmetQuerySettings,
 ) -> dict:
+    import item_capabilities as capabilities
+    capability_family_codes = list([b["code"] for b in BASES.get(settings.family,())])
+    capability_codes = capabilities.query_codes(getattr(settings, "base_code", ""), capability_family_codes)
+    settings = capabilities.checked_settings(settings, capability_codes, 'blue', '')
     if settings.family not in FAMILY_LABELS:
         raise ValueError(f"未知蓝色头盔类别：{settings.family}")
     if len(settings.conditions) > 2:
@@ -676,6 +694,8 @@ def evaluate_rows(
     }
     for raw in raw_rows:
         row = standardize_listing(raw, settings.family)
+        socket_info.enrich(row,raw,'category')
+        capabilities.flag_impossible_row(row, 'category', capability_family_codes, 'blue', '')
         if row["category"] != "candidate":
             row["group"] = row["category"]
             groups[row["category"]].append(row)
@@ -880,6 +900,11 @@ def run_query(
     progress: Callable[[str], None] | None = None,
     cancelled: Callable[[], bool] | None = None,
 ) -> dict:
+    import item_capabilities as capabilities
+    capability_family_codes = list([b["code"] for b in BASES.get(settings.family,())])
+    capability_codes = capabilities.query_codes(getattr(settings, "base_code", ""), capability_family_codes)
+    settings = capabilities.checked_settings(settings, capability_codes, 'blue', '')
+    evaluate_rows([], settings)
     raw, errors, verification, verification_url = fetch_pool(
         settings, progress, cancelled
     )

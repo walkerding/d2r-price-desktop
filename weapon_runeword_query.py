@@ -1,6 +1,10 @@
 """Base-aware query for selected weapon runewords."""
 from __future__ import annotations
 
+import item_capabilities as caps
+
+import affix_rules as rules
+
 import json
 import re
 import urllib.request
@@ -336,12 +340,11 @@ def standardize_listing(raw: dict, item: dict) -> dict:
         else "未写"
     )
     socket_state, sockets = (
-        selected_weapon_query._socket_state(title, base)
-        if base else ("unknown", None)
+        selected_weapon_query._socket_state(title, base or {"max_sockets":int(item["sockets"])})
     )
     claw_skills = (
         claw_query.skill_levels(title)
-        if base and item.get("base_skill") == "claw"
+        if base and item.get("base_skill") == "claw" and rules.item_type(base) == "h2h2"
         else {}
     )
     category = "candidate"
@@ -370,9 +373,12 @@ def standardize_listing(raw: dict, item: dict) -> dict:
     elif sockets is not None and sockets != int(item["sockets"]):
         category = "wrong_sockets"
         reason = f"标题孔数与{item['sockets']}孔要求不符"
-    elif base and base["code"] in NO_ETHEREAL_CODES and form == "无形":
+    elif base and caps.impossible_socket(base["code"],"white","weapon",int(item["sockets"])):
+        category = "wrong_sockets"
+        reason = "该底材无法达到符文之语要求孔数"
+    elif form == "无形" and not caps.union_allows_ethereal([base["code"]] if base else [r["base_code"] for r in allowed_base_rows(item["key"])], "white"):
         category = "wrong_base"
-        reason = "相位之刃不存在无形版本"
+        reason = "该底材不存在无形版本"
     return {
         "module": "weapon_runeword",
         "runeword_key": item["key"],
@@ -422,7 +428,8 @@ def allowed_base_rows(
             continue
         if base_code and code != base_code:
             continue
-        if int(base["max_sockets"]) < int(item["sockets"]):
+        cap = caps.socket_cap(code, "white")
+        if cap is not None and cap < int(item["sockets"]):
             continue
         rows.append({**base, "base_code": code})
     return tuple(rows)
@@ -480,12 +487,18 @@ def evaluate_rows(
         raise ValueError("该底材不属于当前符文之语。")
     if settings.form not in {"不限", "有形", "无形"}:
         raise ValueError("未知形态。")
+    allowed = allowed_base_rows(settings.runeword_key,settings.weapon_kind,settings.base_code)
+    if not allowed:
+        raise ValueError("当前底材/武器类别不能制作此符文之语")
+    caps.validate_form_selection([row["base_code"] for row in allowed],"white",settings.form)
     if item.get("availability") == "non_season" and settings.season:
         if settings.season != "非赛季":
             raise ValueError(f"{item['name']}仅支持非赛季查询。")
     if settings.required_claw_skill != "不限":
         if item.get("base_skill") != "claw":
             raise ValueError("当前符文之语没有爪类技能筛选。")
+        if rules.item_type(BASE_ROWS.get(settings.base_code, {})) == "h2h":
+            raise ValueError("当前马赛克底材不能自带单项技能。")
         if settings.required_claw_skill not in claw_query.SKILL_NAMES:
             raise ValueError("未知爪类技能。")
     for values, label, high_limit in (
@@ -754,6 +767,7 @@ def run_query(
     progress: Callable[[str], None] | None = None,
     cancelled: Callable[[], bool] | None = None,
 ) -> dict:
+    evaluate_rows([], settings)
     raw, errors, verification, verification_url = fetch_pool(
         settings,
         progress,

@@ -1,6 +1,8 @@
 """Blue magic ring and amulet query."""
 from __future__ import annotations
 
+import affix_rules as rules
+
 import json
 import re
 import urllib.request
@@ -130,12 +132,7 @@ PROFESSION_ORDER = (
     "amazon", "sorceress", "necromancer", "paladin",
     "barbarian", "druid", "assassin", "warlock",
 )
-GLOVE_SKILL_KEYS = {
-    "amazon_bow",
-    "amazon_passive",
-    "amazon_javelin",
-    "assassin_martial",
-}
+GLOVE_SKILL_KEYS = rules.GLOVES
 CLASS_CONTEXT_ALIASES = {
     "amazon": ("亚马逊",),
     "sorceress": ("法师", "女巫"),
@@ -161,8 +158,7 @@ STAT_GROUPS = {
     "其他词条": (
         "magic_find", "gold_find", "damage_to_mana",
         "mana_after_kill", "replenish_life", "stamina",
-        "teleport_charges", "fire_damage", "cold_damage",
-        "lightning_damage", "poison_damage",
+        "teleport_charges",
     ),
 }
 CATEGORY_ORDER = {
@@ -193,10 +189,6 @@ PRIMARY_SEARCH_TERMS = {
     "replenish_life": ("补充生命", "生命恢复"),
     "min_damage": ("最小伤害", "最小", "MIN"),
     "max_damage": ("最大伤害", "最大", "MAX"),
-    "fire_damage": ("火焰伤害", "火伤"),
-    "cold_damage": ("冰冷伤害", "冰伤"),
-    "lightning_damage": ("闪电伤害", "电伤"),
-    "poison_damage": ("毒素伤害", "毒伤"),
     "damage_reduction": ("伤害降低", "DR"),
     "magic_damage_reduction": ("魔法伤害降低", "MDR"),
     "poison_length_reduction": ("毒缩", "中毒时间"),
@@ -224,9 +216,6 @@ STAT_HINT = re.compile(
     ),
     re.I,
 )
-ELEMENTAL_DAMAGE_KEYS = {
-    "fire_damage", "cold_damage", "lightning_damage", "poison_damage",
-}
 
 
 def slot_label(slot: str) -> str:
@@ -368,6 +357,8 @@ def _labelled_number(
 
 def _stat_definition(row: dict, slot: str) -> dict:
     minimum, maximum = row["ranges"][slot]
+    if row["key"] == "mana":
+        maximum = rules.mana_cap("蓝装", slot) or maximum
     return {
         **row,
         "kind": "stat",
@@ -396,9 +387,9 @@ def _stat_values(title: str, slot: str) -> dict[str, int]:
 
 
 def affix_definition(key: str, slot: str) -> dict:
+    if key in SKILL_BY_KEY or key in CLASS_BY_KEY:
+        rules.check_prefixes([key], rules.allowed(slot))
     if key in SKILL_BY_KEY:
-        if slot == "gloves" and key not in GLOVE_SKILL_KEYS:
-            raise ValueError(f"蓝色手套不能出现该技能树：{key}")
         return {
             **SKILL_BY_KEY[key],
             "kind": "skill_tab",
@@ -433,7 +424,7 @@ def amulet_skill_affixes(maximum: int = 3) -> tuple[dict, ...]:
     skills_by_profession = {
         profession: tuple(
             row for row in SKILL_TABS
-            if PROFESSION_BY_SKILL.get(row["key"]) == profession
+            if PROFESSION_BY_SKILL.get(row["key"]) == profession and row["key"] in rules.AMULET
         )
         for profession in PROFESSION_ORDER
     }
@@ -460,7 +451,7 @@ def affixes_for_category(slot: str, category: str) -> tuple[dict, ...]:
             return ()
         rows = (
             tuple(row for row in SKILL_TABS if row["key"] in GLOVE_SKILL_KEYS)
-            if slot == "gloves" else SKILL_TABS
+            if slot == "gloves" else tuple(r for r in SKILL_TABS if r["key"] in rules.AMULET)
         )
         return tuple(
             _skill_affix(
@@ -504,6 +495,7 @@ def standardize_listing(raw: dict, slot: str) -> dict:
     else:
         skills = {}
     classes = _class_hits(title) if slot == "amulet" else {}
+    skills, classes = rules.filter_hits(skills, classes, rules.allowed(slot), 3)
     values = _stat_values(title, slot)
     category = "candidate"
     reason = ""

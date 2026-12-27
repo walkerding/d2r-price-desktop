@@ -36,6 +36,8 @@ def _choose(values: list[int]) -> tuple[int | None, tuple[int, ...]]:
 
 def parse_title(title: str) -> RainbowFacetResult:
     text = _normalize(title)
+    text = re.sub(r"(减|加)\s*([3-5])\s*%?\s*(加|减)\s*([3-5])",
+                  lambda m: m[0].replace("减", "-").replace("加", "+").replace("%", ""), text)
     normalized = text.lower()
     new_jewel_marker = bool(
         re.search(r"新\s*[毒冰电火]\s*(?:珠|猪)", text)

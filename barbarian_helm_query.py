@@ -1,5 +1,8 @@
 """Query engine for Barbarian three-socket 5BO helmets."""
 from __future__ import annotations
+import socket_evidence as socket_info
+import white_search_plan as search_plan
+import white_specific_skills as specific
 
 import json
 import re
@@ -165,6 +168,7 @@ def standardize_listing(raw: dict) -> dict:
         "bc": bc,
         "fi": fi,
         "other_skills": sorted(set(OTHER_SKILLS.findall(title))),
+        "skill_levels": specific.levels("barbarian",title),
         "socket_state": socket_state,
         "sockets": sockets,
         "enhanced_defense": enhanced[0] if len(enhanced) == 1 else None,
@@ -185,12 +189,21 @@ class BarbarianHelmetQuerySettings:
     version: str = ""
     cookie_header: str = ""
     max_pages: int | None = None
+    defense: tuple[int, int] | None = None
+    enhanced_durability: tuple[int, int] | None = None
+    base_code: str = ""
+    require_bo: bool = True
+    skill_conditions: tuple[tuple[str,int], ...] | None = None
+    search_mode: str = 'fast'
 
 
 def evaluate_rows(
     raw_rows: list[dict],
     settings: BarbarianHelmetQuerySettings,
 ) -> dict:
+    if settings.skill_conditions is not None:
+        specific.validate('barbarian',settings.skill_conditions,3-int(settings.require_bo))
+        if any(n=='战斗命令' for n,_ in settings.skill_conditions):raise ValueError('战斗命令请通过3BO复选框选择')
     if settings.form not in {"不限", "有形", "无形"}:
         raise ValueError("未知形态。")
     if settings.socket_mode not in {"不限", "天然3孔", "无孔/任务3孔"}:
@@ -210,6 +223,7 @@ def evaluate_rows(
     }
     for raw in raw_rows:
         row = standardize_listing(raw)
+        socket_info.enrich(row,raw,'category',maximum=3)
         if row["category"] != "candidate":
             row["group"] = row["category"]
             groups[row["category"]].append(row)
@@ -224,21 +238,25 @@ def evaluate_rows(
             row["reason"] = "没有明确写无形，不符合无形筛选"
             groups["outside"].append(row)
             continue
-        if row["bo"] != 3:
-            row["group"] = "outside"
+        if settings.require_bo and settings.skill_conditions is not None and len(specific.level_sets('barbarian',row['title']).get('战斗命令',()))>1:
+            row['group']='unknown';row['reason']='BO等级标注冲突';groups['unknown'].append(row);continue
+        if settings.require_bo and row["bo"] != 3 and row.get('skill_levels',{}).get('战斗命令') != 3:
+            row["group"] = "unknown" if settings.skill_conditions is not None and row['bo'] is None and '战斗命令' not in row['skill_levels'] else 'outside' 
             row["reason"] = "没有达到基础3BO"
-            groups["outside"].append(row)
+            groups[row["group"]].append(row)
             continue
         if row["socket_state"] == "invalid":
             row["group"] = "outside"
             row["reason"] = "当前孔数为1孔、2孔或非法孔数"
             groups["outside"].append(row)
             continue
-        if row["socket_state"] == "unknown":
+        if row["socket_state"] == "unknown" and settings.socket_mode != "不限":
             row["group"] = "unknown"
             row["reason"] = "没有写当前孔数，无法确认三孔条件"
             groups["unknown"].append(row)
             continue
+        if row.get('socket_current') is not None and row['socket_current'] not in {0,3}:
+            row['group']='outside';row['reason']='当前孔数不在本路线可筛范围';groups['outside'].append(row);continue
         if settings.socket_mode == "天然3孔" and row["socket_state"] != "natural3":
             row["group"] = "outside"
             row["reason"] = "不是天然3孔"
@@ -246,12 +264,15 @@ def evaluate_rows(
             continue
         if (
             settings.socket_mode == "无孔/任务3孔"
-            and row["socket_state"] != "socketable3"
+            and row["socket_state"] not in {"empty","task3","socketable3"}
         ):
             row["group"] = "outside"
             row["reason"] = "不是无孔/任务可3孔"
             groups["outside"].append(row)
             continue
+        if settings.skill_conditions is not None:
+            group,reason=specific.match(row['skill_levels'],settings.skill_conditions)
+            if group!='matched':row['group']=group;row['reason']=reason;groups[group].append(row);continue
         if settings.require_bc and not row["bc"]:
             row["group"] = "unknown"
             row["reason"] = "没有明确提供BC"
@@ -283,6 +304,8 @@ def evaluate_rows(
         row["group"] = "matched"
         groups["matched"].append(row)
 
+    import white_armor_attributes as armor_attrs
+    armor_attrs.apply(groups, settings, ('defense', 'enhanced_durability'), BASES, derive=True, select_base=True)
     for rows in groups.values():
         rows.sort(key=lambda row: (
             0 if row.get("socket_state") == "natural3" else 1,
@@ -311,6 +334,7 @@ def run_query(
     progress: Callable[[str], None] | None = None,
     cancelled: Callable[[], bool] | None = None,
 ) -> dict:
+    evaluate_rows([], settings)
     raw, errors, verification, verification_url = (
         helmet_query.fetch_helmet_pool(
             helmet_query.HelmetQuerySettings(
@@ -320,6 +344,9 @@ def run_query(
                 version=settings.version,
                 cookie_header=settings.cookie_header,
                 max_pages=settings.max_pages,
+                form=settings.form,
+                sockets=3 if settings.socket_mode=='天然3孔' else 0 if settings.socket_mode=='无孔/任务3孔' else None,
+                keyword_terms=search_plan.helm_terms(settings),
             ),
             progress,
             cancelled,
@@ -329,4 +356,6 @@ def run_query(
     result["fetch_errors"] = errors
     result["verification_required"] = verification
     result["verification_url"] = verification_url
+    if settings.source != 'sample':result['search_plan']=search_plan.describe(settings)
+    result['cancelled']=bool(cancelled and cancelled())
     return result

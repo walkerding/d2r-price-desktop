@@ -86,8 +86,13 @@ def detect_class(title: str) -> str:
 #     会被当成「-10 + 怨灵步伐」，把连数切碎，导致整段对不齐；
 #   * 后面跟的是「极品」「满变」这类形容词时也**不算** ——
 #     `5733极品冰蛋白` 里的 5733 是连数，不是「5733 极」。
-_MARKED = re.compile(r"(?<!\d\s)[-－]?(\d{1,3})[、，,：:]?([\u4e00-\u9fff]{2,6}?)"
-                     r"(?=[^\u4e00-\u9fff]|$)")
+# 明写“防御”时允许前面有连数，但不能从数字中间起读。
+# 例如 -16+15 193防御、1193防御。其他词条仍用原连数边界。
+_MARKED = re.compile(
+    r"(?:(?<!\d)(?=\d{1,9}防御)|(?<!\d\s)(?!\d{1,3}防御))"
+    r"[-－]?(\d{4,9}(?=防御)|\d{1,3})[、，,：:]?([\u4e00-\u9fff]{2,6}?)"
+    r"(?=[^\u4e00-\u9fff]|$)"
+)
 
 # 互斥组在对齐候选表里占一个虚拟槽位，名字用这个占位符。
 MUTEX_SLOT = "\x00mutex"
@@ -316,6 +321,7 @@ class ParseResult:
     values: dict[str, int] = field(default_factory=dict)
     conflicts: dict[str, tuple[int, ...]] = field(default_factory=dict)
     unknown_numbers: tuple[int, ...] = ()
+    alternatives: list[dict[str, int]] = field(default_factory=list)
     # 超出区间的值：可能是「镶嵌后总值」，留待 unembed 还原。
     # 不能在这里丢掉 —— 丢了就永远还原不回来了。
     out_of_range: dict[str, int] = field(default_factory=dict)
@@ -575,6 +581,24 @@ def _record(pool: dict[str, list[int]], name: str, value: int) -> None:
     pool.setdefault(name, []).append(value)
 
 
+def _assignments(numbers, fields):
+    """Each position is consumed once. Bound search on long/noisy titles."""
+    if not 2 <= len(numbers) <= len(fields) <= 6:
+        return []
+    results = {}
+    def visit(pos, row):
+        if pos == len(numbers):
+            results[tuple(sorted(row.items()))] = dict(row)
+            return
+        for field in fields:
+            if field.name not in row and _in_range(field, numbers[pos]):
+                row[field.name] = numbers[pos]
+                visit(pos + 1, row)
+                del row[field.name]
+    visit(0, {})
+    return list(results.values())
+
+
 def parse_title(title: str,
                 affixes: list[ParsedAffix],
                 fixed_values: set[int] | None = None,
@@ -698,6 +722,8 @@ def parse_title(title: str,
     masked = _MARKED.sub(_mask_marked(affixes), title)
     masked = "".join(" " if any(a <= i < b for a, b in latin_spans) else ch
                      for i, ch in enumerate(masked))
+    alternatives = []
+    consumed = set()
     for match in _SEQUENCE.finditer(masked):
         if match.group(1):
             candidates = [[int(x) for x in re.findall(r"\d+", match.group(1))]]
@@ -728,6 +754,26 @@ def parse_title(title: str,
             if kept_score > best_score:
                 best_kept, best_score = kept, kept_score
         kept = best_kept
+        positions = list(re.finditer(r"\d+", match.group()))
+        if match.group(1) and not mutex_groups and len(positions) <= 6:
+            nums = candidates[0]
+            solutions = _assignments(nums, alignment_pool)
+            if solutions:
+                consumed.update(match.start() + m.start() for m in positions)
+                kept = {k: v for k, v in solutions[0].items()
+                        if all(r.get(k) == v for r in solutions)}
+                if len(solutions) > 1:
+                    alternatives = solutions
+            else:
+                # Even a partial alignment must not offer the same token twice.
+                remaining = list(kept.values())
+                for token in positions:
+                    number = int(token.group())
+                    if number in remaining:
+                        remaining.remove(number)
+                        consumed.add(match.start() + token.start())
+        elif kept and match.group(2):
+            consumed.add(match.start())
 
         # 对齐结果里那个互斥虚拟槽位的值，就是增伤；其余进数值池
         for name, value in kept.items():
@@ -749,6 +795,8 @@ def parse_title(title: str,
     leftover = "".join(" " if any(a <= i < b for a, b in latin_spans) else ch
                        for i, ch in enumerate(leftover))
     for match in re.finditer(r"(?<![\d.])(\d{1,3})(?![\d.])", leftover):
+        if match.start() in consumed:
+            continue
         value = int(match.group(1))
         candidates = [a for a in affixes
                       if a.name not in taken and _in_range(a, value)]
@@ -756,7 +804,7 @@ def parse_title(title: str,
             _record(pool, candidates[0].name, value)
             taken.add(candidates[0].name)
 
-    result = ParseResult(out_of_range=overflow, mutex_choices=mutex_choices,
+    result = ParseResult(alternatives=alternatives, out_of_range=overflow, mutex_choices=mutex_choices,
                          mutex_value=mutex_value, class_name=class_name)
     by_name = {affix.name: affix for affix in affixes}
     for name, candidates in pool.items():

@@ -1,5 +1,10 @@
 """Custom 1-3 skill-condition query for Assassin white claws."""
 from __future__ import annotations
+import market_skill_aliases as market
+import socket_evidence as socket_info
+import white_search_plan as search_plan
+
+import affix_rules as rules
 
 import json
 import re
@@ -96,6 +101,7 @@ ASSASSIN_SKILLS = (
     ("影身大师", ("影身大师", "暗影宗师", "影子大师")),
     ("凤凰攻击", ("凤凰攻击", "凤凰击", "凤凰", "凤")),
 )
+ASSASSIN_SKILLS=market.merge_rows("assassin",ASSASSIN_SKILLS)
 SKILL_TREES = (
     ("武学系", (
         "猛虎攻击",
@@ -239,29 +245,8 @@ def _matched_bases(title: str) -> list[str]:
     return selected
 
 
-def skill_levels(title: str) -> dict[str, int]:
-    """Extract explicitly written levels, including adjacent 3A3B shorthand."""
-    identity = ASSOCIATION_SPLIT.split(title, maxsplit=1)[0]
-    levels: dict[str, int] = {}
-    for alias_casefold, skill in SKILL_ALIASES.items():
-        alias = re.escape(alias_casefold)
-        prefix = re.search(
-            rf"(?<!\d)[+＋]?\s*({LEVEL_NUMBER})\s*"
-            rf"(?:级|等级|LV)?\s*{alias}",
-            identity,
-            re.I,
-        )
-        suffix = re.search(
-            rf"{alias}\s*(?:等级|LV)?\s*({LEVEL_NUMBER})"
-            rf"(?![\d孔镶]|(?:{SKILL_ALIAS_PATTERN}))",
-            identity,
-            re.I,
-        )
-        matches = [match for match in (prefix, suffix) if match]
-        if matches:
-            level = max(_number(match.group(1)) for match in matches)
-            levels[skill] = max(level, levels.get(skill, 0))
-    return levels
+def skill_levels(title: str) -> dict[str,int]:
+    return market.levels(SKILL_ALIASES_BY_NAME,ASSOCIATION_SPLIT.split(title,maxsplit=1)[0])
 
 
 def _socket_state(title: str, base: dict) -> tuple[str, int | None]:
@@ -306,6 +291,9 @@ def standardize_listing(raw: dict) -> dict:
     elif base and base["code"] in EXCLUDED_CODES:
         category = "unrecognised"
         reason = "该爪子底材最大2孔，已淘汰"
+    elif base and rules.item_type(base) == "h2h" and levels:
+        category = "unrecognised"
+        reason = "该底材不能自带单项技能"
     elif labels and "爪子" not in labels and base is None:
         category = "unrecognised"
         reason = "DD373标签确认不是爪子"
@@ -315,6 +303,9 @@ def standardize_listing(raw: dict) -> dict:
     socket_state, sockets = (
         _socket_state(title, base) if base else ("unknown", None)
     )
+    if base is None and '爪子' in labels:
+        ev=socket_info.parse(title,labels)
+        socket_state,sockets=ev['state'],ev['current']
     return {
         "module": "white_claw",
         "title": title,
@@ -325,6 +316,8 @@ def standardize_listing(raw: dict) -> dict:
         "reason": reason,
         "base": base["name"] if base else "未写底材",
         "base_code": base["code"] if base else "",
+        'base_evidence':'exact' if base else 'platform_category' if '爪子' in labels else 'unknown',
+        'base_note': '' if base else '平台类别已确认，具体底材型号未写；底材白名单/最大孔能力待核' if '爪子' in labels else '具体底材型号未写',
         "base_grade": base["grade"] if base else "",
         "base_priority": (
             base["code"] in PRIORITY_CODES if base else False
@@ -357,6 +350,11 @@ class ClawQuerySettings:
     version: str = ""
     cookie_header: str = ""
     max_pages: int | None = None
+    enhanced_damage: tuple[int,int] | None = None
+    attack_rating: tuple[int,int] | None = None
+    enhanced_durability: tuple[int,int] | None = None
+    search_mode: str = 'fast'
+    socket_unrestricted: bool | None = None
 
 
 def _validate_conditions(
@@ -375,8 +373,23 @@ def _validate_conditions(
     return conditions
 
 
+def is_low_claw(base_code: str) -> bool:
+    return base_code in BASE_BY_CODE and rules.item_type(ALL_BASES.get(base_code, {})) == 'h2h'
+
+
 def evaluate_rows(raw_rows: list[dict], settings: ClawQuerySettings) -> dict:
-    conditions = _validate_conditions(settings.skill_conditions)
+    import white_base_attributes as optional_attributes
+    optional_attributes.validate(settings,('enhanced_damage', 'attack_rating', 'enhanced_durability'))
+    import item_capabilities as capabilities
+    capability_family_codes = list(PRIORITY_CODES if settings.base_code == FAST_BASE_CODE else BASE_BY_CODE)
+    capability_codes = capabilities.query_codes(getattr(settings, "base_code", ""), capability_family_codes)
+    settings = capabilities.checked_settings(settings, capability_codes, 'white', 'weapon')
+    if is_low_claw(settings.base_code):
+        if settings.skill_conditions:
+            raise ValueError('该爪子底材不能自带单项技能。')
+        conditions = ()
+    else:
+        conditions = _validate_conditions(settings.skill_conditions)
     selected_base_codes = (
         PRIORITY_CODES
         if settings.base_code == FAST_BASE_CODE
@@ -425,9 +438,19 @@ def evaluate_rows(raw_rows: list[dict], settings: ClawQuerySettings) -> dict:
             and "爪子" not in title_casefold
             and "拳套" not in title_casefold
         ):
-            continue
+            if not (search_plan.skill_terms(settings) and set(skill_levels(raw.get('title',''))) & set(search_plan._selected(settings))):
+                continue
         considered += 1
         row = standardize_listing(raw)
+        socket_info.enrich(row,raw,'category')
+        socket_info.check_weapon_category(row,raw,'爪子')
+        if (row.get('category')=='unrecognised' and not row.get('base_code') and not raw.get('dd373_labels')
+                and ("缺少DD373标签确认" in row.get('reason','') or "没有命中3种最大3孔权杖" in row.get('reason',''))
+                and search_plan.skill_terms(settings) and set(row.get('skill_levels',{})) & set(search_plan._selected(settings))):
+            row['category']='unknown';row['reason']='目标技能已识别，但没有平台类别标签或具体底材，商品身份待核'
+
+        optional_attributes.populate(row,('enhanced_damage', 'attack_rating', 'enhanced_durability'))
+        capabilities.flag_impossible_row(row, 'category', capability_family_codes, 'white', 'weapon')
         if row["category"] != "candidate":
             row["group"] = row["category"]
             groups[row["category"]].append(row)
@@ -456,24 +479,21 @@ def evaluate_rows(raw_rows: list[dict], settings: ClawQuerySettings) -> dict:
             row["reason"] = "没有明确写无形，不符合无形筛选"
             groups["outside"].append(row)
             continue
+        if settings.socket_unrestricted is False and row.get('socket_evidence') in {'unknown','drilled_unknown'}:
+            row['group']='unknown';row['reason']='孔数未注明，实际孔数待核';groups['unknown'].append(row);continue
         if row["socket_state"] in {"invalid", "ambiguous"}:
             row["group"] = "outside"
             row["reason"] = "爪子只支持0孔和3孔"
             groups["outside"].append(row)
             continue
-        if row["socket_state"] == "unknown":
+        if row["socket_state"] == "unknown" and not socket_info.passes_unknown(row,settings):
             row["group"] = "unknown"
             row["reason"] = "没有写当前孔数"
             groups["unknown"].append(row)
             continue
-        socket_group = (
-            0
-            if row["socket_state"] == "empty"
-            or row["socket_state"].startswith("task")
-            else row["sockets"]
-        )
+        socket_group=socket_info.group_count(row,settings,(0 if row['socket_state'] == 'empty' or row['socket_state'].startswith('task') else row['sockets']))
         row["socket_group"] = socket_group
-        if socket_group not in settings.sockets:
+        if socket_group not in settings.sockets and not socket_info.passes_unknown(row,settings):
             row["group"] = "outside"
             row["reason"] = f"当前孔数 {socket_group} 不在选择范围"
             groups["outside"].append(row)
@@ -507,6 +527,12 @@ def evaluate_rows(raw_rows: list[dict], settings: ClawQuerySettings) -> dict:
             for name, level in conditions
         ]
         row["group"] = "matched"
+        group, reason = optional_attributes.classify(row, settings, ('enhanced_damage', 'attack_rating', 'enhanced_durability'))
+        if group != 'matched':
+            row['group']=group;row['reason']=reason
+            groups[group].append(row);continue
+        if not row['base_code'] and row.get('base_evidence')=='platform_category' and (row.get('socket_current')==3 or row.get('socket_task')==3):
+            row['base_note']='平台类别及3孔能力已确认，具体型号未写'
         groups["matched"].append(row)
 
     for rows in groups.values():
@@ -588,7 +614,7 @@ def fetch_pool(
         form=settings.form,
         sockets=settings.sockets,
     )
-    for term in terms:
+    for term in search_plan.terms(settings,terms):
         page = 1
         while settings.max_pages is None or page <= settings.max_pages:
             if cancelled and cancelled():
@@ -637,6 +663,11 @@ def run_query(
     progress: Callable[[str], None] | None = None,
     cancelled: Callable[[], bool] | None = None,
 ) -> dict:
+    import item_capabilities as capabilities
+    capability_family_codes = list(PRIORITY_CODES if settings.base_code == FAST_BASE_CODE else BASE_BY_CODE)
+    capability_codes = capabilities.query_codes(getattr(settings, "base_code", ""), capability_family_codes)
+    settings = capabilities.checked_settings(settings, capability_codes, 'white', 'weapon')
+    evaluate_rows([], settings)
     raw, errors, verification, verification_url = fetch_pool(
         settings,
         progress,
@@ -646,4 +677,6 @@ def run_query(
     result["fetch_errors"] = errors
     result["verification_required"] = verification
     result["verification_url"] = verification_url
+    if settings.source != 'sample':result['search_plan']=search_plan.describe(settings)
+    result['cancelled']=bool(cancelled and cancelled())
     return result

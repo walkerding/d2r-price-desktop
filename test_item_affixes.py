@@ -148,7 +148,7 @@ class ItemAffixTests(unittest.TestCase):
             for match in extraction.matches
         }
         self.assertEqual(values["fcr"], ("+10", "matched"))
-        self.assertEqual(values["lightning_damage"], ("1–100", "matched"))
+        self.assertNotIn("lightning_damage", values)
         self.assertEqual(values["fire_resistance"], ("+30", "matched"))
 
     def test_blue_helmet_socket_affix_and_base_defense_are_distinguished(self):
@@ -357,7 +357,7 @@ class ItemAffixTests(unittest.TestCase):
             ],
         )
 
-    def test_crafted_amulet_matches_all_skills_and_keeps_note(self):
+    def test_crafted_amulet_rejects_all_skills_and_keeps_note(self):
         extraction = item_affixes.extract_affixes(
             "项链",
             (
@@ -373,7 +373,7 @@ class ItemAffixTests(unittest.TestCase):
             match.definition.key: match.value
             for match in extraction.matches
         }
-        self.assertEqual(values["all_skills"], 2)
+        self.assertNotIn("all_skills", values)
         self.assertEqual(values["fcr"], 10)
         self.assertIn("亮金词缀范围", extraction.note)
 

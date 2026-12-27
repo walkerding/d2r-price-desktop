@@ -1,4 +1,5 @@
 # -*- coding: utf-8 -*-
+import os
 import json
 import unittest
 from pathlib import Path
@@ -197,6 +198,12 @@ class YellowAccessoryTests(unittest.TestCase):
         self.assertEqual(row["values"]["fcr"], 10)
         self.assertEqual(row["values"]["all_resistance"], 17)
 
+    def test_generated_structure(self):
+        rows = [listing(f"10施法{n}法力戒指") for n in range(31,91)]
+        result = query.evaluate_rows(rows, query.YellowAccessorySettings(slot="ring", source="sample"))
+        self.assertEqual(result["standardization"]["structured"], len(rows))
+
+    @unittest.skipUnless(os.environ.get("D2R_LEGACY_TESTS") == "1", "Archived market snapshots are optional")
     def test_sample_structure(self):
         rows = json.loads(
             (Path(__file__).resolve().parent / "runtime" / "charm-research" / "yellow-equipment-survey-nonseason.json").read_text(encoding="utf-8")
@@ -273,9 +280,9 @@ class YellowAccessoryTests(unittest.TestCase):
             "weapon",
             "法球",
         )
-        self.assertEqual(row["skills"]["sorceress_lightning"],3)
+        self.assertNotIn("sorceress_lightning", row["skills"])  # Rare prefix caps at +2
         self.assertEqual(row["staff"]["orb:连锁闪电"],3)
-        self.assertEqual(row["values"]["amplify_damage"],5)
+        self.assertIs(row["values"]["amplify_damage"],True)
         self.assertEqual(row["form"],"无形")
         result=query.evaluate_rows(
             [{"title":"无形次元碎片 3闪电系 3连锁闪电 5%伤害加深","price":"1","url":"","shop_number":"x"}],

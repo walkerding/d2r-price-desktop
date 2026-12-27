@@ -14,7 +14,7 @@ Push-Location $root
 try {
     if (-not $SkipTests) {
         $env:QT_QPA_PLATFORM = "offscreen"
-        & $python -B -m unittest discover -q
+        & $python -B verify_release.py
         if ($LASTEXITCODE -ne 0) {
             throw "Tests failed; build stopped."
         }
@@ -48,7 +48,7 @@ try {
 
     $buildInfo = @(
         "Product: D2R 国服查价器",
-        "Version: 0.1.38",
+        "Version: 0.2.7",
         "Built: $((Get-Date).ToString('yyyy-MM-dd HH:mm:ss K'))",
         "Python: $(& $python -c 'import platform; print(platform.python_version())')",
         "Target: Windows x64"

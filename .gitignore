@@ -57,3 +57,14 @@ launcher/obj/
 /*.lnk
 /*.pdb
 /*.runtimeconfig.json
+
+/runtime/query-check.json
+D2R-report-*.json
+
+# Do not publish local user data or historic market snapshots
+runtime/
+vendor/d2rprice_data/samples/
+*.sqlite
+*.sqlite3
+*.db
+.env

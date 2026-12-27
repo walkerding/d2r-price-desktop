@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import os
 import unittest
 from collections import Counter
 from pathlib import Path
@@ -112,10 +113,12 @@ class DesktopCoreTests(unittest.TestCase):
         self.assertEqual(common_alias["values"]["冰霜技能伤害"], 13)
         self.assertEqual(common_alias["mutex_values"]["暴风雪"], 3)
         self.assertFalse(common_alias["conflicts"])
-        result = core.run_query(
-            "ormus-robes",
-            core.QuerySettings(source="sample", mutex=("暴风雪",)),
-        )
+        rows = [{"title": title, "price": "1"} for title in ['奥玛斯之袍 13冰伤 3暴风雪', '奥玛斯之袍 15冰伤 3暴风雪', '奥玛斯之袍 15电伤 3闪电']]
+        with patch.object(core, "_load_sample", return_value=rows):
+            result = core.run_query(
+                "ormus-robes",
+                core.QuerySettings(source="sample", mutex=("暴风雪",)),
+            )
         self.assertEqual(len(result["groups"]["matched"]), 2)
         self.assertTrue(all(
             "暴风雪" in row["mutex"]
@@ -901,7 +904,7 @@ class DesktopCoreTests(unittest.TestCase):
             "missing_fields",
             "notes",
         }
-        sample = core._load_sample(core.DB["griffons-eye"])[0]
+        sample = {"title": "狮鹫之眼 175防御", "price": "1"}
         row = core._standardize_listing("griffons-eye", sample)
         self.assertEqual(set(row), expected_keys)
         self.assertEqual(row["schema_version"], core.STANDARDIZATION_SCHEMA_VERSION)
@@ -914,6 +917,7 @@ class DesktopCoreTests(unittest.TestCase):
             },
         )
 
+    @unittest.skipUnless(os.environ.get("D2R_LEGACY_TESTS") == "1", "archived market fixtures")
     def test_representative_real_samples_standardize_without_crashing(self):
         slugs = (
             "griffons-eye",
@@ -1329,15 +1333,17 @@ class DesktopCoreTests(unittest.TestCase):
         self.assertIn("焕新破物", sunder_terms)
 
     def test_unique_form_filter_infers_non_ethereal_when_omitted(self):
-        result = core.run_query(
-            "harlequin-crest",
-            core.QuerySettings(
-                source="sample",
-                states={"形态": "有型"},
-            ),
-        )
+        rows = [{"title": title, "price": "1"} for title in ['谐角之冠 135防御', '无形谐角之冠 180防御']]
+        with patch.object(core, "_load_sample", return_value=rows):
+            result = core.run_query(
+                "harlequin-crest",
+                core.QuerySettings(
+                    source="sample",
+                    states={"形态": "有型"},
+                ),
+            )
 
-        self.assertGreater(len(result["groups"]["matched"]), 10)
+        self.assertEqual(len(result["groups"]["matched"]), 1)
         self.assertEqual(result["groups"]["unknown"], [])
         self.assertTrue(all(
             row["derived"].get("形态") != "无形"
@@ -1637,6 +1643,7 @@ class DesktopCoreTests(unittest.TestCase):
         self.assertEqual(row["qualitative"], ["满变"])
         self.assertEqual(row["confidence"], "partial")
 
+    @unittest.skipUnless(os.environ.get("D2R_LEGACY_TESTS") == "1", "archived market fixtures")
     def test_all_saved_samples_standardize_without_exception(self):
         item_count = 0
         row_count = 0
@@ -1875,10 +1882,12 @@ class DesktopCoreTests(unittest.TestCase):
         self.assertEqual(row["confidence"], "identity_only")
 
     def test_sample_query_returns_grouped_results(self):
-        result = core.run_query(
-            "griffons-eye",
-            core.QuerySettings(source="sample", max_pages=1),
-        )
+        rows = [{"title": "狮鹫之眼 175防御", "price": "1"}]
+        with patch.object(core, "_load_sample", return_value=rows):
+            result = core.run_query(
+                "griffons-eye",
+                core.QuerySettings(source="sample", max_pages=1),
+            )
         self.assertGreater(result["pool_size"], 0)
         self.assertIn("matched", result["groups"])
         self.assertIn("unrecognised", result["groups"])

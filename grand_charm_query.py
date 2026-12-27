@@ -72,8 +72,6 @@ AFFIX_GROUPS = {
     "基础属性": ("life", "mana", "strength", "dexterity"),
     "伤害类": (
         "attack_rating", "max_damage_ar", "min_damage",
-        "fire_damage", "cold_damage", "lightning_damage",
-        "poison_damage",
     ),
     "其他属性": (
         "fhr", "frw", "gold_find", "magic_find",
@@ -122,10 +120,6 @@ PRIMARY_SEARCH_TERMS = {
     "magic_find": ("MF", "打宝"),
     "attack_rating": ("钢肉", "命中率", "命中", "准确", "AR"),
     "min_damage": ("最小伤害", "最小", "MIN"),
-    "fire_damage": ("火焰伤害", "火伤"),
-    "cold_damage": ("冰冷伤害", "冰伤"),
-    "lightning_damage": ("闪电伤害", "电伤"),
-    "poison_damage": ("毒素伤害", "毒伤"),
     "lightning_resistance": ("电抗", "闪电抗性"),
     "fire_resistance": ("火抗", "火焰抗性"),
     "cold_resistance": ("冰抗", "冰霜抗性"),

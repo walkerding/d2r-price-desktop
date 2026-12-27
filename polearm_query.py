@@ -1,5 +1,6 @@
 """White polearm-base query: six elite bases plus normal Scythe."""
 from __future__ import annotations
+import socket_evidence as socket_info
 
 import json
 import re
@@ -288,12 +289,20 @@ class PolearmQuerySettings:
     version: str = ""
     cookie_header: str = ""
     max_pages: int | None = None
+    enhanced_durability: tuple[int,int] | None = None
+    socket_unrestricted: bool | None = None
 
 
 def evaluate_rows(
     raw_rows: list[dict],
     settings: PolearmQuerySettings,
 ) -> dict:
+    import white_base_attributes as optional_attributes
+    optional_attributes.validate(settings,('enhanced_durability',))
+    import item_capabilities as capabilities
+    capability_family_codes = list(BASE_BY_CODE)
+    capability_codes = capabilities.query_codes(getattr(settings, "base_code", ""), capability_family_codes)
+    settings = capabilities.checked_settings(settings, capability_codes, 'white', 'weapon')
     if settings.base_code and settings.base_code not in BASE_BY_CODE:
         raise ValueError("未知的有效长柄武器底材。")
     if settings.form not in {"不限", "有形", "无形"}:
@@ -330,6 +339,10 @@ def evaluate_rows(
     }
     for raw in raw_rows:
         row = standardize_listing(raw)
+        socket_info.enrich(row,raw,'category')
+        socket_info.check_weapon_category(row,raw,'长柄武器')
+        optional_attributes.populate(row,('enhanced_durability',))
+        capabilities.flag_impossible_row(row, 'category', capability_family_codes, 'white', 'weapon')
         if row["category"] != "candidate":
             row["group"] = row["category"]
             groups[row["category"]].append(row)
@@ -349,23 +362,21 @@ def evaluate_rows(
             row["reason"] = "没有明确写无形，不符合无形筛选"
             groups["outside"].append(row)
             continue
+        if settings.socket_unrestricted is False and row.get('socket_evidence') in {'unknown','drilled_unknown'}:
+            row['group']='unknown';row['reason']='孔数未注明，实际孔数待核';groups['unknown'].append(row);continue
         if row["socket_state"] in {"invalid", "ambiguous"}:
             row["group"] = "outside"
             row["reason"] = "当前孔数无效或存在冲突"
             groups["outside"].append(row)
             continue
-        if row["socket_state"] == "unknown":
+        if row["socket_state"] == "unknown" and not socket_info.passes_unknown(row,settings):
             row["group"] = "unknown"
             row["reason"] = "没有写当前孔数"
             groups["unknown"].append(row)
             continue
-        socket_group = (
-            0 if row["socket_state"] == "empty"
-            or row["socket_state"].startswith("task")
-            else row["sockets"]
-        )
+        socket_group=socket_info.group_count(row,settings,(0 if row['socket_state'] == 'empty' or row['socket_state'].startswith('task') else row['sockets']))
         row["socket_group"] = socket_group
-        if socket_group not in settings.sockets:
+        if socket_group not in settings.sockets and not socket_info.passes_unknown(row,settings):
             row["group"] = "outside"
             row["reason"] = f"当前孔数 {socket_group} 不在选择范围"
             groups["outside"].append(row)
@@ -399,6 +410,10 @@ def evaluate_rows(
                 groups["outside"].append(row)
                 continue
         row["group"] = "matched"
+        group, reason = optional_attributes.classify(row, settings, ('enhanced_durability',))
+        if group != 'matched':
+            row['group']=group;row['reason']=reason
+            groups[group].append(row);continue
         groups["matched"].append(row)
     for rows in groups.values():
         rows.sort(key=lambda row: (
@@ -524,6 +539,11 @@ def run_query(
     progress: Callable[[str], None] | None = None,
     cancelled: Callable[[], bool] | None = None,
 ) -> dict:
+    import item_capabilities as capabilities
+    capability_family_codes = list(BASE_BY_CODE)
+    capability_codes = capabilities.query_codes(getattr(settings, "base_code", ""), capability_family_codes)
+    settings = capabilities.checked_settings(settings, capability_codes, 'white', 'weapon')
+    evaluate_rows([], settings)
     raw, errors, verification, verification_url = fetch_pool(
         settings,
         progress,

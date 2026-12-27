@@ -58,7 +58,7 @@ class RareJewelQueryTests(unittest.TestCase):
         )
         self.assertEqual(row["values"]["requirements_reduction"], 15)
         self.assertEqual(row["values"]["max_damage"], 9)
-        self.assertEqual(row["values"]["lightning_damage"], 86)
+        self.assertNotIn("lightning_damage", row["values"])
 
     def test_paired_and_special_damage_forms(self):
         paired = query.standardize_listing(
@@ -80,7 +80,7 @@ class RareJewelQueryTests(unittest.TestCase):
         named = query.standardize_listing(
             listing("电系伤害1-94，15命中")
         )
-        self.assertEqual(named["values"]["lightning_damage"], 94)
+        self.assertNotIn("lightning_damage", named["values"])
         self.assertEqual(named["values"]["attack_rating"], 15)
 
         demon = query.standardize_listing(

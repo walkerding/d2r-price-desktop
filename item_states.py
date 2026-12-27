@@ -7,6 +7,7 @@ from dataclasses import dataclass
 
 import base_info
 import item_variables
+import item_capabilities as caps
 import ocr_alias_resolver
 
 
@@ -106,6 +107,7 @@ def _slot_socketable(
 ) -> bool:
     row = _base_row(base_name)
     if row is not None:
+        if caps.socket_cap(row.get("code","")) == 0: return False
         return row.get("item_type") in SOCKETABLE_TYPES
     slot = str(profile.get("slot") or "")
     return any(hint in slot for hint in SOCKETABLE_SLOT_HINTS)

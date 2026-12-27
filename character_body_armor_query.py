@@ -1,5 +1,6 @@
 """Cross-base query engine for tangible character body armor."""
 from __future__ import annotations
+import socket_evidence as socket_info
 
 import json
 import re
@@ -229,6 +230,7 @@ class CharacterBodyArmorQuerySettings:
     version: str = ""
     cookie_header: str = ""
     max_pages: int | None = None
+    socket_unrestricted: bool | None = None
 
 
 def defense_bounds(base_code: str = "") -> tuple[int, int]:
@@ -245,6 +247,10 @@ def evaluate_rows(
     raw_rows: list[dict],
     settings: CharacterBodyArmorQuerySettings,
 ) -> dict:
+    import item_capabilities as capabilities
+    capability_family_codes = list(BASE_BY_CODE)
+    capability_codes = capabilities.query_codes(getattr(settings, "base_code", ""), capability_family_codes)
+    settings = capabilities.checked_settings(settings, capability_codes, 'white', 'body')
     if not settings.sockets:
         raise ValueError("至少选择一种孔数。")
     if any(value not in {0, 3, 4} for value in settings.sockets):
@@ -284,6 +290,8 @@ def evaluate_rows(
     pool = 0
     for raw in raw_rows:
         row = standardize_listing(raw)
+        socket_info.enrich(row,raw,'category')
+        capabilities.flag_impossible_row(row, 'category', capability_family_codes, 'white', 'body')
         if settings.base_code and row["base_code"] != settings.base_code:
             continue
         pool += 1
@@ -296,19 +304,15 @@ def evaluate_rows(
             row["group"] = group
             groups[group].append(row)
             continue
+        if settings.socket_unrestricted is False and row.get('socket_evidence') in {'unknown','drilled_unknown'}:
+            row['group']='unknown';row['reason']='孔数未注明，实际孔数待核';groups['unknown'].append(row);continue
         if row["socket_state"] in {"invalid", "ambiguous"}:
             row["group"] = "outside"
             row["reason"] = "当前孔数为1孔、2孔或无法确认"
             groups["outside"].append(row)
             continue
-        socket_group = (
-            3 if row["socket_state"] in {"natural3", "task3"}
-            else 0 if row["socket_state"] in {
-                "empty", "implicit_empty", "task4",
-            }
-            else row["sockets"]
-        )
-        if socket_group not in settings.sockets:
+        socket_group=socket_info.group_count(row,settings,(3 if row['socket_state'] in {'natural3', 'task3'} else 0 if row['socket_state'] in {'empty', 'implicit_empty', 'task4'} else row['sockets']))
+        if socket_group not in settings.sockets and not socket_info.passes_unknown(row,settings):
             row["group"] = "outside"
             row["reason"] = f"当前孔状态不在筛选范围：{socket_group}孔"
             groups["outside"].append(row)
@@ -485,6 +489,11 @@ def run_query(
     progress: Callable[[str], None] | None = None,
     cancelled: Callable[[], bool] | None = None,
 ) -> dict:
+    import item_capabilities as capabilities
+    capability_family_codes = list(BASE_BY_CODE)
+    capability_codes = capabilities.query_codes(getattr(settings, "base_code", ""), capability_family_codes)
+    settings = capabilities.checked_settings(settings, capability_codes, 'white', 'body')
+    evaluate_rows([], settings)
     raw, errors, verification, verification_url = fetch_body_armor_pool(
         settings,
         progress,

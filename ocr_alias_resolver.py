@@ -22,7 +22,7 @@ GRADE_SUFFIX = re.compile(
 
 def normalize(text: str) -> str:
     value = unicodedata.normalize("NFKC", text or "")
-    return SPACE_AND_PUNCT.sub("", value).casefold()
+    return SPACE_AND_PUNCT.sub("", value).casefold().replace("裏", "裹")
 
 
 @dataclass(frozen=True)

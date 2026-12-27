@@ -1,8 +1,13 @@
 """Slot-aware OCR matching for blue, yellow, and crafted item affixes."""
 from __future__ import annotations
+import market_skill_aliases as market
+
+import affix_rules as rules
 
 import json
 import re
+import charm_poison
+import crafted_rules
 import sys
 import unicodedata
 from dataclasses import dataclass
@@ -262,6 +267,9 @@ SCEPTER_STAFF_SKILLS = (
     ("holy_bolt", "圣光弹", ("圣光弹", "圣光球")),
 )
 
+ORB_STAFF_SKILLS=market.merge_rows('sorceress',ORB_STAFF_SKILLS)
+CLAW_STAFF_SKILLS=market.merge_rows('assassin',CLAW_STAFF_SKILLS)
+NECROMANCER_STAFF_SKILLS=market.merge_rows('necromancer',NECROMANCER_STAFF_SKILLS)
 SPECIFIC_SKILLS = {
     "amazon_bow": AMAZON_STAFF_SKILLS[:1],
     "amazon_javelin": AMAZON_STAFF_SKILLS[1:],
@@ -312,7 +320,7 @@ EXTRA_ALIASES = {
         "Magic Find",
     ),
     "mana_after_kill": ("每次消灭恢复法力", "消灭恢复法力", "杀怪回蓝", "杀敌回蓝"),
-    "replenish_life": ("恢复生命", "生命重生"),
+    "replenish_life": ("恢复生命", "生命重生", "生命回复"),
     "replenish_stamina": ("恢复耐力", "耐力恢复"),
     "fire_resistance": ("抗火", "火抗性", "Fire Resist", "Fire Resistance"),
     "cold_resistance": ("抗寒", "冰抗性", "Cold Resist", "Cold Resistance"),
@@ -441,12 +449,31 @@ def _alias_variants(values) -> tuple[str, ...]:
 
 
 BASE_ITEMS = tuple(_load_json(DATA_ROOT / "d2core_base_names_v1.json").get("items", ()))
-BASE_BY_NAME = {
-    _normalize(alias): row
-    for row in BASE_ITEMS
-    for alias in (row.get("name"), *(row.get("names") or ()))
-    if alias
+
+
+def base_name_index(rows, normalize):
+    """Index aliases first so a different item's alias cannot mask a primary name."""
+    index = {normalize(alias): row for row in rows for alias in row.get("names") or () if alias}
+    index.update({normalize(row["name"]): row for row in rows if row.get("name")})
+    return index
+
+
+BASE_BY_NAME = base_name_index(BASE_ITEMS, _normalize)
+
+BASE_ALIAS_OVERRIDES = {
+    "项链": ("项链", "护符", "项链★", "Amulet"),
+    "女族长标枪": ("女杰标枪", "女傑標槍", "女士标枪"),
+    "轻板甲靴": ("轻铠靴", "輕鎧靴", "轻型铠靴"),
+    "邪身头骨": ("僵尸头颅", "殭屍頭顱", "僵尸头骨"),
+    "链甲手套": ("锁链手套", "鎖鏈手套", "锁子甲手套"),
+    "重腰带": ("重扣带", "重腰帶"),
+    "巨战腰带": ("巨战腰带", "戰爭腰帶", "战争腰带"),
 }
+for canonical, aliases in BASE_ALIAS_OVERRIDES.items():
+    record = BASE_BY_NAME.get(_normalize(canonical))
+    if record:
+        for alias in aliases:
+            BASE_BY_NAME.setdefault(_normalize(alias), record)
 
 GRAND_CHARM = _load_json(DATA_ROOT / "grand_charm_affixes_v1.json")
 SKILL_TABS = tuple(GRAND_CHARM.get("skill_tabs", ()))
@@ -458,19 +485,10 @@ def _base_record(base_name: str, lines: tuple[str, ...]) -> dict | None:
         return direct
     normalized_lines = tuple(_normalize(line) for line in lines)
     candidates = []
-    for row in BASE_ITEMS:
-        for alias in (row.get("name"), *(row.get("names") or ())):
-            key = _normalize(alias or "")
-            if len(key) < 2:
-                continue
-            for index, line in enumerate(normalized_lines):
-                if key in line:
-                    candidates.append((
-                        len(key),
-                        -index,
-                        row.get("code") or "",
-                        row,
-                    ))
+    for key, row in BASE_BY_NAME.items():
+        for index, line in enumerate(normalized_lines):
+            if key and (key == line or (len(key) >= 2 and key in line)):
+                candidates.append((len(key), -index, row.get("code") or "", row))
     return max(candidates, key=lambda item: item[:3])[3] if candidates else None
 
 
@@ -539,11 +557,14 @@ def _stat_definitions(
         return ()
     payload = _load_json(DATA_ROOT / filename)
     definitions = []
-    for affix in (
+    rows = (
         payload.get("affixes")
         or payload.get("suffixes")
         or ()
-    ):
+    )
+    if quality == "手工装":
+        rows = (*rows, *crafted_rules.extra_rows(slot, (base_row or {}).get("code", "")))
+    for affix in rows:
         ranges = affix.get("ranges")
         if ranges is not None:
             span = ranges.get(slot)
@@ -563,6 +584,10 @@ def _stat_definitions(
             minimum, maximum = span
         else:
             minimum, maximum = affix["minimum"], affix["maximum"]
+        if quality == "手工装":
+            maximum = crafted_rules.limit(slot, affix["key"], maximum)
+        if affix.get("key") == "mana":
+            maximum = rules.mana_cap(quality, slot) or maximum
         aliases = _alias_variants((
             affix.get("label") or "",
             *(affix.get("aliases") or ()),
@@ -591,14 +616,6 @@ def _skill_tab_definitions(quality: str, slot: str, subtype: str) -> tuple[Affix
         "grand_charm",
     }:
         return ()
-    allowed = None
-    if slot == "gloves":
-        allowed = {
-            "amazon_bow",
-            "amazon_passive",
-            "amazon_javelin",
-            "assassin_martial",
-        }
     definitions = []
     maximum = (
         1
@@ -608,8 +625,6 @@ def _skill_tab_definitions(quality: str, slot: str, subtype: str) -> tuple[Affix
         else 3
     )
     for row in SKILL_TABS:
-        if allowed is not None and row.get("key") not in allowed:
-            continue
         label = row.get("label") or ""
         label_match = re.search(r"（([^）]+)）", label)
         scope = (
@@ -653,40 +668,24 @@ def _class_skill_definitions(quality: str, slot: str) -> tuple[AffixDefinition, 
     ) for key, label, aliases in CLASS_SKILLS)
 
 
-def _all_skill_definitions(quality: str, slot: str) -> tuple[AffixDefinition, ...]:
-    if slot != "amulet" or quality not in {"黄装", "手工装"}:
-        return ()
-    return (AffixDefinition(
-        key="all_skills",
-        label="所有技能",
-        minimum=1,
-        maximum=2,
-        aliases=_alias_variants((
-            "所有技能", "全部技能", "全职业技能", "全技能",
-            "技能等级", "All Skills",
-        )),
-        category="职业技能",
-        kind="class_skill",
-    ),)
-
-
 def _specific_skill_definitions(
     row: dict | None,
     slot: str,
     subtype: str,
+    *, expanded=False,
 ) -> tuple[AffixDefinition, ...]:
     groups = []
     item_type = (row or {}).get("item_type") or ""
     if slot == "weapon":
-        if subtype == "弓":
+        if item_type == "abow":
             groups.append("amazon_bow")
-        elif subtype in {"标枪", "长矛"}:
+        elif item_type in {"ajav", "aspe"}:
             groups.append("amazon_javelin")
         elif subtype == "法球":
             groups.append("orb")
         elif subtype == "法杖":
             groups.append("sorceress_staff")
-        elif subtype == "爪子":
+        elif item_type == "h2h2":
             groups.append("claw")
         elif subtype == "匕首":
             groups.append("warlock_dagger")
@@ -710,9 +709,20 @@ def _specific_skill_definitions(
     definitions = []
     for group in groups:
         rows = SPECIFIC_SKILLS.get(group, ())
+        expanded_family={"warlock_dagger":"warlock","warlock_book":"warlock","scepter":"paladin",
+                         "barbarian_helm":"barbarian","druid_helm":"druid","necro_head":"necromancer",
+                         "necro_wand":"necromancer"}.get(group)
+        if expanded_family:
+            import white_specific_skills as specific
+            legacy={specific.canonical(expanded_family,label):(key,label,aliases) for key,label,aliases in rows}
+            rows=tuple((legacy.get(n,(n,n,()))[0],legacy.get(n,(n,n,()))[1],tuple(dict.fromkeys((n,*legacy.get(n,(n,n,()))[2],*specific.ALIASES.get(expanded_family,{}).get(n,()))))) for n in specific.names(expanded_family))
+            if group=="necro_wand":
+                rows=tuple((key if key.startswith("wand:") else f"wand:{key}",label,aliases) for key,label,aliases in rows)
+            if expanded_family=='paladin':
+                rows=tuple((key,label,tuple(a for a in aliases if a not in {'力量','精力'})) if label in {'力量','精力'} else (key,label,aliases) for key,label,aliases in rows)
         for key, label, aliases in rows:
             definitions.append(AffixDefinition(
-                key=f"staff_skill:{group}:{key}",
+                key=f"staff_skill:{dict(druid_helm='druid',necro_head='necro').get(group,group)}:{key}",
                 label=label,
                 minimum=1,
                 maximum=3,
@@ -720,48 +730,6 @@ def _specific_skill_definitions(
                 category="底材技能",
                 kind="staff_skill",
             ))
-        if group == "druid_helm":
-            payload = _load_json(DATA_ROOT / "druid_helm_skill_candidates_v1.json")
-            for skill in payload.get("items", ()):
-                definitions.append(AffixDefinition(
-                    key=f"staff_skill:druid:{skill.get('name')}",
-                    label=skill.get("name") or "",
-                    minimum=1,
-                    maximum=3,
-                    aliases=(skill.get("name") or "",),
-                    category="底材技能（临时表）",
-                    kind="staff_skill",
-                ))
-        if group == "necro_head":
-            payload = _load_json(DATA_ROOT / "necro_head_skill_candidates_v1.json")
-            for skill in payload.get("items", ()):
-                definitions.append(AffixDefinition(
-                    key=f"staff_skill:necro:{skill.get('name')}",
-                    label=skill.get("name") or "",
-                    minimum=1,
-                    maximum=3,
-                    aliases=_alias_variants((
-                        skill.get("name") or "",
-                        *(skill.get("aliases") or ()),
-                    )),
-                    category="底材技能（临时表）",
-                    kind="staff_skill",
-                ))
-        if group in {"warlock_book", "warlock_dagger"}:
-            payload = _load_json(DATA_ROOT / "warlock_book_skill_candidates_v1.json")
-            for skill in payload.get("items", ()):
-                definitions.append(AffixDefinition(
-                    key=f"staff_skill:{group}:{skill.get('name')}",
-                    label=skill.get("name") or "",
-                    minimum=1,
-                    maximum=3,
-                    aliases=_alias_variants((
-                        skill.get("name") or "",
-                        *(skill.get("aliases") or ()),
-                    )),
-                    category="底材技能（临时表）",
-                    kind="staff_skill",
-                ))
     return tuple(definitions)
 
 
@@ -828,6 +796,11 @@ def _value_near_alias(
     end: int,
     definition: AffixDefinition,
 ) -> tuple[int | float | None, str, str]:
+    if definition.key == "poison_damage":
+        value = charm_poison.total(line)
+        if value is None:
+            return None, "", "value_missing"
+        return value, str(value), "matched" if definition.minimum <= value <= definition.maximum else "outside"
     candidates = []
     for match in NUMBERS.finditer(line):
         if match.start() < end and match.end() > start:
@@ -901,6 +874,12 @@ def _candidate_matches(
             start = normalized_line.find(key)
             while start >= 0:
                 end = start + len(key)
+                if definition.key == "attack_rating" and re.match(r"命中(?:时)?(?:有|释放|施放|触发)",normalized_line[start:]):
+                    start = normalized_line.find(key, end)
+                    continue
+                if definition.kind=="staff_skill" and not market.safe_short_boundary(key,normalized_line,start,end,suffix=not bool(re.search(r"[123一二三]$",normalized_line[:start]))):
+                    start = normalized_line.find(key, end)
+                    continue
                 if _generic_skill_alias_allowed(
                     alias,
                     normalized_line,
@@ -940,7 +919,7 @@ def extract_base_skills(
     )
     row = _base_record(base_name, clean_lines)
     slot, subtype = _slot_for_base(row, base_name)
-    definitions = _specific_skill_definitions(row, slot, subtype)
+    definitions = _specific_skill_definitions(row, slot, subtype, expanded=True)
     start = max(0, (base_line or 0) + 1)
     matches = []
     for line_index in range(start, len(clean_lines)):
@@ -959,6 +938,10 @@ def extract_base_skills(
         occupied = []
         selected_definitions = set()
         for start_at, end_at, priority, definition, alias in candidates:
+            if definition.key == "defense" and re.search(r"强化防御|增强防御|防御强化|EDef", line, re.I):
+                continue
+            if definition.key == "life" and re.search(r"生命回复|恢复生命|生命重生|Life Rep", line, re.I):
+                continue
             if definition.key in selected_definitions:
                 continue
             if any(
@@ -994,6 +977,10 @@ def extract_base_skills(
 
 
 def _is_metadata_line(line: str) -> bool:
+    if re.search(r"类\s*[-—–:：]\s*攻击速度", line) and not re.search(r"\d+\s*[%％]", line):
+        return True
+    if re.match(r"^\s*(?:单手|双手|投掷)?伤害\s*[:：]?\s*\d+\s*[-~～—–至]\s*\d+", line):
+        return True
     if _normalize(line) in NORMALIZED_GENERIC_TYPE_LINES:
         return True
     if METADATA_LINE.search(line):
@@ -1009,6 +996,25 @@ def _is_metadata_line(line: str) -> bool:
     return False
 
 
+def available(base_name, quality, clean_lines=()):
+    quality = QUALITY_CLASS_FALLBACKS.get(quality, quality)
+    row = _base_record(base_name, clean_lines)
+    slot, subtype = _slot_for_base(row, base_name)
+    if quality == "手工装" and not crafted_rules.supported(slot, (row or {}).get("code", "")):
+        return ()
+    pool = rules.allowed(slot, subtype, rules.item_type(row or {}), quality == "手工装")
+    if slot == "weapon" and not subtype and not row:
+        pool = set()
+    prefixes = (_skill_tab_definitions(quality, slot, subtype)
+                + _class_skill_definitions(quality, slot))
+    staff = _specific_skill_definitions(row, slot, subtype)
+    return (
+        *_stat_definitions(quality, slot, row),
+        *(d for d in prefixes if slot == "grand_charm" or d.key.split(":")[-1] in pool),
+        *staff,
+    )
+
+
 def extract_affixes(
     base_name: str,
     lines: tuple[str, ...] | list[str],
@@ -1021,13 +1027,7 @@ def extract_affixes(
     clean_lines = tuple(line.strip() for line in lines if isinstance(line, str))
     row = _base_record(base_name, clean_lines)
     slot, subtype = _slot_for_base(row, base_name)
-    definitions = (
-        *_stat_definitions(quality, slot, row),
-        *_skill_tab_definitions(quality, slot, subtype),
-        *_class_skill_definitions(quality, slot),
-        *_all_skill_definitions(quality, slot),
-        *_specific_skill_definitions(row, slot, subtype),
-    )
+    definitions = available(base_name, quality, clean_lines)
     start = (
         max(0, base_line + 1)
         if base_line is not None
@@ -1053,6 +1053,10 @@ def extract_affixes(
         occupied = []
         selected_definitions = set()
         for start_at, end_at, priority, definition, alias in candidates:
+            if definition.key == "defense" and re.search(r"强化防御|增强防御|防御强化|EDef", line, re.I):
+                continue
+            if definition.key == "life" and re.search(r"生命回复|恢复生命|生命重生|Life Rep", line, re.I):
+                continue
             if definition.key in selected_definitions:
                 continue
             if any(
@@ -1087,6 +1091,8 @@ def extract_affixes(
                 end_at,
                 definition,
             )
+            if definition.key in {"amplify_damage", "knockback"}:
+                value, value_text, status = True, "有", "matched"
             matched.append(AffixMatch(
                 definition=definition,
                 value=value,

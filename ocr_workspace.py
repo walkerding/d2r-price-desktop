@@ -2,6 +2,8 @@
 from __future__ import annotations
 
 import re
+from dataclasses import replace
+from ocr_editor import DraftEditor, FormChoice
 import traceback
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -80,6 +82,7 @@ class OCRWorkspaceWorker(QThread):
 
 class OCRImagePreview(QLabel):
     imageDropped = Signal(QImage)
+    importFailed = Signal(str)
 
     def __init__(self) -> None:
         super().__init__("拖入装备截图，或使用上方按钮导入")
@@ -108,29 +111,32 @@ class OCRImagePreview(QLabel):
 
     def dragEnterEvent(self, event) -> None:
         mime = event.mimeData()
-        if mime.hasImage() or (
-            mime.hasUrls()
-            and any(
-                url.isLocalFile()
-                and Path(url.toLocalFile()).suffix.lower()
-                in ocr_text.SUPPORTED_SUFFIXES
-                for url in mime.urls()
-            )
-        ):
+        if mime.hasImage() or any(url.isLocalFile() for url in mime.urls()):
             event.acceptProposedAction()
 
     def dropEvent(self, event) -> None:
-        for url in event.mimeData().urls():
+        mime = event.mimeData()
+        for url in mime.urls():
+            if not url.isLocalFile():
+                continue
             path = Path(url.toLocalFile())
-            if (
-                url.isLocalFile()
-                and path.suffix.lower() in ocr_text.SUPPORTED_SUFFIXES
-            ):
-                image = QImage(str(path))
-                if not image.isNull():
-                    self.imageDropped.emit(image)
-                    event.acceptProposedAction()
-                    return
+            if path.suffix.lower() not in ocr_text.SUPPORTED_SUFFIXES:
+                continue
+            image = QImage(str(path))
+            if not image.isNull():
+                self.imageDropped.emit(image)
+                event.acceptProposedAction()
+                return
+        if mime.hasImage():
+            image = mime.imageData()
+            if isinstance(image, QPixmap):
+                image = image.toImage()
+            if isinstance(image, QImage) and not image.isNull():
+                self.imageDropped.emit(image)
+                event.acceptProposedAction()
+                return
+        event.ignore()
+        self.importFailed.emit("图片导入失败，请检查文件是否损坏，或另存为 PNG、JPG 后重试。")
 
 
 def _pil_image_to_qimage(image) -> QImage:
@@ -207,10 +213,17 @@ def _match_for_label(
     return next(
         (
             match for match in extraction.matches
-            if _norm_key(match.definition.label) == key
+            if _norm_key(match.definition.label).lstrip("-") == key.lstrip("-")
         ),
         None,
     )
+
+
+def _base_edit_value(field):
+    # The extraction's "默认判断" remains diagnostic data, not confirmed input.
+    if field.key == "form" and field.status != "已识别":
+        return ""
+    return field.value
 
 
 def _analysis_fields(
@@ -219,19 +232,22 @@ def _analysis_fields(
     affixes: item_affixes.AffixExtraction | None,
     base: base_info.BaseInfoExtraction | None,
 ) -> tuple[tuple[str, ...], tuple[EditableOCRField, ...], str]:
+    def read(match):
+        if match and match.status == "matched" and match.value is not None:
+            return str(match.value)
+        if match and match.status == "value_missing":
+            raw = item_variables._number_candidates(match.line)
+            if len(raw) == 1:
+                return f"{raw[0]:g}"
+        return ""
+
     candidate = identity.candidates[0] if identity.candidates else None
     if candidate is not None and candidate.category.startswith("暗金"):
         detail = core.item_detail(candidate.key)
         editable = []
         for row in detail["variable"]:
             match = _match_for_label(variables, row["text"])
-            recognized = (
-                str(match.value)
-                if match is not None
-                and match.status == "matched"
-                and match.value is not None
-                else ""
-            )
+            recognized = read(match)
             editable.append(EditableOCRField(
                 key=row["key"],
                 label=(
@@ -243,6 +259,16 @@ def _analysis_fields(
                 maximum=row.get("maximum"),
                 recognized=recognized,
             ))
+        # Expose the recognized mutually-exclusive option for correction or
+        # removal alongside ordinary variables (do not guess an unrecognized option).
+        for match in getattr(variables, "matches", ()):
+            choice = next((c for c in match.definition.choices if c.name == match.matched_text), None)
+            if choice is not None:
+                editable.append(EditableOCRField(
+                    key=match.definition.key, label=choice.name,
+                    minimum=choice.minimum, maximum=choice.maximum,
+                    recognized=read(match),
+                ))
         return tuple(detail["fixed"]), tuple(editable), "暗金变量"
 
     if candidate is not None and candidate.category == "套装":
@@ -250,13 +276,7 @@ def _analysis_fields(
         editable = []
         for row in item.get("variables") or ():
             match = _match_for_label(variables, row["label"])
-            recognized = (
-                str(match.value)
-                if match is not None
-                and match.status == "matched"
-                and match.value is not None
-                else ""
-            )
+            recognized = read(match)
             editable.append(EditableOCRField(
                 key=row["key"],
                 label=row["label"],
@@ -275,7 +295,7 @@ def _analysis_fields(
                     label=field.label,
                     minimum=None,
                     maximum=None,
-                    recognized=field.value,
+                    recognized=_base_edit_value(field),
                 )
                 for field in base.fields
             )
@@ -286,18 +306,14 @@ def _analysis_fields(
             }
             for definition in variables.definitions:
                 match = matches.get(_norm_key(definition.label))
+                metadata_only = (definition.key == "runeword_defense" and match is not None
+                                 and item_variables.CANONICAL_METADATA_LINE.match(match.line))
                 editable.append(EditableOCRField(
                     key=_norm_key(definition.label),
-                    label=definition.label,
+                    label=definition.label + (f"（标题提示 {read(match)}，请核对）" if metadata_only else ""),
                     minimum=definition.minimum,
                     maximum=definition.maximum,
-                    recognized=(
-                        str(match.value)
-                        if match is not None
-                        and match.status == "matched"
-                        and match.value is not None
-                        else ""
-                    ),
+                    recognized="" if metadata_only else read(match),
                 ))
         fixed = tuple(base.fixed_lines) if base is not None else ()
         return fixed, tuple(editable), "符文之语底材与变量"
@@ -319,9 +335,12 @@ def _analysis_fields(
                     label=field.label,
                     minimum=None,
                     maximum=None,
-                    recognized=field.value,
+                    recognized=_base_edit_value(field),
                 )
                 for field in base.fields
+                if field.key.removeprefix("base_skill:") not in {m.definition.key for m in affixes.matches}
+                and field.key not in {"damage", "throw_damage", "durability"}
+                and field.key != "task_sockets" and (field.value or field.key == "form")
             )
         return (), tuple(editable), "装备词条与底材信息"
 
@@ -332,7 +351,7 @@ def _analysis_fields(
                 label=field.label,
                 minimum=None,
                 maximum=None,
-                recognized=field.value,
+                recognized=_base_edit_value(field),
             )
             for field in base.fields
         )
@@ -342,8 +361,12 @@ def _analysis_fields(
 
 def analyze_image(source: bytes | str | Path) -> OCRAnalysis:
     result = ocr_text.recognize_image(source)
+    return analyze_text(result)
+
+
+def analyze_text(result, identity=None):
     lines = tuple(line.text for line in result.lines)
-    identity = item_identity.identify_lines(
+    identity = identity or item_identity.identify_lines(
         lines,
         colors=[line.color_name for line in result.lines],
     )
@@ -424,6 +447,40 @@ def analyze_image(source: bytes | str | Path) -> OCRAnalysis:
         affixes,
         base,
     )
+    if states and states.item_key == "griffons-eye":
+        fields = {f.key:f for f in states.fields}
+        # Read labelled values directly even if the original-roll matcher rejected them.
+        recovered = {}
+        for line in lines[(identity.base_line or 0)+1:]:
+            for key, pattern in ((core.griffon.RES,r"敌人(?:的)?闪电抗性"),(core.griffon.DMG,r"闪电技能伤害")):
+                if re.search(pattern,line):
+                    numbers = re.findall(r"(?<!\d)\d{2}(?!\d)",line)
+                    if len(numbers)==1:
+                        recovered.setdefault(key,set()).add(numbers[0])
+        editable = tuple(replace(f,recognized=next(iter(recovered[f.key])))
+                         if len(recovered.get(f.key,()))==1 else f for f in editable)
+        over = any(f.key in core.griffon.FIELDS and f.recognized.isdigit()
+                   and f.maximum < int(f.recognized) <= f.maximum+10 for f in editable)
+        old = fields.get("inlaid")
+        if not old or old.value == "待确认":
+            fields["inlaid"] = item_states.ItemStateField("inlaid","镶嵌状态",
+                "不限" if over else "未镶嵌","需人工确认")
+        if over and fields.get("drilled") and fields["drilled"].status=="默认判断":
+            fields.pop("drilled")
+        states = replace(states,fields=tuple(fields.values()))
+    if base:
+        # Header facts describe the item, not searchable modifiers.
+        fixed = list(fixed)
+        for line in lines[(identity.base_line or 0) + 1:]:
+            if re.match(r"^\s*(?:.*类\s*[-–—]\s*攻击速度|需要(?:力量|等级|敏捷)|(?:单手|双手|投掷)?伤害\s*(?:[:：]|\d)|耐久度|防御\s*[:：])", line):
+                fixed.append(line)
+        fixed = tuple(dict.fromkeys(fixed))
+        positions = {m.definition.key:m.line_index for m in getattr(affixes,"matches",())}
+        positions.update({f.key:f.line_index for f in base.fields if f.key not in positions})
+        editable = tuple(sorted((f for f in editable if f.key not in {"damage","durability","throw_damage"}
+                                 and (not affixes or (f.key != "task_sockets" and (f.key == "form" or f.recognized or f.key in positions and f.minimum is not None)))),
+                                key=lambda f: (-1 if f.key=="form" else
+                                               positions[f.key] if positions.get(f.key) is not None else 10000)))
     warnings = []
     if not identity.candidates and not editable:
         warnings.append("未识别出可规范化的装备或词条。")
@@ -449,7 +506,7 @@ def analyze_image(source: bytes | str | Path) -> OCRAnalysis:
     )
 
 
-class OCRWorkspace(QWidget):
+class OCRWorkspace(QWidget, DraftEditor):
     applyRequested = Signal(object)
     manualRequested = Signal()
 
@@ -492,6 +549,7 @@ class OCRWorkspace(QWidget):
         splitter.setChildrenCollapsible(False)
         self.preview = OCRImagePreview()
         self.preview.imageDropped.connect(self.set_image)
+        self.preview.importFailed.connect(self._import_failed)
         splitter.addWidget(self.preview)
 
         self.result_panel = QFrame()
@@ -530,11 +588,11 @@ class OCRWorkspace(QWidget):
         self.editable_title = QLabel("可变词条")
         self.editable_title.setObjectName("section")
         result_layout.addWidget(self.editable_title)
-        self.editable_table = QTableWidget(0, 3)
+        self.editable_table = QTableWidget(0, 4)
         self.editable_table.setHorizontalHeaderLabels([
             "词条 / 字段",
             "范围",
-            "识别值（可修改）",
+            "当前值", "移除",
         ])
         self.editable_table.setEditTriggers(
             QAbstractItemView.EditTrigger.NoEditTriggers
@@ -552,6 +610,9 @@ class OCRWorkspace(QWidget):
         self.editable_table.horizontalHeader().setSectionResizeMode(
             2, QHeaderView.ResizeMode.Stretch
         )
+        self.editable_table.horizontalHeader().setSectionResizeMode(3, QHeaderView.ResizeMode.ResizeToContents)
+        self.editable_table.setToolTip("双击随机词条名可替换，清空数值可取消条件")
+        self.init_editor(result_layout)
         self.editable_table.setMinimumHeight(150)
         result_layout.addWidget(self.editable_table)
 
@@ -645,19 +706,41 @@ class OCRWorkspace(QWidget):
         self._image.save(buffer, "PNG")
         return bytes(buffer.data())
 
-    def set_image(self, image: QImage) -> None:
+    def _import_failed(self, message: str) -> None:
+        if not self._image.isNull():
+            message += " 已保留上一张图片。"
+        self.status_label.setText(message)
+
+    def set_image(self, image: QImage) -> bool:
         if image.isNull():
-            return
+            self._import_failed("无法读取图片，请重新选择。")
+            return False
+        if self._worker and self._worker.isRunning():
+            self.status_label.setText("正在识别上一张图片，请稍后再载入。")
+            return False
+        self._analysis = None
+        self._original = None
+        self._past.clear()
+        self._future.clear()
+        self._drafts.clear()
+        self._rows.clear()
+        self._state_combos.clear()
+        self.editable_table.setRowCount(0)
+        self.state_table.setRowCount(0)
+        for label in (self.identity_name, self.identity_meta, self.identity_confidence, self.fixed_label, self.raw_text):
+            label.clear()
         self._image = QImage(image)
         self.preview.set_image(self._image)
         self.run_button.setEnabled(True)
         self.apply_button.setEnabled(False)
         self.status_label.setText("图片已载入，点击“开始识别”。")
+        return True
 
     def paste_image(self) -> None:
         image, source = clipboard_image()
         if not image.isNull():
-            self.set_image(image)
+            if not self.set_image(image):
+                return
             self.status_label.setText(
                 f"已从剪贴板读取截图（{source}），点击“开始识别”。"
             )
@@ -679,7 +762,7 @@ class OCRWorkspace(QWidget):
         if filename:
             image = QImage(filename)
             if image.isNull():
-                QMessageBox.warning(self, "图片无法打开", filename)
+                self._import_failed("图片无法打开，请检查文件是否损坏或格式是否受支持。")
             else:
                 self.set_image(image)
 
@@ -705,6 +788,13 @@ class OCRWorkspace(QWidget):
         self.status_label.setText("识别失败，请重试。")
 
     def _recognized(self, analysis: OCRAnalysis) -> None:
+        self._original = analysis
+        self._past.clear()
+        self._future.clear()
+        self._drafts.clear()
+        self._render(analysis)
+
+    def _render(self, analysis):
         self._analysis = analysis
         identity = analysis.identity
         status = "需确认" if identity.unresolved else "已识别"
@@ -741,8 +831,9 @@ class OCRWorkspace(QWidget):
                 else "当前结果可查看和修改",
             )))
         )
+        self.fixed_label.setVisible(bool(analysis.fixed))
         self.fixed_label.setText(
-            "固定词条：\n" + (
+            ("基础信息\n" if analysis.base else "固定词条\n") + (
                 "\n".join("• " + value for value in analysis.fixed)
                 if analysis.fixed else "未提供或未识别"
             )
@@ -750,24 +841,35 @@ class OCRWorkspace(QWidget):
         self.editable_title.setText(
             analysis.editable_source or "可变词条"
         )
-        self._fill_editable_fields(analysis.editable)
         self._fill_states(analysis.states)
+        self._fill_editable_fields(analysis.editable)
+        self.state_table.setVisible(bool(self._state_combos))
+        self.state_title.setVisible(bool(self._state_combos))
         self.raw_text.setPlainText(analysis.ocr.text)
         warning = "\n".join(analysis.warnings[:4])
         self.status_label.setText(
-            warning or "识别完成。灰色数字为识别值，可直接覆盖修改。"
+            warning or "识别完成。双击随机词条名可替换，清空数值可取消条件。"
         )
         self.apply_button.setEnabled(can_apply)
+        self.quality.setVisible(not identity.candidates and identity.category != "通货" and identity.base_name not in {"超大护身符", "小型护身符", "大型护身符"})
+        self.quality.setCurrentIndex(self.quality.findText("白装底材" if identity.category == "白装底材" else identity.quality))
+        self.add_btn.setEnabled(bool(analysis.affixes or analysis.editable_source))
+        self._last = self.snapshot()
+        for _, edit in self._rows:
+            edit.textChanged.connect(self.field_changed)
+        for combo in self._state_combos.values():
+            combo.activated.connect(self.field_changed)
 
     def _fill_editable_fields(
         self,
         fields: tuple[EditableOCRField, ...],
     ) -> None:
         self._rows = []
+        self.editable_table.setRowCount(0)
         self.editable_table.setRowCount(len(fields))
         for row, definition in enumerate(fields):
             self.editable_table.setItem(
-                row, 0, QTableWidgetItem(definition.label)
+                row, 0, QTableWidgetItem(("基础 · " if definition.key in {"defense", "form"} else "") + definition.label)
             )
             range_text = (
                 f"{definition.minimum}–{definition.maximum}"
@@ -778,9 +880,40 @@ class OCRWorkspace(QWidget):
             self.editable_table.setItem(
                 row, 1, QTableWidgetItem(range_text)
             )
+            if definition.key == "form":
+                form = FormChoice(definition.recognized)
+                self.editable_table.setCellWidget(row, 2, form)
+                self._rows.append((definition, form))
+                continue
             edit = QLineEdit()
-            edit.setPlaceholderText(definition.recognized)
-            edit.setProperty("ocr_value", definition.recognized)
+            text = re.sub(r"^[+＋](?=\d)", "", definition.recognized)
+            edit.setText(text)
+            if definition.key in {"amplify_damage", "knockback"}:
+                edit.setText("有")
+                edit.setReadOnly(True)
+                self.editable_table.item(row,1).setText("固定效果")
+            elif definition.minimum is not None:
+                def indicate(text, field=definition, box=edit, index=row):
+                    low, high = self.field_limits(field)
+                    self.editable_table.item(index,1).setText(f"{low}–{high}")
+                    bad = bool(text) and not all(
+                        re.fullmatch(r"[+-]?\d+(?:\.\d+)?", part)
+                        and low <= float(part) <= high
+                        for part in re.split("[–~]", text))
+                    box.setStyleSheet("border: 1px solid #cc8128;" if bad else "")
+                    box.setToolTip("超范围或格式异常，请核对原图" if bad else "")
+                edit.textChanged.connect(indicate)
+                indicate(text)
+                if definition.key in core.griffon.FIELDS and "inlaid" in self._state_combos:
+                    self._state_combos["inlaid"].currentIndexChanged.connect(
+                        lambda _, fn=indicate, box=edit:fn(box.text()))
+            edit.setPlaceholderText(edit.text())
+            edit.textChanged.connect(lambda _, e=edit: e.setPlaceholderText(""))
+            remove = QPushButton("×")
+            remove.setToolTip("移除此条件")
+            remove.clicked.connect(lambda _, n=row: self.remove_field(n))
+            self.editable_table.setCellWidget(row, 3, remove)
+            edit.setProperty("ocr_value", edit.text())
             edit.setProperty("ocrValue", "true")
             edit.setAlignment(Qt.AlignmentFlag.AlignCenter)
             self.editable_table.setCellWidget(row, 2, edit)
@@ -792,6 +925,7 @@ class OCRWorkspace(QWidget):
     ) -> None:
         self._state_combos = {}
         fields = states.fields if states is not None else ()
+        self.state_table.setRowCount(0)
         self.state_table.setRowCount(len(fields))
         for row, field in enumerate(fields):
             self.state_table.setItem(
@@ -807,34 +941,56 @@ class OCRWorkspace(QWidget):
                 if field.key == "inlaid"
                 else (field.value,)
             )
+            if field.key == "inlaid" and states.item_key == "griffons-eye":
+                values = (*values, "不限")
+            else:
+                combo.addItem("不限", "")
             for value in values:
                 combo.addItem(value, value)
-            index = combo.findData(field.value)
-            if index < 0 and field.value:
-                combo.addItem(field.value, field.value)
-                index = combo.count() - 1
+            if field.key in {"form", "drilled", "inlaid"} and field.status != "已识别":
+                # A diagnostic default/uncertain state is not a filter until
+                # the user explicitly chooses it in the OCR correction UI.
+                index = combo.findData("")
+                if index < 0:
+                    index = combo.findData("不限")
+                combo.setToolTip(f"原识别提示：{field.value or '未找到'}（{field.status}），请确认后选择。")
+            else:
+                index = combo.findData(field.value)
+                if index < 0 and field.value:
+                    combo.addItem(field.value, field.value)
+                    index = combo.count() - 1
             if index >= 0:
                 combo.setCurrentIndex(index)
             self.state_table.setCellWidget(row, 1, combo)
             self._state_combos[field.key] = combo
 
     def apply_results(self) -> None:
-        if self._analysis is None:
+        if self._analysis is None or (self._worker and self._worker.isRunning()):
             return
-        values = {}
-        for definition, edit in self._rows:
-            text = edit.text().strip() or edit.placeholderText().strip()
-            if text:
-                values[definition.key] = text
+        values = self.confirmed_values()
+        if values is None:
+            return
+        affixes = self._analysis.affixes
+        if affixes:
+            affixes = replace(affixes, matches=tuple(
+                replace(m, value=True, value_text="有", status="matched")
+                if m.definition.key in {"amplify_damage", "knockback"} else
+                replace(m, value=None, value_text="", status="pending")
+                if m.definition.key in self.pending_fields else
+                replace(m, value=float(values[m.definition.key].split("–")[0].split("~")[0]),
+                        value_text=values[m.definition.key], status="matched")
+                for m in affixes.matches if m.definition.key in self.pending_fields or m.definition.key in values
+                and re.fullmatch(r"[+-]?\d+(?:\.\d+)?(?:[–~]\d+(?:\.\d+)?)?", values[m.definition.key])))
         state_values = {
             key: combo.currentData()
             for key, combo in self._state_combos.items()
-            if combo.currentData() not in {None, ""}
+            if combo.currentData() is not None
         }
         self.applyRequested.emit({
             "identity": self._analysis.identity,
             "variables": self._analysis.variables,
-            "affixes": self._analysis.affixes,
+            "affixes": affixes,
+            "confirmed": True,
             "states": self._analysis.states,
             "base": self._analysis.base,
             "lines": tuple(
